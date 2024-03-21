@@ -44,11 +44,11 @@ To set up your development environment and start contributing to the design syst
    pnpm install
    ```
 
-### Linting and Formatting with ESLint and Prettier
+## Linting and Formatting with ESLint and Prettier
 
 To ensure code quality and consistency, we use ESLint for linting and Prettier for formatting. Here are the commands to run these tools:
 
-#### Lint with [ESLint](https://eslint.org/)
+### Lint with [ESLint](https://eslint.org/)
 
 To identify and report on patterns found in ECMAScript/JavaScript code, we use ESLint. It helps in finding problematic patterns or code that doesn't adhere to certain style guidelines.
 
@@ -60,7 +60,7 @@ pnpm lint
 
 This command will check your code for any linting errors based on the project's ESLint configuration.
 
-#### Format with [Prettier](https://prettier.io//)
+### Format with [Prettier](https://prettier.io//)
 
 Prettier is an opinionated code formatter that supports many languages and integrates with most editors. It removes all original styling and ensures that all outputted code conforms to a consistent style.
 
@@ -72,9 +72,9 @@ pnpm format
 
 This command will automatically format your code files according to the project's Prettier configuration, ensuring consistency across your codebase.
 
-### Build Instructions
+## Build Instructions
 
-#### Compile and Hot-Reload for Development
+### Compile and Hot-Reload for Development
 
 When working on the project, you might want to see your changes reflected immediately. For this purpose, you can use the following command to compile your project and set up hot-reloading:
 
@@ -82,7 +82,7 @@ When working on the project, you might want to see your changes reflected immedi
 pnpm dev
 ```
 
-#### Compile and Minify for Production
+### Compile and Minify for Production
 
 To compile and minify your project for production use, execute the following command:
 
@@ -91,3 +91,88 @@ pnpm build
 ```
 
 This will generate a `dist` directory with the compiled assets, ready for production deployment.
+
+## Adding a New Component
+
+Follow these instructions to add a new component to the project. The new component should be placed in the `src/components` directory, and its name should start with `AmUi`.
+
+### Step 1: Create the Component
+
+1. Navigate to the `src/components` directory in your project.
+2. Create a new file for your component. The filename should start with `AmUi` and follow the PascalCase convention. For example, `AmUiButton.vue` for a button component.
+3. Inside the new file, define your Vue component. Here's a basic template you can start with:
+
+```vue
+<template>
+  <div>
+    <!-- Your component HTML goes here -->
+  </div>
+</template>
+
+<script setup>
+// Component logic using Composition API goes here
+</script>
+
+<style scoped lang="scss">
+/* Your component SCSS goes here */
+</style>
+```
+
+### Step 2: Export the Component
+
+To make the component available for import, you need to export it from the `src/components/index.js` file.
+
+1. Open `src/index.js` file.
+2. Add an export statement for your new component.
+
+### Step 3: Using the Component
+
+After the component is exported in the `index.js` file, you can import and use it in other parts of your application like this:
+
+```javascript
+import { AmUiButton } from '@/components'
+```
+
+Now you're ready to use `AmUiButton` in your application.
+
+Remember to follow these steps each time you add a new component to ensure consistency and maintainability in your project.
+
+## Deployment to NPM Instructions
+
+This document outlines the steps needed to deploy your package to the npm registry. Ensure you follow each step carefully to successfully publish your package.
+
+### Step 1: Update the Version in `package.json`
+
+Before deploying, you need to update the version of your package in `package.json`. This version number should adhere to semantic versioning (semver) standards. Update the version field to reflect the new version of your package.
+
+Example:
+
+```json
+"version": "1.0.1"
+```
+
+### Step 2: Build Your Package
+
+Run the build command to generate the latest distribution of your package. This step is crucial to ensure that the latest code changes are compiled and ready for publication.
+
+```bash
+pnpm run build
+```
+
+### Step 3: Log In to npm
+
+Before publishing, you need to be logged in to npm. Use the following command to log in. If you're already logged in, you can skip this step.
+
+```bash
+pnpm login
+```
+
+Follow the prompts to enter your npm account credentials.
+
+### Step 4: Publish Your Package
+
+Once you're logged in and have your package ready, use the following command to publish it to npm:
+
+```bash
+pnpm publish
+```

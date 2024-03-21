@@ -1,7 +1,9 @@
 <template>
-  <div>Amelia Design System</div>
+  <AmUiButton>Button</AmUiButton>
 </template>
 
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import AmUiButton from './components/button/AmUiButton.vue'
+</script>
 
 <style scoped></style>
