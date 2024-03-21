@@ -20,10 +20,10 @@ export default defineConfig({
         // Provide globals here if necessary, e.g., Vue: 'Vue'
         globals: {
           vue: 'Vue'
-        }
-      },
-      // Ensuring the library is built as an ES module
-      format: 'es'
+        },
+        // Ensuring the library is built as an ES module
+        format: 'es'
+      }
     }
   },
   resolve: {
