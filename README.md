@@ -120,14 +120,14 @@ Follow these instructions to add a new component to the project. The new compone
 
 ### Step 2: Export the Component
 
-To make the component available for import, you need to export it from the `src/components/index.js` file.
+To make the component available for import, you need to export it from the `src/components/index.ts` file.
 
-1. Open `src/index.js` file.
+1. Open `src/index.ts` file.
 2. Add an export statement for your new component.
 
 ### Step 3: Using the Component
 
-After the component is exported in the `index.js` file, you can import and use it in other parts of your application like this:
+After the component is exported in the `index.ts` file, you can import and use it in other parts of your application like this:
 
 ```javascript
 import { AmUiButton } from '@/components'
