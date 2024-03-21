@@ -1,5 +1,5 @@
 <template>
-  <button class="am-ui-button">
+  <button class="am-button">
     <slot />
   </button>
 </template>
@@ -7,7 +7,7 @@
 <script setup></script>
 
 <style scoped>
-.am-ui-button {
+.am-button {
   background-color: #007bff;
   color: white;
   border: none;
