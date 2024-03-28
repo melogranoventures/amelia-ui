@@ -50,21 +50,23 @@
 interface Props {
   type?: 'fill' | 'border' | 'ghost'
   size?: 'l' | 'm' | 'd' | 's' | 'xs' | 'xxs'
+  disabled?: boolean
+  loading?: boolean
+  active?: boolean
   iconStart?: string
   iconEnd?: string
   iconColor?: string
-  loading?: boolean
-  disabled?: boolean
-  active?: boolean
   fullWidth?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
   type: 'fill',
   size: 'd',
-  iconStart: '',
-  iconEnd: '',
-  iconColor: 'inherit'
+  disabled: false,
+  loading: false,
+  active: false,
+  iconColor: 'inherit',
+  fullWidth: false
 })
 
 const handleClick = () => {
