@@ -1,0 +1,261 @@
+:root,
+:root .am-theme-dark {
+  /** Sky Blue */
+  // Fill
+  --map-accent-sky-blue-fill-4: var(--theme-accent-sky-blue-4);
+  --map-accent-sky-blue-fill-3: var(--theme-accent-sky-blue-3);
+  --map-accent-sky-blue-fill-2: var(--theme-accent-sky-blue-2);
+  --map-accent-sky-blue-fill-1: var(--theme-accent-sky-blue-1);
+  --map-accent-sky-blue-fill-0: var(--theme-accent-sky-blue-0);
+  --map-accent-sky-blue-fill--1: var(--theme-accent-sky-blue--1);
+  --map-accent-sky-blue-fill--2: var(--theme-accent-sky-blue--2);
+  --map-accent-sky-blue-fill--3: var(--theme-accent-sky-blue--3);
+  --map-accent-sky-blue-fill--4: var(--theme-accent-sky-blue--4);
+
+  // Stroke
+  --map-accent-sky-blue-stroke-2: var(--theme-accent-sky-blue-2);
+  --map-accent-sky-blue-stroke-1: var(--theme-accent-sky-blue-1);
+  --map-accent-sky-blue-stroke-0: var(--theme-accent-sky-blue-0);
+  --map-accent-sky-blue-stroke--1: var(--theme-accent-sky-blue--1);
+  --map-accent-sky-blue-stroke--2: var(--theme-accent-sky-blue--2);
+
+  // Symbol
+  --map-accent-sky-blue-symbol-2: var(--theme-accent-sky-blue-2);
+  --map-accent-sky-blue-symbol-1: var(--theme-accent-sky-blue-1);
+  --map-accent-sky-blue-symbol-0: var(--theme-accent-sky-blue-0);
+  --map-accent-sky-blue-symbol--1: var(--theme-accent-sky-blue--1);
+
+  /** Purple */
+  // Fill
+  --map-accent-purple-fill-4: var(--theme-accent-purple-4);
+  --map-accent-purple-fill-3: var(--theme-accent-purple-3);
+  --map-accent-purple-fill-2: var(--theme-accent-purple-2);
+  --map-accent-purple-fill-1: var(--theme-accent-purple-1);
+  --map-accent-purple-fill-0: var(--theme-accent-purple-0);
+  --map-accent-purple-fill--1: var(--theme-accent-purple--1);
+  --map-accent-purple-fill--2: var(--theme-accent-purple--2);
+  --map-accent-purple-fill--3: var(--theme-accent-purple--3);
+  --map-accent-purple-fill--4: var(--theme-accent-purple--4);
+
+  // Stroke
+  --map-accent-purple-stroke-2: var(--theme-accent-purple-2);
+  --map-accent-purple-stroke-1: var(--theme-accent-purple-1);
+  --map-accent-purple-stroke-0: var(--theme-accent-purple-0);
+  --map-accent-purple-stroke--1: var(--theme-accent-purple--1);
+  --map-accent-purple-stroke--2: var(--theme-accent-purple--2);
+
+  // Symbol
+  --map-accent-purple-symbol-2: var(--theme-accent-purple-2);
+  --map-accent-purple-symbol-1: var(--theme-accent-purple-1);
+  --map-accent-purple-symbol-0: var(--theme-accent-purple-0);
+  --map-accent-purple-symbol--1: var(--theme-accent-purple--1);
+  --map-accent-purple-symbol--2: var(--theme-accent-purple--2);
+
+  /** Ocean */
+  // Fill
+  --map-accent-ocean-fill-4: var(--theme-accent-ocean-4);
+  --map-accent-ocean-fill-3: var(--theme-accent-ocean-3);
+  --map-accent-ocean-fill-2: var(--theme-accent-ocean-2);
+  --map-accent-ocean-fill-1: var(--theme-accent-ocean-1);
+  --map-accent-ocean-fill-0: var(--theme-accent-ocean-0);
+  --map-accent-ocean-fill--1: var(--theme-accent-ocean--1);
+  --map-accent-ocean-fill--2: var(--theme-accent-ocean--2);
+  --map-accent-ocean-fill--3: var(--theme-accent-ocean--3);
+  --map-accent-ocean-fill--4: var(--theme-accent-ocean--4);
+
+  // Stroke
+  --map-accent-ocean-stroke-2: var(--theme-accent-ocean-2);
+  --map-accent-ocean-stroke-1: var(--theme-accent-ocean-1);
+  --map-accent-ocean-stroke-0: var(--theme-accent-ocean-0);
+  --map-accent-ocean-stroke--1: var(--theme-accent-ocean--1);
+  --map-accent-ocean-stroke--2: var(--theme-accent-ocean--2);
+
+  // Symbol
+  --map-accent-ocean-symbol-2: var(--theme-accent-ocean-2);
+  --map-accent-ocean-symbol-1: var(--theme-accent-ocean-1);
+  --map-accent-ocean-symbol-0: var(--theme-accent-ocean-0);
+  --map-accent-ocean-symbol--1: var(--theme-accent-ocean--1);
+  --map-accent-ocean-symbol--2: var(--theme-accent-ocean--2);
+
+  /** Blue */
+  // Fill
+  --map-accent-blue-fill-4: var(--theme-accent-blue-4);
+  --map-accent-blue-fill-3: var(--theme-accent-blue-3);
+  --map-accent-blue-fill-2: var(--theme-accent-blue-2);
+  --map-accent-blue-fill-1: var(--theme-accent-blue-1);
+  --map-accent-blue-fill-0: var(--theme-accent-blue-0);
+  --map-accent-blue-fill--1: var(--theme-accent-blue--1);
+  --map-accent-blue-fill--2: var(--theme-accent-blue--2);
+  --map-accent-blue-fill--3: var(--theme-accent-blue--3);
+  --map-accent-blue-fill--4: var(--theme-accent-blue--4);
+
+  // Stroke
+  --map-accent-blue-stroke-2: var(--theme-accent-blue-2);
+  --map-accent-blue-stroke-1: var(--theme-accent-blue-1);
+  --map-accent-blue-stroke-0: var(--theme-accent-blue-0);
+  --map-accent-blue-stroke--1: var(--theme-accent-blue--1);
+  --map-accent-blue-stroke--2: var(--theme-accent-blue--2);
+
+  // Symbol
+  --map-accent-blue-symbol-2: var(--theme-accent-blue-2);
+  --map-accent-blue-symbol-1: var(--theme-accent-blue-1);
+  --map-accent-blue-symbol-0: var(--theme-accent-blue-0);
+  --map-accent-blue-symbol--1: var(--theme-accent-blue--1);
+  --map-accent-blue-symbol--2: var(--theme-accent-blue--2);
+
+  /** Deep Denim */
+  // Fill
+  --map-accent-deep-denim-fill-4: var(--theme-accent-denim-4);
+  --map-accent-deep-denim-fill-3: var(--theme-accent-denim-3);
+  --map-accent-deep-denim-fill-2: var(--theme-accent-denim-2);
+  --map-accent-deep-denim-fill-1: var(--theme-accent-denim-1);
+  --map-accent-deep-denim-fill-0: var(--theme-accent-denim-0);
+  --map-accent-deep-denim-fill--1: var(--theme-accent-denim--1);
+  --map-accent-deep-denim-fill--2: var(--theme-accent-denim--2);
+  --map-accent-deep-denim-fill--3: var(--theme-accent-denim--3);
+  --map-accent-deep-denim-fill--4: var(--theme-accent-denim--4);
+
+  // Stroke
+  --map-accent-deep-denim-stroke-2: var(--theme-accent-denim-2);
+  --map-accent-deep-denim-stroke-1: var(--theme-accent-denim-1);
+  --map-accent-deep-denim-stroke-0: var(--theme-accent-denim-0);
+  --map-accent-deep-denim-stroke--1: var(--theme-accent-denim--1);
+  --map-accent-deep-denim-stroke--2: var(--theme-accent-denim--2);
+
+  // Symbol
+  --map-accent-deep-denim-symbol-2: var(--theme-accent-denim-2);
+  --map-accent-deep-denim-symbol-1: var(--theme-accent-denim-1);
+  --map-accent-deep-denim-symbol-0: var(--theme-accent-denim-0);
+  --map-accent-deep-denim-symbol--1: var(--theme-accent-denim--1);
+  --map-accent-deep-denim-symbol--2: var(--theme-accent-denim--2);
+
+  /** Magenta */
+  // Fill
+  --map-accent-magenta-fill-4: var(--theme-accent-magenta-4);
+  --map-accent-magenta-fill-3: var(--theme-accent-magenta-3);
+  --map-accent-magenta-fill-2: var(--theme-accent-magenta-2);
+  --map-accent-magenta-fill-1: var(--theme-accent-magenta-1);
+  --map-accent-magenta-fill-0: var(--theme-accent-magenta-0);
+  --map-accent-magenta-fill--1: var(--theme-accent-magenta--1);
+  --map-accent-magenta-fill--2: var(--theme-accent-magenta--2);
+  --map-accent-magenta-fill--3: var(--theme-accent-magenta--3);
+  --map-accent-magenta-fill--4: var(--theme-accent-magenta--4);
+
+  // Stroke
+  --map-accent-magenta-stroke-2: var(--theme-accent-magenta-2);
+  --map-accent-magenta-stroke-1: var(--theme-accent-magenta-1);
+  --map-accent-magenta-stroke-0: var(--theme-accent-magenta-0);
+  --map-accent-magenta-stroke--1: var(--theme-accent-magenta--1);
+  --map-accent-magenta-stroke--2: var(--theme-accent-magenta--2);
+
+  // Symbol
+  --map-accent-magenta-symbol-2: var(--theme-accent-magenta-2);
+  --map-accent-magenta-symbol-1: var(--theme-accent-magenta-1);
+  --map-accent-magenta-symbol-0: var(--theme-accent-magenta-0);
+  --map-accent-magenta-symbol--1: var(--theme-accent-magenta--1);
+  --map-accent-magenta-symbol--2: var(--theme-accent-magenta--2);
+
+  /** Yellow */
+  // Fill
+  --map-accent-yellow-fill-4: var(--theme-accent-yellow-4);
+  --map-accent-yellow-fill-3: var(--theme-accent-yellow-3);
+  --map-accent-yellow-fill-2: var(--theme-accent-yellow-2);
+  --map-accent-yellow-fill-1: var(--theme-accent-yellow-1);
+  --map-accent-yellow-fill-0: var(--theme-accent-yellow-0);
+  --map-accent-yellow-fill--1: var(--theme-accent-yellow--1);
+  --map-accent-yellow-fill--2: var(--theme-accent-yellow--2);
+  --map-accent-yellow-fill--3: var(--theme-accent-yellow--3);
+  --map-accent-yellow-fill--4: var(--theme-accent-yellow--4);
+
+  // Stroke
+  --map-accent-yellow-stroke-2: var(--theme-accent-yellow-2);
+  --map-accent-yellow-stroke-1: var(--theme-accent-yellow-1);
+  --map-accent-yellow-stroke-0: var(--theme-accent-yellow-0);
+  --map-accent-yellow-stroke--1: var(--theme-accent-yellow--1);
+  --map-accent-yellow-stroke--2: var(--theme-accent-yellow--2);
+
+  // Symbol
+  --map-accent-yellow-symbol-2: var(--theme-accent-yellow-2);
+  --map-accent-yellow-symbol-1: var(--theme-accent-yellow-1);
+  --map-accent-yellow-symbol-0: var(--theme-accent-yellow-0);
+  --map-accent-yellow-symbol--1: var(--theme-accent-yellow--1);
+  --map-accent-yellow-symbol--2: var(--theme-accent-yellow--2);
+
+  /** Blossom */
+  // Fill
+  --map-accent-blossom-fill-4: var(--theme-accent-blossom-4);
+  --map-accent-blossom-fill-3: var(--theme-accent-blossom-3);
+  --map-accent-blossom-fill-2: var(--theme-accent-blossom-2);
+  --map-accent-blossom-fill-1: var(--theme-accent-blossom-1);
+  --map-accent-blossom-fill-0: var(--theme-accent-blossom-0);
+  --map-accent-blossom-fill--1: var(--theme-accent-blossom--1);
+  --map-accent-blossom-fill--2: var(--theme-accent-blossom--2);
+  --map-accent-blossom-fill--3: var(--theme-accent-blossom--3);
+  --map-accent-blossom-fill--4: var(--theme-accent-blossom--4);
+
+  // Stroke
+  --map-accent-blossom-stroke-2: var(--theme-accent-blossom-2);
+  --map-accent-blossom-stroke-1: var(--theme-accent-blossom-1);
+  --map-accent-blossom-stroke-0: var(--theme-accent-blossom-0);
+  --map-accent-blossom-stroke--1: var(--theme-accent-blossom--1);
+  --map-accent-blossom-stroke--2: var(--theme-accent-blossom--2);
+
+  // Symbol
+  --map-accent-blossom-symbol-2: var(--theme-accent-blossom-2);
+  --map-accent-blossom-symbol-1: var(--theme-accent-blossom-1);
+  --map-accent-blossom-symbol-0: var(--theme-accent-blossom-0);
+  --map-accent-blossom-symbol--1: var(--theme-accent-blossom--1);
+  --map-accent-blossom-symbol--2: var(--theme-accent-blossom--2);
+
+  /** Dusk */
+  // Fill
+  --map-accent-dusk-fill-4: var(--theme-accent-dusk-4);
+  --map-accent-dusk-fill-3: var(--theme-accent-dusk-3);
+  --map-accent-dusk-fill-2: var(--theme-accent-dusk-2);
+  --map-accent-dusk-fill-1: var(--theme-accent-dusk-1);
+  --map-accent-dusk-fill-0: var(--theme-accent-dusk-0);
+  --map-accent-dusk-fill--1: var(--theme-accent-dusk--1);
+  --map-accent-dusk-fill--2: var(--theme-accent-dusk--2);
+  --map-accent-dusk-fill--3: var(--theme-accent-dusk--3);
+  --map-accent-dusk-fill--4: var(--theme-accent-dusk--4);
+
+  // Stroke
+  --map-accent-dusk-stroke-2: var(--theme-accent-dusk-4);
+  --map-accent-dusk-stroke-1: var(--theme-accent-dusk-3);
+  --map-accent-dusk-stroke-0: var(--theme-accent-dusk-2);
+  --map-accent-dusk-stroke--1: var(--theme-accent-dusk-1);
+  --map-accent-dusk-stroke--2: var(--theme-accent-dusk-0);
+
+  // Symbol
+  --map-accent-dusk-symbol-2: var(--theme-accent-dusk-4);
+  --map-accent-dusk-symbol-1: var(--theme-accent-dusk-3);
+  --map-accent-dusk-symbol-0: var(--theme-accent-dusk-2);
+  --map-accent-dusk-symbol--1: var(--theme-accent-dusk-1);
+  --map-accent-dusk-symbol--2: var(--theme-accent-dusk-0);
+
+  /** Raspberry */
+  // Fill
+  --map-accent-raspberry-fill-4: var(--theme-accent-raspberry-4);
+  --map-accent-raspberry-fill-3: var(--theme-accent-raspberry-3);
+  --map-accent-raspberry-fill-2: var(--theme-accent-raspberry-2);
+  --map-accent-raspberry-fill-1: var(--theme-accent-raspberry-1);
+  --map-accent-raspberry-fill-0: var(--theme-accent-raspberry-0);
+  --map-accent-raspberry-fill--1: var(--theme-accent-raspberry--1);
+  --map-accent-raspberry-fill--2: var(--theme-accent-raspberry--2);
+  --map-accent-raspberry-fill--3: var(--theme-accent-raspberry--3);
+  --map-accent-raspberry-fill--4: var(--theme-accent-raspberry--4);
+
+  // Stroke
+  --map-accent-raspberry-stroke-2: var(--theme-accent-raspberry-2);
+  --map-accent-raspberry-stroke-1: var(--theme-accent-raspberry-1);
+  --map-accent-raspberry-stroke-0: var(--theme-accent-raspberry-0);
+  --map-accent-raspberry-stroke--1: var(--theme-accent-raspberry--1);
+  --map-accent-raspberry-stroke--2: var(--theme-accent-raspberry--2);
+
+  // Symbol
+  --map-accent-raspberry-symbol-2: var(--theme-accent-raspberry-2);
+  --map-accent-raspberry-symbol-1: var(--theme-accent-raspberry-1);
+  --map-accent-raspberry-symbol-0: var(--theme-accent-raspberry-0);
+  --map-accent-raspberry-symbol--1: var(--theme-accent-raspberry--1);
+  --map-accent-raspberry-symbol--2: var(--theme-accent-raspberry--2);
+}

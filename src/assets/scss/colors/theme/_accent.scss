@@ -1,0 +1,431 @@
+/** Light **/
+:root {
+  // Raspberry
+  --theme-accent-raspberry-4: #{$primitive-accent-raspberry-4};
+  --theme-accent-raspberry-3: #{$primitive-accent-raspberry-3};
+  --theme-accent-raspberry-2: #{$primitive-accent-raspberry-2};
+  --theme-accent-raspberry-1: #{$primitive-accent-raspberry-1};
+  --theme-accent-raspberry-0: #{$primitive-accent-raspberry-0};
+  --theme-accent-raspberry--1: #{$primitive-accent-raspberry--1};
+  --theme-accent-raspberry--2: #{$primitive-accent-raspberry--2};
+  --theme-accent-raspberry--3: #{$primitive-accent-raspberry--3};
+  --theme-accent-raspberry--4: #{$primitive-accent-raspberry--4};
+  --theme-accent-raspberry-o90: #{hex-to-rgba($primitive-accent-raspberry-0, 0.9)};
+  --theme-accent-raspberry-o80: #{hex-to-rgba($primitive-accent-raspberry-0, 0.8)};
+  --theme-accent-raspberry-o70: #{hex-to-rgba($primitive-accent-raspberry-0, 0.7)};
+  --theme-accent-raspberry-o60: #{hex-to-rgba($primitive-accent-raspberry-0, 0.6)};
+  --theme-accent-raspberry-o50: #{hex-to-rgba($primitive-accent-raspberry-0, 0.5)};
+  --theme-accent-raspberry-o40: #{hex-to-rgba($primitive-accent-raspberry-0, 0.4)};
+  --theme-accent-raspberry-o30: #{hex-to-rgba($primitive-accent-raspberry-0, 0.3)};
+  --theme-accent-raspberry-o20: #{hex-to-rgba($primitive-accent-raspberry-0, 0.2)};
+  --theme-accent-raspberry-o10: #{hex-to-rgba($primitive-accent-raspberry-0, 0.1)};
+  --theme-accent-raspberry-o5: #{hex-to-rgba($primitive-accent-raspberry-0, 0.05)};
+
+  // Sky Blue
+  --theme-accent-sky-blue-4: #{$primitive-accent-sky-blue-4};
+  --theme-accent-sky-blue-3: #{$primitive-accent-sky-blue-3};
+  --theme-accent-sky-blue-2: #{$primitive-accent-sky-blue-2};
+  --theme-accent-sky-blue-1: #{$primitive-accent-sky-blue-1};
+  --theme-accent-sky-blue-0: #{$primitive-accent-sky-blue-0};
+  --theme-accent-sky-blue--1: #{$primitive-accent-sky-blue--1};
+  --theme-accent-sky-blue--2: #{$primitive-accent-sky-blue--2};
+  --theme-accent-sky-blue--3: #{$primitive-accent-sky-blue--3};
+  --theme-accent-sky-blue--4: #{$primitive-accent-sky-blue--4};
+  --theme-accent-sky-blue-o90: #{hex-to-rgba($primitive-accent-sky-blue-0, 0.9)};
+  --theme-accent-sky-blue-o80: #{hex-to-rgba($primitive-accent-sky-blue-0, 0.8)};
+  --theme-accent-sky-blue-o70: #{hex-to-rgba($primitive-accent-sky-blue-0, 0.7)};
+  --theme-accent-sky-blue-o60: #{hex-to-rgba($primitive-accent-sky-blue-0, 0.6)};
+  --theme-accent-sky-blue-o50: #{hex-to-rgba($primitive-accent-sky-blue-0, 0.5)};
+  --theme-accent-sky-blue-o40: #{hex-to-rgba($primitive-accent-sky-blue-0, 0.4)};
+  --theme-accent-sky-blue-o30: #{hex-to-rgba($primitive-accent-sky-blue-0, 0.3)};
+  --theme-accent-sky-blue-o20: #{hex-to-rgba($primitive-accent-sky-blue-0, 0.2)};
+  --theme-accent-sky-blue-o10: #{hex-to-rgba($primitive-accent-sky-blue-0, 0.1)};
+  --theme-accent-sky-blue-o5: #{hex-to-rgba($primitive-accent-sky-blue-0, 0.05)};
+
+  // Blue
+  --theme-accent-blue-4: #{$primitive-accent-blue-4};
+  --theme-accent-blue-3: #{$primitive-accent-blue-3};
+  --theme-accent-blue-2: #{$primitive-accent-blue-2};
+  --theme-accent-blue-1: #{$primitive-accent-blue-1};
+  --theme-accent-blue-0: #{$primitive-accent-blue-0};
+  --theme-accent-blue--1: #{$primitive-accent-blue--1};
+  --theme-accent-blue--2: #{$primitive-accent-blue--2};
+  --theme-accent-blue--3: #{$primitive-accent-blue--3};
+  --theme-accent-blue--4: #{$primitive-accent-blue--4};
+  --theme-accent-blue-o90: #{hex-to-rgba($primitive-accent-blue-0, 0.9)};
+  --theme-accent-blue-o80: #{hex-to-rgba($primitive-accent-blue-0, 0.8)};
+  --theme-accent-blue-o70: #{hex-to-rgba($primitive-accent-blue-0, 0.7)};
+  --theme-accent-blue-o60: #{hex-to-rgba($primitive-accent-blue-0, 0.6)};
+  --theme-accent-blue-o50: #{hex-to-rgba($primitive-accent-blue-0, 0.5)};
+  --theme-accent-blue-o40: #{hex-to-rgba($primitive-accent-blue-0, 0.4)};
+  --theme-accent-blue-o30: #{hex-to-rgba($primitive-accent-blue-0, 0.3)};
+  --theme-accent-blue-o20: #{hex-to-rgba($primitive-accent-blue-0, 0.2)};
+  --theme-accent-blue-o10: #{hex-to-rgba($primitive-accent-blue-0, 0.1)};
+  --theme-accent-blue-o5: #{hex-to-rgba($primitive-accent-blue-0, 0.05)};
+
+  // Success
+  --theme-accent-success-4: #{$primitive-status-leaf-4};
+  --theme-accent-success-3: #{$primitive-status-leaf-3};
+  --theme-accent-success-2: #{$primitive-status-leaf-2};
+  --theme-accent-success-1: #{$primitive-status-leaf-1};
+  --theme-accent-success-0: #{$primitive-status-leaf-0};
+  --theme-accent-success--1: #{$primitive-status-leaf--1};
+  --theme-accent-success--2: #{$primitive-status-leaf--2};
+  --theme-accent-success--3: #{$primitive-status-leaf--3};
+  --theme-accent-success--4: #{$primitive-status-leaf--4};
+  --theme-accent-success-o90: #{hex-to-rgba($primitive-status-leaf-0, 0.9)};
+  --theme-accent-success-o80: #{hex-to-rgba($primitive-status-leaf-0, 0.8)};
+  --theme-accent-success-o70: #{hex-to-rgba($primitive-status-leaf-0, 0.7)};
+  --theme-accent-success-o60: #{hex-to-rgba($primitive-status-leaf-0, 0.6)};
+  --theme-accent-success-o50: #{hex-to-rgba($primitive-status-leaf-0, 0.5)};
+  --theme-accent-success-o40: #{hex-to-rgba($primitive-status-leaf-0, 0.4)};
+  --theme-accent-success-o30: #{hex-to-rgba($primitive-status-leaf-0, 0.3)};
+  --theme-accent-success-o20: #{hex-to-rgba($primitive-status-leaf-0, 0.2)};
+  --theme-accent-success-o10: #{hex-to-rgba($primitive-status-leaf-0, 0.1)};
+  --theme-accent-success-o5: #{hex-to-rgba($primitive-status-leaf-0, 0.05)};
+
+  // Warning
+  --theme-accent-warning-4: #{$primitive-status-orange-4};
+  --theme-accent-warning-3: #{$primitive-status-orange-3};
+  --theme-accent-warning-2: #{$primitive-status-orange-2};
+  --theme-accent-warning-1: #{$primitive-status-orange-1};
+  --theme-accent-warning-0: #{$primitive-status-orange-0};
+  --theme-accent-warning--1: #{$primitive-status-orange--1};
+  --theme-accent-warning--2: #{$primitive-status-orange--2};
+  --theme-accent-warning--3: #{$primitive-status-orange--3};
+  --theme-accent-warning--4: #{$primitive-status-orange--4};
+  --theme-accent-warning-o90: #{hex-to-rgba($primitive-status-orange-0, 0.9)};
+  --theme-accent-warning-o80: #{hex-to-rgba($primitive-status-orange-0, 0.8)};
+  --theme-accent-warning-o70: #{hex-to-rgba($primitive-status-orange-0, 0.7)};
+  --theme-accent-warning-o60: #{hex-to-rgba($primitive-status-orange-0, 0.6)};
+  --theme-accent-warning-o50: #{hex-to-rgba($primitive-status-orange-0, 0.5)};
+  --theme-accent-warning-o40: #{hex-to-rgba($primitive-status-orange-0, 0.4)};
+  --theme-accent-warning-o30: #{hex-to-rgba($primitive-status-orange-0, 0.3)};
+  --theme-accent-warning-o20: #{hex-to-rgba($primitive-status-orange-0, 0.2)};
+  --theme-accent-warning-o10: #{hex-to-rgba($primitive-status-orange-0, 0.1)};
+  --theme-accent-warning-o5: #{hex-to-rgba($primitive-status-orange-0, 0.05)};
+
+  // Error
+  --theme-accent-error-4: #{$primitive-status-red-4};
+  --theme-accent-error-3: #{$primitive-status-red-3};
+  --theme-accent-error-2: #{$primitive-status-red-2};
+  --theme-accent-error-1: #{$primitive-status-red-1};
+  --theme-accent-error-0: #{$primitive-status-red-0};
+  --theme-accent-error--1: #{$primitive-status-red--1};
+  --theme-accent-error--2: #{$primitive-status-red--2};
+  --theme-accent-error--3: #{$primitive-status-red--3};
+  --theme-accent-error--4: #{$primitive-status-red--4};
+  --theme-accent-error-o90: #{hex-to-rgba($primitive-status-red-0, 0.9)};
+  --theme-accent-error-o80: #{hex-to-rgba($primitive-status-red-0, 0.8)};
+  --theme-accent-error-o70: #{hex-to-rgba($primitive-status-red-0, 0.7)};
+  --theme-accent-error-o60: #{hex-to-rgba($primitive-status-red-0, 0.6)};
+  --theme-accent-error-o50: #{hex-to-rgba($primitive-status-red-0, 0.5)};
+  --theme-accent-error-o40: #{hex-to-rgba($primitive-status-red-0, 0.4)};
+  --theme-accent-error-o30: #{hex-to-rgba($primitive-status-red-0, 0.3)};
+  --theme-accent-error-o20: #{hex-to-rgba($primitive-status-red-0, 0.2)};
+  --theme-accent-error-o10: #{hex-to-rgba($primitive-status-red-0, 0.1)};
+  --theme-accent-error-o5: #{hex-to-rgba($primitive-status-red-0, 0.05)};
+
+  // Ocean
+  --theme-accent-ocean-4: #{$primitive-accent-ocean-4};
+  --theme-accent-ocean-3: #{$primitive-accent-ocean-3};
+  --theme-accent-ocean-2: #{$primitive-accent-ocean-2};
+  --theme-accent-ocean-1: #{$primitive-accent-ocean-1};
+  --theme-accent-ocean-0: #{$primitive-accent-ocean-0};
+  --theme-accent-ocean--1: #{$primitive-accent-ocean--1};
+  --theme-accent-ocean--2: #{$primitive-accent-ocean--2};
+  --theme-accent-ocean--3: #{$primitive-accent-ocean--3};
+  --theme-accent-ocean--4: #{$primitive-accent-ocean--4};
+  --theme-accent-ocean-o90: #{hex-to-rgba($primitive-accent-ocean-0, 0.9)};
+  --theme-accent-ocean-o80: #{hex-to-rgba($primitive-accent-ocean-0, 0.8)};
+  --theme-accent-ocean-o70: #{hex-to-rgba($primitive-accent-ocean-0, 0.7)};
+  --theme-accent-ocean-o60: #{hex-to-rgba($primitive-accent-ocean-0, 0.6)};
+  --theme-accent-ocean-o50: #{hex-to-rgba($primitive-accent-ocean-0, 0.5)};
+  --theme-accent-ocean-o40: #{hex-to-rgba($primitive-accent-ocean-0, 0.4)};
+  --theme-accent-ocean-o30: #{hex-to-rgba($primitive-accent-ocean-0, 0.3)};
+  --theme-accent-ocean-o20: #{hex-to-rgba($primitive-accent-ocean-0, 0.2)};
+  --theme-accent-ocean-o10: #{hex-to-rgba($primitive-accent-ocean-0, 0.1)};
+  --theme-accent-ocean-o5: #{hex-to-rgba($primitive-accent-ocean-0, 0.05)};
+
+  // Denim
+  --theme-accent-denim-4: #{$primitive-accent-deep-denim-4};
+  --theme-accent-denim-3: #{$primitive-accent-deep-denim-3};
+  --theme-accent-denim-2: #{$primitive-accent-deep-denim-2};
+  --theme-accent-denim-1: #{$primitive-accent-deep-denim-1};
+  --theme-accent-denim-0: #{$primitive-accent-deep-denim-0};
+  --theme-accent-denim--1: #{$primitive-accent-deep-denim--1};
+  --theme-accent-denim--2: #{$primitive-accent-deep-denim--2};
+  --theme-accent-denim--3: #{$primitive-accent-deep-denim--3};
+  --theme-accent-denim--4: #{$primitive-accent-deep-denim--4};
+  --theme-accent-denim-o90: #{hex-to-rgba($primitive-accent-deep-denim-0, 0.9)};
+  --theme-accent-denim-o80: #{hex-to-rgba($primitive-accent-deep-denim-0, 0.8)};
+  --theme-accent-denim-o70: #{hex-to-rgba($primitive-accent-deep-denim-0, 0.7)};
+  --theme-accent-denim-o60: #{hex-to-rgba($primitive-accent-deep-denim-0, 0.6)};
+  --theme-accent-denim-o50: #{hex-to-rgba($primitive-accent-deep-denim-0, 0.5)};
+  --theme-accent-denim-o40: #{hex-to-rgba($primitive-accent-deep-denim-0, 0.4)};
+  --theme-accent-denim-o30: #{hex-to-rgba($primitive-accent-deep-denim-0, 0.3)};
+  --theme-accent-denim-o20: #{hex-to-rgba($primitive-accent-deep-denim-0, 0.2)};
+  --theme-accent-denim-o10: #{hex-to-rgba($primitive-accent-deep-denim-0, 0.1)};
+  --theme-accent-denim-o5: #{hex-to-rgba($primitive-accent-deep-denim-0, 0.05)};
+
+  // Purple
+  --theme-accent-purple-4: #{$primitive-accent-purple-4};
+  --theme-accent-purple-3: #{$primitive-accent-purple-3};
+  --theme-accent-purple-2: #{$primitive-accent-purple-2};
+  --theme-accent-purple-1: #{$primitive-accent-purple-1};
+  --theme-accent-purple-0: #{$primitive-accent-purple-0};
+  --theme-accent-purple--1: #{$primitive-accent-purple--1};
+  --theme-accent-purple--2: #{$primitive-accent-purple--2};
+  --theme-accent-purple--3: #{$primitive-accent-purple--3};
+  --theme-accent-purple--4: #{$primitive-accent-purple--4};
+  --theme-accent-purple-o90: #{hex-to-rgba($primitive-accent-purple-0, 0.9)};
+  --theme-accent-purple-o80: #{hex-to-rgba($primitive-accent-purple-0, 0.8)};
+  --theme-accent-purple-o70: #{hex-to-rgba($primitive-accent-purple-0, 0.7)};
+  --theme-accent-purple-o60: #{hex-to-rgba($primitive-accent-purple-0, 0.6)};
+  --theme-accent-purple-o50: #{hex-to-rgba($primitive-accent-purple-0, 0.5)};
+  --theme-accent-purple-o40: #{hex-to-rgba($primitive-accent-purple-0, 0.4)};
+  --theme-accent-purple-o30: #{hex-to-rgba($primitive-accent-purple-0, 0.3)};
+  --theme-accent-purple-o20: #{hex-to-rgba($primitive-accent-purple-0, 0.2)};
+  --theme-accent-purple-o10: #{hex-to-rgba($primitive-accent-purple-0, 0.1)};
+  --theme-accent-purple-o5: #{hex-to-rgba($primitive-accent-purple-0, 0.05)};
+
+  // Blossom
+  --theme-accent-blossom-4: #{$primitive-accent-blossom-4};
+  --theme-accent-blossom-3: #{$primitive-accent-blossom-3};
+  --theme-accent-blossom-2: #{$primitive-accent-blossom-2};
+  --theme-accent-blossom-1: #{$primitive-accent-blossom-1};
+  --theme-accent-blossom-0: #{$primitive-accent-blossom-0};
+  --theme-accent-blossom--1: #{$primitive-accent-blossom--1};
+  --theme-accent-blossom--2: #{$primitive-accent-blossom--2};
+  --theme-accent-blossom--3: #{$primitive-accent-blossom--3};
+  --theme-accent-blossom--4: #{$primitive-accent-blossom--4};
+  --theme-accent-blossom-o90: #{hex-to-rgba($primitive-accent-blossom-4, 0.9)};
+  --theme-accent-blossom-o80: #{hex-to-rgba($primitive-accent-blossom-4, 0.8)};
+  --theme-accent-blossom-o70: #{hex-to-rgba($primitive-accent-blossom-4, 0.7)};
+  --theme-accent-blossom-o60: #{hex-to-rgba($primitive-accent-blossom-4, 0.6)};
+  --theme-accent-blossom-o50: #{hex-to-rgba($primitive-accent-blossom-4, 0.5)};
+  --theme-accent-blossom-o40: #{hex-to-rgba($primitive-accent-blossom-4, 0.4)};
+  --theme-accent-blossom-o30: #{hex-to-rgba($primitive-accent-blossom-4, 0.3)};
+  --theme-accent-blossom-o20: #{hex-to-rgba($primitive-accent-blossom-4, 0.2)};
+  --theme-accent-blossom-o10: #{hex-to-rgba($primitive-accent-blossom-4, 0.1)};
+  --theme-accent-blossom-o5: #{hex-to-rgba($primitive-accent-blossom-4, 0.05)};
+
+  // Magenta
+  --theme-accent-magenta-4: #{$primitive-accent-magenta-4};
+  --theme-accent-magenta-3: #{$primitive-accent-magenta-3};
+  --theme-accent-magenta-2: #{$primitive-accent-magenta-2};
+  --theme-accent-magenta-1: #{$primitive-accent-magenta-1};
+  --theme-accent-magenta-0: #{$primitive-accent-magenta-0};
+  --theme-accent-magenta--1: #{$primitive-accent-magenta--1};
+  --theme-accent-magenta--2: #{$primitive-accent-magenta--2};
+  --theme-accent-magenta--3: #{$primitive-accent-magenta--3};
+  --theme-accent-magenta--4: #{$primitive-accent-magenta--4};
+  --theme-accent-magenta-o90: #{hex-to-rgba($primitive-accent-magenta-0, 0.9)};
+  --theme-accent-magenta-o80: #{hex-to-rgba($primitive-accent-magenta-0, 0.8)};
+  --theme-accent-magenta-o70: #{hex-to-rgba($primitive-accent-magenta-0, 0.7)};
+  --theme-accent-magenta-o60: #{hex-to-rgba($primitive-accent-magenta-0, 0.6)};
+  --theme-accent-magenta-o50: #{hex-to-rgba($primitive-accent-magenta-0, 0.5)};
+  --theme-accent-magenta-o40: #{hex-to-rgba($primitive-accent-magenta-0, 0.4)};
+  --theme-accent-magenta-o30: #{hex-to-rgba($primitive-accent-magenta-0, 0.3)};
+  --theme-accent-magenta-o20: #{hex-to-rgba($primitive-accent-magenta-0, 0.2)};
+  --theme-accent-magenta-o10: #{hex-to-rgba($primitive-accent-magenta-0, 0.1)};
+  --theme-accent-magenta-o5: #{hex-to-rgba($primitive-accent-magenta-0, 0.05)};
+
+  // Yellow
+  --theme-accent-yellow-4: #{$primitive-accent-yellow-4};
+  --theme-accent-yellow-3: #{$primitive-accent-yellow-3};
+  --theme-accent-yellow-2: #{$primitive-accent-yellow-2};
+  --theme-accent-yellow-1: #{$primitive-accent-yellow-1};
+  --theme-accent-yellow-0: #{$primitive-accent-yellow-0};
+  --theme-accent-yellow--1: #{$primitive-accent-yellow--1};
+  --theme-accent-yellow--2: #{$primitive-accent-yellow--2};
+  --theme-accent-yellow--3: #{$primitive-accent-yellow--3};
+  --theme-accent-yellow--4: #{$primitive-accent-yellow--4};
+  --theme-accent-yellow-o90: #{hex-to-rgba($primitive-accent-yellow-0, 0.9)};
+  --theme-accent-yellow-o80: #{hex-to-rgba($primitive-accent-yellow-0, 0.8)};
+  --theme-accent-yellow-o70: #{hex-to-rgba($primitive-accent-yellow-0, 0.7)};
+  --theme-accent-yellow-o60: #{hex-to-rgba($primitive-accent-yellow-0, 0.6)};
+  --theme-accent-yellow-o50: #{hex-to-rgba($primitive-accent-yellow-0, 0.5)};
+  --theme-accent-yellow-o40: #{hex-to-rgba($primitive-accent-yellow-0, 0.4)};
+  --theme-accent-yellow-o30: #{hex-to-rgba($primitive-accent-yellow-0, 0.3)};
+  --theme-accent-yellow-o20: #{hex-to-rgba($primitive-accent-yellow-0, 0.2)};
+  --theme-accent-yellow-o10: #{hex-to-rgba($primitive-accent-yellow-0, 0.1)};
+  --theme-accent-yellow-o5: #{hex-to-rgba($primitive-accent-yellow-0, 0.05)};
+
+  // Dusk Accent
+  --theme-accent-dusk-4: #{$primitive-accent-dusk-4};
+  --theme-accent-dusk-3: #{$primitive-accent-dusk-3};
+  --theme-accent-dusk-2: #{$primitive-accent-dusk-2};
+  --theme-accent-dusk-1: #{$primitive-accent-dusk-1};
+  --theme-accent-dusk-0: #{$primitive-accent-dusk-0};
+  --theme-accent-dusk--1: #{$primitive-accent-dusk--1};
+  --theme-accent-dusk--2: #{$primitive-accent-dusk--2};
+  --theme-accent-dusk--3: #{$primitive-accent-dusk--3};
+  --theme-accent-dusk--4: #{$primitive-accent-dusk--4};
+  --theme-accent-dusk-o90: #{hex-to-rgba($primitive-accent-dusk-4, 0.9)};
+  --theme-accent-dusk-o80: #{hex-to-rgba($primitive-accent-dusk-4, 0.8)};
+  --theme-accent-dusk-o70: #{hex-to-rgba($primitive-accent-dusk-4, 0.7)};
+  --theme-accent-dusk-o60: #{hex-to-rgba($primitive-accent-dusk-4, 0.6)};
+  --theme-accent-dusk-o50: #{hex-to-rgba($primitive-accent-dusk-4, 0.5)};
+  --theme-accent-dusk-o40: #{hex-to-rgba($primitive-accent-dusk-4, 0.4)};
+  --theme-accent-dusk-o30: #{hex-to-rgba($primitive-accent-dusk-4, 0.3)};
+  --theme-accent-dusk-o20: #{hex-to-rgba($primitive-accent-dusk-4, 0.2)};
+  --theme-accent-dusk-o10: #{hex-to-rgba($primitive-accent-dusk-4, 0.1)};
+  --theme-accent-dusk-o5: #{hex-to-rgba($primitive-accent-dusk-4, 0.05)};
+}
+
+/** Dark **/
+:root .am-theme-dark {
+  // Raspberry
+  --theme-accent-raspberry-4: #{$primitive-accent-raspberry--4};
+  --theme-accent-raspberry-3: #{$primitive-accent-raspberry--3};
+  --theme-accent-raspberry-2: #{$primitive-accent-raspberry--2};
+  --theme-accent-raspberry-1: #{$primitive-accent-raspberry--1};
+  --theme-accent-raspberry-0: #{$primitive-accent-raspberry-0};
+  --theme-accent-raspberry--1: #{$primitive-accent-raspberry-1};
+  --theme-accent-raspberry--2: #{$primitive-accent-raspberry-2};
+  --theme-accent-raspberry--3: #{$primitive-accent-raspberry-3};
+  --theme-accent-raspberry--4: #{$primitive-accent-raspberry-4};
+
+  // Sky Blue
+  --theme-accent-sky-blue-4: #{$primitive-accent-sky-blue--4};
+  --theme-accent-sky-blue-3: #{$primitive-accent-sky-blue--3};
+  --theme-accent-sky-blue-2: #{$primitive-accent-sky-blue--2};
+  --theme-accent-sky-blue-1: #{$primitive-accent-sky-blue--1};
+  --theme-accent-sky-blue-0: #{$primitive-accent-sky-blue-0};
+  --theme-accent-sky-blue--1: #{$primitive-accent-sky-blue-1};
+  --theme-accent-sky-blue--2: #{$primitive-accent-sky-blue-2};
+  --theme-accent-sky-blue--3: #{$primitive-accent-sky-blue-3};
+  --theme-accent-sky-blue--4: #{$primitive-accent-sky-blue-4};
+
+  // Blue
+  --theme-accent-blue-4: #{$primitive-accent-blue--4};
+  --theme-accent-blue-3: #{$primitive-accent-blue--3};
+  --theme-accent-blue-2: #{$primitive-accent-blue--2};
+  --theme-accent-blue-1: #{$primitive-accent-blue--1};
+  --theme-accent-blue-0: #{$primitive-accent-blue-0};
+  --theme-accent-blue--1: #{$primitive-accent-blue-1};
+  --theme-accent-blue--2: #{$primitive-accent-blue-2};
+  --theme-accent-blue--3: #{$primitive-accent-blue-3};
+  --theme-accent-blue--4: #{$primitive-accent-blue-4};
+
+  // Success
+  --theme-accent-success-4: #{$primitive-status-leaf--4};
+  --theme-accent-success-3: #{$primitive-status-leaf--3};
+  --theme-accent-success-2: #{$primitive-status-leaf--2};
+  --theme-accent-success-1: #{$primitive-status-leaf--1};
+  --theme-accent-success-0: #{$primitive-status-leaf-0};
+  --theme-accent-success--1: #{$primitive-status-leaf-1};
+  --theme-accent-success--2: #{$primitive-status-leaf-2};
+  --theme-accent-success--3: #{$primitive-status-leaf-3};
+  --theme-accent-success--4: #{$primitive-status-leaf-4};
+
+  // Warning
+  --theme-accent-warning-4: #{$primitive-status-orange--4};
+  --theme-accent-warning-3: #{$primitive-status-orange--3};
+  --theme-accent-warning-2: #{$primitive-status-orange--2};
+  --theme-accent-warning-1: #{$primitive-status-orange--1};
+  --theme-accent-warning-0: #{$primitive-status-orange-0};
+  --theme-accent-warning--1: #{$primitive-status-orange-1};
+  --theme-accent-warning--2: #{$primitive-status-orange-2};
+  --theme-accent-warning--3: #{$primitive-status-orange-3};
+  --theme-accent-warning--4: #{$primitive-status-orange-4};
+
+  // Error
+  --theme-accent-error-4: #{$primitive-status-red--4};
+  --theme-accent-error-3: #{$primitive-status-red--3};
+  --theme-accent-error-2: #{$primitive-status-red--2};
+  --theme-accent-error-1: #{$primitive-status-red--1};
+  --theme-accent-error-0: #{$primitive-status-red-0};
+  --theme-accent-error--1: #{$primitive-status-red-1};
+  --theme-accent-error--2: #{$primitive-status-red-2};
+  --theme-accent-error--3: #{$primitive-status-red-3};
+  --theme-accent-error--4: #{$primitive-status-red-4};
+
+  // Ocean
+  --theme-accent-ocean-4: #{$primitive-accent-ocean--4};
+  --theme-accent-ocean-3: #{$primitive-accent-ocean--3};
+  --theme-accent-ocean-2: #{$primitive-accent-ocean--2};
+  --theme-accent-ocean-1: #{$primitive-accent-ocean--1};
+  --theme-accent-ocean-0: #{$primitive-accent-ocean-0};
+  --theme-accent-ocean--1: #{$primitive-accent-ocean-1};
+  --theme-accent-ocean--2: #{$primitive-accent-ocean-2};
+  --theme-accent-ocean--3: #{$primitive-accent-ocean-3};
+  --theme-accent-ocean--4: #{$primitive-accent-ocean-4};
+
+  // Denim
+  --theme-accent-denim-4: #{$primitive-accent-deep-denim--4};
+  --theme-accent-denim-3: #{$primitive-accent-deep-denim--3};
+  --theme-accent-denim-2: #{$primitive-accent-deep-denim--2};
+  --theme-accent-denim-1: #{$primitive-accent-deep-denim--1};
+  --theme-accent-denim-0: #{$primitive-accent-deep-denim-0};
+  --theme-accent-denim--1: #{$primitive-accent-deep-denim-1};
+  --theme-accent-denim--2: #{$primitive-accent-deep-denim-2};
+  --theme-accent-denim--3: #{$primitive-accent-deep-denim-3};
+  --theme-accent-denim--4: #{$primitive-accent-deep-denim-4};
+
+  // Purple
+  --theme-accent-purple-4: #{$primitive-accent-purple--4};
+  --theme-accent-purple-3: #{$primitive-accent-purple--3};
+  --theme-accent-purple-2: #{$primitive-accent-purple--2};
+  --theme-accent-purple-1: #{$primitive-accent-purple--1};
+  --theme-accent-purple-0: #{$primitive-accent-purple-0};
+  --theme-accent-purple--1: #{$primitive-accent-purple-1};
+  --theme-accent-purple--2: #{$primitive-accent-purple-2};
+  --theme-accent-purple--3: #{$primitive-accent-purple-3};
+  --theme-accent-purple--4: #{$primitive-accent-purple-4};
+
+  // Blossom
+  --theme-accent-blossom-4: #{$primitive-accent-blossom--4};
+  --theme-accent-blossom-3: #{$primitive-accent-blossom--3};
+  --theme-accent-blossom-2: #{$primitive-accent-blossom--2};
+  --theme-accent-blossom-1: #{$primitive-accent-blossom--1};
+  --theme-accent-blossom-0: #{$primitive-accent-blossom-0};
+  --theme-accent-blossom--1: #{$primitive-accent-blossom-1};
+  --theme-accent-blossom--2: #{$primitive-accent-blossom-2};
+  --theme-accent-blossom--3: #{$primitive-accent-blossom-3};
+  --theme-accent-blossom--4: #{$primitive-accent-blossom-4};
+  --theme-accent-blossom-o90: #{hex-to-rgba($primitive-accent-blossom-1, 0.9)};
+  --theme-accent-blossom-o80: #{hex-to-rgba($primitive-accent-blossom-1, 0.8)};
+  --theme-accent-blossom-o70: #{hex-to-rgba($primitive-accent-blossom-1, 0.7)};
+  --theme-accent-blossom-o60: #{hex-to-rgba($primitive-accent-blossom-1, 0.6)};
+  --theme-accent-blossom-o50: #{hex-to-rgba($primitive-accent-blossom-1, 0.5)};
+  --theme-accent-blossom-o40: #{hex-to-rgba($primitive-accent-blossom-1, 0.4)};
+  --theme-accent-blossom-o30: #{hex-to-rgba($primitive-accent-blossom-1, 0.3)};
+  --theme-accent-blossom-o20: #{hex-to-rgba($primitive-accent-blossom-1, 0.2)};
+  --theme-accent-blossom-o10: #{hex-to-rgba($primitive-accent-blossom-1, 0.1)};
+  --theme-accent-blossom-o5: #{hex-to-rgba($primitive-accent-blossom-1, 0.05)};
+
+  // Magenta
+  --theme-accent-magenta-4: #{$primitive-accent-magenta--4};
+  --theme-accent-magenta-3: #{$primitive-accent-magenta--3};
+  --theme-accent-magenta-2: #{$primitive-accent-magenta--2};
+  --theme-accent-magenta-1: #{$primitive-accent-magenta--1};
+  --theme-accent-magenta-0: #{$primitive-accent-magenta-0};
+  --theme-accent-magenta--1: #{$primitive-accent-magenta-1};
+  --theme-accent-magenta--2: #{$primitive-accent-magenta-2};
+  --theme-accent-magenta--3: #{$primitive-accent-magenta-3};
+  --theme-accent-magenta--4: #{$primitive-accent-magenta-4};
+
+  // Yellow
+  --theme-accent-yellow-4: #{$primitive-accent-yellow--4};
+  --theme-accent-yellow-3: #{$primitive-accent-yellow--3};
+  --theme-accent-yellow-2: #{$primitive-accent-yellow--2};
+  --theme-accent-yellow-1: #{$primitive-accent-yellow--1};
+  --theme-accent-yellow-0: #{$primitive-accent-yellow-0};
+  --theme-accent-yellow--1: #{$primitive-accent-yellow-1};
+  --theme-accent-yellow--2: #{$primitive-accent-yellow-2};
+  --theme-accent-yellow--3: #{$primitive-accent-yellow-3};
+  --theme-accent-yellow--4: #{$primitive-accent-yellow-4};
+
+  // Dusk
+  --theme-accent-dusk-4: #{$primitive-accent-dusk--4};
+  --theme-accent-dusk-3: #{$primitive-accent-dusk--3};
+  --theme-accent-dusk-2: #{$primitive-accent-dusk--2};
+  --theme-accent-dusk-1: #{$primitive-accent-dusk--1};
+  --theme-accent-dusk-0: #{$primitive-accent-dusk-0};
+  --theme-accent-dusk--1: #{$primitive-accent-dusk-1};
+  --theme-accent-dusk--2: #{$primitive-accent-dusk-2};
+  --theme-accent-dusk--3: #{$primitive-accent-dusk-3};
+  --theme-accent-dusk--4: #{$primitive-accent-dusk-4};
+}

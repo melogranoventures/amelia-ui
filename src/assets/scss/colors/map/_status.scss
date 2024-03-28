@@ -1,0 +1,80 @@
+:root,
+:root .am-theme-dark {
+  /** Success */
+  // Fill
+  --map-status-success-fill-4: var(--theme-accent-success-4);
+  --map-status-success-fill-3: var(--theme-accent-success-3);
+  --map-status-success-fill-2: var(--theme-accent-success-2);
+  --map-status-success-fill-1: var(--theme-accent-success-1);
+  --map-status-success-fill-0: var(--theme-accent-success-0);
+  --map-status-success-fill--1: var(--theme-accent-success--1);
+  --map-status-success-fill--2: var(--theme-accent-success--2);
+  --map-status-success-fill--3: var(--theme-accent-success--3);
+  --map-status-success-fill--4: var(--theme-accent-success--4);
+
+  // Stroke
+  --map-status-success-stroke-2: var(--theme-accent-success-2);
+  --map-status-success-stroke-1: var(--theme-accent-success-1);
+  --map-status-success-stroke-0: var(--theme-accent-success-0);
+  --map-status-success-stroke--1: var(--theme-accent-success--1);
+  --map-status-success-stroke--2: var(--theme-accent-success--2);
+
+  // Symbol
+  --map-status-success-symbol-2: var(--theme-accent-success-2);
+  --map-status-success-symbol-1: var(--theme-accent-success-1);
+  --map-status-success-symbol-0: var(--theme-accent-success-0);
+  --map-status-success-symbol--1: var(--theme-accent-success--1);
+  --map-status-success-symbol--2: var(--theme-accent-success--2);
+
+  /** Warning */
+  // Fill
+  --map-status-warning-fill-4: var(--theme-accent-warning-4);
+  --map-status-warning-fill-3: var(--theme-accent-warning-3);
+  --map-status-warning-fill-2: var(--theme-accent-warning-2);
+  --map-status-warning-fill-1: var(--theme-accent-warning-1);
+  --map-status-warning-fill-0: var(--theme-accent-warning-0);
+  --map-status-warning-fill--1: var(--theme-accent-warning--1);
+  --map-status-warning-fill--2: var(--theme-accent-warning--2);
+  --map-status-warning-fill--3: var(--theme-accent-warning--3);
+  --map-status-warning-fill--4: var(--theme-accent-warning--4);
+
+  // Stroke
+  --map-status-warning-stroke-2: var(--theme-accent-warning-2);
+  --map-status-warning-stroke-1: var(--theme-accent-warning-1);
+  --map-status-warning-stroke-0: var(--theme-accent-warning-0);
+  --map-status-warning-stroke--1: var(--theme-accent-warning--1);
+  --map-status-warning-stroke--2: var(--theme-accent-warning--2);
+
+  // Symbol
+  --map-status-warning-symbol-2: var(--theme-accent-warning-2);
+  --map-status-warning-symbol-1: var(--theme-accent-warning-1);
+  --map-status-warning-symbol-0: var(--theme-accent-warning-0);
+  --map-status-warning-symbol--1: var(--theme-accent-warning--1);
+  --map-status-warning-symbol--2: var(--theme-accent-warning--2);
+
+  /** Error */
+  // Fill
+  --map-status-error-fill-4: var(--theme-accent-error-4);
+  --map-status-error-fill-3: var(--theme-accent-error-3);
+  --map-status-error-fill-2: var(--theme-accent-error-2);
+  --map-status-error-fill-1: var(--theme-accent-error-1);
+  --map-status-error-fill-0: var(--theme-accent-error-0);
+  --map-status-error-fill--1: var(--theme-accent-error--1);
+  --map-status-error-fill--2: var(--theme-accent-error--2);
+  --map-status-error-fill--3: var(--theme-accent-error--3);
+  --map-status-error-fill--4: var(--theme-accent-error--4);
+
+  // Stroke
+  --map-status-error-stroke-2: var(--theme-accent-error-2);
+  --map-status-error-stroke-1: var(--theme-accent-error-1);
+  --map-status-error-stroke-0: var(--theme-accent-error-0);
+  --map-status-error-stroke--1: var(--theme-accent-error--1);
+  --map-status-error-stroke--2: var(--theme-accent-error--2);
+
+  // Symbol
+  --map-status-error-symbol-2: var(--theme-accent-error-2);
+  --map-status-error-symbol-1: var(--theme-accent-error-1);
+  --map-status-error-symbol-0: var(--theme-accent-error-0);
+  --map-status-error-symbol--1: var(--theme-accent-error--1);
+  --map-status-error-symbol--2: var(--theme-accent-error--2);
+}

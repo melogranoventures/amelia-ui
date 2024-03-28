@@ -1,0 +1,33 @@
+:root,
+:root .am-theme-dark {
+  /** Danube **/
+  // Fill
+  --map-base-danube-fill-4: var(--theme-main-danube-4);
+  --map-base-danube-fill-3: var(--theme-main-danube-3);
+  --map-base-danube-fill-2: var(--theme-main-danube-2);
+  --map-base-danube-fill-1: var(--theme-main-danube-1);
+  --map-base-danube-fill-0: var(--theme-main-danube-0);
+  --map-base-danube-fill--1: var(--theme-main-danube--1);
+  --map-base-danube-fill--2: var(--theme-main-danube--2);
+  --map-base-danube-fill--3: var(--theme-main-danube--3);
+  --map-base-danube-fill--4: var(--theme-main-danube--4);
+
+  // Stroke
+  --map-base-danube-stroke-2: var(--theme-main-danube-2);
+  --map-base-danube-stroke-1: var(--theme-main-danube-1);
+  --map-base-danube-stroke-0: var(--theme-main-danube-0);
+  --map-base-danube-stroke--1: var(--theme-main-danube--1);
+  --map-base-danube-stroke--2: var(--theme-main-danube--2);
+
+  // Symbol
+  --map-base-danube-symbol-2: var(--theme-main-danube-3);
+  --map-base-danube-symbol-1: var(--theme-main-danube-2);
+  --map-base-danube-symbol-0: var(--theme-main-danube-1);
+  --map-base-danube-symbol--1: var(--theme-main-danube-0);
+
+  /** Yankees **/
+  // Text
+  --map-base-yankees-text-0: var(--theme-main-text-0);
+  --map-base-yankees-text--1: var(--theme-main-text--1);
+  --map-base-yankees-text--2: var(--theme-main-text--2);
+}

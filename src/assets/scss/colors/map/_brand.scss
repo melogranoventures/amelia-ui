@@ -1,0 +1,26 @@
+:root,
+:root .am-theme-dark {
+  // Fill
+  --map-brand-primary-fill-4: var(--theme-main-brand-4);
+  --map-brand-primary-fill-3: var(--theme-main-brand-3);
+  --map-brand-primary-fill-2: var(--theme-main-brand-2);
+  --map-brand-primary-fill-1: var(--theme-main-brand-1);
+  --map-brand-primary-fill-0: var(--theme-main-brand-0);
+  --map-brand-primary-fill--1: var(--theme-main-brand--1);
+  --map-brand-primary-fill--2: var(--theme-main-brand--2);
+  --map-brand-primary-fill--3: var(--theme-main-brand--3);
+  --map-brand-primary-fill--4: var(--theme-main-brand--4);
+
+  // Stroke
+  --map-brand-primary-stroke-2: var(--theme-main-brand-2);
+  --map-brand-primary-stroke-1: var(--theme-main-brand-1);
+  --map-brand-primary-stroke-0: var(--theme-main-brand-0);
+  --map-brand-primary-stroke--1: var(--theme-main-brand--1);
+  --map-brand-primary-stroke--2: var(--theme-main-brand--2);
+
+  // Symbol
+  --map-brand-primary-symbol-2: var(--theme-main-brand-2);
+  --map-brand-primary-symbol-1: var(--theme-main-brand-1);
+  --map-brand-primary-symbol-0: var(--theme-main-brand-0);
+  --map-brand-primary-symbol--1: var(--theme-main-brand--1);
+}
