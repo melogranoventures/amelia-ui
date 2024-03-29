@@ -1,6 +1,5 @@
 import type { Preview } from '@storybook/vue3'
 import '@/assets/scss/main.scss'
-import { withThemeByClassName } from '@storybook/addon-themes'
 
 const preview: Preview = {
   parameters: {
@@ -10,25 +9,48 @@ const preview: Preview = {
         date: /Date$/i
       }
     },
-    // Define your themes here
     themes: {
       default: 'light',
       list: [
-        { name: 'light', class: 'light-theme', color: '#ffffff' },
-        { name: 'dark', class: 'am-theme-dark', color: '#dd3333' }
+        { name: 'light', class: '' },
+        { name: 'dark', class: 'am-theme-dark' }
       ]
+    },
+    backgrounds: {
+      disable: true
     }
   },
   decorators: [
-    withThemeByClassName({
-      themes: {
-        light: '',
-        dark: 'am-theme-dark'
-      },
-      parentSelector: 'body',
-      defaultTheme: 'light'
-    })
+    (story, context) => {
+      const theme = context.globals.theme
+      document.body.className = theme === 'dark' ? 'am-theme-dark' : ''
+      const color = theme === 'dark' ? '#161e27' : '#ffffff'
+
+      const elements = document.querySelectorAll('.docs-story')
+
+      elements.forEach((element) => {
+        ;(element as HTMLElement).style.setProperty('background-color', color, 'important')
+      })
+
+      return story()
+    }
   ]
+}
+
+export const globalTypes = {
+  theme: {
+    name: 'Theme',
+    description: 'Global theme for components',
+    defaultValue: 'light',
+    toolbar: {
+      dynamicTitle: true,
+      items: [
+        { value: 'light', title: 'Light', icon: 'sun' },
+        { value: 'dark', title: 'Dark', icon: 'moon' }
+      ],
+      showName: true
+    }
+  }
 }
 
 export default preview

@@ -37,9 +37,15 @@ devDependencies:
   '@storybook/blocks':
     specifier: ^8.0.5
     version: 8.0.5(@types/react@18.2.73)(react-dom@18.2.0)(react@18.2.0)
+  '@storybook/manager-api':
+    specifier: ^8.0.5
+    version: 8.0.5(react-dom@18.2.0)(react@18.2.0)
   '@storybook/test':
     specifier: ^8.0.5
     version: 8.0.5
+  '@storybook/theming':
+    specifier: ^8.0.5
+    version: 8.0.5(react-dom@18.2.0)(react@18.2.0)
   '@storybook/vue3':
     specifier: ^8.0.5
     version: 8.0.5(vue@3.4.21)

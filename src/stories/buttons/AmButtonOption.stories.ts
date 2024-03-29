@@ -5,7 +5,7 @@ import AmButtonOption from '@/components/button/AmButtonOption.vue'
 type AmButtonOptionProps = ComponentProps<typeof AmButtonOption>
 
 const meta: Meta<typeof AmButtonOption> = {
-  title: 'Buttons/AmButtonOption',
+  title: 'Design System/Buttons/AmButtonOption',
   component: AmButtonOption,
   tags: ['autodocs'],
   argTypes: {
@@ -42,7 +42,7 @@ const baseTemplate = (slotContent: string) => ({
     setup() {
       return { args, slotContent }
     },
-    template: `<am-button-option v-bind="args">${slotContent}</am-button-option>`
+    template: `<AmButtonOption v-bind="args">${slotContent}</AmButtonOption>`
   })
 })
 
