@@ -1,0 +1,103 @@
+<template>
+  <div class="am-icon">
+    <component :is="iconComponent" class="am-icon__svg" :class="`size-${props.size}`" />
+  </div>
+</template>
+
+<script setup lang="ts">
+import { defineAsyncComponent, shallowRef, watchEffect } from 'vue'
+import iconNames from '@/assets/data/iconNames.json'
+import type { IconCategory } from '@/types/icon-types'
+
+type Props = {
+  category?: IconCategory
+  name: string
+  type?: 'fill' | 'line' | 'outline'
+  color?: string
+  size?: 'l' | 'd' | 's' | 'xs' | 'xxs'
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  category: 'global',
+  type: 'fill',
+  size: 'd'
+})
+
+const iconComponent = shallowRef()
+
+const getValidIconNames = () => {
+  if (props.category === 'global' && props.type) {
+    return iconNames.global[props.type] || []
+  }
+
+  return iconNames[props.category as keyof typeof iconNames]
+}
+
+const getIconComponent = (category: string, type: string, name: string) => {
+  const validIconNames = getValidIconNames()
+
+  if (!Array.isArray(validIconNames) || !validIconNames.includes(name)) {
+    return null
+  }
+
+  if (category === 'global' || category === 'arrows') {
+    return defineAsyncComponent(
+      () => import(`../../assets/icons/${category}/${type}/${name}.svg?component`)
+    )
+  } else {
+    return defineAsyncComponent(
+      () => import(`../../assets/icons/${category}/${name}.svg?component`)
+    )
+  }
+}
+
+watchEffect(() => {
+  iconComponent.value = getIconComponent(props.category, props.type, props.name)
+})
+</script>
+
+<style scoped lang="scss">
+// Icon
+.am-icon {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  // SVG
+  &__svg {
+    fill: v-bind(color);
+
+    // Large
+    &.size-l {
+      width: 24px;
+      height: 24px;
+    }
+
+    // Default
+    &.size-d {
+      width: 20px;
+      height: 20px;
+    }
+
+    // Small
+    &.size-s {
+      width: 18px;
+      height: 18px;
+    }
+
+    // Extra Small
+    &.size-xs {
+      width: 16px;
+      height: 16px;
+    }
+
+    // Extra Extra Small
+    &.size-xxs {
+      width: 14px;
+      height: 14px;
+    }
+  }
+}
+</style>

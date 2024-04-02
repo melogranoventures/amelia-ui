@@ -4,50 +4,66 @@ import AmButtonOption from '@/components/button/AmButtonOption.vue'
 
 type AmButtonOptionProps = ComponentProps<typeof AmButtonOption>
 
+const defaultArgs: AmButtonOptionProps = {
+  type: 'fill',
+  size: 'd',
+  disabled: false,
+  loading: false,
+  active: false,
+  iconStart: '',
+  iconEnd: '',
+  iconStartCategory: 'global',
+  iconEndCategory: 'global',
+  fullWidth: false,
+  default: 'Button'
+}
+
 const meta: Meta<typeof AmButtonOption> = {
   title: 'Design System/Buttons/AmButtonOption',
   component: AmButtonOption,
   tags: ['autodocs'],
   argTypes: {
     type: { control: 'select', options: ['fill', 'border', 'ghost'] },
-    size: { control: 'select', options: ['l', 'm', 's', 'xs', 'xxs'] },
+    size: { control: 'select', options: ['l', 'm', 'd', 's', 'xs', 'xxs'] },
     disabled: { control: 'boolean' },
     loading: { control: 'boolean' },
     active: { control: 'boolean' },
     iconStart: { control: 'text' },
     iconEnd: { control: 'text' },
-    iconColor: { control: 'color' },
+    iconStartCategory: { control: 'text' },
+    iconEndCategory: { control: 'text' },
     fullWidth: { control: 'boolean' }
   },
-  args: {
-    type: 'fill',
-    size: 'd',
-    disabled: false,
-    loading: false,
-    active: false,
-    iconStart: '',
-    iconEnd: '',
-    iconColor: 'inherit',
-    fullWidth: false
-  }
+  args: defaultArgs
 }
 
 export default meta
 
 type Story = StoryObj<typeof meta>
 
-const baseTemplate = (slotContent: string) => ({
+const createTemplate = (args: AmButtonOptionProps) => {
+  const propsString = Object.entries(args)
+    .filter(([key, value]) => defaultArgs[key as keyof AmButtonOptionProps] !== value)
+    .map(([key]) => {
+      return `:${key}="args.${key}"`
+    })
+    .join(' ')
+
+  return `<AmButtonOption ${propsString} v-bind="args">{{args.default}}</AmButtonOption>`
+}
+
+const baseTemplate = () => ({
   render: (args: AmButtonOptionProps) => ({
     components: { AmButtonOption },
     setup() {
-      return { args, slotContent }
+      return { args }
     },
-    template: `<AmButtonOption v-bind="args">${slotContent}</AmButtonOption>`
+    template: createTemplate(args)
   })
 })
 
 export const Fill: Story = {
-  render: baseTemplate('Fill Button').render,
+  render: baseTemplate().render,
   args: {
     ...meta.args,
     type: 'fill'
@@ -55,7 +71,7 @@ export const Fill: Story = {
 }
 
 export const Border: Story = {
-  render: baseTemplate('Border Button').render,
+  render: baseTemplate().render,
   args: {
     ...meta.args,
     type: 'border'
@@ -63,7 +79,7 @@ export const Border: Story = {
 }
 
 export const Ghost: Story = {
-  render: baseTemplate('Ghost Button').render,
+  render: baseTemplate().render,
   args: {
     ...meta.args,
     type: 'ghost'

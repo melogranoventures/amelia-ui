@@ -3,12 +3,12 @@
     class="am-button-action"
     :disabled="props.disabled || props.loading"
     :class="[
+      'am-button-action__priority__' + props.priority,
       'am-button-action__type__' + props.type,
       'am-button-action__size__' + props.size,
       {
-        'is-active': props.active,
         'is-loading': props.loading,
-        'is-icon-start': (props.iconStart || $slots['icon-start']) && $slots.default,
+        'is-icon-start': props.iconStart && $slots.default,
         'is-icon-end': props.iconEnd && $slots.default,
         'is-icon-only': (props.iconStart || props.iconEnd) && !$slots.default
       }
@@ -19,24 +19,24 @@
   >
     <span v-if="loading" class="am-button-action__spinner-container">
       <svg viewBox="0 0 50 50" class="am-button-action__spinner">
-        <circle class="am-button-action__spinner__ring" cx="25" cy="25" r="22.5" />
         <circle class="am-button-action__spinner__line" cx="25" cy="25" r="22.5" />
       </svg>
     </span>
-    <span
-      v-if="(props.iconStart || $slots['icon-start']) && !props.loading"
+    <AmIcon
+      v-if="props.iconStart && !props.loading"
+      :name="props.iconStart"
+      :category="props.iconStartCategory"
+      size="l"
       class="am-button-action__icon-start"
-    >
-      <slot name="icon-start">
-        <i :class="'am-icon-' + props.iconStart" />
-      </slot>
-    </span>
+    />
     <span>
       <slot />
     </span>
-    <i
+    <AmIcon
       v-if="props.iconEnd"
-      :class="'am-icon-' + props.iconEnd"
+      :name="props.iconEnd"
+      :category="props.iconEndCategory"
+      size="l"
       class="am-button-action__icon-end"
     />
     <svg class="am-button-action__transition" width="100%" height="100%" fill="none">
@@ -48,24 +48,30 @@
 </template>
 
 <script setup lang="ts">
+import type { IconCategory } from '@/types/icon-types'
+
 interface Props {
+  priority?: 'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'white'
   type?: 'fill' | 'border' | 'ghost'
   size?: 'l' | 'm' | 'd' | 's' | 'xs' | 'xxs'
+  disabled?: boolean
+  loading?: boolean
   iconStart?: string
   iconEnd?: string
-  iconColor?: string
-  loading?: boolean
-  disabled?: boolean
-  active?: boolean
+  iconStartCategory?: IconCategory
+  iconEndCategory?: IconCategory
   fullWidth?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
+  priority: 'primary',
   type: 'fill',
   size: 'd',
-  iconStart: '',
-  iconEnd: '',
-  iconColor: 'inherit'
+  disabled: false,
+  loading: false,
+  iconStartCategory: 'global',
+  iconEndCategory: 'global',
+  fullWidth: false
 })
 
 const handleClick = () => {
@@ -97,17 +103,14 @@ const handleMouseDown = (event: Event) => {
   font-size: 16px;
   font-weight: 500;
   line-height: 22px;
-  color: #174275;
   @include transition();
 
   $icon-start: '.am-button-action__icon-start';
   $icon-end: '.am-button-action__icon-end';
   $transition: '.am-button-action__transition';
-  $size-l: '.am-button-action__size__l';
-  $size-m: '.am-button-action__size__m';
-  $size-s: '.am-button-action__size__s';
-  $size-xs: '.am-button-action__size__xs';
-  $size-xxs: '.am-button-action__size__xxs';
+  $type-fill: '.am-button-action__type__fill';
+  $type-border: '.am-button-action__type__border';
+  $type-ghost: '.am-button-action__type__ghost';
 
   // Everything except transition
   > *:not(#{$transition}) {
@@ -124,40 +127,31 @@ const handleMouseDown = (event: Event) => {
     border-radius: 8px;
     fill: transparent;
     opacity: 0;
-    @include transition();
   }
 
   // Hover
-  &:hover:not(:focus):not(:disabled):not(:active):not(.is-active) {
+  &:hover:not(:focus):not(:disabled):not(:active) {
     // Transition
     & #{$transition} {
       opacity: 0.05;
-      fill: #012a99;
     }
   }
 
   // Active
-  &:active:not(:disabled),
-  &.is-active:not(:disabled) {
+  &:active:not(:disabled) {
     // Transition
     & #{$transition} {
       opacity: 0.16;
-      fill: #f7f9fc;
+      fill: var(--theme-ground-level-2-background);
     }
   }
 
-  // Hover Active
-  &:hover.is-active:not(:disabled) {
+  // Focus
+  &:focus:not(:active) {
     // Transition
     & #{$transition} {
-      opacity: 0.05;
-      fill: rgba(8, 12, 17, 0.9);
+      opacity: 0.4;
     }
-  }
-
-  // Focus Active
-  &:focus.is-active:not(:disabled) {
-    color: #174275;
   }
 
   // Disabled & Loading
@@ -166,87 +160,133 @@ const handleMouseDown = (event: Event) => {
     opacity: 0.5;
   }
 
-  // Type
-  &__type {
-    // Fill
-    &__fill {
-      background-color: #f1f6ff;
+  // Priorities
+  $priorities: (
+    'primary': (
+      var(--map-brand-primary-fill-0),
+      $primitive-white,
+      var(--map-brand-primary-stroke-0),
+      var(--map-brand-primary-fill-4),
+      var(--map-brand-primary-fill-0),
+      var(--map-brand-primary-symbol-0)
+    ),
+    'secondary': (
+      var(--map-base-danube-fill--3),
+      var(--map-base-danube-symbol-2),
+      var(--map-base-danube-stroke-1),
+      var(--theme-bw-o90)
+    ),
+    'success': (
+      var(--theme-accent-success-o10),
+      var(--map-status-success-symbol-0),
+      var(--map-status-success-stroke-0),
+      var(--map-status-success-fill-4),
+      var(--map-status-success-fill-0)
+    ),
+    'warning': (
+      var(--theme-accent-warning-o10),
+      var(--map-status-warning-symbol-2),
+      var(--map-status-warning-stroke-0),
+      var(--map-status-warning-fill-4),
+      var(--map-status-warning-fill-0)
+    ),
+    'danger': (
+      var(--theme-accent-error-o10),
+      var(--map-status-error-symbol-2),
+      var(--map-status-error-stroke-0),
+      var(--map-status-error-fill-4),
+      var(--map-status-error-symbol-2)
+    ),
+    'white': (
+      $primitive-white,
+      $primitive-base-yankees-1,
+      $primitive-white,
+      var(--theme-bw-o90),
+      $primitive-white,
+      $primitive-white
+    )
+  );
 
-      // Hover
-      &:hover:not(:focus):not(:disabled):not(:active):not(.is-active) {
-        background-color: #f1f6ff;
-        color: #1c54ee;
+  // Priority Styles
+  @mixin priorityStyles($priority, $colors: ()) {
+    $fill-color: nth($colors, 1);
+    $text-color: nth($colors, 2);
+    $border-focus-color: nth($colors, 3);
+    $hover-fill-fill: nth($colors, 4);
+    $hover-fill-border-ghost: if(length($colors) >= 5, nth($colors, 5), nth($colors, 4));
+    $text-color-border-ghost: if(length($colors) >= 6, nth($colors, 6), nth($colors, 2));
+
+    // Priority
+    &__priority__#{$priority} {
+      color: $text-color;
+      --spinner-line-color: #{$text-color};
+
+      // Icon
+      #{$icon-start},
+      #{$icon-end} {
+        fill: $text-color;
       }
 
       // Focus
       &:focus:not(:active) {
-        box-shadow: 0 0 0 4px #316bff40;
+        & .am-button-action__transition {
+          box-shadow: 0 0 0 4px $border-focus-color;
+        }
       }
 
-      // Active
-      &:active:not(:disabled),
-      &.is-active:not(:disabled) {
-        background-color: #f1f6ff;
-        color: #1c54ee;
+      // Fill
+      &.am-button-action__type__fill {
+        background-color: $fill-color;
+
+        // Hover
+        &:hover:not(:focus):not(:disabled):not(:active) {
+          & .am-button-action__transition {
+            fill: $hover-fill-fill;
+          }
+        }
       }
 
-      // Hover Active
-      &:hover.is-active:not(:disabled) {
-        background-color: #f1f6ff;
-        color: #1c54ee;
+      // Border & Ghost
+      &.am-button-action__type__border,
+      &.am-button-action__type__ghost {
+        color: $text-color-border-ghost;
+        --spinner-line-color: #{$text-color-border-ghost};
+
+        // Hover
+        &:hover:not(:focus):not(:disabled):not(:active) {
+          & .am-button-action__transition {
+            fill: $hover-fill-border-ghost;
+          }
+        }
+
+        // Border
+        &.am-button-action__type__border {
+          border: 1px solid $border-focus-color;
+        }
       }
+    }
+  }
+
+  @each $priority, $colors in $priorities {
+    @include priorityStyles($priority, $colors);
+  }
+
+  // Type
+  &__type {
+    // Fill
+    &__fill {
+      border: 1px solid transparent;
     }
 
     // Border
     &__border {
       background-color: transparent;
-      border: 1px solid #81a5d4;
-
-      // Hover
-      &:hover:not(:focus):not(:disabled):not(:active):not(.is-active) {
-        color: #1c54ee;
-      }
-
-      // Focus
-      &:focus:not(:active) {
-        box-shadow: 0 0 0 4px #316bff40;
-        border-color: transparent;
-      }
-
-      // Active
-      &:active:not(:disabled),
-      &.is-active:not(:disabled) {
-        color: #1c54ee;
-      }
     }
 
     // Ghost
     &__ghost {
       background-color: transparent;
       border: 1px solid transparent;
-
-      // Hover
-      &:hover:not(:focus):not(:disabled):not(:active):not(.is-active) {
-        color: #1c54ee;
-
-        // Transition
-        & #{$transition} {
-          opacity: 0.05;
-          fill: #012a99;
-        }
-      }
-
-      // Focus
-      &:focus:not(:active) {
-        box-shadow: 0 0 0 4px #316bff40;
-        border-color: transparent;
-      }
-
-      // Active
-      &:active:not(:disabled),
-      &.is-active:not(:disabled) {
-        color: #1c54ee;
-      }
     }
   }
 
@@ -257,46 +297,70 @@ const handleMouseDown = (event: Event) => {
     width: 24px;
   }
 
-  // Size
-  &__size {
-    // L
-    &__l {
-      height: 48px;
-    }
+  // Define sizes in a map
+  $sizes: (
+    'l': (
+      48px,
+      16px,
+      22px,
+      24px,
+      8px
+    ),
+    'm': (
+      44px,
+      16px,
+      22px,
+      24px,
+      8px
+    ),
+    's': (
+      36px,
+      14px,
+      20px,
+      24px,
+      8px
+    ),
+    'xs': (
+      32px,
+      12px,
+      16px,
+      16px,
+      4px
+    ),
+    'xxs': (
+      28px,
+      12px,
+      16px,
+      10px,
+      4px
+    )
+  );
 
-    // M
-    &__m {
-      height: 44px;
-    }
+  // Iterate over each size to apply styles
+  @each $size, $values in $sizes {
+    &__size__#{$size} {
+      height: nth($values, 1);
+      font-size: nth($values, 2);
+      line-height: nth($values, 3);
+      padding: 0 nth($values, 4);
+      gap: nth($values, 5);
 
-    // S
-    &__s {
-      height: 36px;
-      font-size: 14px;
-      line-height: 20px;
-    }
+      // For icon only buttons
+      &.is-icon-only {
+        width: nth($values, 1);
+        padding: 0;
 
-    // XS
-    &__xs {
-      height: 32px;
-      font-size: 12px;
-      line-height: 16px;
-      padding: 0 16px;
-      gap: 4px;
-    }
-
-    // XXS
-    &__xxs {
-      height: 28px;
-      font-size: 12px;
-      line-height: 16px;
-      padding: 0 10px;
-      gap: 4px;
+        // Adjust spinner container for icon only buttons
+        .am-button-action__spinner-container {
+          margin: 0;
+        }
+      }
     }
   }
 
   // Icon Containers
-  #{$icon-start} {
+  #{$icon-start},
+  #{$icon-end} {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -313,7 +377,7 @@ const handleMouseDown = (event: Event) => {
   // Icon End
   &.is-icon-end {
     #{$icon-end} {
-      @include flipProperty('margin-right', 'margin-left', -4px);
+      @include flipProperty('margin-right', 'margin-left', -6px);
     }
   }
 
@@ -331,60 +395,12 @@ const handleMouseDown = (event: Event) => {
   // Icon
   i {
     display: inline-block;
-
-    // Before
-    &:before {
-      display: block;
-      color: v-bind(iconColor);
-    }
   }
 
   // Loading
   &.is-loading {
     .am-button-action__spinner-container {
-      @include flipProperty('margin-left', 'margin-right', -4px);
-    }
-  }
-
-  // Icon Only
-  &.is-icon-only {
-    width: 40px;
-    height: 40px;
-    padding: 0;
-
-    // L
-    &#{$size-l} {
-      width: 48px;
-      height: 48px;
-    }
-
-    // M
-    &#{$size-m} {
-      width: 44px;
-      height: 44px;
-    }
-
-    // S
-    &#{$size-s} {
-      width: 36px;
-      height: 36px;
-    }
-
-    // XS
-    &#{$size-xs} {
-      width: 28px;
-      height: 28px;
-    }
-
-    // XXS
-    &#{$size-xxs} {
-      width: 28px;
-      height: 28px;
-    }
-
-    // Spinner Container
-    .am-button-action__spinner-container {
-      margin: 0;
+      @include flipProperty('margin-left', 'margin-right', -6px);
     }
   }
 
@@ -400,11 +416,7 @@ const handleMouseDown = (event: Event) => {
   // Spinner
   &__spinner {
     --spinner-size: 5;
-    --spinner-line-alpha: 1;
-    --spinner-ring-color: #ffffff;
-    --spinner-ring-alpha: 0;
     --spinner-ring-size: 5;
-    --spinner-line-color: #174275;
 
     display: block;
     padding: 2px;
@@ -416,21 +428,12 @@ const handleMouseDown = (event: Event) => {
       fill: none;
       stroke: var(--spinner-line-color);
       stroke-width: var(--spinner-ring-size);
-      opacity: var(--spinner-line-alpha);
       stroke-linecap: round;
       transform-origin: 50% 50%;
       transform: rotate3d(0, 0, 1, 0deg);
       animation:
         2156ms spinner-arc ease-in-out infinite,
         1829ms spinner-rotate linear infinite;
-    }
-
-    // Spinner Ring
-    &__ring {
-      fill: none;
-      stroke: var(--spinner-ring-color);
-      stroke-width: var(--spinner-ring-size);
-      opacity: var(--spinner-ring-alpha);
     }
   }
 

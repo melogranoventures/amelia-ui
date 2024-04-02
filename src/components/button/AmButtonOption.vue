@@ -22,20 +22,21 @@
         <circle class="am-button-option__spinner__line" cx="25" cy="25" r="22.5" />
       </svg>
     </span>
-    <span
-      v-if="(props.iconStart || $slots['icon-start']) && !props.loading"
+    <AmIcon
+      v-if="props.iconStart && !props.loading"
+      :name="props.iconStart"
+      :category="props.iconStartCategory"
+      size="l"
       class="am-button-option__icon-start"
-    >
-      <slot name="icon-start">
-        <i :class="'am-icon-' + props.iconStart" />
-      </slot>
-    </span>
+    />
     <span>
       <slot />
     </span>
-    <i
+    <AmIcon
       v-if="props.iconEnd"
-      :class="'am-icon-' + props.iconEnd"
+      :name="props.iconEnd"
+      :category="props.iconEndCategory"
+      size="l"
       class="am-button-option__icon-end"
     />
     <svg class="am-button-option__transition" width="100%" height="100%" fill="none">
@@ -47,6 +48,8 @@
 </template>
 
 <script setup lang="ts">
+import type { IconCategory } from '@/types/icon-types'
+
 interface Props {
   type?: 'fill' | 'border' | 'ghost'
   size?: 'l' | 'm' | 'd' | 's' | 'xs' | 'xxs'
@@ -55,7 +58,8 @@ interface Props {
   active?: boolean
   iconStart?: string
   iconEnd?: string
-  iconColor?: string
+  iconStartCategory?: IconCategory
+  iconEndCategory?: IconCategory
   fullWidth?: boolean
 }
 
@@ -65,7 +69,8 @@ const props = withDefaults(defineProps<Props>(), {
   disabled: false,
   loading: false,
   active: false,
-  iconColor: 'inherit',
+  iconStartCategory: 'global',
+  iconEndCategory: 'global',
   fullWidth: false
 })
 
@@ -104,15 +109,16 @@ const handleMouseDown = (event: Event) => {
   $icon-start: '.am-button-option__icon-start';
   $icon-end: '.am-button-option__icon-end';
   $transition: '.am-button-option__transition';
-  $size-l: '.am-button-option__size__l';
-  $size-m: '.am-button-option__size__m';
-  $size-s: '.am-button-option__size__s';
-  $size-xs: '.am-button-option__size__xs';
-  $size-xxs: '.am-button-option__size__xxs';
 
   // Everything except transition
   > *:not(#{$transition}) {
     z-index: 1;
+  }
+
+  // Icon
+  #{$icon-start},
+  #{$icon-end} {
+    fill: var(--map-base-danube-symbol-2);
   }
 
   // Transition
@@ -125,7 +131,6 @@ const handleMouseDown = (event: Event) => {
     border-radius: 8px;
     fill: transparent;
     opacity: 0;
-    @include transition();
   }
 
   // Hover
@@ -136,6 +141,12 @@ const handleMouseDown = (event: Event) => {
     & #{$transition} {
       opacity: 0.05;
       fill: var(--map-brand-primary-fill-4);
+    }
+
+    // Icon
+    #{$icon-start},
+    #{$icon-end} {
+      fill: var(--map-brand-primary-symbol-1);
     }
   }
 
@@ -148,6 +159,12 @@ const handleMouseDown = (event: Event) => {
     & #{$transition} {
       opacity: 0.16;
       fill: var(--theme-ground-level-2-background);
+    }
+
+    // Icon
+    #{$icon-start},
+    #{$icon-end} {
+      fill: var(--map-brand-primary-symbol-1);
     }
   }
 
@@ -180,17 +197,13 @@ const handleMouseDown = (event: Event) => {
     // Fill
     &__fill {
       background-color: var(--map-base-danube-fill--3);
+      border: 1px solid transparent;
     }
 
     // Border
     &__border {
       background-color: transparent;
       border: 1px solid var(--map-base-danube-stroke-0);
-
-      // Focus
-      &:focus:not(:active) {
-        border-color: transparent;
-      }
     }
 
     // Ghost
@@ -207,46 +220,70 @@ const handleMouseDown = (event: Event) => {
     width: 24px;
   }
 
-  // Size
-  &__size {
-    // L
-    &__l {
-      height: 48px;
-    }
+  // Define sizes in a map
+  $sizes: (
+    'l': (
+      48px,
+      16px,
+      22px,
+      24px,
+      8px
+    ),
+    'm': (
+      44px,
+      16px,
+      22px,
+      24px,
+      8px
+    ),
+    's': (
+      36px,
+      14px,
+      20px,
+      24px,
+      8px
+    ),
+    'xs': (
+      32px,
+      12px,
+      16px,
+      16px,
+      4px
+    ),
+    'xxs': (
+      28px,
+      12px,
+      16px,
+      10px,
+      4px
+    )
+  );
 
-    // M
-    &__m {
-      height: 44px;
-    }
+  // Iterate over each size to apply styles
+  @each $size, $values in $sizes {
+    &__size__#{$size} {
+      height: nth($values, 1);
+      font-size: nth($values, 2);
+      line-height: nth($values, 3);
+      padding: 0 nth($values, 4);
+      gap: nth($values, 5);
 
-    // S
-    &__s {
-      height: 36px;
-      font-size: 14px;
-      line-height: 20px;
-    }
+      // For icon only buttons
+      &.is-icon-only {
+        width: nth($values, 1);
+        padding: 0;
 
-    // XS
-    &__xs {
-      height: 32px;
-      font-size: 12px;
-      line-height: 16px;
-      padding: 0 16px;
-      gap: 4px;
-    }
-
-    // XXS
-    &__xxs {
-      height: 28px;
-      font-size: 12px;
-      line-height: 16px;
-      padding: 0 10px;
-      gap: 4px;
+        // Adjust spinner container for icon only buttons
+        .am-button-option__spinner-container {
+          margin: 0;
+        }
+      }
     }
   }
 
   // Icon Containers
-  #{$icon-start} {
+  #{$icon-start},
+  #{$icon-end} {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -281,54 +318,12 @@ const handleMouseDown = (event: Event) => {
   // Icon
   i {
     display: inline-block;
-
-    // Before
-    &:before {
-      display: block;
-      color: v-bind(iconColor);
-    }
   }
 
   // Loading
   &.is-loading {
     .am-button-option__spinner-container {
       @include flipProperty('margin-left', 'margin-right', -6px);
-    }
-  }
-
-  // Icon Only
-  &.is-icon-only {
-    width: 40px;
-    padding: 0;
-
-    // L
-    &#{$size-l} {
-      width: 48px;
-    }
-
-    // M
-    &#{$size-m} {
-      width: 44px;
-    }
-
-    // S
-    &#{$size-s} {
-      width: 36px;
-    }
-
-    // XS
-    &#{$size-xs} {
-      width: 28px;
-    }
-
-    // XXS
-    &#{$size-xxs} {
-      width: 28px;
-    }
-
-    // Spinner Container
-    .am-button-option__spinner-container {
-      margin: 0;
     }
   }
 

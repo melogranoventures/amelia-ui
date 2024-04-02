@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+  <g clip-path="url(#a)">
+    <circle cx="12" cy="12" r="10.25" stroke="#174275" stroke-width="1.538" opacity=".5"/>
+    <path stroke="#174275" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.538" d="m8.412 12.512 2.05 2.05 5.126-5.124"/>
+  </g>
+  <defs>
+    <clipPath id="a">
+      <path fill="#fff" d="M0 0h24v24H0z"/>
+    </clipPath>
+  </defs>
+</svg>
