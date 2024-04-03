@@ -14,3 +14,10 @@
     #{$rtl-property}: $value;
   }
 }
+
+// Theme Dark
+@mixin dark() {
+  @at-root #{selector-nest(':root .am-theme-dark ', &)} {
+    @content;
+  }
+}

@@ -11,6 +11,7 @@ declare module 'vue' {
     AmButtonAction: typeof import('./src/components/button/AmButtonAction.vue')['default']
     AmButtonOption: typeof import('./src/components/button/AmButtonOption.vue')['default']
     AmIcon: typeof import('./src/components/icon/AmIcon.vue')['default']
+    AmLogo: typeof import('./src/components/logo/AmLogo.vue')['default']
     copy: typeof import('./src/components/button/AmButtonOption copy.vue')['default']
     ElButton: typeof import('element-plus/es')['ElButton']
   }

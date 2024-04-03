@@ -5,3 +5,9 @@ declare module '*.vue' {
 
   export default component
 }
+
+declare module '*.svg?component' {
+  const content: any
+  
+  export default content
+}

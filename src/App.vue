@@ -3,6 +3,7 @@
     Switch Theme
   </AmButtonOption>
   <div :class="{ 'am-theme-dark': isDark }">
+    <AmLogo orientation="logo-only" />
     <div v-if="active === 'buttons'">
       <h2>Buttons</h2>
       <AmIcon name="cart" size="d" color="#dd3333" />
@@ -21,6 +22,7 @@
 import { ref } from 'vue'
 import AmButtonOption from '@/components/button/AmButtonOption.vue'
 import AmIcon from '@/components/icon/AmIcon.vue'
+import type AmLogo from './components/logo/AmLogo.vue'
 
 const isDark = ref(false)
 const active = ref('buttons')
