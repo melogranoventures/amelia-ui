@@ -1,6 +1,10 @@
 <template>
   <div class="am-icon">
-    <component :is="iconComponent" class="am-icon__svg" :class="`size-${props.size}`" />
+    <component
+      :is="iconComponent"
+      class="am-icon__svg"
+      :class="[`size-${props.size}`, `type-${props.type}`, `category-${props.category}`]"
+    />
   </div>
 </template>
 
@@ -26,8 +30,8 @@ const props = withDefaults(defineProps<Props>(), {
 const iconComponent = shallowRef()
 
 const getValidIconNames = () => {
-  if (props.category === 'global' && props.type) {
-    return iconNames.global[props.type] || []
+  if ((props.category === 'global' || props.category === 'arrows') && props.type) {
+    return iconNames[props.category][props.type] || []
   }
 
   return iconNames[props.category as keyof typeof iconNames]
@@ -67,8 +71,6 @@ watchEffect(() => {
 
   // SVG
   &__svg {
-    fill: v-bind(color);
-
     // Large
     &.size-l {
       width: 24px;
@@ -97,6 +99,59 @@ watchEffect(() => {
     &.size-xxs {
       width: 14px;
       height: 14px;
+    }
+  }
+}
+</style>
+
+<style lang="scss">
+// Icon
+.am-icon {
+  // SVG
+  &__svg {
+    // Global & Arrows
+    &.category-global,
+    &.category-arrows {
+      fill: none;
+      stroke: none;
+
+      // Fill
+      &.type-fill * {
+        fill: v-bind(color);
+
+        // Stroke Path
+        &.stroke-path {
+          fill: none;
+          stroke: v-bind(color);
+        }
+      }
+
+      // Linear
+      &.type-linear * {
+        fill: v-bind(color);
+      }
+
+      // Line
+      &.type-line * {
+        stroke: v-bind(color);
+
+        // Fill Path
+        &.fill-path {
+          fill: v-bind(color);
+          stroke: none;
+        }
+      }
+
+      // Outline
+      &.type-outline * {
+        fill: v-bind(color);
+
+        // Stroke Path
+        &.stroke-path {
+          fill: none;
+          stroke: v-bind(color);
+        }
+      }
     }
   }
 }
