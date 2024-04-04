@@ -112,44 +112,47 @@ watchEffect(() => {
     // Global & Arrows
     &.category-global,
     &.category-arrows {
-      fill: none;
-      stroke: none;
+      fill: v-bind(color);
+      stroke: v-bind(color);
 
       // Fill
-      &.type-fill * {
-        fill: v-bind(color);
+      &.type-fill *:not(g) {
+        fill: inherit;
+        stroke: none;
 
         // Stroke Path
         &.stroke-path {
           fill: none;
-          stroke: v-bind(color);
+          stroke: inherit;
         }
       }
 
       // Linear
-      &.type-linear * {
-        fill: v-bind(color);
+      &.type-linear *:not(g) {
+        fill: inherit;
       }
 
       // Line
-      &.type-line * {
-        stroke: v-bind(color);
+      &.type-line *:not(g) {
+        fill: none;
+        stroke: inherit;
 
         // Fill Path
         &.fill-path {
-          fill: v-bind(color);
+          fill: inherit;
           stroke: none;
         }
       }
 
       // Outline
-      &.type-outline * {
-        fill: v-bind(color);
+      &.type-outline *:not(g) {
+        fill: inherit;
+        stroke: none;
 
         // Stroke Path
         &.stroke-path {
           fill: none;
-          stroke: v-bind(color);
+          stroke: inherit;
         }
       }
     }

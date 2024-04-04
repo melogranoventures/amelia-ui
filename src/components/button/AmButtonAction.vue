@@ -26,7 +26,7 @@
       v-if="props.iconStart && !props.loading"
       :name="props.iconStart"
       :category="props.iconStartCategory"
-      size="l"
+      size="d"
       class="am-button-action__icon-start"
     />
     <span>
@@ -36,7 +36,7 @@
       v-if="props.iconEnd"
       :name="props.iconEnd"
       :category="props.iconEndCategory"
-      size="l"
+      size="d"
       class="am-button-action__icon-end"
     />
     <svg class="am-button-action__transition" width="100%" height="100%" fill="none">
