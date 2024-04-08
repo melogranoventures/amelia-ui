@@ -7,5 +7,5 @@
   "[mdx]": {
     "editor.defaultFormatter": "unifiedjs.vscode-mdx"
   },
-  "cSpell.words": ["razorpay", "woocommerce"]
+  "cSpell.words": ["razorpay", "vueuse", "woocommerce"]
 }

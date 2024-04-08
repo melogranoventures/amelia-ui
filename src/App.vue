@@ -5,6 +5,7 @@
   <div :class="{ 'am-theme-dark': isDark }">
     <AmLogo orientation="logo-only" />
     <div v-if="active === 'buttons'">
+      <AmBadge>Badge</AmBadge>
       <h2>Buttons</h2>
       <AmIcon name="cart" size="d" color="#dd3333" />
       <AmIcon name="instagram" category="online-channels" />

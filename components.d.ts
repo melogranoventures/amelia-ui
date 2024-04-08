@@ -7,6 +7,7 @@ export {}
 
 declare module 'vue' {
   export interface GlobalComponents {
+    AmBadge: typeof import('./src/components/badge/AmBadge.vue')['default']
     AmButton: typeof import('./src/components/button/AmButton.vue')['default']
     AmButtonAction: typeof import('./src/components/button/AmButtonAction.vue')['default']
     AmButtonOption: typeof import('./src/components/button/AmButtonOption.vue')['default']
