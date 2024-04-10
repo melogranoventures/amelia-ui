@@ -12,7 +12,7 @@
     ]"
     @click="focusCursor"
   >
-    <AmIcon name="search" class="am-search__icon-search" />
+    <AmIcon name="search" color="var(--map-base-danube-symbol-2)" class="am-search__icon-search" />
     <div v-show="!isInputFocused && modelValue.length === 0" class="am-search__label">
       {{ props.label }}
     </div>

@@ -10,6 +10,7 @@ declare module 'vue' {
     AmBadge: typeof import('./src/components/badge/AmBadge.vue')['default']
     AmButton: typeof import('./src/components/button/AmButton.vue')['default']
     AmButtonAction: typeof import('./src/components/button/AmButtonAction.vue')['default']
+    AmButtonExpanding: typeof import('./src/components/button/AmButtonExpanding.vue')['default']
     AmButtonOption: typeof import('./src/components/button/AmButtonOption.vue')['default']
     AmIcon: typeof import('./src/components/icon/AmIcon.vue')['default']
     AmLogo: typeof import('./src/components/logo/AmLogo.vue')['default']

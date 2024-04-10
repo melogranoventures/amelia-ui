@@ -8,6 +8,12 @@
     <AmSearch v-model="search" variant="filled" size="m" label="Search" placeholder="John Brown" />
     <div v-if="active === 'buttons'">
       <br />
+      <AmButtonExpanding icon-end="video">Watch new tutorials</AmButtonExpanding>
+      <br />
+      <br />
+      <AmButtonExpanding icon-start="notes-tips">FAQ</AmButtonExpanding>
+      <br />
+      <br />
       <AmBadge>Badge</AmBadge>
       <h2>Buttons</h2>
       <AmIcon name="cart" size="d" color="#dd3333" />

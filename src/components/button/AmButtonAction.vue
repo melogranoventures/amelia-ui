@@ -84,6 +84,13 @@ const handleMouseDown = (event: Event) => {
 </script>
 
 <style scoped lang="scss">
+$icon-start: '.am-button-action__icon-start';
+$icon-end: '.am-button-action__icon-end';
+$transition: '.am-button-action__transition';
+$type-fill: '.am-button-action__type__fill';
+$type-border: '.am-button-action__type__border';
+$type-ghost: '.am-button-action__type__ghost';
+
 // Button Option
 .am-button-action {
   position: relative;
@@ -103,14 +110,6 @@ const handleMouseDown = (event: Event) => {
   font-size: 16px;
   font-weight: 500;
   line-height: 22px;
-  @include transition();
-
-  $icon-start: '.am-button-action__icon-start';
-  $icon-end: '.am-button-action__icon-end';
-  $transition: '.am-button-action__transition';
-  $type-fill: '.am-button-action__type__fill';
-  $type-border: '.am-button-action__type__border';
-  $type-ghost: '.am-button-action__type__ghost';
 
   // Everything except transition
   > *:not(#{$transition}) {
@@ -288,13 +287,6 @@ const handleMouseDown = (event: Event) => {
       background-color: transparent;
       border: 1px solid transparent;
     }
-  }
-
-  // Icon
-  i {
-    font-size: 24px;
-    height: 24px;
-    width: 24px;
   }
 
   // Define sizes in a map
