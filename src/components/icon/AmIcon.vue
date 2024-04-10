@@ -9,7 +9,7 @@
 </template>
 
 <script setup lang="ts">
-import { defineAsyncComponent, shallowRef, watchEffect } from 'vue'
+import { computed, defineAsyncComponent, shallowRef, watchEffect } from 'vue'
 import iconNames from '@/assets/data/iconNames.json'
 import type { IconCategory } from '@/types/icon-types'
 
@@ -28,6 +28,8 @@ const props = withDefaults(defineProps<Props>(), {
 })
 
 const iconComponent = shallowRef()
+
+const computedColor = computed(() => props.color || 'var(--map-base-danube-symbol-2)')
 
 const getValidIconNames = () => {
   if ((props.category === 'global' || props.category === 'arrows') && props.type) {
@@ -112,8 +114,8 @@ watchEffect(() => {
     // Global & Arrows
     &.category-global,
     &.category-arrows {
-      fill: v-bind(color);
-      stroke: v-bind(color);
+      fill: v-bind('computedColor');
+      stroke: v-bind('computedColor');
 
       // Fill
       &.type-fill *:not(g) {

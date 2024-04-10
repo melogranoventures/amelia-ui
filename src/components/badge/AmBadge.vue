@@ -14,8 +14,8 @@
 import type { BadgeColor, BadgeSize } from '@/types/badge-types'
 
 interface Props {
-  color: BadgeColor
-  size: BadgeSize
+  color?: BadgeColor
+  size?: BadgeSize
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -75,45 +75,46 @@ $badge-radius: 16px;
   }
 
   // Colors
-  @each $color, $values
+  @each $color,
+    $values
       in (
-        white: (
+        'white': (
           var(--theme-ground-level-2-background),
           var(--map-accent-purple-symbol-1)
         ),
-        dusk: (
+        'dusk': (
           var(--theme-main-danube-o10),
-          var(--map-accent-blossom-fill-2)
+          var(--map-accent-blossom-symbol-2)
         ),
-        red: (
+        'red': (
           var(--theme-accent-error-o10),
           var(--map-status-error-symbol-1)
         ),
-        orange: (
+        'orange': (
           var(--theme-accent-warning-o10),
           var(--map-status-warning-symbol-1)
         ),
-        yellow: (
+        'yellow': (
           var(--theme-accent-yellow-o10),
           var(--map-accent-yellow-symbol-2)
         ),
-        magenta: (
+        'magenta': (
           var(--theme-accent-magenta-o10),
           var(--map-accent-magenta-symbol-0)
         ),
-        purple: (
+        'purple': (
           var(--theme-accent-purple-o10),
           var(--map-accent-purple-symbol-1)
         ),
-        leaf: (
+        'leaf': (
           var(--theme-accent-success-o10),
           var(--map-status-success-symbol-1)
         ),
-        ocean: (
+        'ocean': (
           var(--theme-accent-ocean-o10),
           var(--map-accent-ocean-symbol-1)
         ),
-        skyBlue: (
+        'skyBlue': (
           var(--theme-accent-sky-blue-o10),
           var(--map-accent-sky-blue-symbol-1)
         )

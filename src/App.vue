@@ -3,8 +3,11 @@
     Switch Theme
   </AmButtonOption>
   <div :class="{ 'am-theme-dark': isDark }">
-    <AmLogo orientation="logo-only" />
+    <AmSearch v-model="search" label="Search" placeholder="John Brown" />
+    <br />
+    <AmSearch v-model="search" variant="filled" size="m" label="Search" placeholder="John Brown" />
     <div v-if="active === 'buttons'">
+      <br />
       <AmBadge>Badge</AmBadge>
       <h2>Buttons</h2>
       <AmIcon name="cart" size="d" color="#dd3333" />
@@ -23,8 +26,8 @@
 import { ref } from 'vue'
 import AmButtonOption from '@/components/button/AmButtonOption.vue'
 import AmIcon from '@/components/icon/AmIcon.vue'
-import type AmLogo from './components/logo/AmLogo.vue'
 
+const search = ref('')
 const isDark = ref(false)
 const active = ref('buttons')
 
@@ -51,5 +54,9 @@ function toggleTheme() {
   position: fixed;
   bottom: 32px;
   right: 32px;
+}
+
+.am-theme-dark {
+  background-color: #161e27;
 }
 </style>
