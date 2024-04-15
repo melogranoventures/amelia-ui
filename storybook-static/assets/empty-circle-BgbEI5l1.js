@@ -1,0 +1,1 @@
+import{o as e,c as t,a as o}from"./vue.esm-bundler-tQqZvjHx.js";const c={xmlns:"http://www.w3.org/2000/svg",fill:"none",viewBox:"0 0 24 24"},s=o("path",{d:"M23 12c0 6.075-4.925 11-11 11S1 18.075 1 12 5.925 1 12 1s11 4.925 11 11",opacity:".4"},null,-1),n=[s];function r(a,l){return e(),t("svg",c,[...n])}const d={render:r};export{d as default,r as render};

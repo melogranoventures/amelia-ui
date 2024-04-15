@@ -8,7 +8,6 @@ export {}
 declare module 'vue' {
   export interface GlobalComponents {
     AmBadge: typeof import('./src/components/badge/AmBadge.vue')['default']
-    AmButton: typeof import('./src/components/button/AmButton.vue')['default']
     AmButtonAction: typeof import('./src/components/button/AmButtonAction.vue')['default']
     AmButtonExpanding: typeof import('./src/components/button/AmButtonExpanding.vue')['default']
     AmButtonOption: typeof import('./src/components/button/AmButtonOption.vue')['default']
@@ -17,10 +16,7 @@ declare module 'vue' {
     AmLogo: typeof import('./src/components/logo/AmLogo.vue')['default']
     AmOption: typeof import('./src/components/select/AmOption.vue')['default']
     AmSearch: typeof import('./src/components/search/AmSearch.vue')['default']
-    copy: typeof import('./src/components/button/AmButtonOption copy.vue')['default']
-    ElButton: typeof import('element-plus/es')['ElButton']
     ElOption: typeof import('element-plus/es')['ElOption']
     ElSelect: typeof import('element-plus/es')['ElSelect']
-    ElTag: typeof import('element-plus/es')['ElTag']
   }
 }

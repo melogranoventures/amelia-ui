@@ -1,0 +1,1 @@
+import{o,c,a as e}from"./vue.esm-bundler-tQqZvjHx.js";const t={xmlns:"http://www.w3.org/2000/svg",fill:"none",viewBox:"0 0 24 24"},s=e("circle",{cx:"12",cy:"5.632",r:"4.632"},null,-1),n=e("ellipse",{cx:"12",cy:"18.368",opacity:".5",rx:"8.105",ry:"4.632"},null,-1),r=[s,n];function l(a,i){return o(),c("svg",t,[...r])}const d={render:l};export{d as default,l as render};
