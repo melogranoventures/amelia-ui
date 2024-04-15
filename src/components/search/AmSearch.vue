@@ -156,6 +156,10 @@ const clearInput = () => {
   &:focus-within,
   &:hover:not(:focus-within) {
     border-color: var(--map-brand-primary-fill-0);
+
+    .am-search__icon-close {
+      display: flex;
+    }
   }
 
   // Has Value
@@ -187,6 +191,7 @@ const clearInput = () => {
 
   // Icon Close
   &__icon-close {
+    display: none;
     cursor: pointer;
     position: absolute;
     height: 100%;
@@ -249,6 +254,11 @@ const clearInput = () => {
   // Icon
   .am-search__icon-search svg {
     @include transition(all, 0.2s);
+  }
+
+  // Icon Close
+  &__icon-close.am-icon svg {
+    fill: var(--map-base-danube-symbol-2);
   }
 }
 </style>

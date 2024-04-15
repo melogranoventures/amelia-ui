@@ -6,7 +6,9 @@
       {
         'is-clearable': localModelValue && props.clearable,
         'is-open': isOpen,
-        'has-value': localModelValue,
+        'has-value': Array.isArray(localModelValue)
+          ? localModelValue.length > 0
+          : !!localModelValue,
         'is-disabled': props.disabled
       }
     ]"
@@ -24,6 +26,7 @@
           v-if="props.iconStart"
           :name="props.iconStart"
           :category="props.iconStartCategory"
+          :color="props.iconColor"
           size="d"
           class="am-filter__icon"
         />

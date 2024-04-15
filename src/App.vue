@@ -2,7 +2,7 @@
   <AmButtonOption class="theme-switch" active size="l" type="border" @click="toggleTheme">
     Switch Theme
   </AmButtonOption>
-  <div :class="{ 'am-theme-dark': isDark }">
+  <div>
     <AmSearch v-model="search" label="Search" placeholder="John Brown" />
     <br />
     <AmSearch v-model="search" variant="filled" size="m" label="Search" placeholder="John Brown" />
@@ -39,7 +39,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { nextTick, ref } from 'vue'
 import AmButtonOption from '@/components/button/AmButtonOption.vue'
 import AmIcon from '@/components/icon/AmIcon.vue'
 import AmFilter from '@/components/filter/AmFilter.vue'
@@ -76,6 +76,13 @@ const options = [
 // Toggle theme class on the body or html element
 function toggleTheme() {
   isDark.value = !isDark.value
+  nextTick(() => {
+    if (isDark.value) {
+      document.body.classList.add('am-theme-dark')
+    } else {
+      document.body.classList.remove('am-theme-dark')
+    }
+  })
 }
 </script>
 
@@ -84,7 +91,7 @@ function toggleTheme() {
   display: flex;
   flex-direction: column;
   gap: 16px;
-  
+
   // Before
   &:before {
     display: flex;
@@ -107,6 +114,12 @@ function toggleTheme() {
 }
 
 .am-theme-dark {
+  background-color: #161e27;
+}
+</style>
+
+<style>
+body.am-theme-dark {
   background-color: #161e27;
 }
 </style>
