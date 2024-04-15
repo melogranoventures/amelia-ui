@@ -86,6 +86,14 @@ export const Default: Story = {
   }
 }
 
+export const Multiple: Story = {
+  render: baseTemplate().render,
+  args: {
+    ...meta.args,
+    multiple: true
+  }
+}
+
 export const Disabled: Story = {
   render: baseTemplate().render,
   args: {
