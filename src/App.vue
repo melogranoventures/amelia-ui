@@ -8,6 +8,16 @@
     <AmSearch v-model="search" variant="filled" size="m" label="Search" placeholder="John Brown" />
     <div v-if="active === 'buttons'">
       <br />
+      <AmFilter v-model="select" placeholder="Select" icon-start="filter" multiple>
+        <AmOption
+          v-for="item in options"
+          :key="item.value"
+          :label="item.label"
+          :value="item.value"
+        />
+      </AmFilter>
+      <br />
+      <br />
       <AmButtonExpanding icon-end="video">Watch new tutorials</AmButtonExpanding>
       <br />
       <br />
@@ -32,10 +42,36 @@
 import { ref } from 'vue'
 import AmButtonOption from '@/components/button/AmButtonOption.vue'
 import AmIcon from '@/components/icon/AmIcon.vue'
+import AmFilter from '@/components/filter/AmFilter.vue'
+import AmOption from '@/components/select/AmOption.vue'
 
 const search = ref('')
+const select = ref('')
 const isDark = ref(false)
 const active = ref('buttons')
+
+const options = [
+  {
+    value: 'Option1',
+    label: 'Option1'
+  },
+  {
+    value: 'Option2',
+    label: 'Option2'
+  },
+  {
+    value: 'Option3',
+    label: 'Option3'
+  },
+  {
+    value: 'Option4',
+    label: 'Option4'
+  },
+  {
+    value: 'Option5',
+    label: 'Option5'
+  }
+]
 
 // Toggle theme class on the body or html element
 function toggleTheme() {
@@ -48,6 +84,14 @@ function toggleTheme() {
   display: flex;
   flex-direction: column;
   gap: 16px;
+  
+  // Before
+  &:before {
+    display: flex;
+    justify-content: center;
+    font-family: 'icomoon', serif;
+    content: '\e900';
+  }
 
   &__group {
     display: flex;

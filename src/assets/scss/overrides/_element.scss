@@ -1,0 +1,122 @@
+// Select Multiselect Tag
+.am-filter {
+  // Selection
+  .el-select__selection {
+    // Selected Item
+    .el-select__selected-item {
+      // Tag
+      .el-tag {
+        display: flex;
+        padding: 2px 4px 2px 8px;
+        justify-content: center;
+        align-items: center;
+        gap: 4px;
+        border-radius: 4px;
+        background: var(--theme-main-brand-o10);
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 20px;
+        color: var(--map-brand-primary-symbol-1);
+
+        // Close
+        &__close {
+          margin-left: 0;
+          height: 16px;
+          width: 16px;
+          border-radius: 4px;
+
+          // Hover
+          &:hover {
+            background-color: var(--theme-main-brand-o10);
+          }
+
+          // Before
+          &:before {
+            display: flex;
+            justify-content: center;
+            font-family: 'icomoon', serif;
+            content: '\e900';
+            font-style: normal;
+            color: var(--map-brand-primary-symbol-1);
+          }
+
+          // Element Icon
+          svg {
+            display: none;
+          }
+        }
+      }
+
+      // Collapsed Item
+      &.el-tooltip__trigger {
+        // Tag
+        .el-tag {
+          padding: 0 4px;
+        }
+      }
+    }
+  }
+}
+
+// Select Popper
+.am-filter-popper.el-select__popper.el-popper {
+  transform: translate(0, -4px) !important;
+  box-shadow: var(--shadow-500);
+  border-radius: 4px;
+  border: none;
+  background: var(--theme-ground-level-2-foreground);
+  min-width: 120px;
+
+  // Popper Arrow
+  .el-popper__arrow {
+    display: none;
+  }
+
+  // Element Dropdown
+  .el-select-dropdown {
+    padding: 8px 0px;
+  }
+
+  // Dropdown List
+  .el-select-dropdown__list {
+    padding: 0 !important;
+    margin: 0 !important;
+    gap: 0px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  // No Data
+  .el-select-dropdown__empty {
+    // color: var(--color-graphite);
+    // padding: 6px;
+  }
+
+  // Multiple
+  .is-multiple {
+    // // Selected
+    // .ui-option.is-selected {
+    //   background-color: var(--color-primary-05);
+    //   color: var(--color-primary);
+    //   font-weight: 400;
+    //   font-size: 14px;
+    //   line-height: 20px;
+    //   @include flipProperty('padding-right', 'padding-left', 4px);
+
+    //   // After
+    //   &:after {
+    //     display: flex;
+    //     justify-content: center;
+    //     width: 24px;
+    //     font-family: 'icomoon', serif;
+    //     content: '\e961';
+    //     @include flipProperty('right', 'left', 4px);
+    //     height: unset;
+    //     -webkit-mask: unset;
+    //     mask: unset;
+    //     background-color: unset;
+    //   }
+    // }
+  }
+}

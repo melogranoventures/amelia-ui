@@ -84,6 +84,10 @@ const handleMouseDown = (event: Event) => {
 </script>
 
 <style scoped lang="scss">
+$icon-start: '.am-button-option__icon-start';
+$icon-end: '.am-button-option__icon-end';
+$transition: '.am-button-option__transition';
+
 // Button Option
 .am-button-option {
   position: relative;
@@ -105,10 +109,6 @@ const handleMouseDown = (event: Event) => {
   line-height: 22px;
   color: var(--map-base-danube-symbol-2);
   @include transition();
-
-  $icon-start: '.am-button-option__icon-start';
-  $icon-end: '.am-button-option__icon-end';
-  $transition: '.am-button-option__transition';
 
   // Everything except transition
   > *:not(#{$transition}) {
