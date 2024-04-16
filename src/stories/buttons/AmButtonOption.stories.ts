@@ -4,7 +4,7 @@ import AmButtonOption from '@/components/button/AmButtonOption.vue'
 
 type AmButtonOptionProps = ComponentProps<typeof AmButtonOption>
 
-const defaultArgs: AmButtonOptionProps = {
+const defaultArgs: AmButtonOptionProps & { default: string }  = {
   type: 'fill',
   size: 'd',
   disabled: false,
@@ -87,7 +87,7 @@ export const Ghost: Story = {
 }
 
 export const Loading: Story = {
-  render: baseTemplate('Loading Button').render,
+  render: baseTemplate().render,
   args: {
     ...meta.args,
     loading: true
@@ -95,7 +95,7 @@ export const Loading: Story = {
 }
 
 export const Disabled: Story = {
-  render: baseTemplate('Disabled Button').render,
+  render: baseTemplate().render,
   args: {
     ...meta.args,
     disabled: true

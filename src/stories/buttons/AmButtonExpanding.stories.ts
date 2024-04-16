@@ -4,7 +4,7 @@ import AmButtonExpanding from '@/components/button/AmButtonExpanding.vue'
 
 type AmButtonExpandingProps = ComponentProps<typeof AmButtonExpanding>
 
-const defaultArgs: AmButtonExpandingProps = {
+const defaultArgs: AmButtonExpandingProps & { default: string } = {
   iconStart: '',
   iconEnd: '',
   iconStartCategory: 'global',

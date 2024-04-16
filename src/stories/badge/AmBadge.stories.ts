@@ -4,7 +4,7 @@ import AmBadge from '@/components/badge/AmBadge.vue'
 
 type AmBadgeProps = ComponentProps<typeof AmBadge>
 
-const defaultArgs: AmBadgeProps = {
+const defaultArgs: AmBadgeProps & { default: string } = {
   color: 'white',
   size: 'd',
   default: 'Badge'

@@ -4,7 +4,7 @@ import AmButtonAction from '@/components/button/AmButtonAction.vue'
 
 type AmButtonActionProps = ComponentProps<typeof AmButtonAction>
 
-const defaultArgs: AmButtonActionProps = {
+const defaultArgs: AmButtonActionProps & { default: string } = {
   priority: 'primary',
   type: 'fill',
   size: 'd',

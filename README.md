@@ -94,12 +94,12 @@ This will generate a `dist` directory with the compiled assets, ready for produc
 
 ## Adding a New Component
 
-Follow these instructions to add a new component to the project. The new component should be placed in the `src/components` directory, and its name should start with `AmUi`.
+Follow these instructions to add a new component to the project. The new component should be placed in the `src/components` directory, and its name should start with `Am`.
 
 ### Step 1: Create the Component
 
 1. Navigate to the `src/components` directory in your project.
-2. Create a new file for your component. The filename should start with `AmUi` and follow the PascalCase convention. For example, `AmUiButton.vue` for a button component.
+2. Create a new file for your component. The filename should start with `Am` and follow the PascalCase convention. For example, `AmButtonAction.vue` for a button component.
 3. Inside the new file, define your Vue component. Here's a basic template you can start with:
 
 ```vue
@@ -130,10 +130,10 @@ To make the component available for import, you need to export it from the `src/
 After the component is exported in the `index.ts` file, you can import and use it in other parts of your application like this:
 
 ```javascript
-import { AmUiButton } from '@/components'
+import { AmButtonAction } from '@/components'
 ```
 
-Now you're ready to use `AmUiButton` in your application.
+Now you're ready to use `AmButtonAction` in your application.
 
 Remember to follow these steps each time you add a new component to ensure consistency and maintainability in your project.
 
