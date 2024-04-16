@@ -89,34 +89,11 @@
 
   // No Data
   .el-select-dropdown__empty {
-    // color: var(--color-graphite);
-    // padding: 6px;
-  }
-
-  // Multiple
-  .is-multiple {
-    // // Selected
-    // .ui-option.is-selected {
-    //   background-color: var(--color-primary-05);
-    //   color: var(--color-primary);
-    //   font-weight: 400;
-    //   font-size: 14px;
-    //   line-height: 20px;
-    //   @include flipProperty('padding-right', 'padding-left', 4px);
-
-    //   // After
-    //   &:after {
-    //     display: flex;
-    //     justify-content: center;
-    //     width: 24px;
-    //     font-family: 'icomoon', serif;
-    //     content: '\e961';
-    //     @include flipProperty('right', 'left', 4px);
-    //     height: unset;
-    //     -webkit-mask: unset;
-    //     mask: unset;
-    //     background-color: unset;
-    //   }
-    // }
+    color: var(--map-base-yankees-text-0);
+    padding: 8px 0;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 20px;
   }
 }

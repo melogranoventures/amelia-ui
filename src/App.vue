@@ -9,12 +9,6 @@
     <div v-if="active === 'buttons'">
       <br />
       <AmFilter v-model="select" placeholder="Select" icon-start="filter" multiple>
-        <AmOption
-          v-for="item in options"
-          :key="item.value"
-          :label="item.label"
-          :value="item.value"
-        />
       </AmFilter>
       <br />
       <br />
