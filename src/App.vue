@@ -25,7 +25,7 @@
       <AmIcon name="stripe" category="payment-methods" />
       <div class="buttons">
         <div class="buttons__group">
-          <AmButtonAction priority="success" icon-start="home" size="d">Button</AmButtonAction>
+          <AmButtonAction size="d" icon-start="home" >Button</AmButtonAction>
         </div>
       </div>
     </div>
@@ -37,7 +37,8 @@ import { nextTick, ref } from 'vue'
 import AmButtonOption from '@/components/button/AmButtonOption.vue'
 import AmIcon from '@/components/icon/AmIcon.vue'
 import AmFilter from '@/components/filter/AmFilter.vue'
-import AmOption from '@/components/select/AmOption.vue'
+import AmButtonAction from '@/components/button/AmButtonAction.vue'
+import { ElButton } from 'element-plus'
 
 const search = ref('')
 const select = ref('')
@@ -71,6 +72,7 @@ const options = [
 function toggleTheme() {
   isDark.value = !isDark.value
   nextTick(() => {
+    search.value = '123123'
     if (isDark.value) {
       document.body.classList.add('am-theme-dark')
     } else {

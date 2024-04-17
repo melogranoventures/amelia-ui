@@ -7,5 +7,7 @@
   "[mdx]": {
     "editor.defaultFormatter": "unifiedjs.vscode-mdx"
   },
-  "cSpell.words": ["composables", "razorpay", "vueuse", "woocommerce"]
+  "cSpell.words": ["composables", "razorpay", "vueuse", "woocommerce"],
+  "vue.inlayHints.missingProps": true,
+  "vue.autoInsert.dotValue": true
 }
