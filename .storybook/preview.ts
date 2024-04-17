@@ -1,5 +1,4 @@
 import type { Preview } from '@storybook/vue3'
-import '@/assets/scss/main.scss'
 
 const preview: Preview = {
   parameters: {
