@@ -27,14 +27,11 @@ export default defineConfig({
       fileName: (format) => `amelia-ui.${format}.js`
     },
     rollupOptions: {
-      // Make sure to externalize deps that shouldn't be bundled into your library
       external: ['vue'],
       output: {
-        // Provide globals here if necessary, e.g., Vue: 'Vue'
         globals: {
           vue: 'Vue'
         },
-        // Ensuring the library is built as an ES module
         format: 'es'
       }
     }
@@ -47,7 +44,10 @@ export default defineConfig({
   css: {
     preprocessorOptions: {
       scss: {
-        additionalData: `@import "./src/assets/scss/globals.scss";`
+        additionalData: `
+          @import "./src/assets/scss/main.scss";
+          @import "./src/assets/scss/globals.scss";
+        `
       }
     }
   }
