@@ -25,7 +25,7 @@
       <AmIcon name="stripe" category="payment-methods" />
       <div class="buttons">
         <div class="buttons__group">
-          <AmButtonAction icon-start="home" size="d">Button</AmButtonAction>
+          <AmButtonAction priority="success" icon-start="home" size="d">Button</AmButtonAction>
         </div>
       </div>
     </div>
