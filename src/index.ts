@@ -9,6 +9,19 @@ import AmLogo from '@/components/logo/AmLogo.vue'
 import AmSearch from '@/components/search/AmSearch.vue'
 import AmOption from '@/components/select/AmOption.vue'
 
+// Export components individually
+export {
+  AmBadge,
+  AmButtonAction,
+  AmButtonExpanding,
+  AmButtonOption,
+  AmFilter,
+  AmIcon,
+  AmLogo,
+  AmSearch,
+  AmOption
+}
+
 interface AmeliaUI {
   install: (app: App) => void
 }
