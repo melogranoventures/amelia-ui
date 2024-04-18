@@ -1,19 +1,19 @@
 <template>
   <button
     class="am-button-action"
-    :disabled="props.disabled || props.loading"
+    :disabled="disabled || loading"
     :class="[
-      'am-button-action__priority__' + props.priority,
-      'am-button-action__type__' + props.type,
-      'am-button-action__size__' + props.size,
+      'am-button-action__priority__' + priority,
+      'am-button-action__type__' + type,
+      'am-button-action__size__' + size,
       {
-        'is-loading': props.loading,
-        'is-icon-start': props.iconStart && $slots.default,
-        'is-icon-end': props.iconEnd && $slots.default,
-        'is-icon-only': (props.iconStart || props.iconEnd) && !$slots.default
+        'is-loading': loading,
+        'is-icon-start': iconStart && $slots.default,
+        'is-icon-end': iconEnd && $slots.default,
+        'is-icon-only': (iconStart || iconEnd) && !$slots.default
       }
     ]"
-    :style="{ width: props.fullWidth ? '100%' : undefined }"
+    :style="{ width: fullWidth ? '100%' : undefined }"
     @click="handleClick"
     @mousedown="handleMouseDown"
   >
@@ -23,9 +23,9 @@
       </svg>
     </span>
     <AmIcon
-      v-if="props.iconStart && !props.loading"
-      :name="props.iconStart"
-      :category="props.iconStartCategory"
+      v-if="iconStart && !loading"
+      :name="iconStart"
+      :category="iconStartCategory"
       size="d"
       class="am-button-action__icon-start"
     />
@@ -33,9 +33,9 @@
       <slot />
     </span>
     <AmIcon
-      v-if="props.iconEnd"
-      :name="props.iconEnd"
-      :category="props.iconEndCategory"
+      v-if="iconEnd"
+      :name="iconEnd"
+      :category="iconEndCategory"
       size="d"
       class="am-button-action__icon-end"
     />
@@ -47,40 +47,63 @@
   </button>
 </template>
 
-<script setup lang="ts">
+<script lang="ts">
+import { defineComponent } from 'vue'
+import type { PropType } from 'vue'
 import type { IconCategory } from '@/types/icon-types'
 
-interface Props {
-  priority?: 'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'white'
-  type?: 'fill' | 'border' | 'ghost'
-  size?: 'l' | 'm' | 'd' | 's' | 'xs' | 'xxs'
-  disabled?: boolean
-  loading?: boolean
-  iconStart?: string
-  iconEnd?: string
-  iconStartCategory?: IconCategory
-  iconEndCategory?: IconCategory
-  fullWidth?: boolean
-}
+export default defineComponent({
+  name: 'AmButtonAction',
+  props: {
+    priority: {
+      type: String as PropType<
+        'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'white'
+      >,
+      default: 'primary'
+    },
+    type: {
+      type: String as PropType<'fill' | 'border' | 'ghost'>,
+      default: 'fill'
+    },
+    size: {
+      type: String as PropType<'l' | 'm' | 'd' | 's' | 'xs' | 'xxs'>,
+      default: 'd'
+    },
+    disabled: {
+      type: Boolean,
+      default: false
+    },
+    loading: {
+      type: Boolean,
+      default: false
+    },
+    iconStart: String,
+    iconEnd: String,
+    iconStartCategory: {
+      type: String as PropType<IconCategory>,
+      default: 'global'
+    },
+    iconEndCategory: {
+      type: String as PropType<IconCategory>,
+      default: 'global'
+    },
+    fullWidth: {
+      type: Boolean,
+      default: false
+    }
+  },
+  setup() {
+    const handleClick = () => {
+      ;(document.activeElement as HTMLElement).blur()
+    }
 
-const props = withDefaults(defineProps<Props>(), {
-  priority: 'primary',
-  type: 'fill',
-  size: 'd',
-  disabled: false,
-  loading: false,
-  iconStartCategory: 'global',
-  iconEndCategory: 'global',
-  fullWidth: false
+    const handleMouseDown = (event: Event) => {
+      event.preventDefault()
+    }
+
+    return { handleClick, handleMouseDown }
+  }
 })
-
-const handleClick = () => {
-  ;(document?.activeElement as HTMLElement).blur()
-}
-
-const handleMouseDown = (event: Event) => {
-  event.preventDefault()
-}
 </script>
 
 <style scoped lang="scss">

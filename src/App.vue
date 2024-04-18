@@ -8,8 +8,7 @@
     <AmSearch v-model="search" variant="filled" size="m" label="Search" placeholder="John Brown" />
     <div v-if="active === 'buttons'">
       <br />
-      <AmFilter v-model="select" placeholder="Select" icon-start="filter" multiple>
-      </AmFilter>
+      <AmFilter v-model="select" placeholder="Select" icon-start="filter" multiple> </AmFilter>
       <br />
       <br />
       <AmButtonExpanding icon-end="video">Watch new tutorials</AmButtonExpanding>
@@ -25,7 +24,8 @@
       <AmIcon name="stripe" category="payment-methods" />
       <div class="buttons">
         <div class="buttons__group">
-          <AmButtonAction size="d" icon-start="home" >Button</AmButtonAction>
+          <AmIcon name="home" />
+          <AmButtonAction size="d" icon-start="home">Test</AmButtonAction>
         </div>
       </div>
     </div>

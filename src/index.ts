@@ -9,7 +9,7 @@ import AmLogo from '@/components/logo/AmLogo.vue'
 import AmSearch from '@/components/search/AmSearch.vue'
 import AmOption from '@/components/select/AmOption.vue'
 
-// Export components individually
+// Export components individually for optional individual use
 export {
   AmBadge,
   AmButtonAction,
@@ -22,6 +22,7 @@ export {
   AmOption
 }
 
+// Plugin installation interface and implementation for global registration
 interface AmeliaUI {
   install: (app: App) => void
 }
@@ -40,4 +41,5 @@ const ameliaUI: AmeliaUI = {
   }
 }
 
+// Default export for plugin use
 export default ameliaUI
