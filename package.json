@@ -6,11 +6,14 @@
     "type": "git",
     "url": "https://bitbucket.org/tmsplugins/amelia-ui/"
   },
-  "main": "./dist/amelia-ui.es.js",
-  "types": "./dist/index.d.ts",
-  "module": "./dist/amelia-ui.es.js",
+  "main": "./dist/amelia-booking-ui.es.js",
+  "types": "./dist/types/index.d.ts",
+  "module": "./dist/amelia-booking-ui.es.js",
   "exports": {
-    ".": "./dist/amelia-ui.es.js",
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "default": "./dist/amelia-booking-ui.es.js"
+    },
     "./style.css": "./dist/style.css"
   },
   "files": [

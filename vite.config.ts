@@ -18,10 +18,7 @@ export default defineConfig({
     Components({
       resolvers: [ElementPlusResolver()]
     }),
-    dts({
-      staticImport: true,
-      insertTypesEntry: true
-    })
+    dts({ outDir: './dist/types' })
   ],
   build: {
     lib: {
