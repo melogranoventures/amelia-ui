@@ -18,7 +18,10 @@ export default defineConfig({
     Components({
       resolvers: [ElementPlusResolver()]
     }),
-    dts({ outDir: './dist/types' })
+    dts({
+      outDir: './dist/types',
+      exclude: ['**/stories/**/*']
+    })
   ],
   build: {
     lib: {
@@ -30,6 +33,9 @@ export default defineConfig({
     rollupOptions: {
       external: ['vue'],
       output: {
+        chunkFileNames: 'chunks/[name]-[hash].mjs',
+        entryFileNames: 'entry/[name].js',
+        assetFileNames: 'assets/[name]-[hash].[ext]',
         globals: {
           vue: 'Vue'
         },
