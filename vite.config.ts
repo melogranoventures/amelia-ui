@@ -34,8 +34,6 @@ export default defineConfig({
       external: ['vue'],
       output: {
         chunkFileNames: 'chunks/[name]-[hash].mjs',
-        entryFileNames: 'entry/[name].js',
-        assetFileNames: 'assets/[name]-[hash].[ext]',
         globals: {
           vue: 'Vue'
         },
