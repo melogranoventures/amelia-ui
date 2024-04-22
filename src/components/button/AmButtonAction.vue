@@ -29,7 +29,7 @@
       size="d"
       class="am-button-action__icon-start"
     />
-    <span>
+    <span v-if="$slots.default">
       <slot />
     </span>
     <AmIcon
@@ -119,20 +119,15 @@ $type-ghost: '.am-button-action__type__ghost';
   position: relative;
   border-radius: 8px;
   display: inline-flex;
-  gap: 8px;
   align-items: center;
   white-space: nowrap;
   justify-content: center;
   -webkit-tap-highlight-color: transparent;
   user-select: none;
   outline: none;
-  height: 40px;
-  padding: 0 24px;
   border: none;
   cursor: pointer;
-  font-size: 16px;
   font-weight: 500;
-  line-height: 22px;
 
   // Everything except transition
   > *:not(#{$transition}) {
@@ -146,7 +141,7 @@ $type-ghost: '.am-button-action__type__ghost';
     left: 0;
     width: 100%;
     height: 100%;
-    border-radius: 8px;
+    border-radius: 6px;
     fill: transparent;
     opacity: 0;
   }
@@ -295,11 +290,6 @@ $type-ghost: '.am-button-action__type__ghost';
 
   // Type
   &__type {
-    // Fill
-    &__fill {
-      border: 1px solid transparent;
-    }
-
     // Border
     &__border {
       background-color: transparent;
@@ -308,7 +298,6 @@ $type-ghost: '.am-button-action__type__ghost';
     // Ghost
     &__ghost {
       background-color: transparent;
-      border: 1px solid transparent;
     }
   }
 
@@ -323,6 +312,13 @@ $type-ghost: '.am-button-action__type__ghost';
     ),
     'm': (
       44px,
+      16px,
+      22px,
+      24px,
+      8px
+    ),
+    'd': (
+      40px,
       16px,
       22px,
       24px,

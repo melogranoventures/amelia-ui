@@ -15,6 +15,7 @@
       <br />
       <br />
       <AmButtonExpanding icon-start="notes-tips">FAQ</AmButtonExpanding>
+      <AmButtonOption type="border" icon-start="chat-round-dots" />
       <br />
       <br />
       <AmBadge>Badge</AmBadge>

@@ -44,7 +44,6 @@ $badge-radius: 16px;
 
 // Badge base styles
 .am-badge {
-  user-select: none;
   box-sizing: border-box;
   align-items: center;
   display: inline-flex;

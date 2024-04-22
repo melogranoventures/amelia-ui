@@ -29,7 +29,7 @@
       size="d"
       class="am-button-option__icon-start"
     />
-    <span>
+    <span v-if="$slots.default">
       <slot />
     </span>
     <AmIcon
@@ -93,20 +93,15 @@ $transition: '.am-button-option__transition';
   position: relative;
   border-radius: 8px;
   display: inline-flex;
-  gap: 8px;
   align-items: center;
   white-space: nowrap;
   justify-content: center;
   -webkit-tap-highlight-color: transparent;
   user-select: none;
   outline: none;
-  height: 40px;
-  padding: 0 24px;
   border: none;
   cursor: pointer;
-  font-size: 16px;
   font-weight: 500;
-  line-height: 22px;
   color: var(--map-base-danube-symbol-2);
   @include transition();
 
@@ -128,7 +123,7 @@ $transition: '.am-button-option__transition';
     left: 0;
     width: 100%;
     height: 100%;
-    border-radius: 8px;
+    border-radius: 6px;
     fill: transparent;
     opacity: 0;
   }
@@ -197,7 +192,7 @@ $transition: '.am-button-option__transition';
     // Fill
     &__fill {
       background-color: var(--map-base-danube-fill--3);
-      border: 1px solid transparent;
+      border: none;
     }
 
     // Border
@@ -209,7 +204,7 @@ $transition: '.am-button-option__transition';
     // Ghost
     &__ghost {
       background-color: transparent;
-      border: 1px solid transparent;
+      border: none;
     }
   }
 
@@ -231,6 +226,13 @@ $transition: '.am-button-option__transition';
     ),
     'm': (
       44px,
+      16px,
+      22px,
+      24px,
+      8px
+    ),
+    'd': (
+      40px,
       16px,
       22px,
       24px,

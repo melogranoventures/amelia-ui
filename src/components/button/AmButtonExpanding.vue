@@ -116,7 +116,7 @@ $transition: '.am-button-expanding__transition';
     left: 0;
     width: 100%;
     height: 100%;
-    border-radius: 8px;
+    border-radius: 6px;
     fill: transparent;
     opacity: 0;
   }
