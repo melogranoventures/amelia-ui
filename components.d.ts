@@ -19,13 +19,9 @@ declare module 'vue' {
     AmLogo: typeof import('./src/components/logo/AmLogo.vue')['default']
     AmOption: typeof import('./src/components/select/AmOption.vue')['default']
     AmSearch: typeof import('./src/components/search/AmSearch.vue')['default']
-    Dropdown: typeof import('./src/components/dropdown/Dropdown.vue')['default']
-    DropdownItem: typeof import('./src/components/dropdown/DropdownItem.vue')['default']
-    DropdownMenu: typeof import('./src/components/dropdown/DropdownMenu.vue')['default']
     ElDropdown: typeof import('element-plus/es')['ElDropdown']
     ElDropdownItem: typeof import('element-plus/es')['ElDropdownItem']
     ElDropdownMenu: typeof import('element-plus/es')['ElDropdownMenu']
-    ElIcon: typeof import('element-plus/es')['ElIcon']
     ElOption: typeof import('element-plus/es')['ElOption']
     ElSelect: typeof import('element-plus/es')['ElSelect']
   }
