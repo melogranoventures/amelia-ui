@@ -11,7 +11,7 @@ import dts from 'vite-plugin-dts'
 export default defineConfig({
   plugins: [
     vue(),
-    svgLoader({ defaultImport: 'url' }),
+    svgLoader(),
     AutoImport({
       resolvers: [ElementPlusResolver()]
     }),
@@ -33,7 +33,7 @@ export default defineConfig({
     rollupOptions: {
       external: ['vue'],
       output: {
-        chunkFileNames: 'chunks/[name]-[hash].mjs',
+        chunkFileNames: 'chunks/[name].mjs',
         globals: {
           vue: 'Vue'
         },
