@@ -11,7 +11,7 @@ import dts from 'vite-plugin-dts'
 export default defineConfig({
   plugins: [
     vue(),
-    svgLoader(),
+    svgLoader({ defaultImport: 'url' }),
     AutoImport({
       resolvers: [ElementPlusResolver()]
     }),
