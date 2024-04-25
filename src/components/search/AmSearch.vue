@@ -3,44 +3,43 @@
     class="am-search"
     :class="[
       `size-${props.size}`,
-      variantClass,
+      props.variant === 'outlined' ? 'am-search--outlined' : 'am-search--filled',
       {
         'has-value': modelValue.length > 0,
-        'has-focus': isInputFocused,
-        'is-expanded': shouldDisplaySearchInput
+        'is-expanded': isInputExpanded,
+        'is-input-focused': isInputFocused
       }
     ]"
-    @click="focusCursor"
+    @click.stop="focusCursor"
   >
     <AmIcon name="search" color="var(--map-base-danube-symbol-2)" class="am-search__icon-search" />
-    <div v-show="!isInputFocused && modelValue.length === 0" class="am-search__label">
+    <div v-show="!isInputFocused && modelValue.length === 0" class="am-search__label regular-16">
       {{ props.label }}
     </div>
     <input
       :value="props.modelValue"
-      v-show="shouldDisplaySearchInput"
+      v-show="isInputExpanded"
       class="regular-16"
       ref="input"
       type="text"
-      :placeholder="isInputFocused ? props.placeholder : ''"
+      :placeholder="isInputFocused || isMobile ? props.placeholder : ''"
       v-bind="$attrs"
       @input="updateInput"
       @focus="onInputFocus"
       @blur="onInputBlur"
     />
     <AmIcon
-      v-if="shouldDisplaySearchInput"
-      v-show="modelValue.length > 0"
+      v-show="isInputExpanded && (isInputFocused || isDesktop) && modelValue.length > 0"
       name="close-circle"
-      class="am-search__icon-close"
-      @click.stop="clearInput()"
+      class="am-search__icon-clear"
+      @click.stop.prevent="clearInput()"
     />
   </div>
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
-import type { Ref, ComputedRef } from 'vue'
+import { ref, watch } from 'vue'
+import type { Ref } from 'vue'
 import useResponsive from '@/composables/useResponsive'
 
 interface Props {
@@ -61,21 +60,29 @@ const props = withDefaults(defineProps<Props>(), {
   placeholder: ''
 })
 
-const { isMobile } = useResponsive()
+const { isMobile, isDesktop } = useResponsive()
 
 const input: Ref<HTMLElement | null> = ref(null)
-const isInputExpanded: Ref<boolean> = ref(false)
+const isInputExpanded: Ref<boolean> = ref(!isMobile.value)
 const isInputFocused = ref(false)
 
-const emit = defineEmits(['update:modelValue'])
+const emit = defineEmits([
+  'update:modelValue',
+  'toggleInputVisibility',
+  'inputFocused',
+  'inputBlurred'
+])
 
-const variantClass = computed(() => {
-  return props.variant === 'outlined' ? 'am-search--outlined' : 'am-search--filled'
-})
-
-const shouldDisplaySearchInput: ComputedRef<boolean> = computed(() => {
-  return !isMobile.value || isInputExpanded.value
-})
+watch(
+  () => isMobile.value,
+  (value) => {
+    if (value) {
+      isInputExpanded.value = props.modelValue.length > 0
+    } else {
+      isInputExpanded.value = true
+    }
+  }
+)
 
 const updateInput = (event: Event) => {
   const target = event.target as HTMLInputElement
@@ -83,27 +90,39 @@ const updateInput = (event: Event) => {
 }
 
 const focusCursor = () => {
-  isInputExpanded.value = true
-  setTimeout(() => {
-    input.value?.focus()
-  }, 1)
+  if (isMobile.value) {
+    isInputExpanded.value = true
+    emit('toggleInputVisibility', true)
+
+    setTimeout(() => {
+      input.value?.focus()
+    }, 3)
+  }
 }
 
 const onInputFocus = () => {
   isInputFocused.value = true
+  emit('inputFocused')
 }
 
 const onInputBlur = (event: Event) => {
-  isInputFocused.value = false
-  const target = event.target as HTMLInputElement
-  if (!target.value) {
-    isInputExpanded.value = false
-  }
+  setTimeout(() => {
+    const target = event.target as HTMLInputElement
+    if (isMobile.value && !target.value) {
+      isInputExpanded.value = false
+      emit('toggleInputVisibility', false)
+    }
+
+    emit('inputBlurred')
+    isInputFocused.value = false
+  }, 1)
 }
 
 const clearInput = () => {
   emit('update:modelValue', '')
-  input.value?.focus()
+  setTimeout(() => {
+    focusCursor()
+  }, 2)
 }
 </script>
 
@@ -128,6 +147,12 @@ const clearInput = () => {
   @include flipProperty('padding-right', 'padding-left', 7px);
   @include transition(all, 0.2s);
 
+  // Tablet & Up
+  @include tablet-and-up {
+    @include flipProperty('padding-left', 'padding-right', 15px);
+    @include flipProperty('padding-right', 'padding-left', 15px);
+  }
+
   // Expanded
   &.is-expanded {
     width: 100%;
@@ -138,27 +163,40 @@ const clearInput = () => {
   &__icon-search {
     position: absolute;
     @include flipProperty('left', 'right', 7px);
+
+    // Tablet & Up
+    @include tablet-and-up {
+      @include flipProperty('left', 'right', 15px);
+    }
   }
 
   // Label
   &__label {
     display: none;
     position: absolute;
-    @include flipProperty('left', 'right', 39px);
+    @include flipProperty('left', 'right', 35px);
 
     // Tablet & Up
     @include tablet-and-up {
       display: flex;
+      @include flipProperty('left', 'right', 43px);
     }
   }
 
-  // Focused & Hover
-  &:focus-within,
+  // Input Focused & Hover
+  &.is-input-focused,
   &:hover:not(:focus-within) {
     border-color: var(--map-brand-primary-fill-0);
 
-    .am-search__icon-close {
+    // Input
+    input {
+      @include flipProperty('padding-right', 'padding-left', 43px);
+    }
+
+    // Close Icon
+    .am-search__icon-clear {
       display: flex;
+      z-index: 100;
     }
   }
 
@@ -167,14 +205,31 @@ const clearInput = () => {
     border-color: var(--map-base-danube-stroke-1);
   }
 
+  // Has Value
+  &.has-value {
+    // Focus
+    &.is-input-focused {
+      // Input
+      input {
+        @include flipProperty('padding-right', 'padding-left', 35px);
+
+        // Tablet & Up
+        @include tablet-and-up {
+          @include flipProperty('padding-right', 'padding-left', 43px);
+        }
+      }
+    }
+  }
+
   // Input
   input {
     position: absolute;
-    @include flipProperty('padding-left', 'padding-right', 39px);
-    @include flipProperty('padding-right', 'padding-left', 39px);
+    @include flipProperty('padding-left', 'padding-right', 35px);
+    @include flipProperty('padding-right', 'padding-left', 7px);
     @include flipProperty('left', 'right', 0);
     height: 100%;
-    width: calc(100% - 78px);
+    width: 100%;
+    box-sizing: border-box;
     flex: 1;
     background-color: transparent;
     border: none;
@@ -182,6 +237,16 @@ const clearInput = () => {
     color: var(--map-base-yankees-text-0);
     line-height: unset;
     caret-color: var(--map-brand-primary-symbol-0);
+    border-radius: 8px;
+    text-overflow: ellipsis;
+    box-shadow: none;
+    margin: 0;
+
+    // Tablet & Up
+    @include tablet-and-up {
+      @include flipProperty('padding-left', 'padding-right', 43px);
+      @include flipProperty('padding-right', 'padding-left', 15px);
+    }
 
     // Placeholder
     &::placeholder {
@@ -190,12 +255,17 @@ const clearInput = () => {
   }
 
   // Icon Close
-  &__icon-close {
+  &__icon-clear {
     display: none;
     cursor: pointer;
     position: absolute;
     height: 100%;
-    @include flipProperty('right', 'left', 15px);
+    @include flipProperty('right', 'left', 7px);
+
+    // Tablet & Up
+    @include tablet-and-up {
+      @include flipProperty('right', 'left', 15px);
+    }
   }
 
   // Variant Filled
@@ -212,6 +282,11 @@ const clearInput = () => {
     &:hover:not(:focus-within) {
       background-color: var(--map-base-danube-fill--4);
       border-color: transparent;
+    }
+
+    // Hover With Value
+    &:hover.has-value:not(:focus-within) {
+      background-color: var(--map-base-danube-fill--3);
     }
 
     // Has Value
@@ -257,7 +332,7 @@ const clearInput = () => {
   }
 
   // Icon Close
-  &__icon-close.am-icon svg {
+  &__icon-clear.am-icon svg {
     fill: var(--map-base-danube-symbol-2);
   }
 }

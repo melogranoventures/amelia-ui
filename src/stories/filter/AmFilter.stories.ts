@@ -10,8 +10,8 @@ const defaultArgs: AmFilterProps = {
   modelValue: '',
   size: 'd',
   popperClass: '',
-  iconStart: '',
-  iconStartCategory: 'global',
+  icon: '',
+  iconCategory: 'global',
   iconColor: '',
   multiple: false,
   clearable: false,
@@ -25,8 +25,8 @@ const meta: Meta<typeof AmFilter> = {
   argTypes: {
     size: { control: 'select', options: ['l', 'm', 'd', 's'] },
     popperClass: { control: 'text' },
-    iconStart: { control: 'text' },
-    iconStartCategory: {
+    icon: { control: 'text' },
+    iconCategory: {
       control: 'text',
       options: ['global', 'arrows', 'online-channels', 'payment-methods', 'flags']
     },

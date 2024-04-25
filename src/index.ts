@@ -1,7 +1,6 @@
 // Export components individually for optional individual use
 export { default as AmBadge } from '@/components/badge/AmBadge.vue'
 export { default as AmButtonAction } from '@/components/button/AmButtonAction.vue'
-export { default as AmButtonControl } from '@/components/button/AmButtonControl.vue'
 export { default as AmButtonExpanding } from '@/components/button/AmButtonExpanding.vue'
 export { default as AmButtonOption } from '@/components/button/AmButtonOption.vue'
 export { default as AmFilter } from '@/components/filter/AmFilter.vue'

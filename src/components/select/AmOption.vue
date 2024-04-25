@@ -1,14 +1,27 @@
 <template>
   <ElOption class="am-option" :value="props.value" :label="props.label" :disabled="disabled">
+    <AmIcon
+      v-if="props.icon"
+      :name="props.icon"
+      :category="props.iconCategory"
+      :color="props.iconColor"
+      size="d"
+      class="am-option__icon"
+    />
     <slot />
   </ElOption>
 </template>
 
 <script setup lang="ts">
+import type { IconCategory } from '@/types/icon-types'
+
 const props = defineProps<{
   value: string | number | boolean | Record<string, any>
   label?: string | number
   disabled?: boolean
+  icon?: string
+  iconCategory?: IconCategory
+  iconColor?: string
 }>()
 </script>
 
@@ -23,6 +36,7 @@ const props = defineProps<{
     overflow: hidden;
     border-radius: 0;
     display: flex;
+    gap: 4px;
     align-items: center;
     height: 36px;
     font-size: 14px;
@@ -52,6 +66,11 @@ const props = defineProps<{
       background-color: transparent;
       cursor: not-allowed;
     }
+  }
+
+  // Icon
+  &__icon {
+    @include flipProperty('margin-left', 'margin-right', -4px);
   }
 }
 </style>

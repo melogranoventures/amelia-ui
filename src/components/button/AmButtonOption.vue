@@ -123,25 +123,27 @@ $transition: '.am-button-option__transition';
     left: 0;
     width: 100%;
     height: 100%;
-    border-radius: 6px;
+    border-radius: 8px;
     fill: transparent;
     opacity: 0;
   }
 
   // Hover
-  &:hover:not(:focus):not(:disabled):not(:active):not(.is-active) {
-    color: var(--map-brand-primary-symbol-1);
+  @media (hover: hover) and (pointer: fine) {
+    &:hover:not(:focus):not(:disabled):not(:active):not(.is-active) {
+      color: var(--map-brand-primary-symbol-1);
 
-    // Transition
-    & #{$transition} {
-      opacity: 0.05;
-      fill: var(--map-brand-primary-fill-4);
-    }
+      // Transition
+      & #{$transition} {
+        opacity: 0.05;
+        fill: var(--map-brand-primary-fill-4);
+      }
 
-    // Icon
-    #{$icon-start},
-    #{$icon-end} {
-      fill: var(--map-brand-primary-symbol-1);
+      // Icon
+      #{$icon-start},
+      #{$icon-end} {
+        fill: var(--map-brand-primary-symbol-1);
+      }
     }
   }
 
@@ -173,11 +175,13 @@ $transition: '.am-button-option__transition';
   }
 
   // Hover Active
-  &:hover.is-active:not(:disabled):not(:focus) {
-    // Transition
-    & #{$transition} {
-      opacity: 0.05;
-      fill: var(--theme-bw-o90);
+  @media (hover: hover) and (pointer: fine) {
+    &:hover.is-active:not(:disabled):not(:focus) {
+      // Transition
+      & #{$transition} {
+        opacity: 0.05;
+        fill: var(--theme-bw-o90);
+      }
     }
   }
 
@@ -199,6 +203,14 @@ $transition: '.am-button-option__transition';
     &__border {
       background-color: transparent;
       border: 1px solid var(--map-base-danube-stroke-0);
+
+      // Focus
+      &:focus:not(:active) {
+        // Transition
+        & #{$transition} {
+          box-shadow: 0 0 0 5px var(--map-brand-primary-stroke-0);
+        }
+      }
     }
 
     // Ghost

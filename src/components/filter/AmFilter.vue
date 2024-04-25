@@ -9,24 +9,29 @@
         'has-value': Array.isArray(localModelValue)
           ? localModelValue.length > 0
           : !!localModelValue,
-        'is-disabled': props.disabled
+        'is-disabled': props.disabled,
+        'is-keyboard-focused': isKeyboardFocused
       }
     ]"
   >
     <ElSelect
+      ref="selectRef"
       v-model="localModelValue"
       v-bind="{ ...$props, ...$attrs }"
       size="default"
       :popper-class="'am-filter-popper'"
       collapse-tags
-      @visible-change="toggleOpen"
+      @keyup="handleKeyup"
+      @blur="handleBlur"
+      @change="handleChange"
+      @visible-change="onToggleVisibility"
     >
       <template #prefix>
         <AmIcon
-          v-if="props.iconStart"
-          :name="props.iconStart"
-          :category="props.iconStartCategory"
-          :color="props.iconColor"
+          v-if="selectedOptionIcon"
+          :name="selectedOptionIcon"
+          :category="selectedOptionIconCategory"
+          :color="selectedOptionIconColor"
           size="d"
           class="am-filter__icon"
         />
@@ -50,37 +55,81 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, useSlots } from 'vue'
+import { ref, computed, useSlots, watch } from 'vue'
 import type { IconCategory } from '@/types/icon-types'
+import type ElSelect from 'element-plus/es/components/select'
 
 interface Props {
   modelValue?: string | number | boolean | Record<string, any>
   size?: 'l' | 'm' | 'd' | 's'
   popperClass?: string
-  iconStart?: string
-  iconStartCategory?: IconCategory
+  icon?: string
+  iconCategory?: IconCategory
   iconColor?: string
   multiple?: boolean
   clearable?: boolean
   disabled?: boolean
+  placeholder?: string
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  size: 'd'
+  size: 'd',
+  placeholder: ''
 })
 
-const emit = defineEmits(['update:modelValue'])
+const emit = defineEmits(['update:modelValue', 'visibleChange', 'change'])
 
+const selectRef = ref<typeof ElSelect | null>(null)
 const isOpen = ref(false)
+const isKeyboardFocused = ref(false)
+const selectedOptionIcon = ref(props.icon)
+const selectedOptionIconCategory = ref(props.iconCategory)
+const selectedOptionIconColor = ref(props.iconColor)
 
-const toggleOpen = () => {
-  isOpen.value = !isOpen.value
+watch(
+  () => props.modelValue,
+  (newValue) => {
+    selectedOptionIcon.value =
+      newValue && typeof newValue === 'object' && newValue.icon ? newValue.icon : props.icon
+
+    selectedOptionIconCategory.value =
+      newValue && typeof newValue === 'object' && newValue.iconCategory
+        ? newValue.iconCategory
+        : props.iconCategory
+
+    selectedOptionIconColor.value =
+      newValue && typeof newValue === 'object' && newValue.iconColor
+        ? newValue.iconColor
+        : props.iconColor
+  }
+)
+
+const handleKeyup = (event: KeyboardEvent) => {
+  if (event.key === 'Tab') {
+    isKeyboardFocused.value = true
+  }
+}
+
+const handleBlur = () => {
+  isKeyboardFocused.value = false
+}
+
+const handleChange = (value: any) => {
+  isKeyboardFocused.value = false
+  emit('change', value)
+}
+
+const onToggleVisibility = (value: boolean) => {
+  isOpen.value = value
+  isKeyboardFocused.value = false
+  emit('visibleChange', isOpen.value)
 }
 
 const clearSelection = () => {
   if (props.clearable) {
     localModelValue.value = props.multiple ? [] : ''
     emit('update:modelValue', localModelValue.value)
+    isKeyboardFocused.value = false
   }
 }
 
@@ -95,6 +144,17 @@ const localModelValue = computed({
 </script>
 
 <style lang="scss">
+// Controls display properties of clear and arrow icons in the filter component
+@mixin displayIcons($clearDisplay: none, $arrowDisplay: block) {
+  .am-filter__suffix--clear {
+    display: $clearDisplay;
+  }
+
+  .am-filter__suffix--arrow {
+    display: $arrowDisplay;
+  }
+}
+
 // Filter
 .am-filter {
   position: relative;
@@ -117,7 +177,7 @@ const localModelValue = computed({
       line-height: 22px;
       gap: 4px;
       padding: 0 11px;
-      @include transition();
+      @include transition(all, 0.3s);
 
       // Selection
       .el-select__selection {
@@ -125,6 +185,8 @@ const localModelValue = computed({
         .el-select__placeholder {
           display: flex;
           color: var(--map-base-yankees-text-0);
+          position: relative;
+          transform: unset;
         }
       }
 
@@ -174,34 +236,40 @@ const localModelValue = computed({
     @include transition();
   }
 
-  // Hover
-  &:hover:not(.is-disabled) {
-    // Wrapper
-    .el-select__wrapper {
-      background: var(--theme-main-danube-o10);
-    }
-
-    // Icon
-    .am-filter__icon {
-      fill: var(--map-brand-primary-symbol-0);
-    }
-
-    // Clearable
-    &.is-clearable {
-      // Clear
-      .am-filter__suffix--clear {
-        display: block;
+  // Hover (Only Desktop)
+  @media (hover: hover) and (pointer: fine) {
+    &:hover:not(.is-disabled) {
+      // Wrapper
+      .el-select__wrapper {
+        background: var(--theme-main-danube-o10);
       }
 
-      // Arrow
-      .am-filter__suffix--arrow {
-        display: none;
+      // Icon
+      .am-filter__icon {
+        fill: var(--map-brand-primary-symbol-0);
+      }
+    }
+  }
+
+  // Clearable
+  &.is-clearable {
+    // Initially display the clear icon and hide the arrow
+    @include displayIcons(block, none);
+
+    // Desktop Small And Up
+    @include desktop-small-and-up {
+      // Reverse the display properties on larger screens
+      @include displayIcons(none, block);
+
+      // Change back on hover
+      &:hover:not(.is-disabled) {
+        @include displayIcons(block, none);
       }
     }
   }
 
   // Focus
-  &:focus-within:not(.is-open):not(.is-disabled) {
+  &.is-keyboard-focused:focus-within:not(.is-open):not(.is-disabled) {
     // Icon
     .am-filter__icon {
       fill: var(--map-brand-primary-symbol-0);

@@ -141,16 +141,18 @@ $type-ghost: '.am-button-action__type__ghost';
     left: 0;
     width: 100%;
     height: 100%;
-    border-radius: 6px;
+    border-radius: 8px;
     fill: transparent;
     opacity: 0;
   }
 
   // Hover
-  &:hover:not(:focus):not(:disabled):not(:active) {
-    // Transition
-    & #{$transition} {
-      opacity: 0.05;
+  @media (hover: hover) and (pointer: fine) {
+    &:hover:not(:focus):not(:disabled):not(:active) {
+      // Transition
+      & #{$transition} {
+        opacity: 0.05;
+      }
     }
   }
 
@@ -256,9 +258,11 @@ $type-ghost: '.am-button-action__type__ghost';
         background-color: $fill-color;
 
         // Hover
-        &:hover:not(:focus):not(:disabled):not(:active) {
-          & .am-button-action__transition {
-            fill: $hover-fill-fill;
+        @media (hover: hover) and (pointer: fine) {
+          &:hover:not(:focus):not(:disabled):not(:active) {
+            & .am-button-action__transition {
+              fill: $hover-fill-fill;
+            }
           }
         }
       }
@@ -270,15 +274,25 @@ $type-ghost: '.am-button-action__type__ghost';
         --spinner-line-color: #{$text-color-border-ghost};
 
         // Hover
-        &:hover:not(:focus):not(:disabled):not(:active) {
-          & .am-button-action__transition {
-            fill: $hover-fill-border-ghost;
+        @media (hover: hover) and (pointer: fine) {
+          &:hover:not(:focus):not(:disabled):not(:active) {
+            & .am-button-action__transition {
+              fill: $hover-fill-border-ghost;
+            }
           }
         }
 
         // Border
         &.am-button-action__type__border {
           border: 1px solid $border-focus-color;
+
+          // Focus
+          &:focus:not(:active) {
+            // Transition
+            & #{$transition} {
+              box-shadow: 0 0 0 5px $border-focus-color;
+            }
+          }
         }
       }
     }

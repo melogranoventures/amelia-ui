@@ -116,17 +116,19 @@ $transition: '.am-button-expanding__transition';
     left: 0;
     width: 100%;
     height: 100%;
-    border-radius: 6px;
+    border-radius: 8px;
     fill: transparent;
     opacity: 0;
   }
 
   // Hover
-  &:hover:not(:focus):not(:disabled):not(:active) {
-    // Transition
-    & #{$transition} {
-      opacity: 0.05;
-      fill: var(--map-brand-primary-fill-4);
+  @media (hover: hover) and (pointer: fine) {
+    &:hover:not(:focus):not(:disabled):not(:active) {
+      // Transition
+      & #{$transition} {
+        opacity: 0.05;
+        fill: var(--map-brand-primary-fill-4);
+      }
     }
   }
 

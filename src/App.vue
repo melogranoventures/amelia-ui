@@ -8,7 +8,24 @@
     <AmSearch v-model="search" variant="filled" size="m" label="Search" placeholder="John Brown" />
     <div v-if="active === 'buttons'">
       <br />
-      <AmFilter v-model="select" placeholder="Select" icon-start="filter" multiple> </AmFilter>
+      <AmFilter v-model="select" placeholder="Select" icon-start="filter" clearable>
+        <AmOption
+          v-for="option in options"
+          :key="option"
+          :label="option.label"
+          :value="option.value"
+        ></AmOption>
+      </AmFilter>
+      <br />
+      <br />
+      <el-select v-model="value" clearable placeholder="Select" style="width: 240px">
+        <el-option
+          v-for="item in options"
+          :key="item.value"
+          :label="item.label"
+          :value="item.value"
+        />
+      </el-select>
       <br />
       <br />
       <AmButtonExpanding icon-end="video">Watch new tutorials</AmButtonExpanding>
@@ -39,10 +56,10 @@ import AmButtonOption from '@/components/button/AmButtonOption.vue'
 import AmIcon from '@/components/icon/AmIcon.vue'
 import AmFilter from '@/components/filter/AmFilter.vue'
 import AmButtonAction from '@/components/button/AmButtonAction.vue'
-import { ElButton } from 'element-plus'
 
 const search = ref('')
 const select = ref('')
+const value = ref('')
 const isDark = ref(false)
 const active = ref('buttons')
 
