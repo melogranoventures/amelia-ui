@@ -4,7 +4,6 @@
       v-if="props.icon"
       :name="props.icon"
       :category="props.iconCategory"
-      :color="props.iconColor"
       size="d"
       class="am-option__icon"
     />
@@ -21,7 +20,6 @@ const props = defineProps<{
   disabled?: boolean
   icon?: string
   iconCategory?: IconCategory
-  iconColor?: string
 }>()
 </script>
 
@@ -57,6 +55,11 @@ const props = defineProps<{
     &.is-selected {
       background-color: var(--theme-main-brand-o10);
       color: var(--theme-main-brand-0);
+
+      // Icon
+      .am-option__icon {
+        fill: var(--theme-main-brand-0);
+      }
     }
 
     // Disabled
@@ -71,6 +74,7 @@ const props = defineProps<{
   // Icon
   &__icon {
     @include flipProperty('margin-left', 'margin-right', -4px);
+    fill: var(--map-base-danube-symbol-2);
   }
 }
 </style>

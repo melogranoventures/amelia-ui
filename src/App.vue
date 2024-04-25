@@ -3,12 +3,29 @@
     Switch Theme
   </AmButtonOption>
   <div>
+    <br />
+    <br />
+    <AmDropdown trigger="click">
+      <AmButtonAction size="d" icon-start="home">Test</AmButtonAction>
+      <template #dropdown>
+        <AmDropdownMenu>
+          <AmDropdownItem icon="info">Action 1</AmDropdownItem>
+          <AmDropdownItem>Action 2</AmDropdownItem>
+          <AmDropdownItem>Action 3</AmDropdownItem>
+          <AmDropdownItem disabled>Action 4</AmDropdownItem>
+          <AmDropdownItem divided>Action 5</AmDropdownItem>
+        </AmDropdownMenu>
+      </template>
+    </AmDropdown>
+    <br />
+    <br />
     <AmSearch v-model="search" label="Search" placeholder="John Brown" />
     <br />
     <AmSearch v-model="search" variant="filled" size="m" label="Search" placeholder="John Brown" />
     <div v-if="active === 'buttons'">
       <br />
       <AmFilter v-model="select" placeholder="Select" icon-start="filter" clearable>
+        <AmOption icon="settings" labe="Test"></AmOption>
         <AmOption
           v-for="option in options"
           :key="option"

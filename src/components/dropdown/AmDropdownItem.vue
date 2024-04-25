@@ -1,0 +1,112 @@
+<template>
+  <!-- Dropdown Item -->
+  <div class="am-dropdown-item-wrapper">
+    <ElDropdownItem class="am-dropdown-item" :command="props.command" :disabled="props.disabled">
+      <div
+        class="am-dropdown-item__wrapper"
+        :class="[
+          {
+            'is-disabled': props.disabled,
+            'is-with-icon': Boolean(props.icon)
+          }
+        ]"
+      >
+        <AmIcon
+          v-if="props.icon"
+          :name="props.icon"
+          :category="props.iconCategory"
+          size="d"
+          class="am-dropdown-item__icon"
+        />
+        <span class="am-dropdown-item__label regular-14">
+          <slot />
+        </span>
+      </div>
+    </ElDropdownItem>
+  </div>
+  <!-- /Dropdown Item -->
+</template>
+
+<script setup lang="ts">
+import type { IconCategory } from '@/types/icon-types'
+
+interface Props {
+  command: string | number | object
+  icon?: string
+  iconCategory?: IconCategory
+  disabled?: boolean
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  command: undefined
+})
+</script>
+
+<style lang="scss">
+// Dropdown Item Wrapper
+.am-dropdown-item-wrapper {
+  // Dropdown Item
+  .am-dropdown-item {
+    padding: 0 8px;
+    height: 36px;
+    overflow: hidden;
+    border-radius: 0;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    color: var(--map-base-yankees-text-0);
+
+    // Hover & Focus
+    &:hover:not(.is-disabled),
+    &:focus {
+      background: var(--theme-hover);
+      color: initial;
+    }
+
+    // Active
+    &:active:not(.is-disabled) {
+      background: var(--theme-main-brand-o10);
+
+      // Label
+      .am-dropdown-item__label {
+        color: var(--theme-main-brand-0);
+      }
+
+      // Icon
+      .am-dropdown-item__icon {
+        fill: var(--theme-main-brand-0);
+      }
+    }
+
+    // Wrapper
+    &__wrapper {
+      width: 100%;
+      height: 100%;
+      border-radius: 5px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+
+      // Disabled
+      &.is-disabled {
+        cursor: default;
+        color: var(--map-base-yankees-text-0);
+        pointer-events: none;
+        opacity: 0.5;
+      }
+    }
+
+    // Icon
+    &__icon {
+      @include flipProperty('margin-left', 'margin-right', -4px);
+      fill: var(--map-base-danube-symbol-2);
+    }
+
+    // Label
+    &__label {
+      display: inline-flex;
+      align-items: center;
+    }
+  }
+}
+</style>
