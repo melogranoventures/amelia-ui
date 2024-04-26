@@ -33,7 +33,7 @@ export default defineConfig({
     rollupOptions: {
       external: ['vue'],
       output: {
-        chunkFileNames: 'chunks/[name].mjs',
+        chunkFileNames: 'chunks/[name]-[hash].mjs',
         globals: {
           vue: 'Vue'
         },

@@ -45,7 +45,7 @@ const getIconComponent = (category: string, type: string, name: string) => {
   }
 
   if (category === 'global' || category === 'arrows') {
-    return defineAsyncComponent(
+  return defineAsyncComponent(
       () => import(`../../assets/icons/${category}/${type}/${name}.svg?component`)
     )
   } else {

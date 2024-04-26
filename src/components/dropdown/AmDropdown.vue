@@ -10,14 +10,15 @@
 <style lang="scss">
 // Dropdown
 .am-dropdown {
-  transform: translate(0, -8px) !important;
+  transform: translate(0, -4px) !important;
   border: none !important;
   border-radius: 4px !important;
   overflow: hidden !important;
+  box-shadow: var(--shadow-500) !important;
 
   // Placement Top
   &[data-popper-placement='top-start'] {
-    transform: translate(0, 8px) !important;
+    transform: translate(0, 4px) !important;
   }
 
   // Arrow

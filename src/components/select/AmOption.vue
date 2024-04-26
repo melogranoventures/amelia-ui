@@ -4,6 +4,7 @@
       v-if="props.icon"
       :name="props.icon"
       :category="props.iconCategory"
+      :color="props.iconColor"
       size="d"
       class="am-option__icon"
     />
@@ -20,6 +21,7 @@ const props = defineProps<{
   disabled?: boolean
   icon?: string
   iconCategory?: IconCategory
+  iconColor?: string
 }>()
 </script>
 
