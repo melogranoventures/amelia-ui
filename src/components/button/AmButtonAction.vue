@@ -26,6 +26,7 @@
       v-if="iconStart && !loading"
       :name="iconStart"
       :category="iconStartCategory"
+      :type="iconStartType"
       size="d"
       class="am-button-action__icon-start"
     />
@@ -36,6 +37,7 @@
       v-if="iconEnd"
       :name="iconEnd"
       :category="iconEndCategory"
+      :type="iconEndType"
       size="d"
       class="am-button-action__icon-end"
     />
@@ -86,6 +88,14 @@ export default defineComponent({
     iconEndCategory: {
       type: String as PropType<IconCategory>,
       default: 'global'
+    },
+    iconStartType: {
+      type: String as PropType<'fill' | 'line' | 'outline'>,
+      default: 'fill'
+    },
+    iconEndType: {
+      type: String as PropType<'fill' | 'line' | 'outline'>,
+      default: 'fill'
     },
     fullWidth: {
       type: Boolean,

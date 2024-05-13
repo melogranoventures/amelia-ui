@@ -9,6 +9,11 @@ $font-weight-bold: 700;
   color: var(--map-base-yankees-text-0);
 }
 
+/* Color */
+.text-secondary {
+  color: var(--map-base-yankees-text--1) !important;
+}
+
 /* Regular */
 .regular-68 {
   @include text-style(68, 75, $font-weight-regular);

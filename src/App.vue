@@ -60,7 +60,14 @@
       <div class="buttons">
         <div class="buttons__group">
           <AmIcon name="home" />
-          <AmButtonAction size="d" icon-start="home">Test</AmButtonAction>
+          AJDE
+          <AmButtonAction
+            size="d"
+            icon-start="arrow-right"
+            icon-start-category="arrows"
+            icon-start-type="outline"
+            >Test</AmButtonAction
+          >
         </div>
       </div>
     </div>
