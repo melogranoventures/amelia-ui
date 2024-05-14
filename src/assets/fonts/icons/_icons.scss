@@ -29,5 +29,22 @@
 
 .am-icon-close:before {
   content: '\e900';
-  color: #174275;
+}
+.am-icon-dots:before {
+  content: '\e901';
+}
+.am-icon-arrow-left-outline:before {
+  content: '\e902';
+}
+.am-icon-arrow-right-outline:before {
+  content: '\e903';
+}
+.am-icon-double-arrow-left:before {
+  content: '\e904';
+}
+.am-icon-double-arrow-right:before {
+  content: '\e905';
+}
+.am-icon-arrow-down:before {
+  content: "\e906";
 }

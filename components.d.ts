@@ -18,11 +18,13 @@ declare module 'vue' {
     AmIcon: typeof import('./src/components/icon/AmIcon.vue')['default']
     AmLogo: typeof import('./src/components/logo/AmLogo.vue')['default']
     AmOption: typeof import('./src/components/select/AmOption.vue')['default']
+    AmPagination: typeof import('./src/components/pagination/AmPagination.vue')['default']
     AmSearch: typeof import('./src/components/search/AmSearch.vue')['default']
     ElDropdown: typeof import('element-plus/es')['ElDropdown']
     ElDropdownItem: typeof import('element-plus/es')['ElDropdownItem']
     ElDropdownMenu: typeof import('element-plus/es')['ElDropdownMenu']
     ElOption: typeof import('element-plus/es')['ElOption']
+    ElPagination: typeof import('element-plus/es')['ElPagination']
     ElSelect: typeof import('element-plus/es')['ElSelect']
   }
 }

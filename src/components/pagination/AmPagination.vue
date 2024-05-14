@@ -1,0 +1,431 @@
+<template>
+  <ElPagination
+    class="am-pagination"
+    v-model:page-size="pageSize"
+    :pager-count="5"
+    layout="total, sizes, prev, pager, next, jumper"
+    v-bind="{ ...$props, ...$attrs }"
+  />
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+type Props = {
+  total: number
+  background: boolean
+}
+
+withDefaults(defineProps<Props>(), {
+  total: 0,
+  background: false
+})
+
+const pageSize = ref(10)
+</script>
+
+<style lang="scss">
+// Pagination
+.am-pagination {
+  flex-wrap: wrap;
+  row-gap: 16px;
+  justify-content: center;
+
+  // Tablet & Up
+  @include tablet-and-up {
+    flex-wrap: nowrap;
+  }
+
+  // Element Pagination
+  &.el-pagination {
+    // Total & Go To
+    .el-pagination__total,
+    .el-pagination__goto {
+      font-size: 16px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: 21px;
+      color: var(--theme-main-text-0);
+    }
+
+    // Total
+    .el-pagination__total {
+      flex-basis: calc(50% - 8px);
+      order: 2;
+      margin-left: 8px !important;
+
+      // Tablet & Up
+      @include tablet-and-up {
+        flex-basis: auto;
+        order: 1;
+        margin-left: 0 !important;
+      }
+
+      // Disabled
+      &[disabled='true'] {
+        color: var(--theme-main-text--2);
+      }
+    }
+
+    // Sizes
+    .el-pagination__sizes {
+      display: none;
+
+      // Tablet & Up
+      @include tablet-and-up {
+        display: flex;
+        order: 2;
+      }
+
+      // Select
+      .el-select {
+        // Select Wrapper
+        .el-select__wrapper {
+          background: none;
+          border: 1px solid var(--map-base-danube-stroke-0);
+          box-shadow: none;
+
+          // Hover
+          &:hover {
+            border-color: var(--map-base-danube-symbol-1);
+          }
+
+          // Focus
+          &.is-focused {
+            border-color: var(--map-brand-primary-symbol-0);
+          }
+
+          // Disabled
+          &.is-disabled {
+            cursor: not-allowed;
+            opacity: 0.5;
+            background: var(--map-base-danube-fill--3);
+          }
+
+          // Selection
+          .el-select__selection {
+            // Selected Item
+            .el-select__selected-item {
+              color: var(--theme-main-text-0);
+              font-size: 14px;
+              font-style: normal;
+              font-weight: 400;
+              line-height: 19px;
+            }
+          }
+
+          // Suffix
+          .el-select__suffix {
+            // Arrow Icon
+            i.el-select__caret {
+              // Before
+              &:before {
+                display: flex;
+                justify-content: center;
+                font-family: 'icomoon', serif;
+                font-style: normal;
+                color: var(--map-base-danube-symbol-2);
+                font-size: 22px;
+                content: '\e906';
+              }
+
+              // Element Icon
+              svg {
+                display: none;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    // Editor
+    .el-pagination__editor {
+      // Input Wrapper
+      .el-input__wrapper {
+        background: none;
+        border: 1px solid var(--map-base-danube-stroke-0);
+        box-shadow: none;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 19px;
+        height: 32px;
+        box-sizing: border-box;
+
+        // Hover
+        &:hover {
+          border-color: var(--map-base-danube-symbol-1);
+        }
+
+        // Focus
+        &.is-focus {
+          border-color: var(--map-brand-primary-symbol-0);
+        }
+
+        // Input
+        input {
+          color: var(--theme-main-text-0);
+          -webkit-text-fill-color: unset;
+          padding: 0;
+          line-height: inherit;
+          min-height: inherit;
+          box-shadow: none;
+          border-radius: 0;
+          border: 0;
+          background-color: unset;
+        }
+      }
+
+      // Disabled
+      &.is-disabled {
+        // Input Wrapper
+        .el-input__wrapper {
+          cursor: not-allowed;
+          opacity: 0.5;
+          background: var(--map-base-danube-fill--3);
+        }
+      }
+    }
+
+    // Classifier
+    .el-pagination__classifier {
+      display: none;
+    }
+
+    // Jump
+    .el-pagination__jump {
+      order: 1;
+      flex-basis: calc(50% - 8px);
+      justify-content: flex-end;
+      margin-left: 0;
+      margin-right: 8px !important;
+
+      // Tablet & Up
+      @include tablet-and-up {
+        flex-basis: auto;
+        order: 6;
+        margin-right: 0 !important;
+        margin-left: 16px;
+      }
+
+      // Disabled
+      &[disabled='true'] {
+        // Go To
+        .el-pagination__goto {
+          color: var(--theme-main-text--2);
+        }
+      }
+    }
+
+    // Previous Button, Next Button
+    .btn-prev,
+    .btn-next {
+      height: 32px;
+      width: 32px;
+      padding: 0;
+      border-radius: 4px;
+      background: none;
+      -webkit-tap-highlight-color: transparent;
+
+      // Element Icon
+      i {
+        display: none;
+      }
+
+      // Before
+      &:before {
+        display: flex;
+        justify-content: center;
+        font-family: 'icomoon', serif;
+        font-style: normal;
+        color: var(--map-base-danube-symbol-2);
+        font-size: 20px;
+      }
+
+      // Disabled
+      &:disabled {
+        opacity: 0.5;
+
+        // Before
+        &:before {
+          opacity: 0.5;
+        }
+      }
+
+      // Hover
+      &:hover:not(:disabled) {
+        // Before
+        &:before {
+          color: var(--map-brand-primary-symbol-0);
+        }
+      }
+    }
+
+    // Previous Button
+    .btn-prev {
+      order: 3;
+      margin-left: 0;
+
+      // Tablet & Up
+      @include tablet-and-up {
+        margin-left: auto;
+      }
+
+      // Before
+      &:before {
+        content: '\e902';
+      }
+    }
+
+    // Next Button
+    .btn-next {
+      order: 5;
+
+      // Before
+      &:before {
+        content: '\e903';
+      }
+    }
+
+    // Element Pager
+    .el-pager {
+      display: flex;
+      order: 4;
+
+      // List Item
+      li {
+        height: 32px;
+        width: 32px;
+        border-radius: 4px;
+        color: var(--map-base-yankees-text-0);
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 21px;
+        position: relative;
+        background: none;
+        -webkit-tap-highlight-color: transparent;
+        margin-bottom: 0;
+
+        // Active
+        &.is-active:not(.is-disabled) {
+          color: var(--map-brand-primary-symbol-0);
+          font-weight: 500;
+        }
+
+        // Disabled
+        &.is-disabled {
+          opacity: 0.5;
+
+          // More
+          &.more {
+            // Before
+            &:before {
+              opacity: 0.5;
+            }
+          }
+        }
+
+        // Hover
+        &:hover:not(:disabled):not(.is-active):not(.is-disabled) {
+          color: var(--map-brand-primary-symbol-0);
+        }
+
+        // More
+        &.more {
+          // SVG
+          svg {
+            display: none;
+          }
+
+          // Before
+          &:before {
+            display: flex;
+            justify-content: center;
+            font-family: 'icomoon', serif;
+            font-style: normal;
+            color: var(--map-base-danube-symbol-2);
+            font-size: 22px;
+            content: '\e901';
+          }
+
+          // Hover
+          &:hover:not(.is-disabled) {
+            // Previous
+            &.btn-quickprev {
+              // Before
+              &:before {
+                color: var(--map-brand-primary-symbol-0);
+                font-size: 18px;
+                content: '\e904';
+              }
+            }
+
+            // Next
+            &.btn-quicknext {
+              // Before
+              &:before {
+                color: var(--map-brand-primary-symbol-0);
+                font-size: 18px;
+                content: '\e905';
+              }
+            }
+          }
+        }
+      }
+    }
+
+    // With Background
+    &.is-background {
+      gap: 8px;
+
+      // Previous Button, Next Button
+      .btn-prev,
+      .btn-next {
+        background: var(--map-base-danube-fill--3);
+        margin: 0;
+
+        // Hover
+        &:hover:not(:disabled) {
+          // Before
+          &:before {
+            color: var(--map-brand-primary-symbol-0);
+          }
+        }
+      }
+
+      // Previous Button
+      .btn-prev {
+        // Tablet & Up
+        @include tablet-and-up {
+          margin-left: auto;
+        }
+      }
+
+      // Element Pager
+      .el-pager {
+        gap: 8px;
+
+        // List Item
+        li {
+          background: var(--map-base-danube-fill--3);
+          margin: 0;
+
+          // Active
+          &.is-active {
+            background: var(--map-brand-primary-fill-0);
+            color: $primitive-white;
+            font-weight: 500;
+          }
+
+          // Hover
+          &:hover:not(:disabled):not(.is-active):not(.is-disabled) {
+            color: var(--map-brand-primary-symbol-0);
+          }
+        }
+      }
+    }
+  }
+}
+</style>
