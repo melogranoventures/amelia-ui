@@ -31,6 +31,9 @@
         </template>
       </el-table-column>
     </el-table>
+    <br />
+    <br />
+    <AmTest />
   </div>
 </template>
 

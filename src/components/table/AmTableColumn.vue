@@ -3,7 +3,9 @@
 </template>
 
 <script setup lang="ts">
-import { defineProps } from 'vue'
+import { defineProps, inject, onMounted, useSlots } from 'vue'
+
+const slots = useSlots()
 
 interface TableColumn {
   prop?: string
@@ -11,9 +13,18 @@ interface TableColumn {
   width?: number
   fixed?: boolean | ('left' | 'right')
   type?: 'default' | 'selection' | 'scroll'
+  slot?: any
 }
 
-defineProps<TableColumn>()
+const props = defineProps<TableColumn>()
+
+const registerColumn = inject<(column: TableColumn) => void>('registerColumn')
+
+onMounted(() => {
+  if (registerColumn) {
+    registerColumn({ ...props, slot: slots.default ? slots.default : null })
+  }
+})
 
 export type { TableColumn }
 </script>

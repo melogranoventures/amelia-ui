@@ -32,6 +32,7 @@
       v-show="isInputExpanded && (isInputFocused || isDesktop) && modelValue.length > 0"
       name="close-circle"
       class="am-search__icon-clear"
+      color="var(--map-base-danube-symbol-2)"
       @click.stop.prevent="clearInput()"
     />
   </div>
@@ -329,11 +330,6 @@ const clearInput = () => {
   // Icon
   .am-search__icon-search svg {
     @include transition(all, 0.2s);
-  }
-
-  // Icon Close
-  &__icon-clear.am-icon svg {
-    fill: var(--map-base-danube-symbol-2);
   }
 }
 </style>

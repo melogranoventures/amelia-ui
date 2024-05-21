@@ -3,7 +3,7 @@
     <div ref="hiddenColumns" style="display: none">
       <slot />
     </div>
-    <AmScrollbar ref="scrollBarRef">
+    <AmScrollbar ref="scrollBarRef" @scroll="syncPosition()">
       <div class="am-table__holder">
         <div class="am-table__header">
           <div class="am-table__header__row">
@@ -95,7 +95,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, nextTick, watch, reactive, computed } from 'vue'
+import { ref, onMounted, nextTick, watch, reactive, computed, provide } from 'vue'
 import AmTableCellRenderer from './AmTableCellRenderer.vue'
 import type { TableColumn } from './AmTableColumn.vue'
 import AmCheckbox from '../checkbox/AmCheckbox.vue'
@@ -134,9 +134,11 @@ const isIndeterminate = computed(() => {
 const checkedCount = computed(() => reactiveData.filter((row) => row.checked).length)
 
 const syncPosition = () => {
-  const wrapRef = scrollBarRef.value.getWrapRef()
+  debugger
+  console.log(123123123)
+  const wrapRef = scrollBarRef.value ? scrollBarRef.value.getWrapRef() : null
   if (!wrapRef) return
-
+  console.log(456456456)
   const { scrollLeft, offsetWidth, scrollWidth } = wrapRef
   const maxScrollLeftPosition = scrollWidth - offsetWidth - 1
 
@@ -160,24 +162,11 @@ const setScrollClass = (className: string) => {
   wrapRef.className = classList.join(' ')
 }
 
-const processSlots = () => {
-  if (hiddenColumns.value) {
-    const slotElements = hiddenColumns.value.children || []
-    columns.value = Array.from(slotElements).map((el) => {
-      const column = el.__vueParentComponent?.vnode
-      const props = column?.props
-
-      return {
-        prop: props?.prop,
-        label: props?.label,
-        width: props?.width,
-        type: props?.type,
-        fixed: props?.fixed,
-        slot: column?.component?.slots?.default
-      }
-    })
-  }
+const registerColumn = (column: TableColumn) => {
+  columns.value.push(column)
 }
+
+provide('registerColumn', registerColumn)
 
 const isLastLeftFixedColumn = (index: number) => {
   const fixedColumns = columns.value.filter(
@@ -191,7 +180,6 @@ const isFirstRightFixedColumn = (index: number) => {
   return fixedRightColumns.length > 0 && fixedRightColumns[0] === columns.value[index]
 }
 
-// Method to compute the offsets for fixed columns
 const calculateOffsets = () => {
   const leftOffsets: number[] = []
   const rightOffsets: number[] = []
@@ -336,20 +324,10 @@ const scrollToPreviousColumn = () => {
   }
 }
 
-// Perform calculations on mounted and when columns change
 onMounted(async () => {
-  await nextTick()
-  processSlots()
   await nextTick()
   calculateOffsets()
   syncPosition()
-
-  const wrapRef = scrollBarRef.value.getWrapRef()
-  if (wrapRef) {
-    wrapRef.addEventListener('scroll', syncPosition, {
-      passive: true
-    })
-  }
 })
 
 watch(columns, async () => {
