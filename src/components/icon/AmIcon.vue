@@ -9,7 +9,7 @@
 </template>
 
 <script setup lang="ts">
-import {  defineAsyncComponent, shallowRef, watchEffect } from 'vue'
+import { computed, defineAsyncComponent, shallowRef, watchEffect } from 'vue'
 import iconNames from '@/assets/data/iconNames.json'
 import type { IconCategory } from '@/types/icon-types'
 
@@ -18,6 +18,7 @@ type Props = {
   name: string
   type?: 'fill' | 'line' | 'outline'
   color?: string
+  colorHover?: string
   size?: 'l' | 'd' | 's' | 'xs' | 'xxs'
 }
 
@@ -28,6 +29,8 @@ const props = withDefaults(defineProps<Props>(), {
 })
 
 const iconComponent = shallowRef()
+
+const colorHoverComputed = computed(() => props.colorHover || props.color)
 
 const getValidIconNames = () => {
   if ((props.category === 'global' || props.category === 'arrows') && props.type) {
@@ -45,7 +48,7 @@ const getIconComponent = (category: string, type: string, name: string) => {
   }
 
   if (category === 'global' || category === 'arrows') {
-  return defineAsyncComponent(
+    return defineAsyncComponent(
       () => import(`../../assets/icons/${category}/${type}/${name}.svg?component`)
     )
   } else {
@@ -154,6 +157,19 @@ watchEffect(() => {
           fill: none;
           stroke: inherit;
         }
+      }
+    }
+  }
+
+  // Hover
+  &:hover {
+    // SVG
+    .am-icon__svg {
+      // Global & Arrows
+      &.category-global,
+      &.category-arrows {
+        fill: v-bind('colorHoverComputed');
+        stroke: v-bind('colorHoverComputed');
       }
     }
   }

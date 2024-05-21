@@ -1,0 +1,227 @@
+<template>
+  <div class="am-checkbox" :class="[props.labelPosition === 'left' ? 'label-left' : 'label-right']">
+    <ElCheckbox
+      v-if="$slots.default"
+      v-model="localModelValue"
+      v-bind="{ ...$props, ...$attrs }"
+      @input="(eventValue: string | number | boolean) => $emit('input', eventValue)"
+      @change="(eventValue: string | number | boolean) => $emit('change', eventValue)"
+    >
+      <slot />
+    </ElCheckbox>
+    <ElCheckbox
+      v-else
+      v-model="localModelValue"
+      v-bind="{ ...$props, ...$attrs }"
+      @input="(eventValue: string | number | boolean) => $emit('input', eventValue)"
+      @change="(eventValue: string | number | boolean) => $emit('change', eventValue)"
+    />
+  </div>
+</template>
+
+<script setup lang="ts">
+import { computed } from 'vue'
+
+interface Props {
+  modelValue?: string | number | boolean
+  labelPosition?: 'right' | 'left'
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  labelPosition: 'right'
+})
+
+const emit = defineEmits(['update:modelValue', 'input', 'change'])
+
+const localModelValue = computed({
+  get() {
+    return props.modelValue
+  },
+  set(value) {
+    emit('update:modelValue', value)
+  }
+})
+</script>
+
+<style lang="scss">
+$el: '.el-checkbox';
+
+// Checkbox
+.am-checkbox {
+  -webkit-tap-highlight-color: transparent;
+
+  // Element Checkbox
+  #{$el} {
+    white-space: normal;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    -webkit-tap-highlight-color: transparent;
+    min-height: 24px;
+    height: unset;
+
+    // Label
+    #{$el}__label {
+      color: var(--map-base-yankees-text-0);
+      font-size: 16px;
+      font-style: normal;
+      font-weight: 500;
+      line-height: 22px;
+      display: flex;
+      padding: 0;
+    }
+
+    // Input
+    #{$el}__input {
+      // Hover
+      &:hover:not(.is-disabled) {
+        // Not Checked
+        &:not(.is-checked) {
+          // Inner
+          #{$el}__inner {
+            border-color: var(--map-base-danube-stroke-1);
+            box-shadow: 0px 1px 1px 0px rgba(20, 35, 61, 0.11) inset;
+          }
+        }
+
+        // Checked
+        &.is-checked {
+          // Inner
+          #{$el}__inner {
+            border-color: var(--map-brand-primary-stroke-1);
+          }
+        }
+
+        // Indeterminate
+        &.is-indeterminate {
+          // Inner
+          #{$el}__inner {
+            border-color: var(--map-brand-primary-stroke-1);
+            box-shadow: none;
+          }
+        }
+
+        // Inner
+        #{$el}__inner {
+          // After & Before
+          &:after,
+          &:before {
+            background-color: var(--map-brand-primary-fill-1);
+            border-color: var(--map-brand-primary-fill-1);
+          }
+        }
+      }
+
+      // Checked
+      &.is-checked {
+        // Inner
+        #{$el}__inner {
+          border-color: var(--map-brand-primary-stroke-0);
+
+          // After
+          &:after {
+            content: '';
+            width: 10px;
+            height: 10px;
+            border-radius: 2px;
+            transform: translate(-50%, -50%);
+            background-color: var(--map-brand-primary-fill-0);
+            top: 50%;
+            left: 50%;
+            border-color: var(--map-brand-primary-fill-0);
+          }
+        }
+      }
+
+      // Focus
+      input:focus-visible + .el-checkbox__inner {
+        box-shadow: 0 0 0 4px #{hex-to-rgba($primitive-accent-sky-blue-0, 0.4)};
+        border-color: var(--map-brand-primary-stroke-0);
+        outline: none;
+      }
+
+      // Disabled
+      &.is-disabled {
+        opacity: 0.5;
+
+        // Inner
+        #{$el}__inner {
+          border: 1px solid var(--map-base-danube-stroke--1);
+          background: var(--map-base-danube-fill--4);
+          box-shadow: 0px 1px 1px 0px rgba(115, 134, 169, 0.06);
+
+          // After
+          &::after {
+            background-color: var(--map-base-danube-fill--1);
+          }
+        }
+      }
+
+      // Indeterminate
+      &.is-indeterminate {
+        // Inner
+        #{$el}__inner {
+          border-color: var(--map-brand-primary-stroke-0);
+
+          // Before
+          &:before {
+            content: '';
+            width: 10px;
+            height: 2px;
+            border-radius: 30px;
+            transform: translate(-50%, -50%);
+            background-color: var(--map-brand-primary-fill-0);
+            top: 50%;
+            left: 50%;
+          }
+        }
+      }
+
+      // Inner
+      #{$el}__inner {
+        width: 16px;
+        height: 16px;
+        border-radius: 4px;
+        border: 1px solid var(--map-base-danube-stroke--2);
+        background: var(--theme-wb);
+        transition:
+          border-color 0.25s cubic-bezier(0.71, -0.46, 0.29, 1.46),
+          background-color 0.25s cubic-bezier(0.71, -0.46, 0.29, 1.46),
+          outline 0.25s cubic-bezier(0.71, -0.46, 0.29, 1.46),
+          box-shadow 0.25s cubic-bezier(0.71, -0.46, 0.29, 1.46);
+
+        // After
+        &::after {
+          content: '';
+          background-color: transparent;
+          transform: none;
+          border: none;
+          outline: none;
+          height: 0;
+          transition:
+            border-color 0.25s cubic-bezier(0.71, -0.46, 0.29, 1.46),
+            background-color 0.25s cubic-bezier(0.71, -0.46, 0.29, 1.46),
+            outline 0.25s cubic-bezier(0.71, -0.46, 0.29, 1.46),
+            box-shadow 0.25s cubic-bezier(0.71, -0.46, 0.29, 1.46);
+        }
+      }
+    }
+  }
+
+  // Label Left
+  &.label-left {
+    // Element Checkbox
+    #{$el} {
+      // Input
+      #{$el}__input {
+        order: 2;
+      }
+
+      // Label
+      #{$el}__label {
+        order: 1;
+      }
+    }
+  }
+}
+</style>

@@ -11,11 +11,19 @@
 </template>
 
 <script setup lang="ts">
-import type { BadgeColor, BadgeSize } from '@/types/badge-types'
-
 interface Props {
-  color?: BadgeColor
-  size?: BadgeSize
+  color?:
+    | 'white'
+    | 'dusk'
+    | 'red'
+    | 'orange'
+    | 'yellow'
+    | 'magenta'
+    | 'purple'
+    | 'leaf'
+    | 'ocean'
+    | 'skyBlue'
+  size?: 's' | 'd' | 'l' | 'xl'
 }
 
 const props = withDefaults(defineProps<Props>(), {

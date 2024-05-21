@@ -3,29 +3,130 @@
     Switch Theme
   </AmButtonOption>
   <div>
-    <AmPagination
-      v-model:current-page="currentPage2"
-      :background="false"
-      :disabled="false"
-      :total="1000"
-    />
+    <AmTable :data="tableData2">
+      <AmTableColumn :fixed="true" type="selection" />
+      <AmTableColumn prop="name" label="A" :width="300" />
+      <AmTableColumn prop="state" label="B" :width="300" />
+      <AmTableColumn prop="city" label="C" :width="300" />
+      <AmTableColumn prop="name" label="D" :width="300" />
+      <AmTableColumn prop="state" label="E" :width="300" />
+      <AmTableColumn prop="city" label="F" :width="300" />
+      <AmTableColumn fixed="right" label="Operations" type="scroll" :width="120">
+        DDD
+      </AmTableColumn>
+    </AmTable>
+    <br />
+    <br />
+    <el-table :data="tableData2" style="width: 100%">
+      <el-table-column fixed type="selection" />
+      <el-table-column fixed prop="name" label="Name" width="120" />
+      <el-table-column prop="state" label="State" width="120" />
+      <el-table-column prop="city" label="City" width="600" />
+      <el-table-column prop="address" label="Address" width="600" />
+      <el-table-column prop="zip" label="Zip" width="600" />
+      <el-table-column fixed="right" label="Operations" width="120">
+        <template #default>
+          <el-button link type="primary" size="small" @click="handleClick"> Detail </el-button>
+          <el-button link type="primary" size="small">Edit</el-button>
+        </template>
+      </el-table-column>
+    </el-table>
   </div>
 </template>
 
 <script setup lang="ts">
 import { nextTick, ref } from 'vue'
-import AmButtonOption from '@/components/button/AmButtonOption.vue'
+import AmCheckbox from './components/checkbox/AmCheckbox.vue'
+import AmCheckboxGroup from './components/checkbox/AmCheckboxGroup.vue'
 
-const currentPage2 = ref(1)
-const background = ref(false)
-const disabled = ref(false)
+const handleClick = () => {
+  console.log('click')
+}
 
-const handleSizeChange = (val: number) => {
-  console.log(`${val} items per page`)
+const tableData2 = [
+  {
+    date: '2016-05-03',
+    name: 'Tom',
+    state: 'California',
+    city: 'Los Angeles',
+    address: 'No. 189, Grove St, Los Angeles',
+    zip: 'CA 90036',
+    tag: 'Home'
+  },
+  {
+    date: '2016-05-02',
+    name: 'Tom',
+    state: 'California',
+    city: 'Los Angeles',
+    address: 'No. 189, Grove St, Los Angeles',
+    zip: 'CA 90036',
+    tag: 'Office'
+  },
+  {
+    date: '2016-05-04',
+    name: 'Tom',
+    state: 'California',
+    city: 'Los Angeles',
+    address: 'No. 189, Grove St, Los Angeles',
+    zip: 'CA 90036',
+    tag: 'Home'
+  },
+  {
+    date: '2016-05-01',
+    name: 'Tom',
+    state: 'California',
+    city: 'Los Angeles',
+    address: 'No. 189, Grove St, Los Angeles',
+    zip: 'CA 90036',
+    tag: 'Office'
+  }
+]
+
+const checked1 = ref(true)
+
+const columns = ref([
+  { prop: 'date', label: 'Date', width: 180 },
+  { prop: 'name', label: 'Name', width: 180 },
+  { prop: 'address', label: 'Address' }
+])
+
+const checkAll = ref(false)
+const isIndeterminate = ref(true)
+const checkedCities = ref(['Shanghai', 'Beijing'])
+const cities = ['Shanghai', 'Beijing', 'Guangzhou', 'Shenzhen']
+
+const handleCheckAllChange = (val: boolean) => {
+  checkedCities.value = val ? cities : []
+  isIndeterminate.value = false
 }
-const handleCurrentChange = (val: number) => {
-  console.log(`current page: ${val}`)
+const handleCheckedCitiesChange = (value: string[]) => {
+  const checkedCount = value.length
+  checkAll.value = checkedCount === cities.length
+  isIndeterminate.value = checkedCount > 0 && checkedCount < cities.length
 }
+
+const tableData = [
+  {
+    date: '2016-05-03',
+    name: 'Tom',
+    address: 'No. 189, Grove St, Los Angeles'
+  },
+  {
+    date: '2016-05-02',
+    name: 'Tom',
+    address: 'No. 189, Grove St, Los Angeles'
+  },
+  {
+    date: '2016-05-04',
+    name: 'Tom',
+    address: 'No. 189, Grove St, Los Angeles'
+  },
+  {
+    date: '2016-05-01',
+    name: 'Tom',
+    address: 'No. 189, Grove St, Los Angeles'
+  }
+]
 
 const isDark = ref(false)
 
@@ -57,5 +158,22 @@ function toggleTheme() {
 <style>
 body.am-theme-dark {
   background-color: #161e27;
+}
+
+.scrollbar-flex-content {
+  display: flex;
+}
+.scrollbar-demo-item {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100px;
+  height: 50px;
+  margin: 10px;
+  text-align: center;
+  border-radius: 4px;
+  background: var(--el-color-danger-light-9);
+  color: var(--el-color-danger);
 }
 </style>

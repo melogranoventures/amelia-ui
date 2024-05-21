@@ -528,7 +528,7 @@
       "arrow-up"
     ]
   },
-  "online-channels": ["google-meet", "instagram", "ms-teams", "zoom"],
+  "online-channels": ["google-meet", "instagram", "ms-teams", "zoom", "wordpress"],
   "payment-methods": ["mollie", "paypal", "razorpay", "stripe", "woocommerce"],
   "flags": [
     "abk",

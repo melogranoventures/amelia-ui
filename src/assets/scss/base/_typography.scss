@@ -9,9 +9,23 @@ $font-weight-bold: 700;
   color: var(--map-base-yankees-text-0);
 }
 
-/* Color */
+/* Secondary */
 .text-secondary {
   color: var(--map-base-yankees-text--1) !important;
+}
+
+/* Link */
+.text-link {
+  color: var(--map-brand-primary-symbol-0);
+  text-decoration: none;
+  box-shadow: none;
+  outline: none;
+
+  // Hover
+  &:hover {
+    color: var(--map-brand-primary-symbol-0);
+    text-decoration: underline;
+  }
 }
 
 /* Regular */

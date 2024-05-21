@@ -1,0 +1,635 @@
+<template>
+  <div class="am-table">
+    <div ref="hiddenColumns" style="display: none">
+      <slot />
+    </div>
+    <AmScrollbar ref="scrollBarRef">
+      <div class="am-table__holder">
+        <div class="am-table__header">
+          <div class="am-table__header__row">
+            <div v-if="checkedCount > 0" class="am-table__actions">
+              <AmCheckbox v-model="checkAll" :indeterminate="isIndeterminate" />
+              <div class="am-table__actions__content">
+                <span class="medium-12 text-secondary">{{ checkedCount }} selected</span>
+                <AmButtonAction priority="danger" size="xxs">Delete</AmButtonAction>
+              </div>
+            </div>
+            <template v-else>
+              <div
+                class="am-table__header__cell regular-12"
+                v-for="(column, index) in columns"
+                :key="index"
+                :style="getColumnStyle(column, index)"
+                :class="{
+                  'am-table__header__cell--fixed-left':
+                    column.fixed === 'left' || column.fixed === true,
+                  'am-table__header__cell--fixed-right': column.fixed === 'right',
+                  'is-last-column': isLastLeftFixedColumn(index),
+                  'is-first-column': isFirstRightFixedColumn(index)
+                }"
+              >
+                <AmCheckbox
+                  v-if="column.type === 'selection'"
+                  v-model="checkAll"
+                  :indeterminate="isIndeterminate"
+                />
+                <div v-else-if="column.type === 'scroll'" class="am-table__header__cell__scroll">
+                  <AmButtonAction
+                    icon-start="arrow-left"
+                    icon-start-category="arrows"
+                    icon-start-size="s"
+                    type="fill"
+                    priority="secondary"
+                    size="xxs"
+                    @click="scrollToPreviousColumn"
+                  />
+                  <AmButtonAction
+                    icon-start="arrow-right"
+                    icon-start-category="arrows"
+                    icon-start-size="s"
+                    type="fill"
+                    priority="secondary"
+                    size="xxs"
+                    @click="scrollToNextColumn"
+                  />
+                </div>
+                <span v-else>{{ column.label }}</span>
+              </div>
+            </template>
+          </div>
+        </div>
+        <div class="am-table__body">
+          <div
+            class="am-table__body__row"
+            v-for="(row, rowIndex) in reactiveData"
+            :key="rowIndex"
+            :class="{ selected: row.checked }"
+          >
+            <div
+              class="am-table__body__cell regular-14"
+              v-for="(column, colIndex) in columns"
+              :key="colIndex"
+              :style="getColumnStyle(column, colIndex)"
+              :class="{
+                'am-table__body__cell--fixed-left':
+                  column.fixed === 'left' || column.fixed === true,
+                'am-table__body__cell--fixed-right': column.fixed === 'right',
+                'is-last-column': isLastLeftFixedColumn(colIndex),
+                'is-first-column': isFirstRightFixedColumn(colIndex)
+              }"
+            >
+              <div class="am-table__body__cell__content">
+                <AmCheckbox v-model="row.checked" v-if="column.type === 'selection'" />
+                <AmTableCellRenderer v-else :column="column" :row="row" :index="rowIndex">
+                  <template #default="{ row, column }">
+                    {{ row[column.prop] }}
+                  </template>
+                </AmTableCellRenderer>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </AmScrollbar>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { ref, onMounted, nextTick, watch, reactive, computed } from 'vue'
+import AmTableCellRenderer from './AmTableCellRenderer.vue'
+import type { TableColumn } from './AmTableColumn.vue'
+import AmCheckbox from '../checkbox/AmCheckbox.vue'
+import AmButtonAction from '../button/AmButtonAction.vue'
+
+interface RowData {
+  [key: string]: any
+  checked?: boolean
+}
+
+const props = defineProps<{
+  data: RowData[]
+}>()
+
+const columns = ref<TableColumn[]>([])
+const hiddenColumns = ref<HTMLElement | null>(null)
+const reactiveData = reactive(props.data)
+const scrollBarRef = ref<any | null>(null)
+const leftColumnOffsets = ref<number[]>([])
+const rightColumnOffsets = ref<number[]>([])
+
+const checkAll = computed({
+  get: () => reactiveData.every((row) => row.checked),
+  set: (value: boolean) => {
+    reactiveData.forEach((row) => {
+      row.checked = value
+    })
+  }
+})
+
+const isIndeterminate = computed(() => {
+  const checkedCount = reactiveData.filter((row) => row.checked).length
+  return checkedCount > 0 && checkedCount < reactiveData.length
+})
+
+const checkedCount = computed(() => reactiveData.filter((row) => row.checked).length)
+
+const syncPosition = () => {
+  const wrapRef = scrollBarRef.value.getWrapRef()
+  if (!wrapRef) return
+
+  const { scrollLeft, offsetWidth, scrollWidth } = wrapRef
+  const maxScrollLeftPosition = scrollWidth - offsetWidth - 1
+
+  if (scrollLeft >= maxScrollLeftPosition) {
+    setScrollClass('is-scrolling-right')
+  } else if (scrollLeft === 0) {
+    setScrollClass('is-scrolling-left')
+  } else {
+    setScrollClass('is-scrolling-middle')
+  }
+}
+
+const setScrollClass = (className: string) => {
+  const wrapRef = scrollBarRef.value.getWrapRef()
+  if (!wrapRef) return
+
+  const classList = Array.from(wrapRef.classList).filter(
+    (item: unknown) => typeof item === 'string' && !item.startsWith('is-scrolling-')
+  )
+  classList.push(className)
+  wrapRef.className = classList.join(' ')
+}
+
+const processSlots = () => {
+  if (hiddenColumns.value) {
+    const slotElements = hiddenColumns.value.children || []
+    columns.value = Array.from(slotElements).map((el) => {
+      const column = el.__vueParentComponent?.vnode
+      const props = column?.props
+
+      return {
+        prop: props?.prop,
+        label: props?.label,
+        width: props?.width,
+        type: props?.type,
+        fixed: props?.fixed,
+        slot: column?.component?.slots?.default
+      }
+    })
+  }
+}
+
+const isLastLeftFixedColumn = (index: number) => {
+  const fixedColumns = columns.value.filter(
+    (column) => column.fixed === 'left' || column.fixed === true
+  )
+  return fixedColumns.length > 0 && fixedColumns[fixedColumns.length - 1] === columns.value[index]
+}
+
+const isFirstRightFixedColumn = (index: number) => {
+  const fixedRightColumns = columns.value.filter((column) => column.fixed === 'right')
+  return fixedRightColumns.length > 0 && fixedRightColumns[0] === columns.value[index]
+}
+
+// Method to compute the offsets for fixed columns
+const calculateOffsets = () => {
+  const leftOffsets: number[] = []
+  const rightOffsets: number[] = []
+  let currentLeftOffset = 0
+  let currentRightOffset = 0
+
+  columns.value.forEach((column, index) => {
+    if (column.fixed === 'left' || column.fixed === true) {
+      // Use the actual width of the column element
+      const columnElement = document.querySelectorAll('.am-table__header__cell')[
+        index
+      ] as HTMLElement
+      if (columnElement) {
+        leftOffsets.push(currentLeftOffset)
+        currentLeftOffset += columnElement.offsetWidth
+      }
+    } else {
+      leftOffsets.push(0)
+    }
+  })
+
+  // Calculate offsets for right fixed columns
+  for (let i = columns.value.length - 1; i >= 0; i--) {
+    const column = columns.value[i]
+    if (column.fixed === 'right') {
+      const columnElement = document.querySelectorAll('.am-table__header__cell')[i] as HTMLElement
+      if (columnElement) {
+        rightOffsets[i] = currentRightOffset
+        currentRightOffset += columnElement.offsetWidth
+      }
+    } else {
+      rightOffsets[i] = 0
+    }
+  }
+
+  leftColumnOffsets.value = leftOffsets
+  rightColumnOffsets.value = rightOffsets
+}
+
+// Function to get column style with dynamic left and right offsets
+const getColumnStyle = (column: TableColumn, index: number) => {
+  const baseStyle = {
+    width:
+      column.type === 'selection'
+        ? '56px'
+        : column.type === 'scroll'
+          ? '102px'
+          : (column.width || 0) + 'px'
+  }
+
+  if (column.fixed === 'left' || column.fixed === true) {
+    return {
+      ...baseStyle,
+      left: leftColumnOffsets.value[index] + 'px'
+    }
+  } else if (column.fixed === 'right') {
+    return {
+      ...baseStyle,
+      right: rightColumnOffsets.value[index] + 'px'
+    }
+  }
+
+  return baseStyle
+}
+
+// Helper function to calculate total width of fixed left columns
+const getTotalFixedLeftWidth = () => {
+  return columns.value.reduce((totalWidth, column, index) => {
+    if (column.fixed === 'left' || column.fixed === true) {
+      const columnElement = document.querySelectorAll('.am-table__header__cell')[
+        index
+      ] as HTMLElement
+      return totalWidth + (columnElement ? columnElement.offsetWidth : 0)
+    }
+    return totalWidth
+  }, 0)
+}
+
+// Helper function to calculate total width of fixed right columns
+const getTotalFixedRightWidth = () => {
+  return columns.value.reduce((totalWidth, column, index) => {
+    if (column.fixed === 'right') {
+      const columnElement = document.querySelectorAll('.am-table__header__cell')[
+        index
+      ] as HTMLElement
+      return totalWidth + (columnElement ? columnElement.offsetWidth : 0)
+    }
+    return totalWidth
+  }, 0)
+}
+
+// Methods to scroll to the next or previous column
+const scrollToNextColumn = () => {
+  const wrapRef = scrollBarRef.value.getWrapRef()
+  if (!wrapRef) return
+
+  const { scrollLeft, offsetWidth } = wrapRef
+  const nextColumnIndex = columns.value.findIndex((column, index) => {
+    const columnElement = document.querySelectorAll('.am-table__header__cell')[index] as HTMLElement
+    return columnElement.offsetLeft + columnElement.offsetWidth > scrollLeft + offsetWidth
+  })
+
+  if (nextColumnIndex !== -1) {
+    const nextColumnElement = document.querySelectorAll('.am-table__header__cell')[
+      nextColumnIndex
+    ] as HTMLElement
+    const fixedLeftWidth = getTotalFixedLeftWidth()
+    wrapRef.scrollTo({
+      left: nextColumnElement.offsetLeft - fixedLeftWidth,
+      behavior: 'smooth'
+    })
+  }
+}
+
+const scrollToPreviousColumn = () => {
+  const wrapRef = scrollBarRef.value.getWrapRef()
+  if (!wrapRef) return
+
+  const { scrollLeft, offsetWidth } = wrapRef
+  const fixedRightWidth = getTotalFixedRightWidth()
+  const previousColumnIndex = [...columns.value].reverse().findIndex((column, index) => {
+    const columnElement = document.querySelectorAll('.am-table__header__cell')[
+      columns.value.length - 1 - index
+    ] as HTMLElement
+    return columnElement.offsetLeft < scrollLeft
+  })
+
+  if (previousColumnIndex !== -1) {
+    const previousColumnElement = document.querySelectorAll('.am-table__header__cell')[
+      columns.value.length - 1 - previousColumnIndex
+    ] as HTMLElement
+    const fixedLeftWidth = getTotalFixedLeftWidth()
+    wrapRef.scrollTo({
+      left:
+        previousColumnElement.offsetLeft +
+        previousColumnElement.offsetWidth -
+        offsetWidth -
+        fixedLeftWidth +
+        fixedRightWidth,
+      behavior: 'smooth'
+    })
+  }
+}
+
+// Perform calculations on mounted and when columns change
+onMounted(async () => {
+  await nextTick()
+  processSlots()
+  await nextTick()
+  calculateOffsets()
+  syncPosition()
+
+  const wrapRef = scrollBarRef.value.getWrapRef()
+  if (wrapRef) {
+    wrapRef.addEventListener('scroll', syncPosition, {
+      passive: true
+    })
+  }
+})
+
+watch(columns, async () => {
+  await nextTick()
+  calculateOffsets()
+})
+</script>
+
+<style scoped lang="scss">
+// Table
+.am-table {
+  width: 100%;
+  display: flex;
+  overflow-x: hidden;
+
+  // Holder
+  &__holder {
+    display: flex;
+    flex-direction: column;
+    min-width: max-content;
+    gap: 8px;
+    flex: 1;
+    padding-bottom: 12px;
+  }
+
+  // Header & Body
+  &__header,
+  &__body {
+    display: flex;
+    flex-direction: column;
+
+    // Row
+    &__row {
+      display: flex;
+      flex-direction: row;
+    }
+
+    // Cell
+    &__cell {
+      // Fixed Left & Fixed Right
+      &--fixed-left,
+      &--fixed-right {
+        position: sticky;
+        background-color: var(--theme-ground-level-1-foreground);
+        z-index: 3;
+        overflow: hidden;
+      }
+
+      // Fixed Left
+      &--fixed-left {
+        left: 0;
+      }
+
+      // Fixed Right
+      &--fixed-right {
+        right: 0;
+      }
+    }
+  }
+
+  // Actions
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 0 12px 0 29px;
+    position: sticky;
+    left: 0;
+    z-index: 1;
+
+    // Content
+    &__content {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+  }
+
+  // Header
+  &__header {
+    height: 44px;
+
+    // Row
+    &__row {
+      flex: 1;
+      align-items: center;
+      border-bottom: 1px solid var(--theme-divider);
+    }
+
+    // Cell
+    &__cell {
+      display: flex;
+      padding: 4px 12px;
+      height: 100%;
+      align-items: center;
+      box-sizing: border-box;
+      color: var(--map-base-yankees-text--1);
+      text-transform: uppercase;
+      overflow: hidden;
+
+      // First Of Type
+      &:first-of-type {
+        padding-left: 28px;
+      }
+
+      // Scroll
+      &__scroll {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+    }
+  }
+
+  // Body
+  &__body {
+    gap: 8px;
+
+    // Row
+    &__row {
+      border-radius: 8px;
+      align-items: center;
+      box-sizing: border-box;
+      cursor: pointer;
+      height: 64px;
+
+      // Hover
+      &:hover {
+        // Cell Content
+        .am-table__body__cell__content {
+          background-color: var(--theme-ground-level-2-background);
+        }
+      }
+
+      // Selected
+      &.selected {
+        // Cell
+        .am-table__body__cell {
+          // Content
+          .am-table__body__cell__content {
+            border-top: 1px solid var(--map-brand-primary-stroke--2);
+            border-bottom: 1px solid var(--map-brand-primary-stroke--2);
+            background-color: var(--theme-ground-level-2-background);
+          }
+
+          // First Of Type
+          &:first-of-type {
+            // Content
+            .am-table__body__cell__content {
+              border-left: 1px solid var(--map-brand-primary-stroke--2);
+            }
+          }
+
+          // Last Of Type
+          &:last-of-type {
+            // Content
+            .am-table__body__cell__content {
+              border-right: 1px solid var(--map-brand-primary-stroke--2);
+            }
+          }
+        }
+      }
+    }
+
+    // Cell
+    &__cell {
+      display: flex;
+      height: 100%;
+      align-items: center;
+      box-sizing: border-box;
+      overflow: hidden;
+
+      // First Of Type
+      &:first-of-type {
+        // Cell Content
+        .am-table__body__cell__content {
+          padding-left: 28px;
+          border-left: 1px solid transparent;
+          border-radius: 8px 0 0 8px;
+        }
+      }
+
+      // Last Of Type
+      &:last-of-type {
+        // Cell Content
+        .am-table__body__cell__content {
+          padding-right: 28px;
+          border-right: 1px solid transparent;
+          border-radius: 0 8px 8px 0;
+        }
+      }
+
+      // Content
+      &__content {
+        display: flex;
+        align-items: center;
+        box-sizing: border-box;
+        width: 100%;
+        padding: 4px 12px;
+        height: 100%;
+        height: 64px;
+        border-top: 1px solid transparent;
+        border-bottom: 1px solid transparent;
+      }
+
+      // Data
+      > div:not(.am-checkbox) {
+        text-overflow: ellipsis;
+        overflow: hidden;
+        white-space: nowrap;
+      }
+    }
+  }
+
+  // Scrolling Middle, Scrolling Right
+  .is-scrolling-middle,
+  .is-scrolling-right {
+    // Header & Body Cell
+    .am-table__header__cell,
+    .am-table__body__cell {
+      // Last Column
+      &.is-last-column {
+        overflow: unset;
+
+        // Before
+        &::before {
+          content: '';
+          bottom: 0;
+          content: '';
+          overflow-x: hidden;
+          overflow-y: hidden;
+          pointer-events: none;
+          position: absolute;
+          top: -8px;
+          touch-action: none;
+          width: 10px;
+          right: -10px;
+          box-shadow: inset 10px 0 10px -10px rgba(0, 0, 0, 0.15);
+
+          // Dark
+          @include dark {
+            box-shadow: inset 10px 0 10px -10px rgba(0, 0, 0, 0.4);
+          }
+        }
+      }
+    }
+  }
+
+  // Scrolling Middle, Scrolling Left
+  .is-scrolling-middle,
+  .is-scrolling-left {
+    // Header & Body Cell
+    .am-table__header__cell,
+    .am-table__body__cell {
+      // First Column
+      &.is-first-column {
+        overflow: unset;
+
+        // Before
+        &::before {
+          content: '';
+          bottom: 0;
+          content: '';
+          overflow-x: hidden;
+          overflow-y: hidden;
+          pointer-events: none;
+          position: absolute;
+          top: -8px;
+          touch-action: none;
+          width: 10px;
+          left: -10px;
+          box-shadow: inset -10px 0 10px -10px rgba(0, 0, 0, 0.15);
+
+          // Dark
+          @include dark {
+            box-shadow: inset -10px 0 10px -10px rgba(0, 0, 0, 0.4);
+          }
+        }
+      }
+    }
+  }
+}
+</style>

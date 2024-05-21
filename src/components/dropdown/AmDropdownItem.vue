@@ -1,7 +1,12 @@
 <template>
   <!-- Dropdown Item -->
   <div class="am-dropdown-item-wrapper">
-    <ElDropdownItem class="am-dropdown-item" :command="props.command" :disabled="props.disabled">
+    <ElDropdownItem
+      class="am-dropdown-item"
+      :command="props.command"
+      :disabled="props.disabled"
+      :class="[{ 'is-danger': props.danger }]"
+    >
       <div
         class="am-dropdown-item__wrapper"
         :class="[
@@ -35,10 +40,12 @@ interface Props {
   icon?: string
   iconCategory?: IconCategory
   disabled?: boolean
+  danger?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  command: undefined
+  command: undefined,
+  danger: false
 })
 </script>
 
@@ -77,6 +84,34 @@ const props = withDefaults(defineProps<Props>(), {
       }
     }
 
+    // Disabled
+    &.is-disabled {
+      cursor: not-allowed;
+    }
+
+    // Danger
+    &.is-danger {
+      // Text
+      span {
+        color: var(--map-status-error-symbol-2);
+      }
+
+      // Hover
+      &:hover:not(.is-disabled) {
+        background: var(--theme-accent-error-o5);
+      }
+
+      // Active
+      &:active:not(.is-disabled) {
+        background: var(--theme-accent-error-o10);
+        
+        // Text
+        span {
+          color: var(--map-status-error-symbol-1);
+        }
+      }
+    }
+
     // Wrapper
     &__wrapper {
       width: 100%;
@@ -89,7 +124,6 @@ const props = withDefaults(defineProps<Props>(), {
 
       // Disabled
       &.is-disabled {
-        cursor: default;
         color: var(--map-base-yankees-text-0);
         pointer-events: none;
         opacity: 0.5;

@@ -27,7 +27,7 @@
       :name="iconStart"
       :category="iconStartCategory"
       :type="iconStartType"
-      size="d"
+      :size="iconStartSize"
       class="am-button-action__icon-start"
     />
     <span v-if="$slots.default">
@@ -38,7 +38,7 @@
       :name="iconEnd"
       :category="iconEndCategory"
       :type="iconEndType"
-      size="d"
+      :size="iconEndSize"
       class="am-button-action__icon-end"
     />
     <svg class="am-button-action__transition" width="100%" height="100%" fill="none">
@@ -96,6 +96,14 @@ export default defineComponent({
     iconEndType: {
       type: String as PropType<'fill' | 'line' | 'outline'>,
       default: 'fill'
+    },
+    iconStartSize: {
+      type: String as PropType< 'l' | 'd' | 's' | 'xs' | 'xxs'>,
+      default: 'd'
+    },
+    iconEndSize: {
+      type: String as PropType< 'l' | 'd' | 's' | 'xs' | 'xxs'>,
+      default: 'd'
     },
     fullWidth: {
       type: Boolean,
@@ -167,7 +175,8 @@ $type-ghost: '.am-button-action__type__ghost';
   }
 
   // Active
-  &:active:not(:disabled) {
+  &:active:not(:disabled),
+  &[aria-expanded='true'] {
     // Transition
     & #{$transition} {
       opacity: 0.16;
