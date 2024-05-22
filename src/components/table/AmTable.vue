@@ -95,7 +95,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, nextTick, watch, reactive, computed, provide } from 'vue'
+import { ref, onMounted, nextTick, reactive, computed, provide } from 'vue'
 import AmTableCellRenderer from './AmTableCellRenderer.vue'
 import type { TableColumn } from './AmTableColumn.vue'
 import AmCheckbox from '../checkbox/AmCheckbox.vue'
@@ -109,6 +109,12 @@ interface RowData {
 const props = defineProps<{
   data: RowData[]
 }>()
+
+onMounted(async () => {
+  await nextTick()
+  calculateOffsets()
+  syncPosition()
+})
 
 const columns = ref<TableColumn[]>([])
 const hiddenColumns = ref<HTMLElement | null>(null)
@@ -134,11 +140,8 @@ const isIndeterminate = computed(() => {
 const checkedCount = computed(() => reactiveData.filter((row) => row.checked).length)
 
 const syncPosition = () => {
-  debugger
-  console.log(123123123)
   const wrapRef = scrollBarRef.value ? scrollBarRef.value.getWrapRef() : null
   if (!wrapRef) return
-  console.log(456456456)
   const { scrollLeft, offsetWidth, scrollWidth } = wrapRef
   const maxScrollLeftPosition = scrollWidth - offsetWidth - 1
 
@@ -219,7 +222,6 @@ const calculateOffsets = () => {
   rightColumnOffsets.value = rightOffsets
 }
 
-// Function to get column style with dynamic left and right offsets
 const getColumnStyle = (column: TableColumn, index: number) => {
   const baseStyle = {
     width:
@@ -245,7 +247,6 @@ const getColumnStyle = (column: TableColumn, index: number) => {
   return baseStyle
 }
 
-// Helper function to calculate total width of fixed left columns
 const getTotalFixedLeftWidth = () => {
   return columns.value.reduce((totalWidth, column, index) => {
     if (column.fixed === 'left' || column.fixed === true) {
@@ -258,7 +259,6 @@ const getTotalFixedLeftWidth = () => {
   }, 0)
 }
 
-// Helper function to calculate total width of fixed right columns
 const getTotalFixedRightWidth = () => {
   return columns.value.reduce((totalWidth, column, index) => {
     if (column.fixed === 'right') {
@@ -271,7 +271,6 @@ const getTotalFixedRightWidth = () => {
   }, 0)
 }
 
-// Methods to scroll to the next or previous column
 const scrollToNextColumn = () => {
   const wrapRef = scrollBarRef.value.getWrapRef()
   if (!wrapRef) return
@@ -323,17 +322,6 @@ const scrollToPreviousColumn = () => {
     })
   }
 }
-
-onMounted(async () => {
-  await nextTick()
-  calculateOffsets()
-  syncPosition()
-})
-
-watch(columns, async () => {
-  await nextTick()
-  calculateOffsets()
-})
 </script>
 
 <style scoped lang="scss">
