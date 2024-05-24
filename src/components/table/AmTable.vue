@@ -10,8 +10,38 @@
             <div v-if="checkedCount > 0" class="am-table__actions">
               <AmCheckbox v-model="checkAll" :indeterminate="isIndeterminate" />
               <div class="am-table__actions__content">
+                <!-- TODO: Redesign - Internationalization -->
                 <span class="medium-12 text-secondary">{{ checkedCount }} selected</span>
-                <AmButtonAction priority="danger" size="xxs">Delete</AmButtonAction>
+                <!-- TODO: Redesign - Internationalization -->
+                <AmPopover
+                  :visible="deleteConfirmationVisible"
+                  placement="bottom"
+                  title="Are you sure you want to delete these items?"
+                  :width="208"
+                  trigger="click"
+                >
+                  <template #reference>
+                    <!-- TODO: Redesign - Internationalization -->
+                    <AmButtonAction
+                      priority="danger"
+                      size="xxs"
+                      @click="deleteConfirmationVisible = true"
+                    >
+                      Delete
+                    </AmButtonAction>
+                  </template>
+                  <div class="am-table__actions__content__delete">
+                    <!-- TODO: Redesign - Internationalization -->
+                    <AmButtonAction
+                      priority="secondary"
+                      size="xs"
+                      @click="deleteConfirmationVisible = false"
+                    >
+                      Cancel
+                    </AmButtonAction>
+                    <AmButtonAction priority="danger" size="xs">Delete</AmButtonAction>
+                  </div>
+                </AmPopover>
               </div>
             </div>
             <template v-else>
@@ -122,6 +152,7 @@ const reactiveData = reactive(props.data)
 const scrollBarRef = ref<any | null>(null)
 const leftColumnOffsets = ref<number[]>([])
 const rightColumnOffsets = ref<number[]>([])
+const deleteConfirmationVisible = ref<boolean>(false)
 
 const checkAll = computed({
   get: () => reactiveData.every((row) => row.checked),
@@ -275,10 +306,14 @@ const scrollToNextColumn = () => {
   const wrapRef = scrollBarRef.value.getWrapRef()
   if (!wrapRef) return
 
+  const fixedRightWidth = getTotalFixedRightWidth()
   const { scrollLeft, offsetWidth } = wrapRef
-  const nextColumnIndex = columns.value.findIndex((column, index) => {
+  const nextColumnIndex = columns.value.findIndex((_column, index) => {
     const columnElement = document.querySelectorAll('.am-table__header__cell')[index] as HTMLElement
-    return columnElement.offsetLeft + columnElement.offsetWidth > scrollLeft + offsetWidth
+    return (
+      columnElement.offsetLeft + columnElement.offsetWidth >
+      scrollLeft + offsetWidth - fixedRightWidth
+    )
   })
 
   if (nextColumnIndex !== -1) {
@@ -297,26 +332,25 @@ const scrollToPreviousColumn = () => {
   const wrapRef = scrollBarRef.value.getWrapRef()
   if (!wrapRef) return
 
+  const fixedLeftWidth = getTotalFixedLeftWidth()
   const { scrollLeft, offsetWidth } = wrapRef
   const fixedRightWidth = getTotalFixedRightWidth()
-  const previousColumnIndex = [...columns.value].reverse().findIndex((column, index) => {
+  const previousColumnIndex = [...columns.value].reverse().findIndex((_column, index) => {
     const columnElement = document.querySelectorAll('.am-table__header__cell')[
       columns.value.length - 1 - index
     ] as HTMLElement
-    return columnElement.offsetLeft < scrollLeft
+    return columnElement.offsetLeft < scrollLeft + fixedLeftWidth
   })
 
   if (previousColumnIndex !== -1) {
     const previousColumnElement = document.querySelectorAll('.am-table__header__cell')[
       columns.value.length - 1 - previousColumnIndex
     ] as HTMLElement
-    const fixedLeftWidth = getTotalFixedLeftWidth()
     wrapRef.scrollTo({
       left:
         previousColumnElement.offsetLeft +
         previousColumnElement.offsetWidth -
-        offsetWidth -
-        fixedLeftWidth +
+        offsetWidth +
         fixedRightWidth,
       behavior: 'smooth'
     })
@@ -391,6 +425,18 @@ const scrollToPreviousColumn = () => {
       display: flex;
       align-items: center;
       gap: 8px;
+
+      // Text
+      span {
+        line-height: normal;
+      }
+
+      // Delete
+      &__delete {
+        padding-top: 12px;
+        display: flex;
+        gap: 8px;
+      }
     }
   }
 

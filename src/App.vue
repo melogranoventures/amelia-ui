@@ -3,6 +3,16 @@
     Switch Theme
   </AmButtonOption>
   <div>
+    <AmButtonAction plain @click="dialogVisible = true"> Click to open the Dialog </AmButtonAction>
+
+    <AmDialog v-model="dialogVisible" title="Tips" width="350" show-close>
+      <span>This is a message</span>
+      <template #footer>
+        <AmButtonAction priority="secondary" @click="dialogVisible = false">Cancel</AmButtonAction>
+        <AmButtonAction @click="dialogVisible = false">Confirm</AmButtonAction>
+      </template>
+    </AmDialog>
+
     <AmTable :data="tableData2">
       <AmTableColumn :fixed="true" type="selection" />
       <AmTableColumn prop="name" label="A" :width="300" />
@@ -10,7 +20,7 @@
       <AmTableColumn prop="city" label="C" :width="300" />
       <AmTableColumn prop="name" label="D" :width="300" />
       <AmTableColumn prop="state" label="E" :width="300" />
-      <AmTableColumn prop="city" label="F" :width="300" />
+      <AmTableColumn prop="city" label="F1" :width="250" />
       <AmTableColumn fixed="right" label="Operations" type="scroll" :width="120">
         DDD
       </AmTableColumn>
@@ -45,6 +55,8 @@ import AmCheckboxGroup from './components/checkbox/AmCheckboxGroup.vue'
 const handleClick = () => {
   console.log('click')
 }
+
+const dialogVisible = ref(false)
 
 const tableData2 = [
   {

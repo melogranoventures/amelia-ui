@@ -339,42 +339,42 @@ $type-ghost: '.am-button-action__type__ghost';
     'l': (
       48px,
       16px,
-      22px,
+      normal,
       24px,
       8px
     ),
     'm': (
       44px,
       16px,
-      22px,
+      normal,
       24px,
       8px
     ),
     'd': (
       40px,
       16px,
-      22px,
+      normal,
       24px,
       8px
     ),
     's': (
       36px,
       14px,
-      20px,
+      normal,
       24px,
       8px
     ),
     'xs': (
       32px,
       12px,
-      16px,
+      normal,
       16px,
       4px
     ),
     'xxs': (
       28px,
       12px,
-      16px,
+      normal,
       10px,
       4px
     )

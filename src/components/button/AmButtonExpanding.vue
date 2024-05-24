@@ -79,6 +79,7 @@ $transition: '.am-button-expanding__transition';
   -webkit-animation: pulse 2s infinite;
   animation: pulse 2s infinite;
   animation-iteration-count: 3;
+  line-height: normal;
   @include transition();
 
   // Everything except transition

@@ -175,6 +175,7 @@ const clearInput = () => {
   &__label {
     display: none;
     position: absolute;
+    line-height: normal;
     @include flipProperty('left', 'right', 35px);
 
     // Tablet & Up

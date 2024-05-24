@@ -5,6 +5,7 @@ export { default as AmButtonExpanding } from '@/components/button/AmButtonExpand
 export { default as AmButtonOption } from '@/components/button/AmButtonOption.vue'
 export { default as AmCheckbox } from '@/components/checkbox/AmCheckbox.vue'
 export { default as AmCheckboxGroup } from '@/components/checkbox/AmCheckboxGroup.vue'
+export { default as AmDialog } from '@/components/dialog/AmDialog.vue'
 export { default as AmDropdown } from '@/components/dropdown/AmDropdown.vue'
 export { default as AmDropdownItem } from '@/components/dropdown/AmDropdownItem.vue'
 export { default as AmDropdownMenu } from '@/components/dropdown/AmDropdownMenu.vue'

@@ -187,6 +187,11 @@ const localModelValue = computed({
           color: var(--map-base-yankees-text-0);
           position: relative;
           transform: unset;
+
+          // Text
+          span {
+            line-height: normal;
+          }
         }
       }
 

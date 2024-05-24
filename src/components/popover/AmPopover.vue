@@ -9,25 +9,6 @@
   </div>
 </template>
 
-<script setup lang="ts">
-import { computed } from 'vue'
-
-const props = defineProps<{
-  modelValue?: boolean
-}>()
-
-const emit = defineEmits(['update:modelValue'])
-
-const localModelValue = computed({
-  get() {
-    return props.modelValue
-  },
-  set(value) {
-    emit('update:modelValue', value)
-  }
-})
-</script>
-
 <style lang="scss">
 // Popover Popper
 .am-popover-popper {
