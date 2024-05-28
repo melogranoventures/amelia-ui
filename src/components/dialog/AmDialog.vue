@@ -10,7 +10,11 @@
       <template v-if="$slots.header || props.title" #header>
         <slot v-if="$slots.header" name="header" />
         <div v-else class="am-dialog__header">
-          <span class="medium-18">{{ props.title }}</span>
+          <div class="am-dialog__header__drag-handle" />
+          <div class="am-dialog__header__title">
+            <span class="medium-18">{{ props.title }}</span>
+            <slot name="titleButton" />
+          </div>
           <span v-if="$props.subtitle" class="regular-16 text-secondary">{{ props.subtitle }}</span>
           <div v-if="showClose" class="am-dialog__header__close">
             <AmButtonAction
@@ -45,8 +49,8 @@ interface Props {
 const props = withDefaults(defineProps<Props>(), {
   modelValue: false,
   title: '',
-  showClose: false,
-  width: '500px'
+  showClose: true,
+  width: '500'
 })
 
 const emit = defineEmits(['update:modelValue'])
@@ -66,17 +70,19 @@ const localModelValue = computed({
 .am-dialog {
   display: flex;
   max-width: 100%;
-  padding: 24px 0 0 0;
+  padding: 16px 0 0 0;
   flex-direction: column;
   align-items: flex-start;
   border-radius: 0;
   background-color: var(--theme-ground-level-2-foreground);
   margin: 0 auto;
-  max-height: calc(100% - 110px);
+  max-height: calc(100% - 78px);
   box-shadow: var(--shadow-400);
   position: absolute;
   bottom: 0;
   border-radius: 28px 28px 0px 0px;
+  overflow: hidden;
+  min-width: 100%;
 
   // Tablet And Up
   @include tablet-and-up {
@@ -87,6 +93,8 @@ const localModelValue = computed({
     position: static;
     bottom: unset;
     justify-content: flex-start;
+    min-width: unset;
+    padding: 24px 0 0 0;
   }
 
   // Element Dialog
@@ -113,6 +121,30 @@ const localModelValue = computed({
         padding: 0 24px 8px;
       }
 
+      // Drag Handle
+      &__drag-handle {
+        width: 32px;
+        height: 4px;
+        border-radius: 100px;
+        opacity: 0.4;
+        background: var(--map-base-danube-fill-0);
+        margin: 0 auto;
+        margin-bottom: 8px;
+
+        // Tablet And Up
+        @include tablet-and-up {
+          display: none;
+        }
+      }
+
+      // Title
+      &__title {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+      }
+
       // Close
       &__close {
         display: none;
@@ -133,11 +165,16 @@ const localModelValue = computed({
       width: 100%;
       height: 100%;
       box-sizing: border-box;
+      color: var(--map-base-yankees-text-0);
+      background-color: var(--theme-ground-level-2-foreground);
+      max-height: 464px;
+      overflow: auto;
 
       // Tablet And Up
       @include tablet-and-up {
         padding: 24px;
         height: initial;
+        max-height: unset;
       }
     }
 
@@ -145,11 +182,21 @@ const localModelValue = computed({
     .el-dialog__footer {
       display: flex;
       justify-content: flex-end;
-      gap: 8px;
+      gap: 12px;
       width: 100%;
-      padding: 12px 24px 24px;
+      padding: 12px 16px 24px 16px;
       border-top: 1px solid var(--map-base-danube-stroke--2);
       margin-top: auto;
+      position: sticky;
+      bottom: 0;
+      z-index: 2;
+      background-color: var(--theme-ground-level-2-foreground);
+
+      // Tablet And Up
+      @include tablet-and-up {
+        position: static;
+        padding: 12px 24px 24px;
+      }
     }
   }
 }

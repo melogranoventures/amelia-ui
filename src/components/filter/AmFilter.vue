@@ -14,53 +14,141 @@
       }
     ]"
   >
-    <ElSelect
-      ref="selectRef"
-      v-model="localModelValue"
-      v-bind="{ ...$props, ...$attrs }"
-      size="default"
-      :popper-class="'am-filter-popper'"
-      collapse-tags
-      @keyup="handleKeyup"
-      @blur="handleBlur"
-      @change="handleChange"
-      @visible-change="onToggleVisibility"
-    >
-      <template #prefix>
-        <AmIcon
-          v-if="selectedOptionIcon"
-          :name="selectedOptionIcon"
-          :category="selectedOptionIconCategory"
-          :color="selectedOptionIconColor"
-          size="d"
-          class="am-filter__icon"
-        />
-        <slot v-if="!!useSlots()['prefix']" name="prefix" />
-      </template>
-      <slot />
-    </ElSelect>
-    <div class="am-filter__icon am-filter__suffix--arrow">
-      <AmIcon name="arrow-down" category="arrows" size="s" />
-    </div>
-    <div class="am-filter__suffix--clear">
+    <div class="am-filter__mobile" @click="openDialog()">
       <AmIcon
-        v-if="props.clearable && localModelValue"
+        v-if="selectedOptionIcon"
+        :name="selectedOptionIcon"
+        :category="selectedOptionIconCategory"
+        :color="selectedOptionIconColor"
+        size="d"
         class="am-filter__icon"
-        name="close"
-        size="s"
-        @click.stop="clearSelection"
       />
+      <span
+        v-if="!localModelValue || (Array.isArray(localModelValue) && localModelValue.length === 0)"
+      >
+        {{ props.placeholder }}
+      </span>
+      <template v-if="localModelValue">
+        <span v-if="!props.multiple">
+          {{
+            props.valueKey
+              ? localModelValue['label']
+              : options.find((option) => option.id === localModelValue).label
+          }}
+        </span>
+        <template
+          v-if="props.multiple && Array.isArray(localModelValue) && localModelValue.length > 0"
+        >
+          <div class="am-filter__mobile__tag">
+            {{
+              props.valueKey
+                ? localModelValue[0]['label']
+                : options.find((option) => option.id === localModelValue[0]).label
+            }}
+          </div>
+          <div v-if="localModelValue.length > 1" class="am-filter__mobile__tag">
+            +{{ localModelValue.length - 1 }}
+          </div>
+        </template>
+      </template>
+      <div
+        v-if="props.clearable && localModelValue"
+        class="am-filter__mobile__clear am-filter__icon"
+      >
+        <AmIcon class="am-filter__icon" name="close" size="s" @click.stop="clearSelection" />
+      </div>
+      <div v-else class="am-filter__mobile__arrow am-filter__icon">
+        <AmIcon name="arrow-down" category="arrows" size="s" />
+      </div>
+    </div>
+    <div class="am-filter__tablet-and-up">
+      <ElSelect
+        ref="selectRef"
+        v-model="localModelValue"
+        v-bind="{ ...$props, ...$attrs }"
+        size="default"
+        :popper-class="'am-filter-popper'"
+        collapse-tags
+        @keyup="handleKeyup"
+        @blur="handleBlur"
+        @change="handleChange"
+        @visible-change="onToggleVisibility"
+      >
+        <template #prefix>
+          <AmIcon
+            v-if="selectedOptionIcon"
+            :name="selectedOptionIcon"
+            :category="selectedOptionIconCategory"
+            :color="selectedOptionIconColor"
+            size="d"
+            class="am-filter__icon"
+          />
+          <slot v-if="!!useSlots()['prefix']" name="prefix" />
+        </template>
+        <AmOption
+          v-for="option in options"
+          :key="option.id"
+          :icon="option.icon"
+          :icon-color="option.iconColor"
+          :label="option.label"
+          :value="props.valueKey ? option : option.id"
+        >
+          {{ option.label }}
+        </AmOption>
+      </ElSelect>
+      <div class="am-filter__icon am-filter__suffix--arrow">
+        <AmIcon name="arrow-down" category="arrows" size="s" />
+      </div>
+      <div class="am-filter__suffix--clear">
+        <AmIcon
+          v-if="props.clearable && localModelValue"
+          class="am-filter__icon"
+          name="close"
+          size="s"
+        />
+      </div>
     </div>
   </div>
+  <AmDialog
+    v-model="dialogVisible"
+    class="am-filter__mobile__dialog"
+    :title="props.placeholder"
+    @closed="isOpen = false"
+  >
+    <template #titleButton>
+      <!-- TODO: Redesign - Internationalization -->
+      <AmButtonAction priority="danger" @click="resetFilters()">Reset</AmButtonAction>
+    </template>
+    <div class="am-filter__mobile__dialog__body">
+      <div
+        v-for="(option, index) in options"
+        :key="index"
+        class="am-filter__mobile__dialog__item regular-16"
+        :class="{ 'is-selected': isOptionSelected(option) }"
+        @click="selectOption(option)"
+      >
+        <AmIcon v-if="option.icon" :name="option.icon" :color="option.iconColor" />
+        {{ option.label }}
+      </div>
+    </div>
+    <template #footer>
+      <!-- TODO: Redesign - Internationalization -->
+      <AmButtonAction priority="secondary" full-width @click="dialogVisible = false">
+        Cancel
+      </AmButtonAction>
+      <AmButtonAction full-width @click="applySelection">Apply</AmButtonAction>
+    </template>
+  </AmDialog>
 </template>
 
 <script setup lang="ts">
 import { ref, computed, useSlots, watch } from 'vue'
 import type { IconCategory } from '@/types/icon-types'
 import type ElSelect from 'element-plus/es/components/select'
+import AmDialog from '../dialog/AmDialog.vue'
 
 interface Props {
-  modelValue?: string | number | boolean | Record<string, any>
+  modelValue?: string | number | boolean | Record<string, any> | Record<string, any>[]
   size?: 'l' | 'm' | 'd' | 's'
   popperClass?: string
   icon?: string
@@ -70,6 +158,8 @@ interface Props {
   clearable?: boolean
   disabled?: boolean
   placeholder?: string
+  options?: Array<{ id: number; label: string; icon?: string; iconColor?: string }>
+  valueKey?: string
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -85,21 +175,33 @@ const isKeyboardFocused = ref(false)
 const selectedOptionIcon = ref(props.icon)
 const selectedOptionIconCategory = ref(props.iconCategory)
 const selectedOptionIconColor = ref(props.iconColor)
+const dialogVisible = ref(false)
+
+const localModelValue = computed({
+  get() {
+    return props.modelValue
+  },
+  set(value) {
+    emit('update:modelValue', value)
+  }
+})
+
+const tempModelValue = ref(localModelValue.value)
 
 watch(
   () => props.modelValue,
   (newValue) => {
     selectedOptionIcon.value =
-      newValue && typeof newValue === 'object' && newValue.icon ? newValue.icon : props.icon
+      newValue && typeof newValue === 'object' && newValue['icon'] ? newValue['icon'] : props.icon
 
     selectedOptionIconCategory.value =
-      newValue && typeof newValue === 'object' && newValue.iconCategory
-        ? newValue.iconCategory
-        : props.iconCategory
+      newValue && typeof newValue === 'object' && newValue['iconCategory']
+        ? newValue['iconCategory']
+        : props['iconCategory']
 
     selectedOptionIconColor.value =
-      newValue && typeof newValue === 'object' && newValue.iconColor
-        ? newValue.iconColor
+      newValue && typeof newValue === 'object' && newValue['iconColor']
+        ? newValue['iconColor']
         : props.iconColor
   }
 )
@@ -128,19 +230,75 @@ const onToggleVisibility = (value: boolean) => {
 const clearSelection = () => {
   if (props.clearable) {
     localModelValue.value = props.multiple ? [] : ''
-    emit('update:modelValue', localModelValue.value)
+    emit('update:modelValue', props.multiple ? [] : '')
     isKeyboardFocused.value = false
   }
 }
 
-const localModelValue = computed({
-  get() {
-    return props.modelValue
-  },
-  set(value) {
-    emit('update:modelValue', value)
+const openDialog = () => {
+  tempModelValue.value = Array.isArray(localModelValue.value)
+    ? [...localModelValue.value]
+    : localModelValue.value
+  dialogVisible.value = true
+  isOpen.value = true
+}
+
+const isOptionSelected = (option) => {
+  const value = props.valueKey ? option[props.valueKey] : option.id
+
+  if (props.multiple) {
+    return (
+      Array.isArray(tempModelValue.value) &&
+      tempModelValue.value.some((item) =>
+        props.valueKey ? item[props.valueKey] === value : item === value
+      )
+    )
+  } else {
+    return props.valueKey
+      ? tempModelValue.value && tempModelValue.value[props.valueKey] === value
+      : tempModelValue.value === value
   }
-})
+}
+
+const selectOption = (option) => {
+  const value = props.valueKey ? option[props.valueKey] : option.id
+
+  if (props.multiple) {
+    if (Array.isArray(tempModelValue.value)) {
+      const index = props.valueKey
+        ? tempModelValue.value.findIndex((item) => item[props.valueKey] === value)
+        : tempModelValue.value.indexOf(value)
+
+      if (index !== -1) {
+        if (props.valueKey) {
+          tempModelValue.value.splice(index, 1)
+        } else {
+          tempModelValue.value.splice(index, 1)
+        }
+      } else {
+        if (props.valueKey) {
+          tempModelValue.value.push(option)
+        } else {
+          tempModelValue.value.push(value)
+        }
+      }
+    } else {
+      tempModelValue.value = props.valueKey ? [option] : [value]
+    }
+  } else {
+    tempModelValue.value = props.valueKey ? option : value
+  }
+}
+
+const applySelection = () => {
+  localModelValue.value = tempModelValue.value
+  emit('update:modelValue', tempModelValue.value)
+  dialogVisible.value = false
+}
+
+const resetFilters = () => {
+  tempModelValue.value = props.multiple ? [] : ''
+}
 </script>
 
 <style lang="scss">
@@ -159,6 +317,79 @@ const localModelValue = computed({
 .am-filter {
   position: relative;
   -webkit-tap-highlight-color: transparent;
+
+  // Mobile
+  &__mobile {
+    display: flex;
+    height: 40px;
+    background: var(--map-base-danube-fill--3);
+    border-radius: 24px;
+    border: 1px solid transparent;
+    display: flex;
+    align-items: center;
+    padding: 0 11px;
+    gap: 4px;
+    cursor: pointer;
+    color: var(--map-base-yankees-text-0);
+    @include transition(all, 0.3s);
+
+    // Tablet & Up
+    @include tablet-and-up {
+      display: none;
+    }
+
+    // Tag
+    &__tag {
+      display: flex;
+      padding: 2px 8px;
+      justify-content: center;
+      align-items: center;
+      gap: 4px;
+      border-radius: 4px;
+      background: var(--theme-main-brand-o10);
+      font-size: 14px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: 20px;
+      color: var(--map-brand-primary-symbol-1);
+    }
+
+    // Clear & Arrow
+    &__clear,
+    &__arrow {
+      margin-left: auto;
+    }
+
+    // Dialog
+    &__dialog {
+      // Item
+      &__item {
+        display: flex;
+        padding: 8px 16px;
+        align-items: center;
+        gap: 8px;
+        height: 36px;
+        -webkit-tap-highlight-color: transparent;
+        cursor: pointer;
+
+        // Selected
+        &.is-selected {
+          background: var(--theme-hover);
+        }
+      }
+    }
+  }
+
+  // Tablet & Up
+  &__tablet-and-up {
+    display: none;
+    position: relative;
+
+    // Tablet & Up
+    @include tablet-and-up {
+      display: flex;
+    }
+  }
 
   // Element Select
   .el-select {
@@ -308,6 +539,18 @@ const localModelValue = computed({
 
   // Open
   &.is-open {
+    // Mobile Filter
+    .am-filter__mobile {
+      background: var(--theme-main-danube-o10);
+      border: 1px solid var(--map-brand-primary-stroke-0);
+
+      // Arrow
+      &__arrow {
+        transform: rotate(180deg);
+        transition: var(--el-transition-duration);
+      }
+    }
+
     // Icon
     .am-filter__icon {
       fill: var(--map-brand-primary-symbol-0);
@@ -362,6 +605,16 @@ const localModelValue = computed({
       --input-height: 40px;
       --icon-top: calc((40px - 24px) / 2);
     }
+  }
+}
+</style>
+
+<style lang="scss">
+// Filter Dialog
+.am-filter__mobile__dialog {
+  // Dialog Body
+  &.am-dialog.el-dialog .el-dialog__body {
+    padding: 16px 0;
   }
 }
 </style>

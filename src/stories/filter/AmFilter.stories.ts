@@ -6,7 +6,7 @@ import { ref } from 'vue'
 
 type AmFilterProps = ComponentProps<typeof AmFilter>
 
-const defaultArgs: AmFilterProps = {
+const defaultArgs: AmFilterProps & { default: string } = {
   modelValue: '',
   size: 'd',
   popperClass: '',
@@ -15,7 +15,8 @@ const defaultArgs: AmFilterProps = {
   iconColor: '',
   multiple: false,
   clearable: false,
-  disabled: false
+  disabled: false,
+  default: 'Filter'
 }
 
 const meta: Meta<typeof AmFilter> = {
@@ -34,7 +35,6 @@ const meta: Meta<typeof AmFilter> = {
     multiple: { control: 'boolean' },
     clearable: { control: 'boolean' },
     disabled: { control: 'boolean' },
-    default: { control: 'text' },
     modelValue: { if: { arg: 'parent', exists: true } }
   },
   args: defaultArgs

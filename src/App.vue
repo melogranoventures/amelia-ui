@@ -3,6 +3,16 @@
     Switch Theme
   </AmButtonOption>
   <div>
+    AAAAAAAAAAAAAAAA
+    <AmFilter
+      v-model="sort"
+      icon="sort"
+      placeholder="Sort"
+      :clearable="true"
+      value-key="id"
+      :options="noShowOptions"
+    />
+
     <AmButtonAction plain @click="dialogVisible = true"> Click to open the Dialog </AmButtonAction>
 
     <AmDialog v-model="dialogVisible" title="Tips" width="350" show-close>
@@ -43,12 +53,11 @@
     </el-table>
     <br />
     <br />
-    <AmTest />
   </div>
 </template>
 
 <script setup lang="ts">
-import { nextTick, ref } from 'vue'
+import { nextTick, ref, type Ref } from 'vue'
 import AmCheckbox from './components/checkbox/AmCheckbox.vue'
 import AmCheckboxGroup from './components/checkbox/AmCheckboxGroup.vue'
 
@@ -56,7 +65,47 @@ const handleClick = () => {
   console.log('click')
 }
 
+const noShowOptions = [
+  {
+    id: 1,
+    label: 'No Show (1)',
+    icon: 'user-no-show-1',
+    iconColor: 'var(--map-status-warning-symbol-0)'
+  },
+  {
+    id: 2,
+    label: 'No Show (2)',
+    icon: 'user-no-show-2',
+    iconColor: 'var(--map-status-warning-symbol-0)'
+  },
+  {
+    id: 3,
+    label: 'No Show (3+)',
+    icon: 'user-no-show-cross',
+    iconColor: 'var(--map-status-error-symbol-0)'
+  }
+]
+
 const dialogVisible = ref(false)
+const sort: Ref<any> = ref('')
+const sortOptions = [
+  {
+    id: 1,
+    label: 'Name Ascending'
+  },
+  {
+    id: 2,
+    label: 'Name Descending'
+  },
+  {
+    id: 3,
+    label: 'Last Booking Ascending'
+  },
+  {
+    id: 4,
+    label: 'Last Booking Descending'
+  }
+]
 
 const tableData2 = [
   {

@@ -134,6 +134,11 @@
     .am-option__icon {
       fill: var(--theme-main-brand-0);
     }
+
+    // After
+    &:after {
+      display: none;
+    }
   }
 
   // Disabled
