@@ -1,0 +1,72 @@
+<template>
+  <ElSegmented v-model="localModelValue" v-bind="{ ...$props, ...$attrs }" class="am-segmented" />
+</template>
+
+<script setup lang="ts">
+import { computed } from 'vue'
+
+const props = defineProps<{
+  modelValue?: string | number
+}>()
+
+const emit = defineEmits(['update:modelValue', 'change'])
+
+const localModelValue = computed({
+  get() {
+    return props.modelValue
+  },
+  set(value) {
+    emit('update:modelValue', value)
+  }
+})
+</script>
+
+<style lang="scss">
+// Segmented
+.am-segmented {
+  // Element Segmented
+  &.el-segmented {
+    padding: 4px;
+    border-radius: 8px;
+    height: 48px;
+    background: var(--map-base-danube-fill--3);
+
+    // Item
+    .el-segmented__item {
+      display: flex;
+      padding: 9px 24px;
+      justify-content: center;
+      align-items: center;
+      gap: var(--Spacing-sm, 8px);
+      flex: 1 0 0;
+      border-radius: 8px;
+
+      // Selected
+      &-selected {
+        border-radius: 8px;
+        border: 1px solid var(--map-base-danube-stroke--1);
+        background: var(--theme-ground-level-2-foreground);
+      }
+
+      // Hover
+      &:hover {
+        background: var(--map-base-danube-fill--3);
+
+        // Item Label
+        .el-segmented__item-label {
+          color: var(--map-brand-primary-symbol-0);
+        }
+      }
+
+      // Label
+      .el-segmented__item-label {
+        color: var(--map-base-danube-symbol-1);
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 22px;
+      }
+    }
+  }
+}
+</style>

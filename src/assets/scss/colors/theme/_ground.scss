@@ -2,7 +2,7 @@
 :root {
   --theme-divider: #{$primitive-divider-light};
   --theme-hover: #{$primitive-hover-light};
-  --theme-tint: rgba(7, 14, 22, 0.05);
+  --theme-tint: rgba(7, 14, 22, 0.5);
   --theme-skeleton: #{hex-to-rgba($primitive-base-danube-light-0, 0.1)};
   --theme-bottom-sheet: #{$primitive-ground-light--1};
   --theme-ground-level-3: #{$primitive-ground-light-3};

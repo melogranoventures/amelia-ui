@@ -237,6 +237,7 @@ const clearInput = () => {
     border: none;
     outline: none;
     color: var(--map-base-yankees-text-0);
+    opacity: 0.8;
     line-height: unset;
     caret-color: var(--map-brand-primary-symbol-0);
     border-radius: 8px;
@@ -253,6 +254,7 @@ const clearInput = () => {
     // Placeholder
     &::placeholder {
       color: var(--map-base-yankees-text--1);
+      opacity: 0.8;
     }
   }
 

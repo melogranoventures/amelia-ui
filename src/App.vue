@@ -3,7 +3,16 @@
     Switch Theme
   </AmButtonOption>
   <div>
-    AAAAAAAAAAAAAAAA
+    <AmSegmented v-model="segmented" :options="segmentedOptions" size="small" />
+
+    <br />
+
+    <el-button type="primary" style="margin-left: 16px" @click="drawer = true"> open </el-button>
+
+    <AmDrawer v-model="drawer" title="I am the title">
+      <span>Hi, there!</span>
+    </AmDrawer>
+
     <AmFilter
       v-model="sort"
       icon="sort"
@@ -58,12 +67,15 @@
 
 <script setup lang="ts">
 import { nextTick, ref, type Ref } from 'vue'
-import AmCheckbox from './components/checkbox/AmCheckbox.vue'
-import AmCheckboxGroup from './components/checkbox/AmCheckboxGroup.vue'
 
 const handleClick = () => {
   console.log('click')
 }
+
+const drawer = ref(false)
+const segmented = ref('Mon')
+
+const segmentedOptions = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
 
 const noShowOptions = [
   {

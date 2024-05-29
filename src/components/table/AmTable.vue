@@ -385,6 +385,7 @@ const scrollToPreviousColumn = () => {
     &__row {
       display: flex;
       flex-direction: row;
+      -webkit-tap-highlight-color: transparent;
     }
 
     // Cell

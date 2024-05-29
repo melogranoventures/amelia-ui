@@ -104,11 +104,21 @@ const props = withDefaults(defineProps<Props>(), {
       // Active
       &:active:not(.is-disabled) {
         background: var(--theme-accent-error-o10);
-        
+
         // Text
         span {
           color: var(--map-status-error-symbol-1);
         }
+
+        // Icon
+        .am-dropdown-item__icon {
+          fill: var(--map-status-error-symbol-2);
+        }
+      }
+
+      // Icon
+      .am-dropdown-item__icon {
+        fill: var(--map-status-error-symbol-2);
       }
     }
 

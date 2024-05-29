@@ -1,0 +1,161 @@
+<template>
+  <ElDrawer
+    class="am-drawer"
+    v-model="localModelValue"
+    :size="computedSize"
+    :show-close="false"
+    v-bind="{ ...$props, ...$attrs }"
+  >
+    <template #header>
+      <div class="am-drawer__back">
+        <AmButtonAction
+          priority="secondary"
+          type="ghost"
+          size="l"
+          icon-start="arrow-tail-left"
+          icon-start-category="arrows"
+          @click="localModelValue = false"
+        />
+      </div>
+      <span class="am-drawer__title-mobile medium-20">
+        {{ props.title }}
+      </span>
+      <span class="am-drawer__title-tablet-and-up regular-18">
+        {{ props.title }}
+      </span>
+      <slot name="headerActions" />
+      <AmButtonAction
+        class="am-drawer__close"
+        priority="secondary"
+        type="ghost"
+        size="s"
+        icon-start="close"
+        @click="localModelValue = false"
+      />
+    </template>
+    <slot />
+  </ElDrawer>
+</template>
+
+<script setup lang="ts">
+import { computed } from 'vue'
+import useResponsive from '@/composables/useResponsive'
+
+const { isMobile } = useResponsive()
+
+interface Props {
+  modelValue?: boolean
+  title: string
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  modelValue: false
+})
+
+const emit = defineEmits(['update:modelValue'])
+
+const localModelValue = computed({
+  get() {
+    return props.modelValue
+  },
+  set(value) {
+    emit('update:modelValue', value)
+  }
+})
+
+const computedSize = computed(() => {
+  return isMobile.value ? '100%' : 600
+})
+</script>
+
+<style lang="scss">
+// Drawer
+.am-drawer {
+  // Element Drawer
+  &.el-drawer {
+    background: var(--theme-ground-level-2-background);
+    height: 100%;
+
+    // Tablet And Up
+    @include tablet-and-up {
+      border-radius: 16px;
+      box-shadow: var(--shadow-300);
+      margin: 24px;
+      height: calc(100% - 80px);
+      top: 32px;
+    }
+
+    // WordPress Tabled Width
+    @media (min-width: 768px) and (max-width: 782px) {
+      height: calc(100% - 92px);
+      top: 46px;
+    }
+
+    // Header
+    .el-drawer__header {
+      padding: 8px 4px;
+      margin-bottom: 0;
+      display: flex;
+      gap: 4px;
+
+      // Tablet And Up
+      @include tablet-and-up {
+        padding: 24px 24px 16px 24px;
+        gap: 8px;
+      }
+
+      // Title Mobile
+      .am-drawer__title-mobile {
+        display: block;
+
+        // Tablet And Up
+        @include tablet-and-up {
+          display: none;
+        }
+      }
+
+      // Title Tablet And Up
+      .am-drawer__title-tablet-and-up {
+        display: none;
+
+        // Tablet And Up
+        @include tablet-and-up {
+          display: block;
+          flex: 1;
+        }
+      }
+
+      // Back
+      .am-drawer__back {
+        display: flex;
+        flex: none;
+
+        // Tablet And Up
+        @include tablet-and-up {
+          display: none;
+        }
+      }
+
+      // Close
+      .am-drawer__close {
+        display: none;
+
+        // Tablet And Up
+        @include tablet-and-up {
+          display: flex;
+        }
+      }
+    }
+
+    // Body
+    .el-drawer__body {
+      padding: 0;
+
+      // Tablet And Up
+      @include tablet-and-up {
+        padding: 0 24px 24px;
+      }
+    }
+  }
+}
+</style>

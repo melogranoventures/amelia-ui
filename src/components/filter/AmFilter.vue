@@ -14,52 +14,93 @@
       }
     ]"
   >
-    <div class="am-filter__mobile" @click="openDialog()">
-      <AmIcon
-        v-if="selectedOptionIcon"
-        :name="selectedOptionIcon"
-        :category="selectedOptionIconCategory"
-        :color="selectedOptionIconColor"
-        size="d"
-        class="am-filter__icon"
-      />
-      <span
-        v-if="!localModelValue || (Array.isArray(localModelValue) && localModelValue.length === 0)"
+    <div class="am-filter__mobile-wrapper">
+      <div
+        class="am-filter__mobile"
+        :class="{ 'is-icon-only': showOnlyIconOnMobile }"
+        @click="openDialog()"
       >
-        {{ props.placeholder }}
-      </span>
-      <template v-if="localModelValue">
-        <span v-if="!props.multiple">
-          {{
-            props.valueKey
-              ? localModelValue['label']
-              : options.find((option) => option.id === localModelValue).label
-          }}
-        </span>
-        <template
-          v-if="props.multiple && Array.isArray(localModelValue) && localModelValue.length > 0"
+        <AmIcon
+          v-if="selectedOptionIcon"
+          :name="showOnlyIconOnMobile ? props.icon : selectedOptionIcon"
+          :category="showOnlyIconOnMobile ? props.iconCategory : selectedOptionIconCategory"
+          :color="showOnlyIconOnMobile ? props.iconColor : selectedOptionIconColor"
+          size="d"
+          class="am-filter__icon"
+        />
+        <span
+          v-if="
+            showOnlyIconOnMobile === false &&
+            (!localModelValue || (Array.isArray(localModelValue) && localModelValue.length === 0))
+          "
         >
-          <div class="am-filter__mobile__tag">
+          {{ props.placeholder }}
+        </span>
+        <template v-if="showOnlyIconOnMobile === false && localModelValue">
+          <span v-if="!props.multiple">
             {{
               props.valueKey
-                ? localModelValue[0]['label']
-                : options.find((option) => option.id === localModelValue[0]).label
+                ? localModelValue['label']
+                : options.find((option) => option.id === localModelValue).label
             }}
+          </span>
+          <template
+            v-if="props.multiple && Array.isArray(localModelValue) && localModelValue.length > 0"
+          >
+            <div class="am-filter__mobile__tag">
+              {{
+                props.valueKey
+                  ? localModelValue[0]['label']
+                  : options.find((option) => option.id === localModelValue[0]).label
+              }}
+            </div>
+            <div v-if="localModelValue.length > 1" class="am-filter__mobile__tag">
+              +{{ localModelValue.length - 1 }}
+            </div>
+          </template>
+        </template>
+        <template v-if="showOnlyIconOnMobile === false">
+          <div
+            v-if="props.clearable && localModelValue"
+            class="am-filter__mobile__clear am-filter__icon"
+          >
+            <AmIcon class="am-filter__icon" name="close" size="s" @click.stop="clearSelection" />
           </div>
-          <div v-if="localModelValue.length > 1" class="am-filter__mobile__tag">
-            +{{ localModelValue.length - 1 }}
+          <div v-else class="am-filter__mobile__arrow am-filter__icon">
+            <AmIcon name="arrow-down" category="arrows" size="s" />
           </div>
         </template>
-      </template>
-      <div
-        v-if="props.clearable && localModelValue"
-        class="am-filter__mobile__clear am-filter__icon"
+      </div>
+      <AmDialog
+        v-model="dialogVisible"
+        class="am-filter__mobile__dialog"
+        :title="props.placeholder"
+        @closed="isOpen = false"
       >
-        <AmIcon class="am-filter__icon" name="close" size="s" @click.stop="clearSelection" />
-      </div>
-      <div v-else class="am-filter__mobile__arrow am-filter__icon">
-        <AmIcon name="arrow-down" category="arrows" size="s" />
-      </div>
+        <template v-if="clearable" #titleButton>
+          <!-- TODO: Redesign - Internationalization -->
+          <AmButtonAction priority="danger" @click="resetFilters()"> Reset </AmButtonAction>
+        </template>
+        <div class="am-filter__mobile__dialog__body">
+          <div
+            v-for="(option, index) in options"
+            :key="index"
+            class="am-filter__mobile__dialog__item regular-16"
+            :class="{ 'is-selected': isOptionSelected(option) }"
+            @click="selectOption(option)"
+          >
+            <AmIcon v-if="option.icon" :name="option.icon" :color="option.iconColor" />
+            {{ option.label }}
+          </div>
+        </div>
+        <template #footer>
+          <!-- TODO: Redesign - Internationalization -->
+          <AmButtonAction priority="secondary" full-width @click="dialogVisible = false">
+            Cancel
+          </AmButtonAction>
+          <AmButtonAction full-width @click="applySelection">Apply</AmButtonAction>
+        </template>
+      </AmDialog>
     </div>
     <div class="am-filter__tablet-and-up">
       <ElSelect
@@ -109,36 +150,6 @@
       </div>
     </div>
   </div>
-  <AmDialog
-    v-model="dialogVisible"
-    class="am-filter__mobile__dialog"
-    :title="props.placeholder"
-    @closed="isOpen = false"
-  >
-    <template #titleButton>
-      <!-- TODO: Redesign - Internationalization -->
-      <AmButtonAction priority="danger" @click="resetFilters()">Reset</AmButtonAction>
-    </template>
-    <div class="am-filter__mobile__dialog__body">
-      <div
-        v-for="(option, index) in options"
-        :key="index"
-        class="am-filter__mobile__dialog__item regular-16"
-        :class="{ 'is-selected': isOptionSelected(option) }"
-        @click="selectOption(option)"
-      >
-        <AmIcon v-if="option.icon" :name="option.icon" :color="option.iconColor" />
-        {{ option.label }}
-      </div>
-    </div>
-    <template #footer>
-      <!-- TODO: Redesign - Internationalization -->
-      <AmButtonAction priority="secondary" full-width @click="dialogVisible = false">
-        Cancel
-      </AmButtonAction>
-      <AmButtonAction full-width @click="applySelection">Apply</AmButtonAction>
-    </template>
-  </AmDialog>
 </template>
 
 <script setup lang="ts">
@@ -160,6 +171,7 @@ interface Props {
   placeholder?: string
   options?: Array<{ id: number; label: string; icon?: string; iconColor?: string }>
   valueKey?: string
+  showOnlyIconOnMobile?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -338,6 +350,34 @@ const resetFilters = () => {
       display: none;
     }
 
+    // Icon Only
+    &.is-icon-only {
+      height: 40px;
+      width: 40px;
+      box-sizing: border-box;
+      padding: 0;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      border: none;
+      position: relative;
+
+      // After
+      &::after {
+        position: absolute;
+        content: '';
+        display: block;
+        width: 100%;
+        height: 100%;
+        border-radius: 8px;
+      }
+    }
+
+    // Text
+    span {
+      opacity: 0.8;
+    }
+
     // Tag
     &__tag {
       display: flex;
@@ -421,6 +461,7 @@ const resetFilters = () => {
 
           // Text
           span {
+            opacity: 0.8;
             line-height: normal;
           }
         }
@@ -540,14 +581,23 @@ const resetFilters = () => {
   // Open
   &.is-open {
     // Mobile Filter
-    .am-filter__mobile {
+    .am-filter__mobile:not(.is-icon-only) {
       background: var(--theme-main-danube-o10);
       border: 1px solid var(--map-brand-primary-stroke-0);
 
       // Arrow
-      &__arrow {
+      .am-filter__mobile__arrow {
         transform: rotate(180deg);
         transition: var(--el-transition-duration);
+      }
+    }
+
+    // Mobile Filter Icon Only
+    .am-filter__mobile.is-icon-only {
+      // After
+      &::after {
+        fill: var(--theme-ground-level-2-background);
+        opacity: 0.16;
       }
     }
 
