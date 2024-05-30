@@ -16,14 +16,14 @@ $font-weight-bold: 700;
 
 /* Link */
 .text-link {
-  color: var(--map-brand-primary-symbol-0);
+  color: var(--map-brand-primary-symbol-0) !important;
   text-decoration: none;
   box-shadow: none;
   outline: none;
 
   // Hover
   &:hover {
-    color: var(--map-brand-primary-symbol-0);
+    color: var(--map-brand-primary-symbol-0) !important;
     text-decoration: underline;
   }
 }

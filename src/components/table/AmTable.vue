@@ -94,6 +94,7 @@
             v-for="(row, rowIndex) in reactiveData"
             :key="rowIndex"
             :class="{ selected: row.checked }"
+            @click="handleRowClick(row)"
           >
             <div
               class="am-table__body__cell regular-14"
@@ -139,6 +140,8 @@ interface RowData {
 const props = defineProps<{
   data: RowData[]
 }>()
+
+const emit = defineEmits(['rowClick'])
 
 onMounted(async () => {
   await nextTick()
@@ -199,8 +202,6 @@ const setScrollClass = (className: string) => {
 const registerColumn = (column: TableColumn) => {
   columns.value.push(column)
 }
-
-provide('registerColumn', registerColumn)
 
 const isLastLeftFixedColumn = (index: number) => {
   const fixedColumns = columns.value.filter(
@@ -356,6 +357,12 @@ const scrollToPreviousColumn = () => {
     })
   }
 }
+
+const handleRowClick = (row: any) => {
+  emit('rowClick', row)
+}
+
+provide('registerColumn', registerColumn)
 </script>
 
 <style scoped lang="scss">

@@ -30,6 +30,7 @@ const localModelValue = computed({
     border-radius: 8px;
     height: 48px;
     background: var(--map-base-danube-fill--3);
+    width: 100%;
 
     // Item
     .el-segmented__item {

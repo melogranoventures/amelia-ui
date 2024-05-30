@@ -1,6 +1,6 @@
 import { useBreakpoints } from '@vueuse/core'
 
-const useResponsive = () => {
+const utilResponsive = () => {
   const breakpoints = useBreakpoints({
     tabletStart: 768,
     desktopSmallStart: 1024,
@@ -16,4 +16,4 @@ const useResponsive = () => {
   return { isMobile, isTablet, isDesktop, isDesktopSmall, isDesktopLarge }
 }
 
-export default useResponsive
+export default utilResponsive

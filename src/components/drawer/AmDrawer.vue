@@ -39,9 +39,9 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import useResponsive from '@/composables/useResponsive'
+import utilResponsive from '@/utils/utilResponsive'
 
-const { isMobile } = useResponsive()
+const { isMobile } = utilResponsive()
 
 interface Props {
   modelValue?: boolean
@@ -107,6 +107,7 @@ const computedSize = computed(() => {
       // Title Mobile
       .am-drawer__title-mobile {
         display: block;
+        flex: 1;
 
         // Tablet And Up
         @include tablet-and-up {

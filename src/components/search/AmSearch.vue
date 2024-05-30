@@ -41,7 +41,7 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue'
 import type { Ref } from 'vue'
-import useResponsive from '@/composables/useResponsive'
+import utilResponsive from '@/utils/utilResponsive'
 
 interface Props {
   modelValue?: string
@@ -61,7 +61,7 @@ const props = withDefaults(defineProps<Props>(), {
   placeholder: ''
 })
 
-const { isMobile, isDesktop } = useResponsive()
+const { isMobile, isDesktop } = utilResponsive()
 
 const input: Ref<HTMLElement | null> = ref(null)
 const isInputExpanded: Ref<boolean> = ref(!isMobile.value)
