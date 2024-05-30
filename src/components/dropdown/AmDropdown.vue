@@ -15,7 +15,7 @@
   border-radius: 4px !important;
   overflow: hidden !important;
   box-shadow: var(--shadow-500) !important;
-  background: var(--theme-ground-level-2-foreground);
+  background: var(--theme-ground-level-2-foreground) !important;
 
   // Placement Top
   &[data-popper-placement='top-start'] {
