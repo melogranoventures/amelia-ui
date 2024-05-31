@@ -162,7 +162,8 @@ watchEffect(() => {
   }
 
   // Hover
-  &:hover {
+  &:hover,
+  &[aria-describedby] {
     // SVG
     .am-icon__svg {
       // Global & Arrows

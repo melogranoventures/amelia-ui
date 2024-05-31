@@ -86,13 +86,10 @@ const localModelValue = computed({
 
   // Tablet And Up
   @include tablet-and-up {
-    margin: 60px auto;
+    max-height: unset;
+    margin: 92px auto 60px;
     border-radius: 12px;
-    height: initial;
-    min-height: auto;
-    position: static;
-    bottom: unset;
-    justify-content: flex-start;
+    position: relative;
     min-width: unset;
     padding: 24px 0 0 0;
   }
@@ -167,8 +164,7 @@ const localModelValue = computed({
       box-sizing: border-box;
       color: var(--map-base-yankees-text-0);
       background-color: var(--theme-ground-level-2-foreground);
-      max-height: 464px;
-      overflow: auto;
+      // overflow: auto;
 
       // Tablet And Up
       @include tablet-and-up {
@@ -194,7 +190,6 @@ const localModelValue = computed({
 
       // Tablet And Up
       @include tablet-and-up {
-        position: static;
         padding: 12px 24px 24px;
       }
     }
