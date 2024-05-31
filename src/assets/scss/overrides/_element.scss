@@ -164,14 +164,14 @@
     align-items: center;
     gap: 8px;
     border-radius: 4px;
-    background: var(--theme-ground-level-1-foreground);
+    background: var(--map-base-danube-fill--4);
+    border: 1px solid var(--theme-main-danube-o60);
     border-radius: 4px;
 
     // Content
     .el-message__content {
-      color: var(--map-base-yankees-text--1);
+      color: var(--map-base-yankees-text-0);
       font-size: 12px;
-      font-style: normal;
       font-weight: 500;
       line-height: 16px;
     }

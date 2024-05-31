@@ -47,6 +47,7 @@ const localModelValue = computed({
         border-radius: 8px;
         border: 1px solid var(--map-base-danube-stroke--1);
         background: var(--theme-ground-level-2-foreground);
+        box-sizing: border-box;
       }
 
       // Hover
