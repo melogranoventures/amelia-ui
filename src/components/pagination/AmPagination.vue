@@ -13,7 +13,7 @@ import { ref } from 'vue'
 
 type Props = {
   total: number
-  background: boolean
+  background?: boolean
 }
 
 withDefaults(defineProps<Props>(), {
@@ -260,6 +260,12 @@ const pageSize = ref(10)
           color: var(--map-brand-primary-symbol-0);
         }
       }
+
+      // Focus Visible
+      &:focus-visible {
+        box-shadow: 0 0 0 4px var(--theme-main-danube-o40);
+        outline: none;
+      }
     }
 
     // Previous Button
@@ -312,6 +318,17 @@ const pageSize = ref(10)
         &.is-active:not(.is-disabled) {
           color: var(--map-brand-primary-symbol-0);
           font-weight: 500;
+
+          // Focus Visible
+          &:focus-visible {
+            box-shadow: 0 0 0 4px var(--theme-main-brand-o40);
+          }
+        }
+
+        // Focus Visible
+        &:focus-visible {
+          box-shadow: 0 0 0 4px var(--theme-main-danube-o40);
+          outline: none;
         }
 
         // Disabled

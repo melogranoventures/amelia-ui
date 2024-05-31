@@ -3,6 +3,10 @@
     Switch Theme
   </AmButtonOption>
   <div>
+    <AmPagination layout="prev, pager, next" :total="50" />
+
+    <br />
+
     <el-button :plain="true" @click="open2">Success</el-button>
 
     <AmSegmented v-model="segmented" :options="segmentedOptions" size="small" />
@@ -70,7 +74,7 @@
 <script setup lang="ts">
 import { nextTick, ref, type Ref } from 'vue'
 import AmMessage from './plugins/amMessage'
-import { ElMessage } from 'element-plus';
+import { ElMessage } from 'element-plus'
 
 const handleClick = () => {
   console.log('click')
