@@ -25,6 +25,7 @@ $font-weight-bold: 700;
   &:hover {
     color: var(--map-brand-primary-symbol-0) !important;
     text-decoration: underline;
+    cursor: pointer;
   }
 }
 
