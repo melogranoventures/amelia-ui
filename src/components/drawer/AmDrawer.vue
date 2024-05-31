@@ -33,7 +33,9 @@
         @click="localModelValue = false"
       />
     </template>
-    <slot />
+    <AmScrollbar>
+      <slot />
+    </AmScrollbar>
   </ElDrawer>
 </template>
 
@@ -154,7 +156,12 @@ const computedSize = computed(() => {
 
       // Tablet And Up
       @include tablet-and-up {
-        padding: 0 24px 24px;
+        padding: 0 24px 8px;
+
+        // Scrollbar Wrap
+        .el-scrollbar__wrap {
+          margin-right: 16px;
+        }
       }
     }
   }

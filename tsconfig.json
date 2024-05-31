@@ -12,6 +12,7 @@
     "strictNullChecks": false,
     "baseUrl": ".",
     "types": ["node", "vite/client"],
+    "allowImportingTsExtensions": true,
     "paths": {
       "@/*": ["src/*"]
     },

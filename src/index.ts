@@ -13,6 +13,7 @@ export { default as AmDropdownMenu } from '@/components/dropdown/AmDropdownMenu.
 export { default as AmFilter } from '@/components/filter/AmFilter.vue'
 export { default as AmIcon } from '@/components/icon/AmIcon.vue'
 export { default as AmLogo } from '@/components/logo/AmLogo.vue'
+export { default as AmMessage } from '@/plugins/amMessage.ts'
 export { default as AmOption } from '@/components/select/AmOption.vue'
 export { default as AmPagination } from '@/components/pagination/AmPagination.vue'
 export { default as AmPopover } from '@/components/popover/AmPopover.vue'

@@ -3,6 +3,8 @@
     Switch Theme
   </AmButtonOption>
   <div>
+    <el-button :plain="true" @click="open2">Success</el-button>
+
     <AmSegmented v-model="segmented" :options="segmentedOptions" size="small" />
 
     <br />
@@ -67,6 +69,8 @@
 
 <script setup lang="ts">
 import { nextTick, ref, type Ref } from 'vue'
+import AmMessage from './plugins/amMessage'
+import { ElMessage } from 'element-plus';
 
 const handleClick = () => {
   console.log('click')
@@ -170,6 +174,13 @@ const checkAll = ref(false)
 const isIndeterminate = ref(true)
 const checkedCities = ref(['Shanghai', 'Beijing'])
 const cities = ['Shanghai', 'Beijing', 'Guangzhou', 'Shenzhen']
+
+const open2 = () => {
+  AmMessage({
+    message: 'Congrats, this is a success message.',
+    duration: 300000
+  })
+}
 
 const handleCheckAllChange = (val: boolean) => {
   checkedCities.value = val ? cities : []

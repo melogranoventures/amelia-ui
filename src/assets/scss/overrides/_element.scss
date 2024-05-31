@@ -99,7 +99,7 @@
   }
 }
 
-// El Option
+// Option
 .el-select-dropdown__item {
   color: var(--map-base-yankees-text-0);
   padding: 0 8px;
@@ -153,4 +153,33 @@
 // Overlay
 .el-overlay {
   background: var(--theme-tint);
+}
+
+// Message
+.am-message {
+  &.el-message {
+    border: none;
+    display: inline-flex;
+    padding: 8px 16px;
+    align-items: center;
+    gap: 8px;
+    border-radius: 4px;
+    background: var(--theme-ground-level-1-foreground);
+    border-radius: 4px;
+
+    // Content
+    .el-message__content {
+      color: var(--map-base-yankees-text--1);
+      font-size: 12px;
+      font-style: normal;
+      font-weight: 500;
+      line-height: 16px;
+    }
+
+    // Icon
+    .el-message__icon {
+      height: 16px;
+      width: 16px;
+    }
+  }
 }
