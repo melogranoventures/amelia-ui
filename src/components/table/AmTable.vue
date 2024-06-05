@@ -126,7 +126,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, nextTick, reactive, computed, provide } from 'vue'
+import { ref, onMounted, nextTick, computed, provide, watch } from 'vue'
 import AmTableCellRenderer from './AmTableCellRenderer.vue'
 import type { TableColumn } from './AmTableColumn.vue'
 import AmCheckbox from '../checkbox/AmCheckbox.vue'
@@ -151,27 +151,35 @@ onMounted(async () => {
 
 const columns = ref<TableColumn[]>([])
 const hiddenColumns = ref<HTMLElement | null>(null)
-const reactiveData = reactive(props.data)
+const reactiveData = ref(props.data)
 const scrollBarRef = ref<any | null>(null)
 const leftColumnOffsets = ref<number[]>([])
 const rightColumnOffsets = ref<number[]>([])
 const deleteConfirmationVisible = ref<boolean>(false)
 
 const checkAll = computed({
-  get: () => reactiveData.every((row) => row.checked),
+  get: () => reactiveData.value.every((row) => row.checked),
   set: (value: boolean) => {
-    reactiveData.forEach((row) => {
+    reactiveData.value.forEach((row) => {
       row.checked = value
     })
   }
 })
 
 const isIndeterminate = computed(() => {
-  const checkedCount = reactiveData.filter((row) => row.checked).length
-  return checkedCount > 0 && checkedCount < reactiveData.length
+  const checkedCount = reactiveData.value.filter((row) => row.checked).length
+  return checkedCount > 0 && checkedCount < reactiveData.value.length
 })
 
-const checkedCount = computed(() => reactiveData.filter((row) => row.checked).length)
+const checkedCount = computed(() => reactiveData.value.filter((row) => row.checked).length)
+
+watch(
+  () => props.data,
+  (newData) => {
+    reactiveData.value = [...newData]
+  },
+  { deep: true }
+)
 
 const syncPosition = () => {
   const wrapRef = scrollBarRef.value ? scrollBarRef.value.getWrapRef() : null

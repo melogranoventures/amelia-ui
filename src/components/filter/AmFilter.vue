@@ -110,6 +110,7 @@
         size="default"
         :popper-class="'am-filter-popper'"
         collapse-tags
+        :value-on-clear="null"
         @keyup="handleKeyup"
         @blur="handleBlur"
         @change="handleChange"
@@ -169,7 +170,13 @@ interface Props {
   clearable?: boolean
   disabled?: boolean
   placeholder?: string
-  options?: Array<{ id: number; label: string; icon?: string; iconColor?: string }>
+  options?: Array<{
+    id: string | number
+    label: string
+    icon?: string
+    iconColor?: string
+    iconCategory?: IconCategory
+  }>
   valueKey?: string
   showOnlyIconOnMobile?: boolean
 }
@@ -203,18 +210,22 @@ const tempModelValue = ref(localModelValue.value)
 watch(
   () => props.modelValue,
   (newValue) => {
-    selectedOptionIcon.value =
-      newValue && typeof newValue === 'object' && newValue['icon'] ? newValue['icon'] : props.icon
-
-    selectedOptionIconCategory.value =
-      newValue && typeof newValue === 'object' && newValue['iconCategory']
-        ? newValue['iconCategory']
-        : props['iconCategory']
-
-    selectedOptionIconColor.value =
-      newValue && typeof newValue === 'object' && newValue['iconColor']
-        ? newValue['iconColor']
-        : props.iconColor
+    if (newValue && typeof newValue === 'object') {
+      selectedOptionIcon.value = newValue['icon'] || props.icon
+      selectedOptionIconCategory.value = newValue['iconCategory'] || props.iconCategory
+      selectedOptionIconColor.value = newValue['iconColor'] || props.iconColor
+    } else {
+      const selectedOption = props.options?.find((option) => option.id === newValue)
+      if (selectedOption) {
+        selectedOptionIcon.value = selectedOption.icon || props.icon
+        selectedOptionIconCategory.value = selectedOption.iconCategory || props.iconCategory
+        selectedOptionIconColor.value = selectedOption.iconColor || props.iconColor
+      } else {
+        selectedOptionIcon.value = props.icon
+        selectedOptionIconCategory.value = props.iconCategory
+        selectedOptionIconColor.value = props.iconColor
+      }
+    }
   }
 )
 

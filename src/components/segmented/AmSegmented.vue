@@ -42,12 +42,20 @@ const localModelValue = computed({
       flex: 1 0 0;
       border-radius: 8px;
 
-      // Selected
+      // Selected Div
       &-selected {
         border-radius: 8px;
         border: 1px solid var(--map-base-danube-stroke--1);
         background: var(--theme-ground-level-2-foreground);
         box-sizing: border-box;
+      }
+
+      // Selected
+      &.is-selected {
+        // Label
+        .el-segmented__item-label {
+          color: var(--map-brand-primary-symbol-0);
+        }
       }
 
       // Hover

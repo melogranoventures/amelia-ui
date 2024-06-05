@@ -5,7 +5,7 @@
       `size-${props.size}`,
       props.variant === 'outlined' ? 'am-search--outlined' : 'am-search--filled',
       {
-        'has-value': modelValue.length > 0,
+        'has-value': localModelValue.length > 0,
         'is-expanded': isInputExpanded,
         'is-input-focused': isInputFocused
       }
@@ -13,11 +13,14 @@
     @click.stop="focusCursor"
   >
     <AmIcon name="search" color="var(--map-base-danube-symbol-2)" class="am-search__icon-search" />
-    <div v-show="!isInputFocused && modelValue.length === 0" class="am-search__label regular-16">
+    <div
+      v-show="!isInputFocused && localModelValue.length === 0"
+      class="am-search__label regular-16"
+    >
       {{ props.label }}
     </div>
     <input
-      :value="props.modelValue"
+      :value="localModelValue"
       v-show="isInputExpanded"
       class="regular-16"
       ref="input"
@@ -29,7 +32,7 @@
       @blur="onInputBlur"
     />
     <AmIcon
-      v-show="isInputExpanded && (isInputFocused || isDesktop) && modelValue.length > 0"
+      v-show="isInputExpanded && (isInputFocused || isDesktop) && localModelValue.length > 0"
       name="close-circle"
       class="am-search__icon-clear"
       color="var(--map-base-danube-symbol-2)"
@@ -74,20 +77,26 @@ const emit = defineEmits([
   'inputBlurred'
 ])
 
+let debounceTimeout: ReturnType<typeof setTimeout> | null = null
+const localModelValue: Ref<string> = ref(props.modelValue || '')
+
 watch(
-  () => isMobile.value,
-  (value) => {
-    if (value) {
-      isInputExpanded.value = props.modelValue.length > 0
-    } else {
-      isInputExpanded.value = true
-    }
+  () => props.modelValue,
+  (newValue) => {
+    localModelValue.value = newValue
   }
 )
 
 const updateInput = (event: Event) => {
   const target = event.target as HTMLInputElement
-  emit('update:modelValue', target.value)
+  localModelValue.value = target.value
+
+  if (debounceTimeout) {
+    clearTimeout(debounceTimeout)
+  }
+  debounceTimeout = setTimeout(() => {
+    emit('update:modelValue', target.value)
+  }, 500)
 }
 
 const focusCursor = () => {
@@ -120,7 +129,9 @@ const onInputBlur = (event: Event) => {
 }
 
 const clearInput = () => {
+  localModelValue.value = ''
   emit('update:modelValue', '')
+
   setTimeout(() => {
     focusCursor()
   }, 2)
