@@ -308,7 +308,7 @@ const pageSize = ref(10)
         font-size: 14px;
         font-style: normal;
         font-weight: 400;
-        line-height: 21px;
+        line-height: normal;
         position: relative;
         background: none;
         -webkit-tap-highlight-color: transparent;
