@@ -62,6 +62,7 @@
                   v-if="column.type === 'selection'"
                   v-model="checkAll"
                   :indeterminate="isIndeterminate"
+                  @click.stop
                 />
                 <div v-else-if="column.type === 'scroll'" class="am-table__header__cell__scroll">
                   <AmButtonAction
@@ -110,7 +111,7 @@
               }"
             >
               <div class="am-table__body__cell__content">
-                <AmCheckbox v-model="row.checked" v-if="column.type === 'selection'" />
+                <AmCheckbox v-model="row.checked" v-if="column.type === 'selection'" @click.stop />
                 <AmTableCellRenderer v-else :column="column" :row="row" :index="rowIndex">
                   <template #default="{ row, column }">
                     {{ row[column.prop] }}
