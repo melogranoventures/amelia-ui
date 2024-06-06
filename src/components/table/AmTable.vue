@@ -289,7 +289,7 @@ const getColumnStyle = (column: TableColumn, index: number) => {
       column.type === 'selection'
         ? '56px'
         : column.type === 'scroll'
-          ? '102px'
+          ? '86px'
           : (column.width || 0) + 'px'
   }
 

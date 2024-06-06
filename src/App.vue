@@ -26,7 +26,6 @@
       icon="sort"
       placeholder="Sort"
       :clearable="true"
-      value-key="id"
       :options="noShowOptions"
     />
 

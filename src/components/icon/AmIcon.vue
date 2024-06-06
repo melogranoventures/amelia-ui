@@ -9,8 +9,8 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, onMounted } from 'vue'
-import iconImports from './iconImports'
+import { computed, shallowRef, watchEffect } from 'vue'
+import iconImports from '@/components/icon/iconImports'
 import type { IconCategory } from '@/types/icon-types'
 
 type Props = {
@@ -28,7 +28,7 @@ const props = withDefaults(defineProps<Props>(), {
   size: 'd'
 })
 
-const iconComponent = ref()
+const iconComponent = shallowRef()
 
 const colorHoverComputed = computed(() => props.colorHover || props.color)
 
@@ -46,7 +46,7 @@ const getIconComponent = (category: string, type: string, name: string) => {
   return categoryIcons[name] || null
 }
 
-onMounted(() => {
+watchEffect(() => {
   iconComponent.value = getIconComponent(props.category, props.type, props.name)
 })
 </script>
