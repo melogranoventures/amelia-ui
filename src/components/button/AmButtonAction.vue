@@ -98,11 +98,11 @@ export default defineComponent({
       default: 'fill'
     },
     iconStartSize: {
-      type: String as PropType< 'l' | 'd' | 's' | 'xs' | 'xxs'>,
+      type: String as PropType<'l' | 'd' | 's' | 'xs' | 'xxs'>,
       default: 'd'
     },
     iconEndSize: {
-      type: String as PropType< 'l' | 'd' | 's' | 'xs' | 'xxs'>,
+      type: String as PropType<'l' | 'd' | 's' | 'xs' | 'xxs'>,
       default: 'd'
     },
     fullWidth: {
@@ -298,6 +298,15 @@ $type-ghost: '.am-button-action__type__ghost';
             & .am-button-action__transition {
               fill: $hover-fill-border-ghost;
             }
+          }
+        }
+
+        // Primary
+        &.am-button-action__priority__primary {
+          // Icon
+          #{$icon-start},
+          #{$icon-end} {
+            fill: var(--map-brand-primary-symbol-0);
           }
         }
 
