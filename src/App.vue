@@ -10,6 +10,8 @@
     <el-button :plain="true" @click="open2">Success</el-button>
 
     <AmSegmented v-model="segmented" :options="segmentedOptions" size="small" />
+    AUDIO VIDEO
+    <AmIcon name="wordpress" category="online-channels" />
 
     <br />
 

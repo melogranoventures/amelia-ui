@@ -9,8 +9,8 @@
 </template>
 
 <script setup lang="ts">
-import { computed, defineAsyncComponent, shallowRef, watchEffect } from 'vue'
-import iconNames from '@/assets/data/iconNames.json'
+import { computed, ref, onMounted } from 'vue'
+import iconImports from './iconImports'
 import type { IconCategory } from '@/types/icon-types'
 
 type Props = {
@@ -28,37 +28,25 @@ const props = withDefaults(defineProps<Props>(), {
   size: 'd'
 })
 
-const iconComponent = shallowRef()
+const iconComponent = ref()
 
 const colorHoverComputed = computed(() => props.colorHover || props.color)
 
-const getValidIconNames = () => {
-  if ((props.category === 'global' || props.category === 'arrows') && props.type) {
-    return iconNames[props.category][props.type] || []
-  }
-
-  return iconNames[props.category as keyof typeof iconNames]
-}
-
 const getIconComponent = (category: string, type: string, name: string) => {
-  const validIconNames = getValidIconNames()
-
-  if (!Array.isArray(validIconNames) || !validIconNames.includes(name)) {
-    return null
-  }
+  const categoryIcons = iconImports[category]
+  if (!categoryIcons) return null
 
   if (category === 'global' || category === 'arrows') {
-    return defineAsyncComponent(
-      () => import(`../../assets/icons/${category}/${type}/${name}.svg?component`)
-    )
-  } else {
-    return defineAsyncComponent(
-      () => import(`../../assets/icons/${category}/${name}.svg?component`)
-    )
+    const typeIcons = categoryIcons[type]
+    if (!typeIcons) return null
+
+    return typeIcons[name] || null
   }
+
+  return categoryIcons[name] || null
 }
 
-watchEffect(() => {
+onMounted(() => {
   iconComponent.value = getIconComponent(props.category, props.type, props.name)
 })
 </script>
