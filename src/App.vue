@@ -38,7 +38,7 @@
       </template>
     </AmDialog>
 
-    <AmTable :data="tableData2">
+    <AmTable :data="tableData3">
       <AmTableColumn :fixed="true" type="selection" />
       <AmTableColumn prop="name" label="A" :width="300" />
       <AmTableColumn prop="state" label="B" :width="300" />
@@ -52,20 +52,6 @@
     </AmTable>
     <br />
     <br />
-    <el-table :data="tableData2" style="width: 100%">
-      <el-table-column fixed type="selection" />
-      <el-table-column fixed prop="name" label="Name" width="120" />
-      <el-table-column prop="state" label="State" width="120" />
-      <el-table-column prop="city" label="City" width="600" />
-      <el-table-column prop="address" label="Address" width="600" />
-      <el-table-column prop="zip" label="Zip" width="600" />
-      <el-table-column fixed="right" label="Operations" width="120">
-        <template #default>
-          <el-button link type="primary" size="small" @click="handleClick"> Detail </el-button>
-          <el-button link type="primary" size="small">Edit</el-button>
-        </template>
-      </el-table-column>
-    </el-table>
     <br />
     <br />
   </div>
@@ -127,6 +113,7 @@ const sortOptions = [
   }
 ]
 
+const tableData3 = null
 const tableData2 = [
   {
     date: '2016-05-03',

@@ -27,6 +27,8 @@ declare module 'vue' {
     AmScrollbar: typeof import('./src/components/scrollbar/AmScrollbar.vue')['default']
     AmSearch: typeof import('./src/components/search/AmSearch.vue')['default']
     AmSegmented: typeof import('./src/components/segmented/AmSegmented.vue')['default']
+    AmSkeleton: typeof import('./src/components/skeleton/AmSkeleton.vue')['default']
+    AmSkeletonItem: typeof import('./src/components/skeleton/AmSkeletonItem.vue')['default']
     AmTable: typeof import('./src/components/table/AmTable.vue')['default']
     AmTableCellRenderer: typeof import('./src/components/table/AmTableCellRenderer.vue')['default']
     AmTableColumn: typeof import('./src/components/table/AmTableColumn.vue')['default']
@@ -44,6 +46,8 @@ declare module 'vue' {
     ElScrollbar: typeof import('element-plus/es')['ElScrollbar']
     ElSegmented: typeof import('element-plus/es')['ElSegmented']
     ElSelect: typeof import('element-plus/es')['ElSelect']
+    ElSkeleton: typeof import('element-plus/es')['ElSkeleton']
+    ElSkeletonItem: typeof import('element-plus/es')['ElSkeletonItem']
     ElTooltip: typeof import('element-plus/es')['ElTooltip']
   }
 }

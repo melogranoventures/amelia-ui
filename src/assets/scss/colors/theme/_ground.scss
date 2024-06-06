@@ -4,6 +4,7 @@
   --theme-hover: #{$primitive-hover-light};
   --theme-tint: rgba(7, 14, 22, 0.2);
   --theme-skeleton: #{hex-to-rgba($primitive-base-danube-light-0, 0.1)};
+  --theme-skeleton-to: #{hex-to-rgba($primitive-base-danube-light-0, 0.15)};
   --theme-bottom-sheet: #{$primitive-ground-light--1};
   --theme-ground-level-3: #{$primitive-ground-light-3};
   --theme-ground-level-2-foreground: #{$primitive-ground-light-2};
@@ -18,6 +19,7 @@
   --theme-hover: #{$primitive-hover-dark};
   --theme-tint: rgba(7, 14, 22, 0.2);
   --theme-skeleton: #{hex-to-rgba($primitive-base-danube-dark-0, 0.1)};
+  --theme-skeleton-to: #{hex-to-rgba($primitive-base-danube-dark-0, 0.15)};
   --theme-bottom-sheet: #{$primitive-ground-dark-1};
   --theme-ground-level-3: #{$primitive-ground-dark-3};
   --theme-ground-level-2-foreground: #{$primitive-ground-dark-2};

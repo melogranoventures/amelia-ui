@@ -89,38 +89,49 @@
             </template>
           </div>
         </div>
-        <div class="am-table__body">
-          <div
-            class="am-table__body__row"
-            v-for="(row, rowIndex) in reactiveData"
-            :key="rowIndex"
-            :class="{ selected: row.checked }"
-            @click="handleRowClick(row)"
-          >
-            <div
-              class="am-table__body__cell regular-14"
-              v-for="(column, colIndex) in columns"
-              :key="colIndex"
-              :style="getColumnStyle(column, colIndex)"
-              :class="{
-                'am-table__body__cell--fixed-left':
-                  column.fixed === 'left' || column.fixed === true,
-                'am-table__body__cell--fixed-right': column.fixed === 'right',
-                'is-last-column': isLastLeftFixedColumn(colIndex),
-                'is-first-column': isFirstRightFixedColumn(colIndex)
-              }"
-            >
-              <div class="am-table__body__cell__content">
-                <AmCheckbox v-model="row.checked" v-if="column.type === 'selection'" @click.stop />
-                <AmTableCellRenderer v-else :column="column" :row="row" :index="rowIndex">
-                  <template #default="{ row, column }">
-                    {{ row[column.prop] }}
-                  </template>
-                </AmTableCellRenderer>
+        <AmSkeleton :loading="props.isLoading" class="am-table__body">
+          <template #template>
+            <AmSkeletonItem v-for="n in 10" :key="n" style="height: 64px" />
+          </template>
+          <template #default>
+            <div class="am-table__body">
+              <div
+                class="am-table__body__row"
+                v-for="(row, rowIndex) in reactiveData"
+                :key="rowIndex"
+                :class="{ selected: row.checked }"
+                @click="handleRowClick(row)"
+              >
+                <div
+                  class="am-table__body__cell regular-14"
+                  v-for="(column, colIndex) in columns"
+                  :key="colIndex"
+                  :style="getColumnStyle(column, colIndex)"
+                  :class="{
+                    'am-table__body__cell--fixed-left':
+                      column.fixed === 'left' || column.fixed === true,
+                    'am-table__body__cell--fixed-right': column.fixed === 'right',
+                    'is-last-column': isLastLeftFixedColumn(colIndex),
+                    'is-first-column': isFirstRightFixedColumn(colIndex)
+                  }"
+                >
+                  <div class="am-table__body__cell__content">
+                    <AmCheckbox
+                      v-model="row.checked"
+                      v-if="column.type === 'selection'"
+                      @click.stop
+                    />
+                    <AmTableCellRenderer v-else :column="column" :row="row" :index="rowIndex">
+                      <template #default="{ row, column }">
+                        {{ row[column.prop] }}
+                      </template>
+                    </AmTableCellRenderer>
+                  </div>
+                </div>
               </div>
             </div>
-          </div>
-        </div>
+          </template>
+        </AmSkeleton>
       </div>
     </AmScrollbar>
   </div>
@@ -132,55 +143,64 @@ import AmTableCellRenderer from './AmTableCellRenderer.vue'
 import type { TableColumn } from './AmTableColumn.vue'
 import AmCheckbox from '../checkbox/AmCheckbox.vue'
 import AmButtonAction from '../button/AmButtonAction.vue'
+import AmSkeletonItem from '../skeleton/AmSkeletonItem.vue'
 
 interface RowData {
   [key: string]: any
   checked?: boolean
 }
 
-const props = defineProps<{
-  data: RowData[]
-}>()
+interface Props {
+  data: RowData[] | null
+  isLoading?: boolean
+}
+
+const props = defineProps<Props>()
 
 const emit = defineEmits(['rowClick'])
 
-onMounted(async () => {
-  await nextTick()
-  calculateOffsets()
-  syncPosition()
-})
-
 const columns = ref<TableColumn[]>([])
 const hiddenColumns = ref<HTMLElement | null>(null)
-const reactiveData = ref(props.data)
+const reactiveData = ref<RowData[] | null>(null)
 const scrollBarRef = ref<any | null>(null)
 const leftColumnOffsets = ref<number[]>([])
 const rightColumnOffsets = ref<number[]>([])
 const deleteConfirmationVisible = ref<boolean>(false)
 
 const checkAll = computed({
-  get: () => reactiveData.value.every((row) => row.checked),
+  get: () => reactiveData.value && reactiveData.value.every((row) => row.checked),
   set: (value: boolean) => {
-    reactiveData.value.forEach((row) => {
-      row.checked = value
-    })
+    if (reactiveData.value) {
+      reactiveData.value.forEach((row) => {
+        row.checked = value
+      })
+    }
   }
 })
 
 const isIndeterminate = computed(() => {
+  if (!reactiveData.value) return false
   const checkedCount = reactiveData.value.filter((row) => row.checked).length
   return checkedCount > 0 && checkedCount < reactiveData.value.length
 })
 
-const checkedCount = computed(() => reactiveData.value.filter((row) => row.checked).length)
+const checkedCount = computed(() =>
+  reactiveData.value ? reactiveData.value.filter((row) => row.checked).length : 0
+)
 
 watch(
   () => props.data,
   (newData) => {
-    reactiveData.value = [...newData]
+    reactiveData.value = newData ? [...newData] : null
   },
   { deep: true }
 )
+
+onMounted(async () => {
+  await nextTick()
+  calculateOffsets()
+  syncPosition()
+})
 
 const syncPosition = () => {
   const wrapRef = scrollBarRef.value ? scrollBarRef.value.getWrapRef() : null
@@ -380,6 +400,11 @@ provide('registerColumn', registerColumn)
   width: 100%;
   display: flex;
   overflow-x: hidden;
+
+  // Scrollbar
+  .el-scrollbar {
+    width: 100%;
+  }
 
   // Holder
   &__holder {
