@@ -170,7 +170,8 @@ const cities = ['Shanghai', 'Beijing', 'Guangzhou', 'Shenzhen']
 const open2 = () => {
   AmMessage({
     message: 'Congrats, this is a success message.',
-    duration: 300000
+    duration: 300000,
+    type: 'warning'
   })
 }
 
