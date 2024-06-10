@@ -164,13 +164,13 @@
     align-items: center;
     gap: 8px;
     border-radius: 4px;
-    background: var(--map-base-danube-fill--4);
-    border: 1px solid var(--theme-main-danube-o60);
+    border: 1px solid var(--map-accent-sky-blue-stroke--2);
+    background: var(--map-accent-sky-blue-fill--4);
     border-radius: 4px;
 
     // Content
     .el-message__content {
-      color: var(--map-base-yankees-text-0);
+      color: var(--map-accent-sky-blue-symbol-2);
       font-size: 12px;
       font-weight: 500;
       line-height: 16px;
@@ -180,6 +180,39 @@
     .el-message__icon {
       height: 16px;
       width: 16px;
+    }
+
+    // Success
+    &.el-message--success {
+      border: 1px solid var(--map-status-success-stroke--2);
+      background: var(--map-status-success-fill--4);
+
+      // Content
+      .el-message__content {
+        color: var(--map-status-success-symbol-2);
+      }
+    }
+
+    // Warning
+    &.el-message--warning {
+      border: 1px solid var(--map-status-warning-stroke--2);
+      background: var(--map-status-warning-fill--4);
+
+      // Content
+      .el-message__content {
+        color: var(--map-status-warning-symbol-2);
+      }
+    }
+
+    // Error
+    &.el-message--error {
+      border: 1px solid var(--map-status-error-stroke--2);
+      background: var(--map-status-error-fill--4);
+
+      // Content
+      .el-message__content {
+        color: var(--map-status-error-symbol-2);
+      }
     }
   }
 }

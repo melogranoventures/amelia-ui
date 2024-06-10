@@ -22,11 +22,7 @@
                 >
                   <template #reference>
                     <!-- TODO: Redesign - Internationalization -->
-                    <AmButtonAction
-                      priority="danger"
-                      size="xxs"
-                      @click="deleteConfirmationVisible = true"
-                    >
+                    <AmButtonAction priority="danger" size="xxs" @click="showDeleteConfirmation">
                       Delete
                     </AmButtonAction>
                   </template>
@@ -39,7 +35,14 @@
                     >
                       Cancel
                     </AmButtonAction>
-                    <AmButtonAction priority="danger" size="xs">Delete</AmButtonAction>
+                    <AmButtonAction
+                      priority="danger"
+                      size="xs"
+                      :loading="props.isBulkDeleteLoading"
+                      @click="confirmDelete"
+                    >
+                      Delete
+                    </AmButtonAction>
                   </div>
                 </AmPopover>
               </div>
@@ -153,11 +156,12 @@ interface RowData {
 interface Props {
   data: RowData[] | null
   isLoading?: boolean
+  isBulkDeleteLoading?: boolean
 }
 
 const props = defineProps<Props>()
 
-const emit = defineEmits(['rowClick'])
+const emit = defineEmits(['rowClick', 'deleteCheckedRows'])
 
 const columns = ref<TableColumn[]>([])
 const hiddenColumns = ref<HTMLElement | null>(null)
@@ -194,6 +198,15 @@ watch(
     reactiveData.value = newData ? [...newData] : null
   },
   { deep: true }
+)
+
+watch(
+  () => props.isBulkDeleteLoading,
+  (newValue) => {
+    if (newValue === false) {
+      deleteConfirmationVisible.value = false
+    }
+  }
 )
 
 onMounted(async () => {
@@ -391,6 +404,15 @@ const handleRowClick = (row: any) => {
   emit('rowClick', row)
 }
 
+const showDeleteConfirmation = () => {
+  deleteConfirmationVisible.value = true
+}
+
+const confirmDelete = () => {
+  const checkedRows = reactiveData.value ? reactiveData.value.filter((row) => row.checked) : []
+  emit('deleteCheckedRows', checkedRows)
+}
+
 provide('registerColumn', registerColumn)
 </script>
 
@@ -478,6 +500,7 @@ provide('registerColumn', registerColumn)
         padding-top: 12px;
         display: flex;
         gap: 8px;
+        align-self: flex-end;
       }
     }
   }

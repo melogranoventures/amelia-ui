@@ -19,6 +19,7 @@ declare module 'vue' {
     AmDropdownItem: typeof import('./src/components/dropdown/AmDropdownItem.vue')['default']
     AmDropdownMenu: typeof import('./src/components/dropdown/AmDropdownMenu.vue')['default']
     AmFilter: typeof import('./src/components/filter/AmFilter.vue')['default']
+    AmForm: typeof import('./src/components/form/AmForm.vue')['default']
     AmIcon: typeof import('./src/components/icon/AmIcon.vue')['default']
     AmLogo: typeof import('./src/components/logo/AmLogo.vue')['default']
     AmOption: typeof import('./src/components/select/AmOption.vue')['default']

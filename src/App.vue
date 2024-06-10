@@ -3,6 +3,8 @@
     Switch Theme
   </AmButtonOption>
   <div>
+    <AmCheckbox v-model="checked1" label="Option 1" size="large" />
+
     <AmPagination layout="prev, pager, next" :total="50" />
 
     <br />
@@ -62,6 +64,7 @@
 import { nextTick, ref, type Ref } from 'vue'
 import AmMessage from './plugins/amMessage'
 import { ElMessage } from 'element-plus'
+import AmCheckbox from './components/checkbox/AmCheckbox.vue'
 
 const handleClick = () => {
   console.log('click')
@@ -69,6 +72,7 @@ const handleClick = () => {
 
 const drawer = ref(false)
 const segmented = ref('Mon')
+const checked1 = ref(true)
 
 const segmentedOptions = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
 
@@ -153,9 +157,6 @@ const tableData2 = [
     tag: 'Office'
   }
 ]
-
-const checked1 = ref(true)
-
 const columns = ref([
   { prop: 'date', label: 'Date', width: 180 },
   { prop: 'name', label: 'Name', width: 180 },
@@ -170,7 +171,8 @@ const cities = ['Shanghai', 'Beijing', 'Guangzhou', 'Shenzhen']
 const open2 = () => {
   AmMessage({
     message: 'Congrats, this is a success message.',
-    duration: 300000
+    duration: 300000,
+    type: 'warning'
   })
 }
 
