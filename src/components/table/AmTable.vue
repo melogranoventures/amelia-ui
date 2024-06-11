@@ -364,13 +364,13 @@ const getColumnStyle = (column: TableColumn, index: number) => {
     baseStyle = {
       flexBasis: fixedWidths.selection,
       flexGrow: 0,
-      minWidth: fixedWidths.selection
+      width: fixedWidths.selection
     }
   } else if (column.type === 'scroll') {
     baseStyle = {
       flexBasis: fixedWidths.scroll,
       flexGrow: 0,
-      minWidth: fixedWidths.scroll
+      width: fixedWidths.scroll
     }
   } else {
     // Default for other columns with dynamic resizing
