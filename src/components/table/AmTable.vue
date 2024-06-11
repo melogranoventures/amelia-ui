@@ -17,7 +17,7 @@
                   :visible="deleteConfirmationVisible"
                   placement="bottom"
                   title="Are you sure you want to delete these items?"
-                  :width="208"
+                  :width="200"
                   trigger="click"
                 >
                   <template #reference>
@@ -29,19 +29,19 @@
                   <div class="am-table__actions__content__delete">
                     <!-- TODO: Redesign - Internationalization -->
                     <AmButtonAction
-                      priority="secondary"
-                      size="xs"
-                      @click="deleteConfirmationVisible = false"
-                    >
-                      Cancel
-                    </AmButtonAction>
-                    <AmButtonAction
                       priority="danger"
                       size="xs"
                       :loading="props.isBulkDeleteLoading"
                       @click="confirmDelete"
                     >
                       Delete
+                    </AmButtonAction>
+                    <AmButtonAction
+                      priority="secondary"
+                      size="xs"
+                      @click="deleteConfirmationVisible = false"
+                    >
+                      Cancel
                     </AmButtonAction>
                   </div>
                 </AmPopover>
@@ -587,7 +587,6 @@ provide('registerColumn', registerColumn)
         padding-top: 12px;
         display: flex;
         gap: 8px;
-        align-self: flex-end;
       }
     }
   }

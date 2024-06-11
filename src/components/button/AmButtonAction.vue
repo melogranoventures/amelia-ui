@@ -1,44 +1,44 @@
 <template>
   <button
     class="am-button-action"
-    :disabled="disabled || loading"
+    :disabled="props.disabled || props.loading"
     :class="[
-      'am-button-action__priority__' + priority,
-      'am-button-action__type__' + type,
-      'am-button-action__size__' + size,
+      'am-button-action__priority__' + props.priority,
+      'am-button-action__type__' + props.type,
+      'am-button-action__size__' + props.size,
       {
-        'is-loading': loading,
-        'is-icon-start': iconStart && $slots.default,
-        'is-icon-end': iconEnd && $slots.default,
-        'is-icon-only': (iconStart || iconEnd) && !$slots.default
+        'is-loading': props.loading,
+        'is-icon-start': props.iconStart && $slots.default,
+        'is-icon-end': props.iconEnd && $slots.default,
+        'is-icon-only': (props.iconStart || props.iconEnd) && !$slots.default
       }
     ]"
-    :style="{ width: fullWidth ? '100%' : undefined }"
+    :style="{ width: props.fullWidth ? '100%' : undefined }"
     @click="handleClick"
     @mousedown="handleMouseDown"
   >
-    <span v-if="loading" class="am-button-action__spinner-container">
+    <span v-if="props.loading" class="am-button-action__spinner-container">
       <svg viewBox="0 0 50 50" class="am-button-action__spinner">
         <circle class="am-button-action__spinner__line" cx="25" cy="25" r="22.5" />
       </svg>
     </span>
     <AmIcon
-      v-if="iconStart && !loading"
-      :name="iconStart"
-      :category="iconStartCategory"
-      :type="iconStartType"
-      :size="iconStartSize"
+      v-if="props.iconStart && !props.loading"
+      :name="props.iconStart"
+      :category="props.iconStartCategory"
+      :type="props.iconStartType"
+      :size="getIconSize()"
       class="am-button-action__icon-start"
     />
     <span v-if="$slots.default">
       <slot />
     </span>
     <AmIcon
-      v-if="iconEnd"
-      :name="iconEnd"
-      :category="iconEndCategory"
-      :type="iconEndType"
-      :size="iconEndSize"
+      v-if="props.iconEnd"
+      :name="props.iconEnd"
+      :category="props.iconEndCategory"
+      :type="props.iconEndType"
+      :size="getIconSize()"
       class="am-button-action__icon-end"
     />
     <svg class="am-button-action__transition" width="100%" height="100%" fill="none">
@@ -49,79 +49,66 @@
   </button>
 </template>
 
-<script lang="ts">
-import { defineComponent } from 'vue'
-import type { PropType } from 'vue'
+<script setup lang="ts">
 import type { IconCategory } from '@/types/icon-types'
 
-export default defineComponent({
-  name: 'AmButtonAction',
-  props: {
-    priority: {
-      type: String as PropType<
-        'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'white'
-      >,
-      default: 'primary'
-    },
-    type: {
-      type: String as PropType<'fill' | 'border' | 'ghost'>,
-      default: 'fill'
-    },
-    size: {
-      type: String as PropType<'l' | 'm' | 'd' | 's' | 'xs' | 'xxs'>,
-      default: 'd'
-    },
-    disabled: {
-      type: Boolean,
-      default: false
-    },
-    loading: {
-      type: Boolean,
-      default: false
-    },
-    iconStart: String,
-    iconEnd: String,
-    iconStartCategory: {
-      type: String as PropType<IconCategory>,
-      default: 'global'
-    },
-    iconEndCategory: {
-      type: String as PropType<IconCategory>,
-      default: 'global'
-    },
-    iconStartType: {
-      type: String as PropType<'fill' | 'line' | 'outline'>,
-      default: 'fill'
-    },
-    iconEndType: {
-      type: String as PropType<'fill' | 'line' | 'outline'>,
-      default: 'fill'
-    },
-    iconStartSize: {
-      type: String as PropType<'l' | 'd' | 's' | 'xs' | 'xxs'>,
-      default: 'd'
-    },
-    iconEndSize: {
-      type: String as PropType<'l' | 'd' | 's' | 'xs' | 'xxs'>,
-      default: 'd'
-    },
-    fullWidth: {
-      type: Boolean,
-      default: false
-    }
-  },
-  setup() {
-    const handleClick = () => {
-      ;(document.activeElement as HTMLElement).blur()
-    }
+interface Props {
+  priority?: 'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'white'
+  type?: 'fill' | 'border' | 'ghost'
+  size?: 'l' | 'm' | 'd' | 's' | 'xs' | 'xxs'
+  disabled?: boolean
+  loading?: boolean
+  iconStart?: string
+  iconEnd?: string
+  iconStartCategory?: IconCategory
+  iconEndCategory?: IconCategory
+  iconStartType?: 'fill' | 'line' | 'outline'
+  iconEndType?: 'fill' | 'line' | 'outline'
+  fullWidth?: boolean
+}
 
-    const handleMouseDown = (event: Event) => {
-      event.preventDefault()
-    }
-
-    return { handleClick, handleMouseDown }
-  }
+const props = withDefaults(defineProps<Props>(), {
+  priority: 'primary',
+  type: 'fill',
+  size: 'd',
+  disabled: false,
+  loading: false,
+  iconStartCategory: 'global',
+  iconEndCategory: 'global',
+  iconStartType: 'fill',
+  iconEndType: 'fill',
+  fullWidth: false
 })
+
+const emit = defineEmits<{
+  (e: 'click'): void
+}>()
+
+const handleClick = () => {
+  ;(document.activeElement as HTMLElement).blur()
+  emit('click')
+}
+
+const handleMouseDown = (event: Event) => {
+  event.preventDefault()
+}
+
+const getIconSize = () => {
+  switch (props.size) {
+    case 'l':
+      return 'l'
+    case 'm':
+      return 'l'
+    case 'd':
+      return 'd'
+    case 's':
+      return 'd'
+    case 'xs':
+      return 's'
+    case 'xxs':
+      return 's'
+  }
+}
 </script>
 
 <style scoped lang="scss">
@@ -350,34 +337,39 @@ $type-ghost: '.am-button-action__type__ghost';
       16px,
       normal,
       24px,
-      8px
+      8px,
+      2px
     ),
     'm': (
       44px,
       16px,
       normal,
       24px,
-      8px
+      8px,
+      2px
     ),
     'd': (
       40px,
       16px,
       normal,
       24px,
-      8px
+      8px,
+      2px
     ),
     's': (
       36px,
       14px,
       normal,
       24px,
-      8px
+      8px,
+      2px
     ),
     'xs': (
       32px,
       12px,
       normal,
       16px,
+      4px,
       4px
     ),
     'xxs': (
@@ -385,6 +377,7 @@ $type-ghost: '.am-button-action__type__ghost';
       12px,
       normal,
       10px,
+      4px,
       4px
     )
   );
@@ -407,6 +400,11 @@ $type-ghost: '.am-button-action__type__ghost';
         .am-button-action__spinner-container {
           margin: 0;
         }
+      }
+
+      // Spinner
+      .am-button-action__spinner {
+        padding: nth($values, 6);
       }
     }
   }
@@ -472,7 +470,6 @@ $type-ghost: '.am-button-action__type__ghost';
     --spinner-ring-size: 5;
 
     display: block;
-    padding: 2px;
     font-size: calc(var(--spinner-size) * 1em);
     border-radius: 50%;
 

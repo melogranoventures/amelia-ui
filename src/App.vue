@@ -9,7 +9,12 @@
 
     <br />
 
-    <el-button :plain="true" @click="open2">Success</el-button>
+    <AmButtonAction size="l" :loading="true" icon-start="cart" @click="open2">Button</AmButtonAction>
+    <AmButtonAction size="m" :loading="true" icon-start="cart" @click="open2">Button</AmButtonAction>
+    <AmButtonAction :loading="true" icon-start="cart" @click="open2">Button</AmButtonAction>
+    <AmButtonAction size="s" :loading="true" icon-start="cart" @click="open2">Button</AmButtonAction>
+    <AmButtonAction size="xs" :loading="true" icon-start="cart" @click="open2">Button</AmButtonAction>
+    <AmButtonAction size="xxs" :loading="true" icon-start="cart" @click="open2">Button</AmButtonAction>
 
     <AmSegmented v-model="segmented" :options="segmentedOptions" size="small" />
     AUDIO VIDEO
@@ -65,6 +70,9 @@ import { nextTick, ref, type Ref } from 'vue'
 import AmMessage from './plugins/amMessage'
 import { ElMessage } from 'element-plus'
 import AmCheckbox from './components/checkbox/AmCheckbox.vue'
+import AmButtonAction from '@/components/button/AmButtonAction.vue'
+import AmButtonExpanding from '@/components/button/AmButtonExpanding.vue'
+import AmBadge from '@/components/badge/AmBadge.vue'
 
 const handleClick = () => {
   console.log('click')
