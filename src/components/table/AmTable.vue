@@ -1,5 +1,5 @@
 <template>
-  <div class="am-table">
+  <div class="am-table" :class="{ 'has-horizontal-scroll': hasHorizontalScroll }">
     <div ref="hiddenColumns" style="display: none">
       <slot />
     </div>
@@ -67,7 +67,10 @@
                   :indeterminate="isIndeterminate"
                   @click.stop
                 />
-                <div v-else-if="column.type === 'scroll'" class="am-table__header__cell__scroll">
+                <div
+                  v-else-if="column.type === 'scroll' && hasHorizontalScroll"
+                  class="am-table__header__cell__scroll"
+                >
                   <AmButtonAction
                     icon-start="arrow-left"
                     icon-start-category="arrows"
@@ -170,6 +173,7 @@ const scrollBarRef = ref<any | null>(null)
 const leftColumnOffsets = ref<number[]>([])
 const rightColumnOffsets = ref<number[]>([])
 const deleteConfirmationVisible = ref<boolean>(false)
+const hasHorizontalScroll = ref<boolean>(false)
 
 const checkAll = computed({
   get: () => reactiveData.value && reactiveData.value.every((row) => row.checked),
@@ -192,6 +196,24 @@ const checkedCount = computed(() =>
   reactiveData.value ? reactiveData.value.filter((row) => row.checked).length : 0
 )
 
+// Compute total width of all columns that are not fixed
+const totalNonFixedColumnWidth = computed(() => {
+  return columns.value.reduce((total, column) => {
+    if (!column.fixed) {
+      return total + (column.width || 0)
+    }
+    return total
+  }, 0)
+})
+
+// Compute table width
+const tableWidth = computed(() => scrollBarRef.value?.getWrapRef().clientWidth || 0)
+
+// Calculate remaining space to distribute
+const remainingSpace = computed(() => {
+  return Math.max(tableWidth.value - totalNonFixedColumnWidth.value, 0)
+})
+
 watch(
   () => props.data,
   (newData) => {
@@ -209,10 +231,26 @@ watch(
   }
 )
 
-onMounted(async () => {
-  await nextTick()
-  calculateOffsets()
-  syncPosition()
+watch(
+  () => hasHorizontalScroll.value,
+  (newVal) => {
+    if (!newVal) {
+      setScrollClass('')
+    }
+  }
+)
+
+onMounted(() => {
+  nextTick(() => {
+    calculateOffsets()
+    checkHorizontalScroll()
+    syncPosition()
+  })
+  window.addEventListener('resize', () => {
+    calculateOffsets()
+    checkHorizontalScroll()
+    syncPosition()
+  })
 })
 
 const syncPosition = () => {
@@ -228,6 +266,8 @@ const syncPosition = () => {
   } else {
     setScrollClass('is-scrolling-middle')
   }
+
+  checkHorizontalScroll()
 }
 
 const setScrollClass = (className: string) => {
@@ -239,6 +279,13 @@ const setScrollClass = (className: string) => {
   )
   classList.push(className)
   wrapRef.className = classList.join(' ')
+}
+
+const checkHorizontalScroll = () => {
+  const wrapRef = scrollBarRef.value ? scrollBarRef.value.getWrapRef() : null
+  if (!wrapRef) return
+  const { offsetWidth, scrollWidth } = wrapRef
+  hasHorizontalScroll.value = scrollWidth > offsetWidth
 }
 
 const registerColumn = (column: TableColumn) => {
@@ -296,25 +343,61 @@ const calculateOffsets = () => {
   rightColumnOffsets.value = rightOffsets
 }
 
+// Determine flex-grow based on proportion of remaining space
+const getFlexGrow = (columnWidth: number) => {
+  if (totalNonFixedColumnWidth.value === 0) return 0
+  return columnWidth / totalNonFixedColumnWidth.value
+}
+
+// Adjust column style
 const getColumnStyle = (column: TableColumn, index: number) => {
-  const baseStyle = {
-    width:
-      column.type === 'selection'
-        ? '56px'
-        : column.type === 'scroll'
-          ? '86px'
-          : (column.width || 0) + 'px'
+  // Define specific widths for selection and scroll columns
+  const fixedWidths = {
+    selection: '56px',
+    scroll: '86px'
   }
 
+  let baseStyle = {}
+
+  // Apply specific widths for selection and scroll columns
+  if (column.type === 'selection') {
+    baseStyle = {
+      flexBasis: fixedWidths.selection,
+      flexGrow: 0,
+      minWidth: fixedWidths.selection
+    }
+  } else if (column.type === 'scroll') {
+    baseStyle = {
+      flexBasis: fixedWidths.scroll,
+      flexGrow: 0,
+      minWidth: fixedWidths.scroll
+    }
+  } else {
+    // Default for other columns with dynamic resizing
+    const columnWidth = column.width || 0
+    const flexGrow = remainingSpace.value > 0 ? getFlexGrow(columnWidth) : 0
+
+    baseStyle = {
+      flexBasis: `${columnWidth}px`,
+      flexGrow: flexGrow,
+      minWidth: `${columnWidth}px`
+    }
+  }
+
+  // Adjust styles if the column is fixed
   if (column.fixed === 'left' || column.fixed === true) {
     return {
       ...baseStyle,
-      left: leftColumnOffsets.value[index] + 'px'
+      left: `${leftColumnOffsets.value[index]}px`,
+      position: 'sticky',
+      zIndex: 1
     }
   } else if (column.fixed === 'right') {
     return {
       ...baseStyle,
-      right: rightColumnOffsets.value[index] + 'px'
+      right: `${rightColumnOffsets.value[index]}px`,
+      position: 'sticky',
+      zIndex: 1
     }
   }
 
@@ -453,6 +536,9 @@ provide('registerColumn', registerColumn)
 
     // Cell
     &__cell {
+      flex: auto;
+      flex-shrink: 0;
+
       // Fixed Left & Fixed Right
       &--fixed-left,
       &--fixed-right {
@@ -641,68 +727,71 @@ provide('registerColumn', registerColumn)
     }
   }
 
-  // Scrolling Middle, Scrolling Right
-  .is-scrolling-middle,
-  .is-scrolling-right {
-    // Header & Body Cell
-    .am-table__header__cell,
-    .am-table__body__cell {
-      // Last Column
-      &.is-last-column {
-        overflow: unset;
+  // Has Horizontal Scroll
+  &.has-horizontal-scroll {
+    // Scrolling Middle, Scrolling Right
+    .is-scrolling-middle,
+    .is-scrolling-right {
+      // Header & Body Cell
+      .am-table__header__cell,
+      .am-table__body__cell {
+        // Last Column
+        &.is-last-column {
+          overflow: unset;
 
-        // Before
-        &::before {
-          content: '';
-          bottom: 0;
-          content: '';
-          overflow-x: hidden;
-          overflow-y: hidden;
-          pointer-events: none;
-          position: absolute;
-          top: -8px;
-          touch-action: none;
-          width: 10px;
-          right: -10px;
-          box-shadow: inset 10px 0 10px -10px rgba(0, 0, 0, 0.15);
+          // Before
+          &::before {
+            content: '';
+            bottom: 0;
+            content: '';
+            overflow-x: hidden;
+            overflow-y: hidden;
+            pointer-events: none;
+            position: absolute;
+            top: -8px;
+            touch-action: none;
+            width: 10px;
+            right: -10px;
+            box-shadow: inset 10px 0 10px -10px rgba(0, 0, 0, 0.15);
 
-          // Dark
-          @include dark {
-            box-shadow: inset 10px 0 10px -10px rgba(0, 0, 0, 0.4);
+            // Dark
+            @include dark {
+              box-shadow: inset 10px 0 10px -10px rgba(0, 0, 0, 0.4);
+            }
           }
         }
       }
     }
-  }
 
-  // Scrolling Middle, Scrolling Left
-  .is-scrolling-middle,
-  .is-scrolling-left {
-    // Header & Body Cell
-    .am-table__header__cell,
-    .am-table__body__cell {
-      // First Column
-      &.is-first-column {
-        overflow: unset;
+    // Scrolling Middle, Scrolling Left
+    .is-scrolling-middle,
+    .is-scrolling-left {
+      // Header & Body Cell
+      .am-table__header__cell,
+      .am-table__body__cell {
+        // First Column
+        &.is-first-column {
+          overflow: unset;
 
-        // Before
-        &::before {
-          content: '';
-          bottom: 0;
-          content: '';
-          overflow-x: hidden;
-          overflow-y: hidden;
-          pointer-events: none;
-          position: absolute;
-          top: -8px;
-          touch-action: none;
-          width: 10px;
-          left: -10px;
-          box-shadow: inset -10px 0 10px -10px rgba(0, 0, 0, 0.15);
+          // Before
+          &::before {
+            content: '';
+            bottom: 0;
+            content: '';
+            overflow-x: hidden;
+            overflow-y: hidden;
+            pointer-events: none;
+            position: absolute;
+            top: -8px;
+            touch-action: none;
+            width: 10px;
+            left: -10px;
+            box-shadow: inset -10px 0 10px -10px rgba(0, 0, 0, 0.15);
 
-          // Dark
-          @include dark {
-            box-shadow: inset -10px 0 10px -10px rgba(0, 0, 0, 0.4);
+            // Dark
+            @include dark {
+              box-shadow: inset -10px 0 10px -10px rgba(0, 0, 0, 0.4);
+            }
           }
         }
       }
