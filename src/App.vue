@@ -9,7 +9,7 @@
 
     <br />
 
-    <AmButtonAction size="l" :loading="true" icon-start="cart" @click="open2">Button</AmButtonAction>
+    <AmButtonAction size="l" icon-start="cart" @click="open2">Button</AmButtonAction>
     <AmButtonAction size="m" :loading="true" icon-start="cart" @click="open2">Button</AmButtonAction>
     <AmButtonAction :loading="true" icon-start="cart" @click="open2">Button</AmButtonAction>
     <AmButtonAction size="s" :loading="true" icon-start="cart" @click="open2">Button</AmButtonAction>
@@ -180,7 +180,6 @@ const open2 = () => {
   AmMessage({
     message: 'Congrats, this is a success message.',
     duration: 300000,
-    type: 'warning'
   })
 }
 
