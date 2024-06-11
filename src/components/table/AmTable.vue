@@ -1,5 +1,5 @@
 <template>
-  <div class="am-table">
+  <div class="am-table" :class="{ 'has-horizontal-scroll': hasHorizontalScroll }">
     <div ref="hiddenColumns" style="display: none">
       <slot />
     </div>
@@ -170,6 +170,7 @@ const scrollBarRef = ref<any | null>(null)
 const leftColumnOffsets = ref<number[]>([])
 const rightColumnOffsets = ref<number[]>([])
 const deleteConfirmationVisible = ref<boolean>(false)
+const hasHorizontalScroll = ref<boolean>(false)
 
 const checkAll = computed({
   get: () => reactiveData.value && reactiveData.value.every((row) => row.checked),
@@ -209,10 +210,26 @@ watch(
   }
 )
 
-onMounted(async () => {
-  await nextTick()
-  calculateOffsets()
-  syncPosition()
+watch(
+  () => hasHorizontalScroll.value,
+  (newVal) => {
+    if (!newVal) {
+      setScrollClass('')
+    }
+  }
+)
+
+onMounted(() => {
+  nextTick(() => {
+    calculateOffsets()
+    checkHorizontalScroll()
+    syncPosition()
+  })
+  window.addEventListener('resize', () => {
+    calculateOffsets()
+    checkHorizontalScroll()
+    syncPosition()
+  })
 })
 
 const syncPosition = () => {
@@ -228,6 +245,8 @@ const syncPosition = () => {
   } else {
     setScrollClass('is-scrolling-middle')
   }
+
+  checkHorizontalScroll()
 }
 
 const setScrollClass = (className: string) => {
@@ -239,6 +258,13 @@ const setScrollClass = (className: string) => {
   )
   classList.push(className)
   wrapRef.className = classList.join(' ')
+}
+
+const checkHorizontalScroll = () => {
+  const wrapRef = scrollBarRef.value ? scrollBarRef.value.getWrapRef() : null
+  if (!wrapRef) return
+  const { offsetWidth, scrollWidth } = wrapRef
+  hasHorizontalScroll.value = scrollWidth > offsetWidth
 }
 
 const registerColumn = (column: TableColumn) => {
@@ -453,6 +479,8 @@ provide('registerColumn', registerColumn)
 
     // Cell
     &__cell {
+      flex: auto;
+
       // Fixed Left & Fixed Right
       &--fixed-left,
       &--fixed-right {
@@ -460,6 +488,7 @@ provide('registerColumn', registerColumn)
         background-color: var(--theme-ground-level-1-foreground);
         z-index: 3;
         overflow: hidden;
+        flex: none !important;
       }
 
       // Fixed Left
@@ -641,68 +670,71 @@ provide('registerColumn', registerColumn)
     }
   }
 
-  // Scrolling Middle, Scrolling Right
-  .is-scrolling-middle,
-  .is-scrolling-right {
-    // Header & Body Cell
-    .am-table__header__cell,
-    .am-table__body__cell {
-      // Last Column
-      &.is-last-column {
-        overflow: unset;
+  // Has Horizontal Scroll
+  &.has-horizontal-scroll {
+    // Scrolling Middle, Scrolling Right
+    .is-scrolling-middle,
+    .is-scrolling-right {
+      // Header & Body Cell
+      .am-table__header__cell,
+      .am-table__body__cell {
+        // Last Column
+        &.is-last-column {
+          overflow: unset;
 
-        // Before
-        &::before {
-          content: '';
-          bottom: 0;
-          content: '';
-          overflow-x: hidden;
-          overflow-y: hidden;
-          pointer-events: none;
-          position: absolute;
-          top: -8px;
-          touch-action: none;
-          width: 10px;
-          right: -10px;
-          box-shadow: inset 10px 0 10px -10px rgba(0, 0, 0, 0.15);
+          // Before
+          &::before {
+            content: '';
+            bottom: 0;
+            content: '';
+            overflow-x: hidden;
+            overflow-y: hidden;
+            pointer-events: none;
+            position: absolute;
+            top: -8px;
+            touch-action: none;
+            width: 10px;
+            right: -10px;
+            box-shadow: inset 10px 0 10px -10px rgba(0, 0, 0, 0.15);
 
-          // Dark
-          @include dark {
-            box-shadow: inset 10px 0 10px -10px rgba(0, 0, 0, 0.4);
+            // Dark
+            @include dark {
+              box-shadow: inset 10px 0 10px -10px rgba(0, 0, 0, 0.4);
+            }
           }
         }
       }
     }
-  }
 
-  // Scrolling Middle, Scrolling Left
-  .is-scrolling-middle,
-  .is-scrolling-left {
-    // Header & Body Cell
-    .am-table__header__cell,
-    .am-table__body__cell {
-      // First Column
-      &.is-first-column {
-        overflow: unset;
+    // Scrolling Middle, Scrolling Left
+    .is-scrolling-middle,
+    .is-scrolling-left {
+      // Header & Body Cell
+      .am-table__header__cell,
+      .am-table__body__cell {
+        // First Column
+        &.is-first-column {
+          overflow: unset;
 
-        // Before
-        &::before {
-          content: '';
-          bottom: 0;
-          content: '';
-          overflow-x: hidden;
-          overflow-y: hidden;
-          pointer-events: none;
-          position: absolute;
-          top: -8px;
-          touch-action: none;
-          width: 10px;
-          left: -10px;
-          box-shadow: inset -10px 0 10px -10px rgba(0, 0, 0, 0.15);
+          // Before
+          &::before {
+            content: '';
+            bottom: 0;
+            content: '';
+            overflow-x: hidden;
+            overflow-y: hidden;
+            pointer-events: none;
+            position: absolute;
+            top: -8px;
+            touch-action: none;
+            width: 10px;
+            left: -10px;
+            box-shadow: inset -10px 0 10px -10px rgba(0, 0, 0, 0.15);
 
-          // Dark
-          @include dark {
-            box-shadow: inset -10px 0 10px -10px rgba(0, 0, 0, 0.4);
+            // Dark
+            @include dark {
+              box-shadow: inset -10px 0 10px -10px rgba(0, 0, 0, 0.4);
+            }
           }
         }
       }
