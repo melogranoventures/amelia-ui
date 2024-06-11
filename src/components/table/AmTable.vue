@@ -546,6 +546,7 @@ provide('registerColumn', registerColumn)
         background-color: var(--theme-ground-level-1-foreground);
         z-index: 3;
         overflow: hidden;
+        flex: none !important;
       }
 
       // Fixed Left
