@@ -162,13 +162,16 @@ interface Props {
   isBulkDeleteLoading?: boolean
 }
 
-const props = defineProps<Props>()
+const props = withDefaults(defineProps<Props>(), {
+  isLoading: false,
+  isBulkDeleteLoading: false
+})
 
 const emit = defineEmits(['rowClick', 'deleteCheckedRows'])
 
 const columns = ref<TableColumn[]>([])
 const hiddenColumns = ref<HTMLElement | null>(null)
-const reactiveData = ref<RowData[] | null>(null)
+const reactiveData = ref<RowData[] | null>(props.data)
 const scrollBarRef = ref<any | null>(null)
 const leftColumnOffsets = ref<number[]>([])
 const rightColumnOffsets = ref<number[]>([])
@@ -196,13 +199,17 @@ const checkedCount = computed(() =>
   reactiveData.value ? reactiveData.value.filter((row) => row.checked).length : 0
 )
 
-// Compute total width of all columns that are not fixed
 const totalNonFixedColumnWidth = computed(() => {
   return columns.value.reduce((total, column) => {
-    if (!column.fixed) {
-      return total + (column.width || 0)
-    }
-    return total
+    return total + (column.width || 0)
+  }, 0)
+})
+
+const totalColumnWidth = computed(() => {
+  return columns.value.reduce((total, column) => {
+    if (column.type === 'selection') return total + 56
+    if (column.type === 'scroll') return total + 86
+    return total + (column.width || 0)
   }, 0)
 })
 
@@ -211,7 +218,7 @@ const tableWidth = computed(() => scrollBarRef.value?.getWrapRef().clientWidth |
 
 // Calculate remaining space to distribute
 const remainingSpace = computed(() => {
-  return Math.max(tableWidth.value - totalNonFixedColumnWidth.value, 0)
+  return Math.max(tableWidth.value - totalColumnWidth.value, 0)
 })
 
 watch(
@@ -362,13 +369,11 @@ const getColumnStyle = (column: TableColumn, index: number) => {
   // Apply specific widths for selection and scroll columns
   if (column.type === 'selection') {
     baseStyle = {
-      flexBasis: fixedWidths.selection,
       flexGrow: 0,
       width: fixedWidths.selection
     }
   } else if (column.type === 'scroll') {
     baseStyle = {
-      flexBasis: fixedWidths.scroll,
       flexGrow: 0,
       width: fixedWidths.scroll
     }
@@ -515,7 +520,6 @@ provide('registerColumn', registerColumn)
   &__holder {
     display: flex;
     flex-direction: column;
-    min-width: max-content;
     gap: 8px;
     flex: 1;
     padding-bottom: 12px;
@@ -546,7 +550,6 @@ provide('registerColumn', registerColumn)
         background-color: var(--theme-ground-level-1-foreground);
         z-index: 3;
         overflow: hidden;
-        flex: none !important;
       }
 
       // Fixed Left
@@ -599,7 +602,6 @@ provide('registerColumn', registerColumn)
     &__row {
       flex: 1;
       align-items: center;
-      border-bottom: 1px solid var(--theme-divider);
     }
 
     // Cell
@@ -612,6 +614,7 @@ provide('registerColumn', registerColumn)
       color: var(--map-base-yankees-text--1);
       text-transform: uppercase;
       overflow: hidden;
+      border-bottom: 1px solid var(--theme-divider);
 
       // First Of Type
       &:first-of-type {
@@ -689,7 +692,7 @@ provide('registerColumn', registerColumn)
       &:first-of-type {
         // Cell Content
         .am-table__body__cell__content {
-          padding-left: 28px;
+          padding-left: 27px;
           border-left: 1px solid transparent;
           border-radius: 8px 0 0 8px;
         }
@@ -699,7 +702,7 @@ provide('registerColumn', registerColumn)
       &:last-of-type {
         // Cell Content
         .am-table__body__cell__content {
-          padding-right: 28px;
+          padding-right: 27px;
           border-right: 1px solid transparent;
           border-radius: 0 8px 8px 0;
         }
@@ -719,7 +722,7 @@ provide('registerColumn', registerColumn)
       }
 
       // Data
-      > div:not(.am-checkbox) {
+      > div:not(.am-checkbox) * {
         text-overflow: ellipsis;
         overflow: hidden;
         white-space: nowrap;

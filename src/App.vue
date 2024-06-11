@@ -10,11 +10,19 @@
     <br />
 
     <AmButtonAction size="l" icon-start="cart" @click="open2">Button</AmButtonAction>
-    <AmButtonAction size="m" :loading="true" icon-start="cart" @click="open2">Button</AmButtonAction>
+    <AmButtonAction size="m" :loading="true" icon-start="cart" @click="open2"
+      >Button</AmButtonAction
+    >
     <AmButtonAction :loading="true" icon-start="cart" @click="open2">Button</AmButtonAction>
-    <AmButtonAction size="s" :loading="true" icon-start="cart" @click="open2">Button</AmButtonAction>
-    <AmButtonAction size="xs" :loading="true" icon-start="cart" @click="open2">Button</AmButtonAction>
-    <AmButtonAction size="xxs" :loading="true" icon-start="cart" @click="open2">Button</AmButtonAction>
+    <AmButtonAction size="s" :loading="true" icon-start="cart" @click="open2"
+      >Button</AmButtonAction
+    >
+    <AmButtonAction size="xs" :loading="true" icon-start="cart" @click="open2"
+      >Button</AmButtonAction
+    >
+    <AmButtonAction size="xxs" :loading="true" icon-start="cart" @click="open2"
+      >Button</AmButtonAction
+    >
 
     <AmSegmented v-model="segmented" :options="segmentedOptions" size="small" />
     AUDIO VIDEO
@@ -46,18 +54,18 @@
       </template>
     </AmDialog>
 
-    <AmTable :data="tableData3">
-      <AmTableColumn :fixed="true" type="selection" />
-      <AmTableColumn prop="name" label="A" :width="300" />
-      <AmTableColumn prop="state" label="B" :width="300" />
-      <AmTableColumn prop="city" label="C" :width="300" />
-      <AmTableColumn prop="name" label="D" :width="300" />
-      <AmTableColumn prop="state" label="E" :width="300" />
-      <AmTableColumn prop="city" label="F1" :width="250" />
-      <AmTableColumn fixed="right" label="Operations" type="scroll" :width="120">
-        DDD
-      </AmTableColumn>
-    </AmTable>
+    <div class="test-table">
+      <AmTable :data="tableData2">
+        <AmTableColumn :fixed="true" type="selection" />
+        <AmTableColumn prop="name" label="A" :width="300" />
+        <AmTableColumn prop="state" label="B" :width="300" />
+        <AmTableColumn prop="zip" label="C" :width="300" />
+        <AmTableColumn prop="name" label="D" :width="300" />
+        <AmTableColumn prop="state" label="E" :width="300" />
+        <AmTableColumn prop="city" label="F1" :width="250" />
+        <AmTableColumn fixed="right" type="scroll"> DDD </AmTableColumn>
+      </AmTable>
+    </div>
     <br />
     <br />
     <br />
@@ -134,7 +142,7 @@ const tableData2 = [
     state: 'California',
     city: 'Los Angeles',
     address: 'No. 189, Grove St, Los Angeles',
-    zip: 'CA 90036',
+    zip: 'CA 90036CA 90036CA 90036CA 90036CA 90036CA',
     tag: 'Home'
   },
   {
@@ -179,7 +187,7 @@ const cities = ['Shanghai', 'Beijing', 'Guangzhou', 'Shenzhen']
 const open2 = () => {
   AmMessage({
     message: 'Congrats, this is a success message.',
-    duration: 300000,
+    duration: 300000
   })
 }
 
@@ -263,5 +271,8 @@ body.am-theme-dark {
   border-radius: 4px;
   background: var(--el-color-danger-light-9);
   color: var(--el-color-danger);
+}
+.test-table {
+  width: 1583px;
 }
 </style>
