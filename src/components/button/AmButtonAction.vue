@@ -81,12 +81,12 @@ const props = withDefaults(defineProps<Props>(), {
 })
 
 const emit = defineEmits<{
-  (e: 'click'): void
+  (e: 'click', event: Event): void
 }>()
 
-const handleClick = () => {
+const handleClick = (event: Event) => {
   ;(document.activeElement as HTMLElement).blur()
-  emit('click')
+  emit('click', event)
 }
 
 const handleMouseDown = (event: Event) => {
