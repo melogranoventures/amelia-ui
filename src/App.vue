@@ -3,73 +3,24 @@
     Switch Theme
   </AmButtonOption>
   <div>
-    <AmCheckbox v-model="checked1" label="Option 1" size="large" />
-
-    <AmPagination layout="prev, pager, next" :total="50" />
-
     <br />
 
-    <AmSearch
-      v-model="localSearch"
-      class="amd-page-toolbar__actions-tablet-and-up__search"
-      label="Search customers..."
-      placeholder="John Doe"
-    />
-
-    <AmButtonAction size="l" icon-start="cart" @click="open2">Button</AmButtonAction>
-    <AmButtonAction size="m" :loading="true" icon-start="cart" @click="open2"
-      >Button</AmButtonAction
-    >
-    <AmButtonAction :loading="true" icon-start="cart" @click="open2">Button</AmButtonAction>
-    <AmButtonAction size="s" :loading="true" icon-start="cart" @click="open2"
-      >Button</AmButtonAction
-    >
-    <AmButtonAction size="xs" :loading="true" icon-start="cart" @click="open2"
-      >Button</AmButtonAction
-    >
-    <AmButtonAction size="xxs" :loading="true" icon-start="cart" @click="open2"
-      >Button</AmButtonAction
-    >
-
-    <AmSegmented v-model="segmented" :options="segmentedOptions" size="small" />
-    AUDIO VIDEO
-    <AmIcon name="wordpress" category="online-channels" />
+    <AmButtonAction size="l" icon-start="plus" @click="addColumn">Add</AmButtonAction>
+    <AmButtonAction size="l" icon-start="minus" @click="removeColumn">Remove</AmButtonAction>
 
     <br />
-
-    <el-button type="primary" style="margin-left: 16px" @click="drawer = true"> open </el-button>
-
-    <AmDrawer v-model="drawer" title="I am the title">
-      <span>Hi, there!</span>
-    </AmDrawer>
-
-    <AmFilter
-      v-model="sort"
-      icon="sort"
-      placeholder="Sort"
-      :clearable="true"
-      :options="noShowOptions"
-    />
-
-    <AmButtonAction plain @click="dialogVisible = true"> Click to open the Dialog </AmButtonAction>
-
-    <AmDialog v-model="dialogVisible" title="Tips" width="350" show-close>
-      <span>This is a message</span>
-      <template #footer>
-        <AmButtonAction priority="secondary" @click="dialogVisible = false">Cancel</AmButtonAction>
-        <AmButtonAction @click="dialogVisible = false">Confirm</AmButtonAction>
-      </template>
-    </AmDialog>
 
     <div class="test-table">
       <AmTable :data="tableData2">
         <AmTableColumn :fixed="true" type="selection" />
-        <AmTableColumn prop="name" label="A" :width="300" />
-        <AmTableColumn prop="state" label="B" :width="300" />
-        <AmTableColumn prop="zip" label="C" :width="300" />
-        <AmTableColumn prop="name" label="D" :width="300" />
-        <AmTableColumn prop="state" label="E" :width="300" />
-        <AmTableColumn prop="city" label="F1" :width="250" />
+        <template v-for="column in columns" :key="column.prop">
+          <AmTableColumn :prop="column.prop" :label="column.label" :width="column.width">
+            <template #default="scope">
+              <span v-if="column.prop === 'name'"> NAME: {{ scope.row.name }} </span>
+              <span v-if="column.prop === 'state'"> STATE: {{ scope.row.state }} </span>
+            </template>
+          </AmTableColumn>
+        </template>
         <AmTableColumn fixed="right" type="scroll"> DDD </AmTableColumn>
       </AmTable>
     </div>
@@ -181,11 +132,15 @@ const tableData2 = [
     tag: 'Office'
   }
 ]
-const columns = ref([
-  { prop: 'date', label: 'Date', width: 180 },
-  { prop: 'name', label: 'Name', width: 180 },
-  { prop: 'address', label: 'Address' }
-])
+const columns = ref([{ prop: 'name', label: 'Name', width: 180 }])
+
+const addColumn = () => {
+  columns.value.push({ prop: 'state', label: 'State', width: 180 })
+}
+
+const removeColumn = () => {
+  columns.value.pop()
+}
 
 const checkAll = ref(false)
 const isIndeterminate = ref(true)

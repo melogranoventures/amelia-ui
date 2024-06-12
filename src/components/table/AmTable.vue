@@ -144,9 +144,10 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, nextTick, computed, provide, watch } from 'vue'
+import { ref, onMounted, nextTick, computed, watch, useSlots } from 'vue'
 import AmTableCellRenderer from './AmTableCellRenderer.vue'
 import type { TableColumn } from './AmTableColumn.vue'
+import AmTableColumn from './AmTableColumn.vue'
 import AmCheckbox from '../checkbox/AmCheckbox.vue'
 import AmButtonAction from '../button/AmButtonAction.vue'
 import AmSkeletonItem from '../skeleton/AmSkeletonItem.vue'
@@ -166,6 +167,8 @@ const props = withDefaults(defineProps<Props>(), {
   isLoading: false,
   isBulkDeleteLoading: false
 })
+
+const slots = useSlots()
 
 const emit = defineEmits(['rowClick', 'deleteCheckedRows'])
 
@@ -293,10 +296,6 @@ const checkHorizontalScroll = () => {
   if (!wrapRef) return
   const { offsetWidth, scrollWidth } = wrapRef
   hasHorizontalScroll.value = scrollWidth > offsetWidth
-}
-
-const registerColumn = (column: TableColumn) => {
-  columns.value.push(column)
 }
 
 const isLastLeftFixedColumn = (index: number) => {
@@ -501,7 +500,56 @@ const confirmDelete = () => {
   emit('deleteCheckedRows', checkedRows)
 }
 
-provide('registerColumn', registerColumn)
+watch(
+  () => (slots.default ? slots.default() : []),
+  (newSlotContent) => {
+    const newColumns: TableColumn[] = []
+    const fixedLeftColumns: TableColumn[] = []
+    const fixedRightColumns: TableColumn[] = []
+    const nonFixedColumns: TableColumn[] = []
+
+    const extractColumns = (vNodes: any, depth = 0) => {
+      for (const node of vNodes) {
+        // Check if the node is an AmTableColumn
+        if (node.type === AmTableColumn && node.props) {
+          const columnProps = node.props as TableColumn
+
+          // Extract the slot if it exists
+          const slot = node.children ? node.children.default : null
+
+          // Add the slot to the columnProps
+          const columnPropsWithSlot = { ...columnProps, slot }
+
+          // Check the fixed property and push into the respective array
+          if (columnProps.fixed === 'left' || columnProps.fixed === true) {
+            fixedLeftColumns.push(columnPropsWithSlot)
+          } else if (columnProps.fixed === 'right') {
+            fixedRightColumns.push(columnPropsWithSlot)
+          } else {
+            nonFixedColumns.push(columnPropsWithSlot)
+          }
+        } else if (node.children && Array.isArray(node.children)) {
+          // Recursively extract columns from children
+          extractColumns(node.children, depth + 1)
+        }
+      }
+    }
+
+    // Extract columns from new slot content
+    extractColumns(newSlotContent)
+
+    // Combine all columns in the order: fixed left, non-fixed, fixed right
+    newColumns.push(...fixedLeftColumns, ...nonFixedColumns, ...fixedRightColumns)
+
+    // Update the columns ref
+    columns.value = newColumns
+
+    // Update offsets and scroll positions
+    calculateOffsets()
+    syncPosition()
+  },
+  { deep: true, immediate: true }
+)
 </script>
 
 <style scoped lang="scss">
