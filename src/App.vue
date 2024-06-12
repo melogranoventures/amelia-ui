@@ -9,6 +9,13 @@
 
     <br />
 
+    <AmSearch
+      v-model="localSearch"
+      class="amd-page-toolbar__actions-tablet-and-up__search"
+      label="Search customers..."
+      placeholder="John Doe"
+    />
+
     <AmButtonAction size="l" icon-start="cart" @click="open2">Button</AmButtonAction>
     <AmButtonAction size="m" :loading="true" icon-start="cart" @click="open2"
       >Button</AmButtonAction
@@ -89,6 +96,7 @@ const handleClick = () => {
 const drawer = ref(false)
 const segmented = ref('Mon')
 const checked1 = ref(true)
+const localSearch = ref('')
 
 const segmentedOptions = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
 

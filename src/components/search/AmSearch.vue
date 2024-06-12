@@ -46,6 +46,8 @@ import { ref, watch } from 'vue'
 import type { Ref } from 'vue'
 import utilResponsive from '@/utils/utilResponsive'
 
+const { isMobile, isDesktop } = utilResponsive()
+
 interface Props {
   modelValue?: string
   width?: string
@@ -64,12 +66,6 @@ const props = withDefaults(defineProps<Props>(), {
   placeholder: ''
 })
 
-const { isMobile, isDesktop } = utilResponsive()
-
-const input: Ref<HTMLElement | null> = ref(null)
-const isInputExpanded: Ref<boolean> = ref(!isMobile.value)
-const isInputFocused = ref(false)
-
 const emit = defineEmits([
   'update:modelValue',
   'toggleInputVisibility',
@@ -77,8 +73,13 @@ const emit = defineEmits([
   'inputBlurred'
 ])
 
-let debounceTimeout: ReturnType<typeof setTimeout> | null = null
+const input: Ref<HTMLElement | null> = ref(null)
+const isInputExpanded: Ref<boolean> = ref(!isMobile.value)
+const isInputFocused: Ref<boolean> = ref(false)
+const isClearingInput: Ref<boolean> = ref(false)
 const localModelValue: Ref<string> = ref(props.modelValue || '')
+
+let debounceTimeout: ReturnType<typeof setTimeout> | null = null
 
 watch(
   () => props.modelValue,
@@ -117,24 +118,34 @@ const onInputFocus = () => {
 
 const onInputBlur = (event: Event) => {
   setTimeout(() => {
+    if (isClearingInput.value) {
+      isClearingInput.value = false
+      return
+    }
+
     const target = event.target as HTMLInputElement
     if (isMobile.value && !target.value) {
       isInputExpanded.value = false
       emit('toggleInputVisibility', false)
     }
-
-    emit('inputBlurred')
     isInputFocused.value = false
   }, 1)
 }
 
 const clearInput = () => {
+  isClearingInput.value = true
   localModelValue.value = ''
   emit('update:modelValue', '')
 
-  setTimeout(() => {
-    focusCursor()
-  }, 2)
+  if (isMobile.value) {
+    isInputExpanded.value = true
+    isInputFocused.value = true
+
+    setTimeout(() => {
+      input.value?.focus()
+      isClearingInput.value = false // Reset the flag
+    }, 2)
+  }
 }
 </script>
 
