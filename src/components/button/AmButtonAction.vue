@@ -133,6 +133,7 @@ $type-ghost: '.am-button-action__type__ghost';
   border: none;
   cursor: pointer;
   font-weight: 500;
+  max-width: 100%;
 
   // Everything except transition
   > *:not(#{$transition}) {
@@ -441,6 +442,9 @@ $type-ghost: '.am-button-action__type__ghost';
   // Text
   span {
     display: inline-block;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
   }
 
   // Icon
