@@ -545,8 +545,11 @@ watch(
     columns.value = newColumns
 
     // Update offsets and scroll positions
-    calculateOffsets()
-    syncPosition()
+    nextTick(() => {
+      calculateOffsets()
+      checkHorizontalScroll()
+      syncPosition()
+    })
   },
   { deep: true, immediate: true }
 )
