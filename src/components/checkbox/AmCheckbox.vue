@@ -205,6 +205,11 @@ $el: '.el-checkbox';
             box-shadow 0.25s cubic-bezier(0.71, -0.46, 0.29, 1.46);
         }
       }
+
+      // Original
+      #{$el}__original {
+        margin: 0;
+      }
     }
   }
 
