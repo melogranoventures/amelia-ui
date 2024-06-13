@@ -4,7 +4,7 @@
       <slot />
     </div>
     <AmScrollbar ref="scrollBarRef" @scroll="syncPosition()">
-      <div class="am-table__holder">
+      <div class="am-table__holder" :class="{ isLoading: props.isLoading }">
         <div class="am-table__header">
           <div class="am-table__header__row">
             <div v-if="checkedCount > 0" class="am-table__actions">
@@ -571,6 +571,11 @@ watch(
     gap: 8px;
     flex: 1;
     padding-bottom: 12px;
+
+    // Loading
+    &.isLoading {
+      width: max-content;
+    }
   }
 
   // Header & Body
