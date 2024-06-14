@@ -6,7 +6,7 @@
     <AmScrollbar ref="scrollBarRef" @scroll="syncPosition()">
       <div class="am-table__holder" :class="{ isLoading: props.isLoading }">
         <div class="am-table__header">
-          <div class="am-table__header__row">
+          <div class="am-table__header__row" :class="{ 'is-checked': checkedCount > 0 }">
             <div v-if="checkedCount > 0" class="am-table__actions">
               <AmCheckbox v-model="checkAll" :indeterminate="isIndeterminate" />
               <div class="am-table__actions__content">
@@ -22,7 +22,11 @@
                 >
                   <template #reference>
                     <!-- TODO: Redesign - Internationalization -->
-                    <AmButtonAction priority="danger" size="xxs" @click="showDeleteConfirmation">
+                    <AmButtonAction
+                      priority="danger"
+                      size="xxs"
+                      @click="deleteConfirmationVisible = true"
+                    >
                       Delete
                     </AmButtonAction>
                   </template>
@@ -182,12 +186,19 @@ const deleteConfirmationVisible = ref<boolean>(false)
 const hasHorizontalScroll = ref<boolean>(false)
 
 const checkAll = computed({
-  get: () => reactiveData.value && reactiveData.value.every((row) => row.checked),
+  get: () =>
+    reactiveData.value &&
+    reactiveData.value.length > 0 &&
+    reactiveData.value.every((row) => row.checked),
   set: (value: boolean) => {
     if (reactiveData.value) {
       reactiveData.value.forEach((row) => {
         row.checked = value
       })
+    }
+
+    if (value === false && deleteConfirmationVisible.value === true) {
+      deleteConfirmationVisible.value = false
     }
   }
 })
@@ -491,10 +502,6 @@ const handleRowClick = (row: any) => {
   emit('rowClick', row)
 }
 
-const showDeleteConfirmation = () => {
-  deleteConfirmationVisible.value = true
-}
-
 const confirmDelete = () => {
   const checkedRows = reactiveData.value ? reactiveData.value.filter((row) => row.checked) : []
   emit('deleteCheckedRows', checkedRows)
@@ -578,6 +585,7 @@ watch(
     // Loading
     &.isLoading {
       width: max-content;
+      min-width: 100%;
     }
   }
 
@@ -658,6 +666,16 @@ watch(
     &__row {
       flex: 1;
       align-items: center;
+
+      // Checked
+      &.is-checked {
+        position: absolute;
+        height: 44px;
+        max-width: 100%;
+        width: 100%;
+        box-sizing: border-box;
+        border-bottom: 1px solid var(--theme-divider);
+      }
     }
 
     // Cell
