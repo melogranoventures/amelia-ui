@@ -5,11 +5,13 @@
       v-bind="{ ...$attrs, ...$props }"
       :show-close="false"
       :append-to-body="true"
+      :style="{ bottom: dialogBottom + 'px' }"
       class="am-dialog"
+      @open="onOpen()"
     >
       <template v-if="$slots.header || props.title" #header>
         <slot v-if="$slots.header" name="header" />
-        <div v-else class="am-dialog__header">
+        <div v-else ref="dialogHeader" class="am-dialog__header">
           <div class="am-dialog__header__drag-handle" />
           <div class="am-dialog__header__title">
             <span class="medium-18">{{ props.title }}</span>
@@ -36,8 +38,8 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
-
+import { useSwipe } from '@vueuse/core'
+import { computed, ref } from 'vue'
 interface Props {
   modelValue: boolean
   title: string
@@ -55,6 +57,10 @@ const props = withDefaults(defineProps<Props>(), {
 
 const emit = defineEmits(['update:modelValue'])
 
+const dialogHeader = ref<HTMLElement | null>(null)
+const dialogBottom = ref(0)
+const dialogHeight = ref(0)
+
 const localModelValue = computed({
   get() {
     return props.modelValue
@@ -63,6 +69,36 @@ const localModelValue = computed({
     emit('update:modelValue', value)
   }
 })
+
+const onOpen = () => {
+  dialogBottom.value = 0
+  calculateDialogHeight()
+
+  const { direction, lengthY } = useSwipe(dialogHeader, {
+    threshold: 0,
+    onSwipe() {
+      if (direction.value === 'down') {
+        dialogBottom.value = Math.min(lengthY.value, window.innerHeight)
+      } else if (direction.value === 'up') {
+        dialogBottom.value = Math.max(dialogBottom.value - lengthY.value, 0)
+      }
+    },
+    onSwipeEnd() {
+      if (direction.value === 'down' && Math.abs(lengthY.value) > dialogHeight.value / 2) {
+        localModelValue.value = false
+      } else {
+        dialogBottom.value = 0
+      }
+    }
+  })
+}
+
+const calculateDialogHeight = () => {
+  const dialogElement = document.querySelector('.am-dialog')
+  if (dialogElement) {
+    dialogHeight.value = dialogElement.clientHeight
+  }
+}
 </script>
 
 <style lang="scss">
@@ -70,7 +106,7 @@ const localModelValue = computed({
 .am-dialog {
   display: flex;
   max-width: 100%;
-  padding: 16px 0 0 0;
+  padding: 0;
   flex-direction: column;
   align-items: flex-start;
   border-radius: 0;
@@ -98,6 +134,7 @@ const localModelValue = computed({
   &.el-dialog {
     // Element Header
     .el-dialog__header {
+      padding-top: 16px;
       padding-bottom: 0;
       width: 100%;
     }
@@ -193,6 +230,16 @@ const localModelValue = computed({
         padding: 12px 24px 24px;
       }
     }
+  }
+}
+
+// Overlay
+.el-overlay-dialog {
+  overflow: hidden;
+
+  // Tablet And Up
+  @include tablet-and-up {
+    overflow: auto;
   }
 }
 </style>

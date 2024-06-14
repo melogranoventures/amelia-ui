@@ -5,29 +5,58 @@
   <div>
     <br />
 
+    <AmButtonAction size="l" @click="dialogVisible = true">Open Dialog</AmButtonAction>
+    <AmButtonAction size="l" @click="dialogVisible2 = true">Open Dialog</AmButtonAction>
     <AmButtonAction size="l" icon-start="plus" @click="addColumn">Add</AmButtonAction>
     <AmButtonAction size="l" icon-start="minus" @click="removeColumn">Remove</AmButtonAction>
 
     <br />
+    <br />
+    <br />
+    <br />
+    <br />
+    <AmDialog v-model="dialogVisible" title="Tips" width="500">
+      <span>This is a message</span>
+      <br />
+      <br />
+      <span>This is a message</span>
+      <br />
+      <br />
+      <span>This is a message</span>
+      <br />
+      <br />
+      <span>This is a message</span>
+      <br />
+      <br />
+    </AmDialog>
 
-    <div class="test-table">
-      <AmTable :data="tableData2">
-        <AmTableColumn :fixed="true" type="selection" />
-        <template v-for="column in columns" :key="column.prop">
-          <AmTableColumn :prop="column.prop" :label="column.label" :width="column.width">
-            <template #default="scope">
-              <span v-if="column.prop === 'name'"> NAME: {{ scope.row.name }} </span>
-              <span v-if="column.prop === 'state'"> STATE: {{ scope.row.state }} </span>
-            </template>
-          </AmTableColumn>
-        </template>
-        <AmTableColumn fixed="right" type="scroll"> DDD </AmTableColumn>
-      </AmTable>
-    </div>
-    <br />
-    <br />
-    <br />
-    <br />
+    <AmDialog v-model="dialogVisible2" title="Tips" width="500">
+      Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has
+      been the industry's standard dummy text ever since the 1500s, when an unknown printer took a
+      galley of type and scrambled it to make a type specimen book. It has survived not only five
+      centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It
+      was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum
+      passages, and more recently with desktop publishing software like Aldus PageMaker including
+      versions of Lorem Ipsum. Lorem Ipsum is simply dummy text of the printing and typesetting
+      industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when
+      an unknown printer took a galley of type and scrambled it to make a type specimen book. It has
+      survived not only five centuries, but also the leap into electronic typesetting, remaining
+      essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets
+      containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus
+      PageMaker including versions of Lorem Ipsum. Lorem Ipsum is simply dummy text of the printing
+      and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since
+      the 1500s, when an unknown printer took a galley of type and scrambled it to make a type
+      specimen book. It has survived not only five centuries, but also the leap into electronic
+      typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release
+      of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing
+      software like Aldus PageMaker including versions of Lorem Ipsum. Lorem Ipsum is simply dummy
+      text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard
+      dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled
+      it to make a type specimen book. It has survived not only five centuries, but also the leap
+      into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s
+      with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with
+      desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.
+    </AmDialog>
   </div>
 </template>
 
@@ -73,6 +102,7 @@ const noShowOptions = [
 ]
 
 const dialogVisible = ref(false)
+const dialogVisible2 = ref(false)
 const sort: Ref<any> = ref('')
 const sortOptions = [
   {
