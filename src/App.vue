@@ -15,7 +15,7 @@
     <br />
     <br />
     <br />
-    <AmDialog v-model="dialogVisible" title="Tips" width="500">
+    <AmDialog v-model="dialogVisible" title="Tips" subtitle="some random text" width="500">
       <span>This is a message</span>
       <br />
       <br />

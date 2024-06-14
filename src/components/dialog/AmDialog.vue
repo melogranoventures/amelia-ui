@@ -134,7 +134,6 @@ const calculateDialogHeight = () => {
   &.el-dialog {
     // Element Header
     .el-dialog__header {
-      padding-top: 16px;
       padding-bottom: 0;
       width: 100%;
     }
@@ -152,7 +151,7 @@ const calculateDialogHeight = () => {
 
       // Tablet And Up
       @include tablet-and-up {
-        padding: 0 24px 8px;
+        padding: 0 24px;
       }
 
       // Drag Handle
@@ -162,8 +161,7 @@ const calculateDialogHeight = () => {
         border-radius: 100px;
         opacity: 0.4;
         background: var(--map-base-danube-fill-0);
-        margin: 0 auto;
-        margin-bottom: 8px;
+        margin: 16px auto 8px;
 
         // Tablet And Up
         @include tablet-and-up {
