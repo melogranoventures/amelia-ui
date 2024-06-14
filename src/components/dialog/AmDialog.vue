@@ -201,7 +201,7 @@ const calculateDialogHeight = () => {
       box-sizing: border-box;
       color: var(--map-base-yankees-text-0);
       background-color: var(--theme-ground-level-2-foreground);
-      // overflow: auto;
+      overflow: auto;
 
       // Tablet And Up
       @include tablet-and-up {
