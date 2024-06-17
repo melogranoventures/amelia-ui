@@ -14,6 +14,14 @@
     <br />
     <br />
     <br />
+    <AmUpload
+      v-model="upload"
+      drag
+      action=""
+      :multiple="false"
+      :auto-upload="false"
+      :show-file-list="false"
+    />
     <br />
     <br />
     <AmDialog v-model="dialogVisible" title="Tips" subtitle="some random text" width="500">
@@ -64,7 +72,7 @@
 <script setup lang="ts">
 import { nextTick, ref, type Ref } from 'vue'
 import AmMessage from './plugins/amMessage'
-import { ElMessage } from 'element-plus'
+import { ElMessage, type UploadUserFile } from 'element-plus'
 import AmCheckbox from './components/checkbox/AmCheckbox.vue'
 import AmButtonAction from '@/components/button/AmButtonAction.vue'
 import AmButtonExpanding from '@/components/button/AmButtonExpanding.vue'
@@ -78,6 +86,7 @@ const drawer = ref(false)
 const segmented = ref('Mon')
 const checked1 = ref(true)
 const localSearch = ref('')
+const upload = ref<UploadUserFile[] | null>(null)
 
 const segmentedOptions = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
 

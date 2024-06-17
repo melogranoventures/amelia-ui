@@ -6,12 +6,22 @@ $font-weight-bold: 700;
   font-size: #{$font-size}px;
   line-height: #{$line-height}px;
   font-weight: $font-weight;
-  color: var(--map-base-yankees-text-0);
+  color: var(--theme-main-text-0);
 }
 
 /* Secondary */
 .text-secondary {
-  color: var(--map-base-yankees-text--1) !important;
+  color: var(--theme-main-text--1) !important;
+}
+
+/* Muted */
+.text-muted {
+  color: var(--theme-main-text--2) !important;
+}
+
+/* Text With Opacity */
+.text-opacity-80 {
+  opacity: 0.8;
 }
 
 /* Link */

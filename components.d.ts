@@ -34,6 +34,8 @@ declare module 'vue' {
     AmTableCellRenderer: typeof import('./src/components/table/AmTableCellRenderer.vue')['default']
     AmTableColumn: typeof import('./src/components/table/AmTableColumn.vue')['default']
     AmTooltip: typeof import('./src/components/tooltip/AmTooltip.vue')['default']
+    AmUpload: typeof import('./src/components/upload/AmUpload.vue')['default']
+    ElButton: typeof import('element-plus/es')['ElButton']
     ElCheckbox: typeof import('element-plus/es')['ElCheckbox']
     ElCheckboxGroup: typeof import('element-plus/es')['ElCheckboxGroup']
     ElDialog: typeof import('element-plus/es')['ElDialog']
@@ -50,5 +52,7 @@ declare module 'vue' {
     ElSkeleton: typeof import('element-plus/es')['ElSkeleton']
     ElSkeletonItem: typeof import('element-plus/es')['ElSkeletonItem']
     ElTooltip: typeof import('element-plus/es')['ElTooltip']
+    ElUpload: typeof import('element-plus/es')['ElUpload']
+    Upload: typeof import('./src/components/upload/Upload.vue')['default']
   }
 }

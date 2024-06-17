@@ -59,6 +59,7 @@ watchEffect(() => {
   display: flex;
   align-items: center;
   justify-content: center;
+  flex: none;
 
   // SVG
   &__svg {
