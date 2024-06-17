@@ -5,6 +5,7 @@
   <div>
     <br />
 
+    <AmButtonAction size="l" @click="open2">Open Message</AmButtonAction>
     <AmButtonAction size="l" @click="dialogVisible = true">Open Dialog</AmButtonAction>
     <AmButtonAction size="l" @click="dialogVisible2 = true">Open Dialog</AmButtonAction>
     <AmButtonAction size="l" icon-start="plus" @click="addColumn">Add</AmButtonAction>
