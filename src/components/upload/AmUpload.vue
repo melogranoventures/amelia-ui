@@ -10,7 +10,7 @@
       <!-- File Not Uploaded -->
       <div v-if="!localModelValue" class="am-upload__container">
         <!-- Upload Image -->
-        <UploadImage />
+        <UploadImage class="am-upload__container__image" />
         <!-- /Upload Image -->
 
         <!-- Upload Text & Upload Requirements -->
@@ -55,7 +55,12 @@
         <!-- /Upload Text -->
 
         <!-- Delete File -->
-        <AmButtonAction priority="danger" icon-start="trash-bin" size="m" @click="deleteFile" />
+        <AmButtonAction
+          priority="danger"
+          icon-start="trash-bin"
+          size="s"
+          @click.stop="deleteFile"
+        />
         <!-- /Delete File -->
       </div>
       <!-- /File Uploaded -->
@@ -126,8 +131,8 @@ function formatFileSize(bytes: number) {
       &:hover {
         border: 1px solid var(--map-brand-primary-stroke-0);
 
-        // SVG
-        > svg {
+        // Image
+        .am-upload__container__image {
           // Path
           path {
             fill: var(--map-brand-primary-fill-0);
@@ -156,6 +161,15 @@ function formatFileSize(bytes: number) {
       flex-direction: column;
       justify-content: flex;
       align-items: center;
+    }
+
+    // Image
+    &__image {
+      // Path & Rect
+      path,
+      rect {
+        @include transition();
+      }
     }
   }
 
