@@ -158,9 +158,12 @@ const computedSize = computed(() => {
       @include tablet-and-up {
         padding: 0 8px 24px 24px;
 
-        // Scrollbar Wrap
-        .el-scrollbar__wrap {
-          margin-right: 16px;
+        // Scrollbar
+        > .el-scrollbar {
+          // Scrollbar Wrap
+          > .el-scrollbar__wrap {
+            margin-right: 16px;
+          }
         }
       }
     }
