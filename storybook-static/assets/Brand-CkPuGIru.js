@@ -1,7 +1,0 @@
-import{j as e}from"./jsx-runtime-BPz1_UHv.js";import{u as c}from"./index-Cr0Mb3Dq.js";import{M as n,C as r,d as o}from"./index-BUfy7vqw.js";import"./iframe-DeEeNuPC.js";import"../sb-preview/runtime.js";import"./index-D6puyI63.js";import"./index-B_J8iUie.js";import"./index-DrFu-skq.js";function s(t){const f={h2:"h2",...c(),...t.components};return e.jsxs(e.Fragment,{children:[e.jsx(n,{title:"Design System/Colors/Map/Brand"}),`
-`,e.jsx(f.h2,{id:"light-theme",children:"Light Theme"}),`
-`,e.jsx("br",{}),`
-`,e.jsxs(r,{children:[e.jsx(o,{title:"Fill",colors:{"4 ":"#012a99","3 ":"#0938b9","2 ":"#0f45d9","1 ":"#1c54ee","0 ":"#316bff","-1 ":"#528cfe","-2 ":"#84b5ff","-3 ":"#cbe3ff","-4 ":"#f0f6ff"}}),e.jsx(o,{title:"Stroke",colors:{"2 ":"#0f45d9","1 ":"#1c54ee","0 ":"#316bff","-1 ":"#528cfe","-2 ":"#84b5ff"}}),e.jsx(o,{title:"Symbol",colors:{"2 ":"#0f45d9","1 ":"#1c54ee","0 ":"#316bff","-1 ":"#528cfe"}})]}),`
-`,e.jsx(f.h2,{id:"dark-theme",children:"Dark Theme"}),`
-`,e.jsx("br",{}),`
-`,e.jsxs(r,{children:[e.jsx(o,{title:"Fill",colors:{"4 ":"#edf7ff","3 ":"#b9e6fe","2 ":"#7ccffd","1 ":"#36b3fa","0 ":"#0b9bec","-1 ":"#0081c9","-2 ":"#0367af","-3 ":"#024a8d","-4 ":"#0b336f"}}),e.jsx(o,{title:"Stroke",colors:{"2 ":"#7ccffd","1 ":"#36b3fa","0 ":"#0b9bec","-1 ":"#0081c9","-2 ":"#0367af"}}),e.jsx(o,{title:"Symbol",colors:{"2 ":"#7ccffd","1 ":"#36b3fa","0 ":"#0b9bec","-1 ":"#0081c9"}})]})]})}function h(t={}){const{wrapper:f}={...c(),...t.components};return f?e.jsx(f,{...t,children:e.jsx(s,{...t})}):s(t)}export{h as default};
