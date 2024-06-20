@@ -14,6 +14,22 @@
     <br />
     <br />
     <br />
+    <br />
+    <br />
+    <AmAlert title="This is a success alert" />
+    <br />
+    <br />
+    <br />
+    <br />
+    <br />
+    <AmSelect v-model="value" placeholder="Select" size="large" style="width: 240px">
+      <AmOption v-for="item in options" :key="item.value" :label="item.label" :value="item.value" />
+    </AmSelect>
+    <br />
+    <br />
+    <br />
+    <br />
+    <br />
     <AmUpload
       v-model="upload"
       drag
@@ -77,10 +93,38 @@ import AmCheckbox from './components/checkbox/AmCheckbox.vue'
 import AmButtonAction from '@/components/button/AmButtonAction.vue'
 import AmButtonExpanding from '@/components/button/AmButtonExpanding.vue'
 import AmBadge from '@/components/badge/AmBadge.vue'
+import AmOption from '@/components/select/AmOption.vue'
+import AmSelect from '@/components/select/AmSelect.vue'
+import AmAlert from './components/alert/AmAlert.vue'
 
 const handleClick = () => {
   console.log('click')
 }
+
+const value = ref('')
+
+const options = [
+  {
+    value: 'Option1',
+    label: 'Option1'
+  },
+  {
+    value: 'Option2',
+    label: 'Option2'
+  },
+  {
+    value: 'Option3',
+    label: 'Option3'
+  },
+  {
+    value: 'Option4',
+    label: 'Option4'
+  },
+  {
+    value: 'Option5',
+    label: 'Option5'
+  }
+]
 
 const drawer = ref(false)
 const segmented = ref('Mon')

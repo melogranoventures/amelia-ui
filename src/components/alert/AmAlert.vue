@@ -1,0 +1,124 @@
+<template>
+  <div class="am-alert" :class="['am-alert__type__' + props.type]">
+    <div class="am-alert__icon">
+      <AmIcon :name="getIconName()" :color="getIconColor()" size="xs" />
+    </div>
+    <span class="medium-12">{{ props.title }}</span>
+  </div>
+</template>
+
+<script setup lang="ts">
+interface Props {
+  type?: 'info' | 'success' | 'warning' | 'error'
+  title: string
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  type: 'info'
+})
+
+const getIconName = () => {
+  if (props.type === 'success') {
+    return 'check-circle'
+  }
+
+  if (props.type === 'warning') {
+    return 'warning'
+  }
+
+  if (props.type === 'error') {
+    return 'close-circle'
+  }
+
+  return 'info'
+}
+
+const getIconColor = () => {
+  if (props.type === 'success') {
+    return 'var(--map-status-success-symbol-2)'
+  }
+
+  if (props.type === 'warning') {
+    return 'var(--map-status-warning-symbol-2)'
+  }
+
+  if (props.type === 'error') {
+    return 'var(--map-status-error-symbol-2)'
+  }
+
+  return 'var(--map-accent-sky-blue-symbol-2)'
+}
+</script>
+
+<style scoped lang="scss">
+// Alert
+.am-alert {
+  display: inline-flex;
+  padding: 8px 16px;
+  align-items: flex-start;
+  gap: 8px;
+  border-radius: 4px;
+  border: 1px solid var(--map-accent-sky-blue-stroke--2);
+  background: var(--map-accent-sky-blue-fill--4);
+  border-radius: 4px;
+
+  // Content
+  span {
+    color: var(--map-accent-sky-blue-symbol-2);
+    text-align: start;
+  }
+
+  // Icon
+  &__icon {
+    display: flex;
+  }
+
+  // Type
+  &__type {
+    // Success
+    &__success {
+      border: 1px solid var(--map-status-success-stroke--2);
+      background: var(--map-status-success-fill--4);
+
+      // Content
+      span {
+        color: var(--map-status-success-symbol-2);
+      }
+    }
+
+    // Warning
+    &__warning {
+      border: 1px solid var(--map-status-warning-stroke--2);
+      background: var(--map-status-warning-fill--4);
+
+      // Content
+      span {
+        color: var(--map-status-warning-symbol-2);
+      }
+    }
+
+    // Error
+    &__error {
+      border: 1px solid var(--map-status-error-stroke--2);
+      background: var(--map-status-error-fill--4);
+
+      // Content
+      span {
+        color: var(--map-status-error-symbol-2);
+      }
+    }
+  }
+}
+</style>
+
+<style lang="scss">
+// Alert
+.am-alert {
+
+  // Icon
+  .am-icon {
+    height: 16px;
+    width: 16px;
+  }
+}
+</style>

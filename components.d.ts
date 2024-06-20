@@ -7,6 +7,7 @@ export {}
 /* prettier-ignore */
 declare module 'vue' {
   export interface GlobalComponents {
+    AmAlert: typeof import('./src/components/alert/AmAlert.vue')['default']
     AmBadge: typeof import('./src/components/badge/AmBadge.vue')['default']
     AmButtonAction: typeof import('./src/components/button/AmButtonAction.vue')['default']
     AmButtonExpanding: typeof import('./src/components/button/AmButtonExpanding.vue')['default']
@@ -20,6 +21,7 @@ declare module 'vue' {
     AmDropdownMenu: typeof import('./src/components/dropdown/AmDropdownMenu.vue')['default']
     AmFilter: typeof import('./src/components/filter/AmFilter.vue')['default']
     AmForm: typeof import('./src/components/form/AmForm.vue')['default']
+    AmFormItem: typeof import('./src/components/form/AmFormItem.vue')['default']
     AmIcon: typeof import('./src/components/icon/AmIcon.vue')['default']
     AmLogo: typeof import('./src/components/logo/AmLogo.vue')['default']
     AmOption: typeof import('./src/components/select/AmOption.vue')['default']
@@ -28,6 +30,7 @@ declare module 'vue' {
     AmScrollbar: typeof import('./src/components/scrollbar/AmScrollbar.vue')['default']
     AmSearch: typeof import('./src/components/search/AmSearch.vue')['default']
     AmSegmented: typeof import('./src/components/segmented/AmSegmented.vue')['default']
+    AmSelect: typeof import('./src/components/select/AmSelect.vue')['default']
     AmSkeleton: typeof import('./src/components/skeleton/AmSkeleton.vue')['default']
     AmSkeletonItem: typeof import('./src/components/skeleton/AmSkeletonItem.vue')['default']
     AmTable: typeof import('./src/components/table/AmTable.vue')['default']
@@ -42,6 +45,7 @@ declare module 'vue' {
     ElDropdown: typeof import('element-plus/es')['ElDropdown']
     ElDropdownItem: typeof import('element-plus/es')['ElDropdownItem']
     ElDropdownMenu: typeof import('element-plus/es')['ElDropdownMenu']
+    ElFormItem: typeof import('element-plus/es')['ElFormItem']
     ElOption: typeof import('element-plus/es')['ElOption']
     ElPagination: typeof import('element-plus/es')['ElPagination']
     ElPopover: typeof import('element-plus/es')['ElPopover']

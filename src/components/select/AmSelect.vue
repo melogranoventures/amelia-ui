@@ -1,0 +1,125 @@
+<template>
+  <ElSelect
+    v-model="localModelValue"
+    class="am-select"
+    :style="{ width: props.fullWidth ? '100%' : undefined }"
+    v-bind="{ ...$props, ...$attrs }"
+    :popper-class="'am-select-popper' + (props.popperClass ? ' ' + props.popperClass : '')"
+    :class="{
+      'is-icon-start': props.iconStart || !!useSlots()['prefix'],
+      'is-icon-colored': props.iconColor,
+      'is-clearable': localModelValue && props.clearable
+    }"
+  >
+    <template #prefix>
+      <AmIcon v-if="iconStart && !useSlots()['prefix']" :name="iconStart" />
+      <slot v-if="!!useSlots()['prefix']" name="prefix" />
+    </template>
+    <slot />
+  </ElSelect>
+</template>
+
+<script setup lang="ts">
+import { computed, useSlots, defineEmits } from 'vue'
+
+const props = defineProps<{
+  modelValue?: string | number | boolean | Record<string, any>
+  popperClass?: string
+  iconStart?: string
+  iconColor?: string
+  clearable?: boolean
+  fullWidth?: boolean
+}>()
+
+const emit = defineEmits(['update:modelValue'])
+
+const localModelValue = computed({
+  get() {
+    return props.modelValue
+  },
+  set(value) {
+    emit('update:modelValue', value)
+  }
+})
+</script>
+
+<style lang="scss">
+// Select
+.am-select {
+  -webkit-tap-highlight-color: transparent;
+
+  // Element Select
+  &.el-select {
+    // Wrapper
+    .el-select__wrapper {
+      box-shadow: none !important;
+      border: 1px solid var(--map-base-danube-stroke-1);
+      border-radius: 8px;
+      transition: all var(--el-transition-duration-fast)
+        var(--el-transition-function-ease-in-out-bezier);
+      box-sizing: border-box;
+      height: 40px;
+      padding: 8px 12px;
+      background-color: unset;
+      font-family: Roboto;
+      font-size: 16px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: normal;
+      gap: 4px;
+
+      // Hover
+      &:hover {
+        border-color: var(--map-brand-primary-stroke-0);
+      }
+
+      // Focused
+      &.is-focused {
+        border: 1px solid var(--map-brand-primary-stroke-0);
+      }
+
+      // Prefix
+      .el-select__prefix {
+        display: none;
+      }
+
+      // Selection
+      .el-select__selection {
+        // Placeholder
+        .el-select__placeholder {
+          display: flex;
+          color: var(--map-base-yankees-text-0);
+          opacity: 0.8;
+        }
+      }
+
+      // Suffix
+      .el-select__suffix {
+        // Element Icon
+        svg {
+          display: none;
+        }
+
+        // Arrow Icon
+        i.el-select__caret {
+          height: 100%;
+          display: flex;
+          justify-content: center;
+          width: 24px;
+          height: 24px;
+
+          // Before
+          &:before {
+            color: var(--map-base-danube-symbol-2);
+            font-size: 24px;
+            width: 24px;
+            font-family: 'icomoon', serif;
+            content: '\e907';
+            font-style: normal;
+          }
+        }
+      }
+    }
+  }
+}
+</style>
