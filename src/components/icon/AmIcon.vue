@@ -127,12 +127,16 @@ watchEffect(() => {
       // Line
       &.type-line *:not(g) {
         fill: none;
-        stroke: inherit;
 
         // Fill Path
         &.fill-path {
           fill: inherit;
           stroke: none;
+        }
+
+        // Stroke Path
+        &.stroke-path {
+          fill: none;
         }
       }
 
