@@ -5,11 +5,11 @@
   <div>
     <br />
 
-    <AmButtonAction size="l" @click="open2">Open Message</AmButtonAction>
-    <AmButtonAction size="l" @click="dialogVisible = true">Open Dialog</AmButtonAction>
-    <AmButtonAction size="l" @click="dialogVisible2 = true">Open Dialog</AmButtonAction>
-    <AmButtonAction size="l" icon-start="plus" @click="addColumn">Add</AmButtonAction>
-    <AmButtonAction size="l" icon-start="minus" @click="removeColumn">Remove</AmButtonAction>
+    <AmBreadcrumb>
+      <AmBreadcrumbItem :to="{ path: '/' }">Customers</AmBreadcrumbItem>
+      <AmBreadcrumbItem>promotion list</AmBreadcrumbItem>
+    </AmBreadcrumb>
+
 
     <br />
     <br />

@@ -9,6 +9,8 @@ declare module 'vue' {
   export interface GlobalComponents {
     AmAlert: typeof import('./src/components/alert/AmAlert.vue')['default']
     AmBadge: typeof import('./src/components/badge/AmBadge.vue')['default']
+    AmBreadcrumb: typeof import('./src/components/breadcrumb/AmBreadcrumb.vue')['default']
+    AmBreadcrumbItem: typeof import('./src/components/breadcrumb/AmBreadcrumbItem.vue')['default']
     AmButtonAction: typeof import('./src/components/button/AmButtonAction.vue')['default']
     AmButtonExpanding: typeof import('./src/components/button/AmButtonExpanding.vue')['default']
     AmButtonOption: typeof import('./src/components/button/AmButtonOption.vue')['default']
@@ -38,6 +40,8 @@ declare module 'vue' {
     AmTableColumn: typeof import('./src/components/table/AmTableColumn.vue')['default']
     AmTooltip: typeof import('./src/components/tooltip/AmTooltip.vue')['default']
     AmUpload: typeof import('./src/components/upload/AmUpload.vue')['default']
+    ElBreadcrumb: typeof import('element-plus/es')['ElBreadcrumb']
+    ElBreadcrumbItem: typeof import('element-plus/es')['ElBreadcrumbItem']
     ElCheckbox: typeof import('element-plus/es')['ElCheckbox']
     ElCheckboxGroup: typeof import('element-plus/es')['ElCheckboxGroup']
     ElDialog: typeof import('element-plus/es')['ElDialog']

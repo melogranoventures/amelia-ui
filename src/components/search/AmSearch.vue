@@ -248,9 +248,6 @@ const clearInput = () => {
   // Input
   input {
     position: absolute;
-    @include flipProperty('padding-left', 'padding-right', 35px);
-    @include flipProperty('padding-right', 'padding-left', 7px);
-    @include flipProperty('left', 'right', 0);
     height: 100%;
     width: 100%;
     box-sizing: border-box;
@@ -266,6 +263,9 @@ const clearInput = () => {
     text-overflow: ellipsis;
     box-shadow: none;
     margin: 0;
+    @include flipProperty('padding-left', 'padding-right', 35px);
+    @include flipProperty('padding-right', 'padding-left', 7px);
+    @include flipProperty('left', 'right', 0);
 
     // Tablet & Up
     @include tablet-and-up {

@@ -3,6 +3,8 @@
 // Components
 export { default as AmAlert } from '@/components/alert/AmAlert.vue'
 export { default as AmBadge } from '@/components/badge/AmBadge.vue'
+export { default as AmBreadcrumb } from '@/components/breadcrumb/AmBreadcrumb.vue'
+export { default as AmBreadcrumbItem } from '@/components/breadcrumb/AmBreadcrumbItem.vue'
 export { default as AmButtonAction } from '@/components/button/AmButtonAction.vue'
 export { default as AmButtonExpanding } from '@/components/button/AmButtonExpanding.vue'
 export { default as AmButtonOption } from '@/components/button/AmButtonOption.vue'

@@ -1,14 +1,18 @@
 // Transitions
 @mixin transition($property: all, $duration: 0.2s, $timing-function: ease, $delay: 0s) {
-  transition-property: $property;
-  transition-duration: $duration;
-  transition-timing-function: $timing-function;
-  transition-delay: $delay;
+  & {
+    transition-property: $property;
+    transition-duration: $duration;
+    transition-timing-function: $timing-function;
+    transition-delay: $delay;
+  }
 }
 
 // RTL
 @mixin flipProperty($ltr-property, $rtl-property, $value) {
-  #{$ltr-property}: $value;
+  & {
+    #{$ltr-property}: $value;
+  }
 
   [dir='rtl'] & {
     #{$rtl-property}: $value;

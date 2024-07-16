@@ -30,8 +30,8 @@ const props = defineProps<{
 .am-option {
   // Icon
   &__icon {
-    @include flipProperty('margin-left', 'margin-right', -4px);
     fill: var(--map-base-danube-symbol-2);
+    @include flipProperty('margin-left', 'margin-right', -4px);
   }
 }
 </style>
