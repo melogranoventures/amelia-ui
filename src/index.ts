@@ -8,6 +8,7 @@ export { default as AmBreadcrumbItem } from '@/components/breadcrumb/AmBreadcrum
 export { default as AmButtonAction } from '@/components/button/AmButtonAction.vue'
 export { default as AmButtonExpanding } from '@/components/button/AmButtonExpanding.vue'
 export { default as AmButtonOption } from '@/components/button/AmButtonOption.vue'
+export { default as AmButtonQuickLink } from '@/components/button/AmButtonQuickLink.vue'
 export { default as AmCheckbox } from '@/components/checkbox/AmCheckbox.vue'
 export { default as AmCheckboxGroup } from '@/components/checkbox/AmCheckboxGroup.vue'
 export { default as AmDialog } from '@/components/dialog/AmDialog.vue'

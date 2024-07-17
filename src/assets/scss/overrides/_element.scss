@@ -216,3 +216,12 @@
     }
   }
 }
+
+// Tooltip
+.el-tooltip {
+
+  // Trigger
+  &__trigger {
+    outline: none;
+  }
+}

@@ -14,6 +14,7 @@ declare module 'vue' {
     AmButtonAction: typeof import('./src/components/button/AmButtonAction.vue')['default']
     AmButtonExpanding: typeof import('./src/components/button/AmButtonExpanding.vue')['default']
     AmButtonOption: typeof import('./src/components/button/AmButtonOption.vue')['default']
+    AmButtonQuickLink: typeof import('./src/components/button/AmButtonQuickLink.vue')['default']
     AmCheckbox: typeof import('./src/components/checkbox/AmCheckbox.vue')['default']
     AmCheckboxGroup: typeof import('./src/components/checkbox/AmCheckboxGroup.vue')['default']
     AmDialog: typeof import('./src/components/dialog/AmDialog.vue')['default']

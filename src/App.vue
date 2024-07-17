@@ -4,7 +4,12 @@
   </AmButtonOption>
   <div>
     <br />
-
+    <AmButtonQuickLink>Customers</AmButtonQuickLink>
+    <br />
+    <br />
+    <br />
+    <br />
+    <br />
     <AmBreadcrumb>
       <AmBreadcrumbItem :to="{ path: '/' }">Customers</AmBreadcrumbItem>
       <AmBreadcrumbItem>promotion list</AmBreadcrumbItem>

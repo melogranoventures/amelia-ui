@@ -1,6 +1,10 @@
 <template>
   <div class="am-popover">
-    <ElPopover ref="popper" v-bind="{ ...$props, ...$attrs }" popper-class="am-popover-popper">
+    <ElPopover
+      ref="popper"
+      v-bind="{ ...$props, ...$attrs }"
+      :popper-class="'am-popover-popper' + (props.popperClass ? ' ' + props.popperClass : '')"
+    >
       <template #reference>
         <slot name="reference" />
       </template>
@@ -8,6 +12,16 @@
     </ElPopover>
   </div>
 </template>
+
+<script setup lang="ts">
+interface Props {
+  popperClass?: string
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  popperClass: undefined
+})
+</script>
 
 <style lang="scss">
 // Popover Popper
