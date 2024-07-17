@@ -14,6 +14,7 @@
           size="l"
           icon-start="arrow-tail-left"
           icon-start-category="arrows"
+          icon-start-type="line"
           @click="localModelValue = false"
         />
       </div>
