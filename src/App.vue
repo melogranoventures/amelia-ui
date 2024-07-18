@@ -4,7 +4,16 @@
   </AmButtonOption>
   <div>
     <br />
-    <AmButtonQuickLink>Customers</AmButtonQuickLink>
+    <AmButtonAction icon-start="notes-tips" />
+    <br />
+    <br />
+    <AmButtonExpanding icon-start="notes-tips" size="xs" />
+    <br />
+    <br />
+    <AmButtonExpanding icon-start="video" />
+    <br />
+    <br />
+    <AmButtonExpanding icon-start="star" color="magenta">New Update</AmButtonExpanding>
     <br />
     <br />
     <br />
@@ -14,7 +23,6 @@
       <AmBreadcrumbItem :to="{ path: '/' }">Customers</AmBreadcrumbItem>
       <AmBreadcrumbItem>promotion list</AmBreadcrumbItem>
     </AmBreadcrumb>
-
 
     <br />
     <br />
