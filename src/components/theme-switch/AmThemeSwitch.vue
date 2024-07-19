@@ -24,23 +24,21 @@ import SunImage from '@/assets/images/theme-switch/sun.svg?component'
 import MoonImage from '@/assets/images/theme-switch/moon.svg?component'
 import { computed } from 'vue'
 
-type Theme = 'light' | 'dark'
-
 interface Props {
-  modelValue?: Theme
+  modelValue: 'light' | 'dark'
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  modelValue: 'light' as Theme
+  modelValue: 'light'
 })
 
 const emit = defineEmits(['update:modelValue'])
 
-const localModelValue = computed<Theme>({
+const localModelValue = computed({
   get() {
-    return props.modelValue || 'light'
+    return props.modelValue
   },
-  set(value: Theme) {
+  set(value) {
     emit('update:modelValue', value)
   }
 })

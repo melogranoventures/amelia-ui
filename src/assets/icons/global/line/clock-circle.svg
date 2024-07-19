@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
   <g clip-path="url(#a)">
-    <circle cx="12" cy="12" r="10.25" stroke="#174275" stroke-width="1.538" opacity=".5"/>
-    <path stroke="#174275" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.538" d="M12 7.9V12l2.563 2.562"/>
+    <circle cx="12" cy="12" r="10.25" stroke="" class="stroke-path" stroke-width="1.538" opacity=".5"/>
+    <path stroke="" class="stroke-path" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.538" d="M12 7.9V12l2.563 2.562"/>
   </g>
   <defs>
     <clipPath id="a">

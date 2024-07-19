@@ -120,7 +120,7 @@ const handleClick = () => {
 
 const value = ref('')
 
-const theme = ref('light')
+const theme = ref<'light' | 'dark'>('light')
 
 watch(
   () => theme.value,
