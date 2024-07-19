@@ -41,7 +41,7 @@ import type { IconCategory } from '@/types/icon-types'
 
 interface Props {
   size?: 'l' | 'm' | 'd' | 's' | 'xs' | 'xxs'
-  color: 'blue' | 'magenta'
+  color?: 'blue' | 'magenta'
   iconStart?: string
   iconEnd?: string
   iconStartCategory?: IconCategory

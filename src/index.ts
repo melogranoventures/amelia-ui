@@ -31,6 +31,7 @@ export { default as AmSkeleton } from '@/components/skeleton/AmSkeleton.vue'
 export { default as AmSkeletonItem } from '@/components/skeleton/AmSkeletonItem.vue'
 export { default as AmTable } from '@/components/table/AmTable.vue'
 export { default as AmTableColumn } from '@/components/table/AmTableColumn.vue'
+export { default as AmThemeSwitch } from '@/components/theme-switch/AmThemeSwitch.vue'
 export { default as AmTooltip } from '@/components/tooltip/AmTooltip.vue'
 export { default as AmUpload } from '@/components/upload/AmUpload.vue'
 

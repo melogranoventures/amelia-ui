@@ -4,6 +4,9 @@
   </AmButtonOption>
   <div>
     <br />
+    <AmThemeSwitch v-model="theme" />
+    <br />
+    <br />
     <AmButtonAction icon-start="notes-tips" />
     <br />
     <br />
@@ -99,7 +102,7 @@
 </template>
 
 <script setup lang="ts">
-import { nextTick, ref, type Ref } from 'vue'
+import { nextTick, ref, watch, type Ref } from 'vue'
 import AmMessage from './plugins/amMessage'
 import { ElMessage, type UploadUserFile } from 'element-plus'
 import AmCheckbox from './components/checkbox/AmCheckbox.vue'
@@ -109,12 +112,22 @@ import AmBadge from '@/components/badge/AmBadge.vue'
 import AmOption from '@/components/select/AmOption.vue'
 import AmSelect from '@/components/select/AmSelect.vue'
 import AmAlert from './components/alert/AmAlert.vue'
+import AmThemeSwitch from './components/theme-switch/AmThemeSwitch.vue'
 
 const handleClick = () => {
   console.log('click')
 }
 
 const value = ref('')
+
+const theme = ref('light')
+
+watch(
+  () => theme.value,
+  () => {
+    toggleTheme()
+  }
+)
 
 const options = [
   {

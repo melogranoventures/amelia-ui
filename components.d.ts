@@ -39,6 +39,7 @@ declare module 'vue' {
     AmTable: typeof import('./src/components/table/AmTable.vue')['default']
     AmTableCellRenderer: typeof import('./src/components/table/AmTableCellRenderer.vue')['default']
     AmTableColumn: typeof import('./src/components/table/AmTableColumn.vue')['default']
+    AmThemeSwitch: typeof import('./src/components/theme-switch/AmThemeSwitch.vue')['default']
     AmTooltip: typeof import('./src/components/tooltip/AmTooltip.vue')['default']
     AmUpload: typeof import('./src/components/upload/AmUpload.vue')['default']
     ElBreadcrumb: typeof import('element-plus/es')['ElBreadcrumb']
