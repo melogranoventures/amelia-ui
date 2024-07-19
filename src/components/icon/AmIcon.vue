@@ -136,6 +136,7 @@ watchEffect(() => {
 
         // Stroke Path
         &.stroke-path {
+          stroke: inherit;
           fill: none;
         }
       }

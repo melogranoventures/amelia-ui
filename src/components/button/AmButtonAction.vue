@@ -251,6 +251,7 @@ $type-ghost: '.am-button-action__type__ghost';
       #{$icon-start},
       #{$icon-end} {
         fill: $text-color;
+        stroke: $text-color;
       }
 
       // Focus

@@ -68,7 +68,7 @@ function toggleTheme() {
     border-radius: 50%;
     position: absolute;
     z-index: 1;
-    transition: opacity 0.6s ease;
+    @include transition(opacity, 0.3s);
 
     // Light
     &--light {
@@ -85,8 +85,8 @@ function toggleTheme() {
   &__images {
     position: absolute;
     top: 0;
-    transition: transform 0.6s ease;
     z-index: 2;
+    @include transition(transform, 0.3s);
 
     // Item
     &__item {
@@ -116,6 +116,56 @@ function toggleTheme() {
     // Images
     .am-theme-switch__images {
       transform: rotate(-180deg);
+    }
+  }
+}
+</style>
+
+<style lang="scss">
+.am-theme-switch {
+  // SVG
+  g {
+    @include transition(fill-opacity, 0.3s);
+  }
+
+  // Path
+  path {
+    @include transition(fill, 0.3s);
+  }
+
+  // Light
+  &:not(.is-dark) {
+    // Hover
+    &:hover {
+      // Background
+      .am-theme-switch__background {
+        // SVG
+        g {
+          fill-opacity: 0.5;
+        }
+      }
+
+      // Item
+      .am-theme-switch__images__item {
+        // SVG
+        path {
+          fill: var(--map-base-danube-symbol-1);
+        }
+      }
+    }
+  }
+
+  // Dark
+  &.is-dark {
+    // Hover
+    &:hover {
+      // Background
+      .am-theme-switch__background {
+        // SVG
+        g {
+          fill-opacity: 0.15;
+        }
+      }
     }
   }
 }

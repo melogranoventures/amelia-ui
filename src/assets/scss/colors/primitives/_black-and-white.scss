@@ -3,3 +3,9 @@ $primitive-black: #080c11;
 
 // White
 $primitive-white: #ffffff;
+
+:root,
+:root .am-theme-dark {
+    --primitive-black: #{$primitive-black};
+    --primitive-white: #{$primitive-white};
+}
