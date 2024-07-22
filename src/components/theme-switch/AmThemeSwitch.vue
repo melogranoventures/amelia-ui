@@ -86,7 +86,7 @@ function toggleTheme() {
     position: absolute;
     top: 0;
     z-index: 2;
-    @include transition(transform, 0.3s);
+    @include transition(transform, 0.6s);
 
     // Item
     &__item {

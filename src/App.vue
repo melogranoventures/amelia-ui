@@ -4,7 +4,20 @@
   </AmButtonOption>
   <div>
     <br />
-    <AmThemeSwitch v-model="theme" />
+    <AmDropdown placement="bottom-end" trigger="click" :teleported="false">
+      <AmButtonAction priority="secondary" type="ghost" size="l" icon-start="dots" />
+      <template #dropdown>
+        <AmDropdownMenu>
+          <!-- TODO: Redesign - Internationalization -->
+          <AmDropdownItem icon="sun">Light Theme</AmDropdownItem>
+          <AmDropdownItem icon="moon">Dark Theme</AmDropdownItem>
+          <AmDropdownItem icon="notes-tips" divided>Documentation</AmDropdownItem>
+          <AmDropdownItem icon="video">Watch New Tutorials</AmDropdownItem>
+          <AmDropdownItem icon="star">New Update</AmDropdownItem>
+          <AmDropdownItem icon="chat-round-dots" divided>Support</AmDropdownItem>
+        </AmDropdownMenu>
+      </template>
+    </AmDropdown>
     <br />
     <br />
     <AmButtonAction icon-start="notes-tips" />

@@ -78,31 +78,6 @@ $icon-start: '.am-button-expanding__icon-start';
 $icon-end: '.am-button-expanding__icon-end';
 $transition: '.am-button-expanding__transition';
 
-// Mixin for pulse animation
-@mixin pulse-animation($color-name, $color) {
-  @keyframes pulse-#{$color-name} {
-    0% {
-      box-shadow: 0 0 0 0 #{hex-to-rgba($color, 0.2)};
-    }
-    20% {
-      box-shadow: 0 0 0 4px #{hex-to-rgba($color, 0.4)};
-    }
-    40% {
-      box-shadow: 0 0 0 2px #{hex-to-rgba($color, 0.4)};
-    }
-    50% {
-      box-shadow: 0 0 0 4px #{hex-to-rgba($color, 0.4)};
-    }
-    100% {
-      box-shadow: 0 0 0 0 #{hex-to-rgba($color, 0.2)};
-    }
-  }
-}
-
-// Include pulse animations for each color
-@include pulse-animation('sky-blue', $primitive-accent-sky-blue--2);
-@include pulse-animation('magenta', $primitive-accent-magenta--2);
-
 // Button Expanding
 .am-button-expanding {
   position: relative;
@@ -129,18 +104,36 @@ $transition: '.am-button-expanding__transition';
     $primitive-accent-blue-1 100%
   );
   line-height: normal;
+  overflow: hidden;
   @include transition();
 
-  // Blue
-  &.am-button-expanding__color__blue {
-    animation: pulse-sky-blue 2s infinite;
+  // After
+  &::after {
+    transform: translateX(-150%);
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background-image: linear-gradient(
+      135deg,
+      rgba($primitive-white, 0) 40%,
+      rgba($primitive-white, 0.2) 50%,
+      rgba($primitive-white, 0) 60%
+    );
+    animation: shimmer 2s linear infinite;
     animation-iteration-count: 3;
+    content: '';
   }
 
-  // Magenta
-  &.am-button-expanding__color__magenta {
-    animation: pulse-magenta 2s infinite;
-    animation-iteration-count: 3;
+  // Animation
+  @keyframes shimmer {
+    0% {
+      transform: translateX(-150%);
+    }
+    100% {
+      transform: translateX(150%);
+    }
   }
 
   // Everything except transition

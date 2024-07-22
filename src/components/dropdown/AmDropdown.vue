@@ -28,10 +28,5 @@
       content: none;
     }
   }
-
-  // Element Divider
-  .el-dropdown-menu__item--divided {
-    display: none;
-  }
 }
 </style>

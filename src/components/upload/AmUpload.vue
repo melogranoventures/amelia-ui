@@ -125,6 +125,7 @@ function formatFileSize(bytes: number) {
       padding: 16px;
       border-radius: 8px;
       border: 1px solid var(--map-base-danube-stroke--2);
+      background: unset;
       @include transition(0.2s);
 
       // Hover

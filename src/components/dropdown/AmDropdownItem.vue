@@ -5,7 +5,12 @@
       class="am-dropdown-item"
       :command="props.command"
       :disabled="props.disabled"
-      :class="[{ 'is-danger': props.danger }]"
+      :divided="props.divided"
+      :class="[
+        {
+          'is-danger': props.danger,
+        }
+      ]"
     >
       <div
         class="am-dropdown-item__wrapper"
@@ -41,6 +46,7 @@ interface Props {
   iconCategory?: IconCategory
   disabled?: boolean
   danger?: boolean
+  divided?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -54,13 +60,22 @@ const props = withDefaults(defineProps<Props>(), {
 .am-dropdown-item-wrapper {
   // Dropdown Item
   .am-dropdown-item {
-    padding: 0 8px;
+    // Not Divider
+    &:not(.el-dropdown-menu__item--divided) {
+      padding: 0 8px;
     height: 36px;
     overflow: hidden;
     border-radius: 0;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
     color: var(--map-base-yankees-text-0);
+    }
+
+    // Divided
+    &.el-dropdown-menu__item--divided {
+      border-top: 1px solid var(--theme-divider);
+      margin: 2px 4px;
+    }
 
     // Hover & Focus
     &:hover:not(.is-disabled),

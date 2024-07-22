@@ -71,11 +71,12 @@ import GlobalFillLogIn from '@/assets/icons/global/fill/log-in.svg?component'
 import GlobalFillLogOutL from '@/assets/icons/global/fill/log-out-l.svg?component'
 import GlobalFillLogOutR from '@/assets/icons/global/fill/log-out-r.svg?component'
 import GlobalFillMenu from '@/assets/icons/global/fill/menu.svg?component'
+import GlobalFillMinus from '@/assets/icons/global/fill/minus.svg?component'
 import GlobalFillMinusCircle from '@/assets/icons/global/fill/minus-circle.svg?component'
 import GlobalFillMinusSquare from '@/assets/icons/global/fill/minus-square.svg?component'
-import GlobalFillMinus from '@/assets/icons/global/fill/minus.svg?component'
-import GlobalFillNotesTips from '@/assets/icons/global/fill/notes-tips.svg?component'
+import GlobalFillMoon from '@/assets/icons/global/fill/moon.svg?component'
 import GlobalFillNote from '@/assets/icons/global/fill/note.svg?component'
+import GlobalFillNotesTips from '@/assets/icons/global/fill/notes-tips.svg?component'
 import GlobalFillNotification from '@/assets/icons/global/fill/notification.svg?component'
 import GlobalFillNumber from '@/assets/icons/global/fill/number.svg?component'
 import GlobalFillPackage1 from '@/assets/icons/global/fill/package-1.svg?component'
@@ -97,10 +98,11 @@ import GlobalFillSideBar from '@/assets/icons/global/fill/side-bar.svg?component
 import GlobalFillSmsHistory from '@/assets/icons/global/fill/sms-history.svg?component'
 import GlobalFillSmsPricing from '@/assets/icons/global/fill/sms-pricing.svg?component'
 import GlobalFillSort2 from '@/assets/icons/global/fill/sort-2.svg?component'
+import GlobalFillSort from '@/assets/icons/global/fill/sort.svg?component'
 import GlobalFillSortAscending from '@/assets/icons/global/fill/sort-ascending.svg?component'
 import GlobalFillSortDescending from '@/assets/icons/global/fill/sort-descending.svg?component'
-import GlobalFillSort from '@/assets/icons/global/fill/sort.svg?component'
 import GlobalFillStar from '@/assets/icons/global/fill/star.svg?component'
+import GlobalFillSun from '@/assets/icons/global/fill/sun.svg?component'
 import GlobalFillTable from '@/assets/icons/global/fill/table.svg?component'
 import GlobalFillTag from '@/assets/icons/global/fill/tag.svg?component'
 import GlobalFillTextField from '@/assets/icons/global/fill/text-field.svg?component'
@@ -206,6 +208,7 @@ import GlobalLineLogOutR from '@/assets/icons/global/line/log-out-r.svg?componen
 import GlobalLineMenu from '@/assets/icons/global/line/menu.svg?component'
 import GlobalLineMinusCircle from '@/assets/icons/global/line/minus-circle.svg?component'
 import GlobalLineMinusSquare from '@/assets/icons/global/line/minus-square.svg?component'
+import GlobalLineMoon from '@/assets/icons/global/line/moon.svg?component'
 import GlobalLineNotesTips from '@/assets/icons/global/line/notes-tips.svg?component'
 import GlobalLineNote from '@/assets/icons/global/line/note.svg?component'
 import GlobalLineNotification from '@/assets/icons/global/line/notification.svg?component'
@@ -232,6 +235,7 @@ import GlobalLineSortAscending from '@/assets/icons/global/line/sort-ascending.s
 import GlobalLineSortDescending from '@/assets/icons/global/line/sort-descending.svg?component'
 import GlobalLineSort from '@/assets/icons/global/line/sort.svg?component'
 import GlobalLineStar from '@/assets/icons/global/line/star.svg?component'
+import GlobalLineSun from '@/assets/icons/global/line/sun.svg?component'
 import GlobalLineTable from '@/assets/icons/global/line/table.svg?component'
 import GlobalLineTag from '@/assets/icons/global/line/tag.svg?component'
 import GlobalLineTextField from '@/assets/icons/global/line/text-field.svg?component'
@@ -335,6 +339,7 @@ import GlobalOutlineLogOutR from '@/assets/icons/global/outline/log-out-r.svg?co
 import GlobalOutlineMenu from '@/assets/icons/global/outline/menu.svg?component'
 import GlobalOutlineMinusCircle from '@/assets/icons/global/outline/minus-circle.svg?component'
 import GlobalOutlineMinusSquare from '@/assets/icons/global/outline/minus-square.svg?component'
+import GlobalOutlineMoon from '@/assets/icons/global/outline/moon.svg?component'
 import GlobalOutlineNotesTips from '@/assets/icons/global/outline/notes-tips.svg?component'
 import GlobalOutlineNote from '@/assets/icons/global/outline/note.svg?component'
 import GlobalOutlineNotification from '@/assets/icons/global/outline/notification.svg?component'
@@ -361,6 +366,7 @@ import GlobalOutlineSortAscending from '@/assets/icons/global/outline/sort-ascen
 import GlobalOutlineSortDescending from '@/assets/icons/global/outline/sort-descending.svg?component'
 import GlobalOutlineSort from '@/assets/icons/global/outline/sort.svg?component'
 import GlobalOutlineStar from '@/assets/icons/global/outline/star.svg?component'
+import GlobalOutlineSun from '@/assets/icons/global/outline/sun.svg?component'
 import GlobalOutlineTable from '@/assets/icons/global/outline/table.svg?component'
 import GlobalOutlineTag from '@/assets/icons/global/outline/tag.svg?component'
 import GlobalOutlineTextField from '@/assets/icons/global/outline/text-field.svg?component'
@@ -852,8 +858,9 @@ export default {
       menu: GlobalFillMenu,
       'minus-circle': GlobalFillMinusCircle,
       'minus-square': GlobalFillMinusSquare,
-      minus: GlobalFillMinus,
       'notes-tips': GlobalFillNotesTips,
+      minus: GlobalFillMinus,
+      moon: GlobalFillMoon,
       note: GlobalFillNote,
       notification: GlobalFillNotification,
       number: GlobalFillNumber,
@@ -880,6 +887,7 @@ export default {
       'sort-descending': GlobalFillSortDescending,
       sort: GlobalFillSort,
       star: GlobalFillStar,
+      sun: GlobalFillSun,
       table: GlobalFillTable,
       tag: GlobalFillTag,
       'text-field': GlobalFillTextField,
@@ -985,6 +993,7 @@ export default {
       menu: GlobalLineMenu,
       'minus-circle': GlobalLineMinusCircle,
       'minus-square': GlobalLineMinusSquare,
+      moon: GlobalLineMoon,
       'notes-tips': GlobalLineNotesTips,
       note: GlobalLineNote,
       notification: GlobalLineNotification,
@@ -1011,6 +1020,7 @@ export default {
       'sort-descending': GlobalLineSortDescending,
       sort: GlobalLineSort,
       star: GlobalLineStar,
+      sun: GlobalLineSun,
       table: GlobalLineTable,
       tag: GlobalLineTag,
       'text-field': GlobalLineTextField,
@@ -1114,6 +1124,7 @@ export default {
       menu: GlobalOutlineMenu,
       'minus-circle': GlobalOutlineMinusCircle,
       'minus-square': GlobalOutlineMinusSquare,
+      moon: GlobalOutlineMoon,
       'notes-tips': GlobalOutlineNotesTips,
       note: GlobalOutlineNote,
       notification: GlobalOutlineNotification,
@@ -1140,6 +1151,7 @@ export default {
       'sort-descending': GlobalOutlineSortDescending,
       sort: GlobalOutlineSort,
       star: GlobalOutlineStar,
+      sun: GlobalOutlineSun,
       table: GlobalOutlineTable,
       tag: GlobalOutlineTag,
       'text-field': GlobalOutlineTextField,
