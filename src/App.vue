@@ -5,7 +5,7 @@
   <div>
     <AmForm ref="form" :model="ruleForm" :rules="rules" @submit.prevent>
       <AmFormItem label="Input" prop="input">
-        <AmInput v-model="ruleForm.input" style="width: 240px" disabled />
+        <AmInput v-model="ruleForm.input" style="width: 240px" />
       </AmFormItem>
       <br />
       <AmFormItem label="Select" prop="select">
@@ -41,8 +41,8 @@ import AmButtonAction from './components/button/AmButtonAction.vue'
 const theme = ref<'light' | 'dark'>('light')
 
 const ruleForm = ref({
-  input: 'Test',
-  select: 'Option1'
+  input: '',
+  select: ''
 })
 
 const form = ref()
