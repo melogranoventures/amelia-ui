@@ -8,7 +8,8 @@
     :class="{
       'is-icon-start': props.iconStart || !!useSlots()['prefix'],
       'is-icon-colored': props.iconColor,
-      'is-clearable': localModelValue && props.clearable
+      'is-clearable': localModelValue && props.clearable,
+      'has-value': !!localModelValue
     }"
   >
     <template #prefix>
@@ -100,6 +101,11 @@ const localModelValue = computed({
           display: none;
         }
 
+        // Icon
+        i {
+          line-height: normal;
+        }
+
         // Arrow Icon
         i.el-select__caret {
           height: 100%;
@@ -116,6 +122,26 @@ const localModelValue = computed({
             font-family: 'icomoon', serif;
             content: '\e907';
             font-style: normal;
+          }
+        }
+      }
+
+      // Disabled
+      &.is-disabled {
+        pointer-events: none;
+        cursor: not-allowed;
+      }
+    }
+
+    // Clearable
+    &.is-clearable :not(.is-disabled):hover {
+      // Suffix
+      .el-select__suffix {
+        // Arrow Icon
+        i.el-select__caret {
+          // Before
+          &:before {
+            content: '\e900' !important;
           }
         }
       }

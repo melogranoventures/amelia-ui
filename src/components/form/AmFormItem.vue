@@ -1,35 +1,338 @@
 <template>
-  <ElFormItem
-    class="am-form-item"
-    v-bind="{ ...$props, ...$attrs }"
-    :class="{ 'is-without-label': !props.label && !slots.label }"
-  >
-    <template #label>
-      <slot name="label" />
-    </template>
-    <slot />
-  </ElFormItem>
+  <div class="am-form-item" ref="formItem">
+    <ElFormItem
+      v-bind="{ ...$props, ...$attrs }"
+      :class="{
+        'has-value': hasValue,
+        'is-active': isFormItemActive,
+        'is-form-element-hovered': isContentHovered,
+        'is-disabled': isFormItemDisabled
+      }"
+    >
+      <template #label>
+        <slot name="label" />
+      </template>
+      <slot />
+    </ElFormItem>
+  </div>
 </template>
 
 <script setup lang="ts">
-import { useSlots } from 'vue'
+import { onUnmounted, onMounted, ref } from 'vue'
 
-const slots = useSlots()
+const formItem = ref<HTMLElement | null>(null)
+const hasValue = ref(false)
+const isFormItemActive = ref(false)
+const isContentHovered = ref(false)
+const isFormItemDisabled = ref(false)
+let resizeObserver: ResizeObserver | null = null
+let mutationObserver: MutationObserver | null = null
 
-const props = defineProps<{
-  label?: string
-}>()
+const checkInputValue = (input: HTMLInputElement) => {
+  const checkValue = () => {
+    hasValue.value = input.value !== ''
+  }
+
+  // Check initial content
+  checkValue()
+
+  // Watch for input events
+  input.addEventListener('input', checkValue)
+}
+
+const checkSelectValue = (select: HTMLElement) => {
+  const checkValue = () => {
+    const parent = select.closest('.am-select')
+    if (parent) {
+      hasValue.value = parent.classList.contains('has-value')
+    }
+  }
+
+  // Check initial content
+  checkValue()
+
+  // Watch for select events
+  select.addEventListener('blur', checkValue)
+}
+
+const updateFormItemActiveState = () => {
+  const focusedElement = formItem.value?.querySelector('.is-focused')
+  isFormItemActive.value = !!focusedElement
+}
+
+const adjustLabelPosition = async () => {
+  const contentElement = formItem.value?.querySelector(
+    '.el-form-item__content > div'
+  ) as HTMLInputElement | null
+  const label = formItem.value?.querySelector('.el-form-item__label') as HTMLElement | null
+
+  if (contentElement && label) {
+    const inputHeight = contentElement.clientHeight
+    label.style.top = `${inputHeight / 2}px`
+    label.style.transform = `translateY(-50%)`
+  }
+}
+
+const observeInputResize = (input: HTMLElement) => {
+  resizeObserver = new ResizeObserver(() => {
+    adjustLabelPosition()
+  })
+
+  resizeObserver.observe(input)
+}
+
+const addHoverListeners = () => {
+  const contentElement = formItem.value?.querySelector('.el-form-item__content > div')
+
+  if (contentElement) {
+    contentElement.addEventListener('mouseenter', () => {
+      isContentHovered.value = true
+    })
+
+    contentElement.addEventListener('mouseleave', () => {
+      isContentHovered.value = false
+    })
+  }
+}
+
+const checkForDisabledClass = () => {
+  const disabledElement = formItem.value?.querySelector('.is-disabled')
+  isFormItemDisabled.value = !!disabledElement
+}
+
+const observeMutations = () => {
+  mutationObserver = new MutationObserver(() => {
+    checkForDisabledClass()
+  })
+
+  mutationObserver.observe(formItem.value as Node, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ['class']
+  })
+
+  // Initial check
+  checkForDisabledClass()
+}
+
+onMounted(() => {
+  const input = formItem.value?.querySelector('.el-input__inner') as HTMLInputElement | null
+
+  if (input) {
+    checkInputValue(input)
+  }
+
+  const select = formItem.value?.querySelector('.el-select') as HTMLElement | null
+  const selectInput = select?.querySelector('.el-select__input') as HTMLElement | null
+
+  if (select) {
+    if (selectInput) {
+      checkSelectValue(selectInput)
+    }
+
+    // If populated but disabled, set hasValue to true
+    if (!selectInput) {
+      const selected = select?.querySelector('.el-select__selected-item') as HTMLElement | null
+      hasValue.value = !!selected
+    }
+  }
+
+  // Watch for focus and blur events on the entire form item
+  formItem.value?.addEventListener('focusin', updateFormItemActiveState)
+  formItem.value?.addEventListener('focusout', updateFormItemActiveState)
+
+  // Adjust label position when item is resized
+  observeInputResize(formItem.value)
+
+  // Add hover listeners to the first child of el-form-item__content
+  addHoverListeners()
+
+  // Observe mutations to check for disabled class
+  observeMutations()
+})
+
+onUnmounted(() => {
+  if (resizeObserver) {
+    resizeObserver.disconnect()
+  }
+  if (mutationObserver) {
+    mutationObserver.disconnect()
+  }
+})
 </script>
 
 <style lang="scss">
 // Form Item
 .am-form-item {
-  // Without Label
-  &.is-without-label {
+  position: relative;
+  display: flex;
+
+  // Element Form Item
+  .el-form-item {
+    // Content
+    .el-form-item__content {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
     // Label
     .el-form-item__label {
-      display: none;
+      z-index: 1;
+      position: absolute;
+      margin: 0 4px;
+      left: 16px;
+      cursor: text;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: var(--theme-ground-level-1-foreground);
+      transform-origin: top left;
+      color: var(--map-base-yankees-text-0);
+      opacity: 0.8;
+      @include transition();
     }
+
+    // Error Message
+    .el-form-item__error {
+      display: flex;
+      padding: 6px 8px;
+      gap: 4px;
+      border-radius: 8px;
+      border: 1px solid var(--theme-accent-error-o60);
+      background: var(--theme-accent-error-o10);
+      color: var(--map-status-error-symbol-2);
+      font-size: 12px;
+      font-style: normal;
+      font-weight: 400;
+
+      // Before
+      &:before {
+        color: var(--map-status-error-symbol-2);
+        font-size: 16px;
+        width: 16px;
+        font-family: 'icomoon', serif;
+        content: '\e908';
+        font-style: normal;
+      }
+    }
+
+    // Disabled
+    &.is-disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  // Label Up
+  &:focus-within :not(.el-form-item.is-disabled),
+  .is-active:not(.is-disabled),
+  .has-value {
+    // Label
+    .el-form-item__label {
+      opacity: 1;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 16px;
+      top: 0 !important;
+      padding: 0 4px;
+      @include flipProperty('left', 'right', 16px);
+    }
+
+    // Asterisk
+    .is-required:not(.is-no-asterisk) > .el-form-item__label:after,
+    &.is-required:not(.is-no-asterisk) > .el-form-item__label:after {
+      width: 7px;
+      content: '*';
+      color: var(--map-status-error-symbol-1);
+      z-index: 2;
+      background-color: var(--theme-ground-level-1-foreground);
+      font-size: 14px;
+      font-style: normal;
+      font-weight: 700;
+      @include flipProperty('margin-left', 'margin-right', 2px);
+    }
+  }
+
+  // Has Value
+  .has-value {
+    // Label
+    .el-form-item__label {
+      color: var(--map-base-danube-symbol-1);
+    }
+
+    // Form Item Element Hovered
+    &.is-form-element-hovered:not(.is-disabled) {
+      // Label
+      .el-form-item__label {
+        color: var(--map-brand-primary-symbol-0);
+      }
+    }
+  }
+
+  // Focus Within & Active
+  .is-active,
+  &:focus-within {
+    // Label
+    .el-form-item__label {
+      color: var(--map-brand-primary-symbol-0);
+    }
+
+    // With Error
+    .is-error {
+      // Label
+      &.has-value .el-form-item__label {
+        color: var(--map-brand-primary-symbol-0);
+      }
+    }
+  }
+
+  // Label In Input
+  &:not(:focus-within),
+  :not(.is-active),
+  :not(.has-value) {
+    // Asterisk
+    .is-required:not(.is-no-asterisk):not(.has-value):not(.is-active):before {
+      padding: 0 4px;
+      width: 7px;
+      position: absolute;
+      content: '*';
+      color: var(--map-status-error-symbol-1);
+      z-index: 2;
+      transform: translate(0, -50%);
+      background-color: var(--theme-ground-level-1-foreground);
+      left: 16px;
+      font-size: 14px;
+      font-style: normal;
+      font-weight: 700;
+    }
+  }
+
+  // With Error
+  .is-error {
+    // Label
+    &.has-value .el-form-item__label {
+      color: var(--map-status-error-symbol-2);
+    }
+
+    // Element Wrapper
+    .el-input .el-input__wrapper,
+    .el-select .el-select__wrapper {
+      border-color: var(--map-status-error-symbol-2);
+    }
+
+    // Form Item Element Hovered
+    &.is-form-element-hovered.has-value {
+      // Label
+      .el-form-item__label {
+        color: var(--map-brand-primary-symbol-0);
+      }
+    }
+  }
+
+  // Element Validation Icon
+  .el-input__validateIcon {
+    display: none;
   }
 }
 </style>
