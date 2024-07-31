@@ -1,16 +1,16 @@
 <template>
   <div
-    class="am-avatar"
+    class="am-avatar am-flex am-align-items-center am-justify-content-center"
     :class="[`size-${props.size}`]"
   >
-    <el-avatar :size="getSizeInPx(props.size)" :src="props.src">
-      <User class="am-avatar__default" />
-    </el-avatar>
+    <img v-if="!isError" :src="props.src" alt="" @error="handleError" />
+    <User v-else class="am-avatar__default" />
   </div>
 </template>
 
 <script setup lang="ts">
 import User from '@/assets/images/avatar/user.svg'
+import { ref } from 'vue'
 
 interface Props {
   size?: 'xxs'| 'xs' | 's' | 'd' | 'm' | 'l' | 'xl',
@@ -22,18 +22,10 @@ const props = withDefaults(defineProps<Props>(), {
   src: null
 })
 
-const sizes = {
-  xxs: 18,
-  xs: 24,
-  s: 32,
-  d: 40,
-  m: 48,
-  l: 56,
-  xl: 64
-}
+const isError = ref<boolean>(false)
 
-const getSizeInPx = (size: string) => {
-  return sizes[size]
+const handleError = () => {
+  isError.value = true
 }
 </script>
 
@@ -50,8 +42,15 @@ $sizes: (
 
 // Badge base styles
 .am-avatar {
-  .el-avatar {
-    background-color: var(--map-base-danube-fill--3);
+  background-color: var(--map-base-danube-fill--3);
+  overflow: hidden;
+  border-radius: 50%;
+
+  & > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 
   @each $key, $blocks in $sizes {
