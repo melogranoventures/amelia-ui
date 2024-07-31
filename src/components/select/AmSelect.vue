@@ -5,6 +5,7 @@
     :style="{ width: props.fullWidth ? '100%' : undefined }"
     v-bind="{ ...$props, ...$attrs }"
     :popper-class="'am-select-popper' + (props.popperClass ? ' ' + props.popperClass : '')"
+    placeholder=""
     :class="{
       'is-icon-start': props.iconStart || !!useSlots()['prefix'],
       'is-icon-colored': props.iconColor,
@@ -91,6 +92,11 @@ const localModelValue = computed({
           display: flex;
           color: var(--map-base-yankees-text-0);
           opacity: 0.8;
+        }
+
+        // Input
+        .el-select__input {
+          cursor: pointer;
         }
       }
 

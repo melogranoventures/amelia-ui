@@ -5,7 +5,7 @@
   <div>
     <AmForm ref="form" :model="ruleForm" :rules="rules" @submit.prevent>
       <AmFormItem label="Input" prop="input">
-        <AmInput v-model="ruleForm.input" style="width: 240px" />
+        <AmInput v-model="ruleForm.input" style="width: 240px" disabled />
       </AmFormItem>
       <br />
       <AmFormItem label="Select" prop="select">
@@ -25,6 +25,10 @@
         </AmSelect>
       </AmFormItem>
       <br />
+      <AmFormItem label="Textarea">
+        <AmInput v-model="ruleForm.textarea" :rows="2" type="textarea" />
+      </AmFormItem>
+      <br />
       <AmButtonAction @click="submitForm()">Submit</AmButtonAction>
     </AmForm>
     <br />
@@ -42,7 +46,8 @@ const theme = ref<'light' | 'dark'>('light')
 
 const ruleForm = ref({
   input: '',
-  select: ''
+  select: '',
+  textarea: ''
 })
 
 const form = ref()
