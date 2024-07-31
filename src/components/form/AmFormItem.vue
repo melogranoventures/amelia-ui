@@ -2,12 +2,15 @@
   <div class="am-form-item" ref="formItem">
     <ElFormItem
       v-bind="{ ...$props, ...$attrs }"
-      :class="{
-        'has-value': hasValue,
-        'is-active': isFormItemActive,
-        'is-form-element-hovered': isContentHovered,
-        'is-disabled': isFormItemDisabled
-      }"
+      :class="[
+        {
+          'has-value': hasValue,
+          'is-active': isFormItemActive,
+          'is-form-element-hovered': isContentHovered,
+          'is-disabled': isFormItemDisabled
+        },
+        getFormItemTypeClass()
+      ]"
     >
       <template #label>
         <slot name="label" />
@@ -66,7 +69,7 @@ const adjustLabelPosition = async () => {
   ) as HTMLInputElement | null
   const label = formItem.value?.querySelector('.el-form-item__label') as HTMLElement | null
 
-  if (contentElement && label) {
+  if (contentElement && label && getFormItemType() !== 'textarea') {
     const inputHeight = contentElement.clientHeight
     label.style.top = `${inputHeight / 2}px`
     label.style.transform = `translateY(-50%)`
@@ -114,6 +117,22 @@ const observeMutations = () => {
 
   // Initial check
   checkForDisabledClass()
+}
+
+const getFormItemType = () => {
+  if (formItem.value?.querySelector('.el-input')) {
+    return 'input'
+  } else if (formItem.value?.querySelector('.el-select')) {
+    return 'select'
+  } else if (formItem.value?.querySelector('.el-textarea')) {
+    return 'textarea'
+  } else {
+    return ''
+  }
+}
+
+const getFormItemTypeClass = () => {
+  return `am-form-item-${getFormItemType()}`
 }
 
 onMounted(() => {
@@ -166,7 +185,6 @@ onUnmounted(() => {
 // Form Item
 .am-form-item {
   position: relative;
-  display: flex;
 
   // Element Form Item
   .el-form-item {
@@ -190,6 +208,9 @@ onUnmounted(() => {
       transform-origin: top left;
       color: var(--map-base-yankees-text-0);
       opacity: 0.8;
+      font-size: 16px;
+      font-style: normal;
+      font-weight: 400;
       @include transition();
     }
 
@@ -221,6 +242,27 @@ onUnmounted(() => {
     &.is-disabled {
       opacity: 0.5;
       cursor: not-allowed;
+
+      // Label
+      .el-form-item__label {
+        cursor: not-allowed;
+      }
+    }
+
+    // Select
+    &.am-form-item-select {
+      // Label
+      .el-form-item__label {
+        cursor: pointer;
+      }
+    }
+
+    // Textarea
+    &.am-form-item-textarea {
+      // Label
+      .el-form-item__label {
+        top: 22px;
+      }
     }
   }
 

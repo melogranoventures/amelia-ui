@@ -125,6 +125,8 @@ const localModelValue = computed({
         line-height: 22px;
         color: var(--map-base-yankees-text-0);
         opacity: 0.8;
+        border: none;
+        box-shadow: none;
       }
 
       // Active & Focus
@@ -239,66 +241,38 @@ const localModelValue = computed({
   }
 }
 
-// // Textarea
-// .am-textarea {
-//   // Placeholder
-//   //   .el-textarea__inner::placeholder {
-//   //     color: var(--color-graphite);
-//   //   }
+// Textarea
+.am-textarea {
+  // Element Textarea Inner
+  .el-textarea__inner {
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    color: var(--map-base-yankees-text-0);
+    border-radius: 8px;
+    box-shadow: none;
+    border: 1px solid var(--map-base-danube-stroke-1);
+    background: var(--theme-color-secondary);
+    box-shadow: unset;
 
-//   // Element Textarea Inner
-//   .el-textarea__inner {
-//     font-size: 14px;
-//     font-weight: 500;
-//     color: var(--theme-color-text);
-//     border-radius: 6px;
-//     box-shadow: none;
-//     border: 1px solid var(--theme-color-border);
-//     -webkit-transition: box-shadow 0.15s;
-//     transition: box-shadow 0.15s;
-//     background: var(--theme-color-secondary);
+    // Hover, Active & Focus
+    &:hover,
+    &:active,
+    &:focus,
+    &.is-focus {
+      border-color: var(--map-brand-primary-stroke-0);
+    }
+  }
 
-//     // iPhone
-//     @supports (-webkit-overflow-scrolling: touch) {
-//       font-size: 16px;
-//     }
-
-//     // Active & Focus
-//     &:active,
-//     &:focus,
-//     &.is-focus {
-//       border: 1px solid var(--color-primary-90);
-//       box-shadow: 0 0 0 4px var(--color-primary-25);
-//     }
-//   }
-
-//   // Disabled
-//   &.is-disabled {
-//     // Textarea
-//     textarea {
-//       background: var(--color-cloudy);
-//       border-color: var(--theme-color-border);
-//       box-shadow: none;
-//       cursor: not-allowed;
-
-//       // Dark
-//       @include dark {
-//         background: var(--color-dark);
-//         border-color: transparent;
-//       }
-
-//       // Hover
-//       &:hover {
-//         box-shadow: unset;
-//       }
-
-//       // Active & Focus
-//       &:active,
-//       &:focus,
-//       &.is-focus {
-//         box-shadow: unset;
-//       }
-//     }
-//   }
-// }
+  // Disabled
+  &.is-disabled {
+    // Textarea
+    .el-textarea__inner {
+      box-shadow: none;
+      cursor: not-allowed;
+      pointer-events: none;
+      background-color: var(--theme-ground-level-1-foreground);
+    }
+  }
+}
 </style>
