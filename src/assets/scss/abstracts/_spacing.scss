@@ -1,0 +1,47 @@
+@for $i from 0 through 20 {
+  $value: $i * 2;
+
+  .am-mt-#{$value} {
+    margin-top: #{$value}px;
+  }
+
+  .am-mb-#{$value} {
+    margin-bottom: #{$value}px;
+  }
+
+  .am-ml-#{$value} {
+    @include flipProperty('margin-left', 'margin-right', #{$value}px);
+  }
+
+  .am-mr-#{$value} {
+    @include flipProperty('margin-right', 'margin-left', #{$value}px);
+  }
+
+  .am-pt-#{$value} {
+    padding-top: #{$value}px;
+  }
+
+  .am-pb-#{$value} {
+    padding-bottom: #{$value}px;
+  }
+
+  .am-pl-#{$value} {
+    @include flipProperty('padding-left', 'padding-right', #{$value}px);
+  }
+
+  .am-pr-#{$value} {
+    @include flipProperty('padding-right', 'padding-left', #{$value}px);
+  }
+
+  .am-gap-#{$value} {
+    gap: #{$value}px;
+  }
+
+  .am-gap-y-#{$value} {
+    column-gap: #{$value}px;
+  }
+
+  .am-gap-x-#{$value} {
+    row-gap: #{$value}px;
+  }
+}
