@@ -10,7 +10,7 @@
   display: flex;
   align-items: center;
 
-  & > button {
+  & > button, & > .am-button-action__transition {
     border-radius: 0 !important;
     border-left-width: 0 !important;
     border-right-width: 0 !important;

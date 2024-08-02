@@ -1,5 +1,23 @@
+.am-width-100 {
+  width: 100%;
+}
+
 @for $i from 0 through 20 {
   $value: $i * 2;
+
+  .am-m-#{$value} {
+    margin: #{$value}px;
+  }
+
+  .am-mx-#{$value} {
+    margin-left: #{$value}px;
+    margin-right: #{$value}px;
+  }
+
+  .am-my-#{$value} {
+    margin-top: #{$value}px;
+    margin-bottom: #{$value}px;
+  }
 
   .am-mt-#{$value} {
     margin-top: #{$value}px;
@@ -15,6 +33,20 @@
 
   .am-mr-#{$value} {
     @include flipProperty('margin-right', 'margin-left', #{$value}px);
+  }
+
+  .am-p-#{$value} {
+    padding: #{$value}px;
+  }
+
+  .am-px-#{$value} {
+    padding-left: #{$value}px;
+    padding-right: #{$value}px;
+  }
+
+  .am-py-#{$value} {
+    padding-top: #{$value}px;
+    padding-bottom: #{$value}px;
   }
 
   .am-pt-#{$value} {

@@ -36,6 +36,7 @@ export { default as AmThemeSwitch } from '@/components/theme-switch/AmThemeSwitc
 export { default as AmTooltip } from '@/components/tooltip/AmTooltip.vue'
 export { default as AmUpload } from '@/components/upload/AmUpload.vue'
 export { default as AmAvatar } from '@/components/avatar/AmAvatar.vue'
+export { default as AmGroupButton } from '@/components/group-button/AmGroupButton.vue'
 
 // Plugins
 export { default as AmMessage } from '@/plugins/amMessage.ts'
