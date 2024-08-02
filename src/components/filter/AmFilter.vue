@@ -349,7 +349,6 @@ const resetFilters = () => {
   // Mobile
   &__mobile {
     display: flex;
-    height: 40px;
     background: var(--map-base-danube-fill--3);
     border-radius: 24px;
     border: 1px solid transparent;
