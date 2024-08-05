@@ -98,7 +98,7 @@ const localModelValue = computed({
       background-color: var(--theme-ground-level-1-foreground);
       outline: none;
       gap: 4px;
-      @include transition();
+      @include transition(border-color);
 
       // Hover
       &:hover {
@@ -127,6 +127,7 @@ const localModelValue = computed({
         opacity: 0.8;
         border: none;
         box-shadow: none;
+        background-color: var(--theme-ground-level-1-foreground);
       }
 
       // Active & Focus
@@ -252,7 +253,7 @@ const localModelValue = computed({
     border-radius: 8px;
     box-shadow: none;
     border: 1px solid var(--map-base-danube-stroke-1);
-    background: var(--theme-color-secondary);
+    background-color: var(--theme-ground-level-1-foreground);
     box-shadow: unset;
 
     // Hover, Active & Focus

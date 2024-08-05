@@ -7,6 +7,7 @@ import Components from 'unplugin-vue-components/vite'
 import { ElementPlusResolver } from 'unplugin-vue-components/resolvers'
 import svgLoader from 'vite-svg-loader'
 import dts from 'vite-plugin-dts'
+import { UnpluginVueComponentsResolver, UnpluginDirectivesResolver } from 'maz-ui/resolvers'
 
 export default defineConfig({
   plugins: [
@@ -16,7 +17,11 @@ export default defineConfig({
       resolvers: [ElementPlusResolver()]
     }),
     Components({
-      resolvers: [ElementPlusResolver()]
+      resolvers: [
+        ElementPlusResolver(),
+        UnpluginVueComponentsResolver(),
+        UnpluginDirectivesResolver()
+      ]
     }),
     dts({
       outDir: './dist/types',

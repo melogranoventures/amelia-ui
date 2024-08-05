@@ -61,7 +61,7 @@ const localModelValue = computed({
         var(--el-transition-function-ease-in-out-bezier);
       box-sizing: border-box;
       height: 40px;
-      padding: 8px 12px;
+      padding: 8px 16px;
       background-color: unset;
       font-family: Roboto;
       font-size: 16px;
@@ -147,7 +147,7 @@ const localModelValue = computed({
         i.el-select__caret {
           // Before
           &:before {
-            content: '\e900' !important;
+            content: '\e908' !important;
           }
         }
       }

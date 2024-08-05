@@ -41,6 +41,7 @@ const checkInputValue = (input: HTMLInputElement) => {
 
   // Watch for input events
   input.addEventListener('input', checkValue)
+  input.addEventListener('blur', checkValue)
 }
 
 const checkSelectValue = (select: HTMLElement) => {
@@ -120,12 +121,14 @@ const observeMutations = () => {
 }
 
 const getFormItemType = () => {
-  if (formItem.value?.querySelector('.el-input')) {
-    return 'input'
+  if (formItem.value?.querySelector('.el-date-editor')) {
+    return 'datepicker'
   } else if (formItem.value?.querySelector('.el-select')) {
     return 'select'
   } else if (formItem.value?.querySelector('.el-textarea')) {
     return 'textarea'
+  } else if (formItem.value?.querySelector('.el-input')) {
+    return 'input'
   } else {
     return ''
   }
@@ -199,8 +202,6 @@ onUnmounted(() => {
     .el-form-item__label {
       z-index: 1;
       position: absolute;
-      margin: 0 4px;
-      left: 16px;
       cursor: text;
       top: 50%;
       transform: translateY(-50%);
@@ -211,7 +212,23 @@ onUnmounted(() => {
       font-size: 16px;
       font-style: normal;
       font-weight: 400;
-      @include transition();
+      transition:
+        top 200ms ease,
+        left 200ms ease,
+        right 200ms ease,
+        padding 200ms ease,
+        transform 200ms ease,
+        font-size 200ms ease,
+        font-weight 200ms ease,
+        margin 200ms ease,
+        color 200ms ease;
+      @include flipProperty('left', 'right', 16px);
+    }
+
+    // Hover via Label
+    &:hover .el-form-item__label + .el-form-item__content .el-input__wrapper,
+    &:hover .el-form-item__label + .el-form-item__content .el-select__wrapper {
+      border-color: var(--map-brand-primary-symbol-0);
     }
 
     // Error Message
@@ -264,6 +281,22 @@ onUnmounted(() => {
         top: 22px;
       }
     }
+
+    // Datepicker
+    &.am-form-item-datepicker {
+      // Label
+      // .el-form-item__label {
+      //   @include flipProperty('left', 'right', 36px);
+      // }
+
+      // Has Value
+      &.has-value {
+        // Label
+        .el-form-item__label {
+          @include flipProperty('left', 'right', 16px);
+        }
+      }
+    }
   }
 
   // Label Up
@@ -278,7 +311,13 @@ onUnmounted(() => {
       line-height: 16px;
       top: 0 !important;
       padding: 0 4px;
+      margin: 0 4px;
       @include flipProperty('left', 'right', 16px);
+
+      // Hover
+      &:hover {
+        color: var(--map-brand-primary-symbol-0);
+      }
     }
 
     // Asterisk
@@ -338,15 +377,16 @@ onUnmounted(() => {
       padding: 0 4px;
       width: 7px;
       position: absolute;
+      display: inline-table;
       content: '*';
       color: var(--map-status-error-symbol-1);
       z-index: 2;
       transform: translate(0, -50%);
       background-color: var(--theme-ground-level-1-foreground);
-      left: 16px;
       font-size: 14px;
       font-style: normal;
       font-weight: 700;
+      @include flipProperty('left', 'right', 16px);
     }
   }
 
