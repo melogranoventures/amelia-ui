@@ -8,6 +8,7 @@ export {}
 declare module 'vue' {
   export interface GlobalComponents {
     AmAlert: typeof import('./src/components/alert/AmAlert.vue')['default']
+    AmAvatar: typeof import('./src/components/avatar/AmAvatar.vue')['default']
     AmBadge: typeof import('./src/components/badge/AmBadge.vue')['default']
     AmBreadcrumb: typeof import('./src/components/breadcrumb/AmBreadcrumb.vue')['default']
     AmBreadcrumbItem: typeof import('./src/components/breadcrumb/AmBreadcrumbItem.vue')['default']
@@ -26,6 +27,7 @@ declare module 'vue' {
     AmFilter: typeof import('./src/components/filter/AmFilter.vue')['default']
     AmForm: typeof import('./src/components/form/AmForm.vue')['default']
     AmFormItem: typeof import('./src/components/form/AmFormItem.vue')['default']
+    AmGroupButton: typeof import('./src/components/group-button/AmGroupButton.vue')['default']
     AmIcon: typeof import('./src/components/icon/AmIcon.vue')['default']
     AmInput: typeof import('./src/components/input/AmInput.vue')['default']
     AmLogo: typeof import('./src/components/logo/AmLogo.vue')['default']

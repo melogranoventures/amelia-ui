@@ -25,7 +25,7 @@
           :name="showOnlyIconOnMobile ? props.icon : selectedOptionIcon"
           :category="showOnlyIconOnMobile ? props.iconCategory : selectedOptionIconCategory"
           :color="showOnlyIconOnMobile ? props.iconColor : selectedOptionIconColor"
-          size="d"
+          :size="props.size"
           class="am-filter__icon"
         />
         <span
@@ -41,7 +41,7 @@
             {{
               props.valueKey
                 ? localModelValue['label']
-                : options.find((option) => option.id === localModelValue).label
+                : options?.find((option) => option.id === localModelValue).label
             }}
           </span>
           <template
@@ -51,7 +51,7 @@
               {{
                 props.valueKey
                   ? localModelValue[0]['label']
-                  : options.find((option) => option.id === localModelValue[0]).label
+                  : options?.find((option) => option.id === localModelValue[0]).label
               }}
             </div>
             <div v-if="localModelValue.length > 1" class="am-filter__mobile__tag">
@@ -122,21 +122,26 @@
             :name="selectedOptionIcon"
             :category="selectedOptionIconCategory"
             :color="selectedOptionIconColor"
-            size="d"
+            :size="props.size"
             class="am-filter__icon"
           />
           <slot v-if="!!useSlots()['prefix']" name="prefix" />
         </template>
-        <AmOption
-          v-for="option in options"
-          :key="option.id"
-          :icon="option.icon"
-          :icon-color="option.iconColor"
-          :label="option.label"
-          :value="props.valueKey ? option : option.id"
-        >
-          {{ option.label }}
-        </AmOption>
+
+        <template #default>
+          <slot v-if="useSlots()['default']" name="default" />
+          <AmOption
+            v-else
+            v-for="option in options"
+            :key="option.id"
+            :icon="option.icon"
+            :icon-color="option.iconColor"
+            :label="option.label"
+            :value="props.valueKey ? option : option.id"
+          >
+            {{ option.label }}
+          </AmOption>
+        </template>
       </ElSelect>
       <div class="am-filter__icon am-filter__suffix--arrow">
         <AmIcon name="arrow-down" category="arrows" size="s" />
@@ -161,7 +166,7 @@ import AmDialog from '../dialog/AmDialog.vue'
 
 interface Props {
   modelValue?: string | number | boolean | Record<string, any> | Record<string, any>[]
-  size?: 'l' | 'm' | 'd' | 's'
+  size?: 'l' | 'm' | 'd' | 's' | 'xs'
   popperClass?: string
   icon?: string
   iconCategory?: IconCategory
@@ -215,7 +220,7 @@ watch(
       selectedOptionIconCategory.value = newValue['iconCategory'] || props.iconCategory
       selectedOptionIconColor.value = newValue['iconColor'] || props.iconColor
     } else {
-      const selectedOption = props.options?.find((option) => option.id === newValue)
+      const selectedOption = props?.options?.find((option) => option.id === newValue)
       if (selectedOption) {
         selectedOptionIcon.value = selectedOption.icon || props.icon
         selectedOptionIconCategory.value = selectedOption.iconCategory || props.iconCategory
@@ -344,11 +349,9 @@ const resetFilters = () => {
   // Mobile
   &__mobile {
     display: flex;
-    height: 40px;
     background: var(--map-base-danube-fill--3);
     border-radius: 24px;
     border: 1px solid transparent;
-    display: flex;
     align-items: center;
     padding: 0 11px;
     gap: 4px;
@@ -459,6 +462,7 @@ const resetFilters = () => {
       line-height: 22px;
       gap: 4px;
       padding: 0 11px;
+      min-height: 28px;
       @include transition(all, 0.3s);
 
       // Selection
@@ -488,7 +492,6 @@ const resetFilters = () => {
         // Arrow Icon
         i.el-select__caret {
           z-index: 2;
-          height: 100%;
           display: flex;
           justify-content: center;
           width: 24px;
@@ -647,6 +650,11 @@ const resetFilters = () => {
 
   // Size
   &.size {
+    &-xs {
+      --input-height: 28px;
+      --icon-top: calc((28px - 24px) / 2);
+    }
+
     &-s {
       --input-height: 36px;
       --icon-top: calc((36px - 24px) / 2);
