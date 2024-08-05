@@ -74,3 +74,25 @@
     @content;
   }
 }
+
+// Scrollbar
+@mixin scrollbar() {
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: var(--theme-main-danube-o40);
+    background-clip: content-box;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background: var(--map-brand-primary-fill-0);
+  }
+}
