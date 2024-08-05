@@ -223,7 +223,7 @@ onUnmounted(() => {
 
     // Label
     .el-form-item__label {
-      z-index: 5;
+      z-index: 1;
       position: absolute;
       cursor: text;
       top: 50%;
@@ -340,6 +340,7 @@ onUnmounted(() => {
   .has-value {
     // Label
     .el-form-item__label {
+      z-index: 5;
       opacity: 1;
       font-size: 12px;
       font-weight: 500;
