@@ -35,7 +35,7 @@
     "element-plus": "^2.7.8",
     "libphonenumber-js": "^1.11.5",
     "maz-ui": "^3.45.1",
-    "vue": "^3.4.35",
+    "vue": "^3.4.36",
     "vue-component-type-helpers": "^2.0.29"
   },
   "peerDependencies": {
