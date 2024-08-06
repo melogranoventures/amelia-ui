@@ -189,7 +189,7 @@ const onBlur = () => {
               // Item
               .m-country-selector__select__item {
                 gap: 8px;
-                font-size: 16px;
+                font-size: 14px;
                 font-style: normal;
                 font-weight: 400;
 
