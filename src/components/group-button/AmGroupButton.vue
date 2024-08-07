@@ -16,14 +16,22 @@
     border-right-width: 0 !important;
   }
 
-  & > :first-child, & > :first-child svg {
+  & > :first-child {
     border-radius: 8px 0 0 8px !important;
     border-left-width: 1px !important;
+
+    .am-button-option__transition {
+      border-radius: 8px 0 0 8px !important;
+    }
   }
 
-  & > :last-child, & > :last-child svg {
+  & > :last-child, & > :last-child {
     border-radius: 0 8px 8px 0 !important;
     border-right-width: 1px !important;
+
+    .am-button-option__transition {
+      border-radius: 0 8px 8px 0 !important;
+    }
   }
 }
 </style>
