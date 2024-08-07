@@ -18,6 +18,7 @@ declare module 'vue' {
     AmButtonQuickLink: typeof import('./src/components/button/AmButtonQuickLink.vue')['default']
     AmCheckbox: typeof import('./src/components/checkbox/AmCheckbox.vue')['default']
     AmCheckboxGroup: typeof import('./src/components/checkbox/AmCheckboxGroup.vue')['default']
+    AmDatePicker: typeof import('./src/components/datepicker/AmDatePicker.vue')['default']
     AmDialog: typeof import('./src/components/dialog/AmDialog.vue')['default']
     AmDrawer: typeof import('./src/components/drawer/AmDrawer.vue')['default']
     AmDropdown: typeof import('./src/components/dropdown/AmDropdown.vue')['default']
@@ -32,6 +33,7 @@ declare module 'vue' {
     AmLogo: typeof import('./src/components/logo/AmLogo.vue')['default']
     AmOption: typeof import('./src/components/select/AmOption.vue')['default']
     AmPagination: typeof import('./src/components/pagination/AmPagination.vue')['default']
+    AmPhoneInput: typeof import('./src/components/phone/AmPhoneInput.vue')['default']
     AmPopover: typeof import('./src/components/popover/AmPopover.vue')['default']
     AmScrollbar: typeof import('./src/components/scrollbar/AmScrollbar.vue')['default']
     AmSearch: typeof import('./src/components/search/AmSearch.vue')['default']
@@ -49,6 +51,8 @@ declare module 'vue' {
     ElBreadcrumbItem: typeof import('element-plus/es')['ElBreadcrumbItem']
     ElCheckbox: typeof import('element-plus/es')['ElCheckbox']
     ElCheckboxGroup: typeof import('element-plus/es')['ElCheckboxGroup']
+    ElConfigProvider: typeof import('element-plus/es')['ElConfigProvider']
+    ElDatePicker: typeof import('element-plus/es')['ElDatePicker']
     ElDialog: typeof import('element-plus/es')['ElDialog']
     ElDrawer: typeof import('element-plus/es')['ElDrawer']
     ElDropdown: typeof import('element-plus/es')['ElDropdown']
@@ -66,5 +70,6 @@ declare module 'vue' {
     ElSkeletonItem: typeof import('element-plus/es')['ElSkeletonItem']
     ElTooltip: typeof import('element-plus/es')['ElTooltip']
     ElUpload: typeof import('element-plus/es')['ElUpload']
+    MazPhoneNumberInput: typeof import('maz-ui/components/MazPhoneNumberInput')['default']
   }
 }

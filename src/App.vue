@@ -4,29 +4,40 @@
   </AmButtonOption>
   <div>
     <AmForm ref="form" :model="ruleForm" :rules="rules" @submit.prevent>
+      <AmDropdown placement="bottom-start" trigger="click">
+        <AmButtonOption icon-start="dots" />
+        <template #dropdown>
+          <AmDropdownMenu>
+            <!-- TODO: Redesign - Internationalization -->
+            <template>
+              <AmDropdownItem icon="list-view"> Table view </AmDropdownItem>
+              <AmDropdownItem icon="grid-view"> Grid view </AmDropdownItem>
+            </template>
+
+            <AmDropdownItem
+              icon="table"
+              command="openEditTableDialog"
+              class="amd-page-toolbar__tools-mobile-and-tablet__edit-table"
+            >
+              Edit Table
+            </AmDropdownItem>
+            <AmDropdownItem divided icon="settings">Settings</AmDropdownItem>
+            <AmDropdownItem
+              icon="export"
+              command="openExportDialog"
+            >
+              Export
+            </AmDropdownItem>
+            <slot name="toolsMobile" />
+          </AmDropdownMenu>
+        </template>
+      </AmDropdown>
       <AmFormItem label="Input" prop="input">
-        <AmInput v-model="ruleForm.input" style="width: 240px" disabled />
+        <AmInput v-model="ruleForm.input" style="width: 240px" />
       </AmFormItem>
       <br />
-      <AmFormItem label="Select" prop="select">
-        <AmSelect
-          v-model="ruleForm.select"
-          placeholder=""
-          size="large"
-          style="width: 240px"
-          clearable
-        >
-          <AmOption
-            v-for="item in options"
-            :key="item.value"
-            :label="item.label"
-            :value="item.value"
-          />
-        </AmSelect>
-      </AmFormItem>
-      <br />
-      <AmFormItem label="Textarea">
-        <AmInput v-model="ruleForm.textarea" :rows="2" type="textarea" />
+      <AmFormItem label="Phone" prop="phone">
+        <AmPhoneInput v-model="ruleForm.phone" />
       </AmFormItem>
       <br />
       <AmButtonAction @click="submitForm()">Submit</AmButtonAction>
@@ -38,8 +49,6 @@
 <script setup lang="ts">
 import { nextTick, ref, watch } from 'vue'
 import AmFormItem from './components/form/AmFormItem.vue'
-import AmSelect from './components/select/AmSelect.vue'
-import AmInput from './components/input/AmInput.vue'
 import AmButtonAction from './components/button/AmButtonAction.vue'
 
 const theme = ref<'light' | 'dark'>('light')
@@ -47,7 +56,9 @@ const theme = ref<'light' | 'dark'>('light')
 const ruleForm = ref({
   input: '',
   select: '',
-  textarea: ''
+  textarea: '',
+  datepicker: '',
+  phone: ''
 })
 
 const form = ref()

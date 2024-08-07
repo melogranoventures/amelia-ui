@@ -8,7 +8,7 @@
       :divided="props.divided"
       :class="[
         {
-          'is-danger': props.danger,
+          'is-danger': props.danger
         }
       ]"
     >
@@ -63,12 +63,12 @@ const props = withDefaults(defineProps<Props>(), {
     // Not Divider
     &:not(.el-dropdown-menu__item--divided) {
       padding: 0 8px;
-    height: 36px;
-    overflow: hidden;
-    border-radius: 0;
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-    color: var(--map-base-yankees-text-0);
+      height: 36px;
+      overflow: hidden;
+      border-radius: 0;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      color: var(--map-base-yankees-text-0);
     }
 
     // Divided
