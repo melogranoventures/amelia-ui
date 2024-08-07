@@ -165,7 +165,7 @@ import type ElSelect from 'element-plus/es/components/select'
 import AmDialog from '../dialog/AmDialog.vue'
 
 interface Props {
-  modelValue?: string | number | boolean | Record<string, any> | Record<string, any>[]
+  modelValue?: string | number | boolean | Record<string, any> | Record<string, any>[] | null
   size?: 'l' | 'm' | 'd' | 's' | 'xs'
   popperClass?: string
   icon?: string
