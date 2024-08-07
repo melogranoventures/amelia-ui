@@ -16,12 +16,12 @@
     border-right-width: 0 !important;
   }
 
-  & > :first-child {
+  & > :first-child, & > :first-child svg {
     border-radius: 8px 0 0 8px !important;
     border-left-width: 1px !important;
   }
 
-  & > :last-child {
+  & > :last-child, & > :last-child svg {
     border-radius: 0 8px 8px 0 !important;
     border-right-width: 1px !important;
   }

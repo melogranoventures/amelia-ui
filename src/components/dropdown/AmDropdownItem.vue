@@ -165,6 +165,7 @@ const props = withDefaults(defineProps<Props>(), {
     &__label {
       display: inline-flex;
       align-items: center;
+      flex-grow: 1;
     }
   }
 }

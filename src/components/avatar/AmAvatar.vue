@@ -3,7 +3,7 @@
     class="am-avatar am-flex am-align-items-center am-justify-content-center"
     :class="[`size-${props.size}`]"
   >
-    <img v-if="!isError" :src="props.src" alt="" @error="handleError" />
+    <img v-if="props.src && !isError" :src="props.src" alt="" @error="handleError" />
     <User v-else class="am-avatar__default" />
   </div>
 </template>

@@ -1,5 +1,5 @@
 <template>
-  <ElDropdown v-bind="$props" popper-class="am-dropdown">
+  <ElDropdown ref="elDropdown" v-bind="$props" popper-class="am-dropdown">
     <slot />
     <template #dropdown>
       <slot name="dropdown" />
