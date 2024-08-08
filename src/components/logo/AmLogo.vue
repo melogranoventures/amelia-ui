@@ -25,13 +25,5 @@ const props = withDefaults(defineProps<Props>(), {
 .am-logo {
   display: flex;
   align-items: center;
-
-  // Dark
-  @include dark {
-    // SVG
-    svg path {
-      fill: $primitive-white;
-    }
-  }
 }
 </style>

@@ -6,6 +6,7 @@
         class="am-input am-input__size__default"
         v-bind="{ ...$props, ...$attrs }"
         popper-class="am-date-picker-popper"
+        :popper-options="{ placement: 'bottom-start' }"
         :prefix-icon="null"
       />
     </ElConfigProvider>
@@ -18,7 +19,7 @@ import type { DateModelType } from 'element-plus'
 import { computed, h, shallowRef } from 'vue'
 
 const props = defineProps<{
-  modelValue?: string | number | Date | [DateModelType, DateModelType]
+  modelValue?: string | number | Date | [DateModelType, DateModelType] | null
 }>()
 
 const emit = defineEmits(['update:modelValue'])

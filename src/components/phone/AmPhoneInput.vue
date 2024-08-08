@@ -40,6 +40,8 @@ const onBlur = () => {
 .am-phone-input {
   // Moz Phone Number Input
   &.m-phone-number-input {
+    flex-direction: row !important;
+
     // Hover
     &:hover {
       // Input Wrapper
@@ -57,8 +59,6 @@ const onBlur = () => {
         border-width: 1px;
         border-color: var(--map-base-danube-stroke-1);
         border-radius: 0px;
-        border-top-right-radius: 8px;
-        border-bottom-right-radius: 8px;
         background-color: transparent;
 
         // Input Wrapper Input
@@ -84,6 +84,8 @@ const onBlur = () => {
 
     // Country Selector
     .m-country-selector {
+      min-width: inherit !important;
+
       // Select
       .m-country-selector__select {
         width: 68px !important;
@@ -217,10 +219,19 @@ const onBlur = () => {
 
     // Phone Input
     .m-phone-input {
+      margin-top: 0 !important;
+      min-width: unset;
+      flex: 1 1 auto !important;
       @include flipProperty('margin-left', 'margin-right', 0);
 
       // Input Wrapper
       .m-input-wrapper {
+        @include flipProperty('border-top-right-radius', 'border-top-left-radius', 8px !important);
+        @include flipProperty(
+          'border-bottom-right-radius',
+          'border-bottom-left-radius',
+          8px !important
+        );
         @include flipProperty('border-left', 'border-right', none);
       }
     }

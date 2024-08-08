@@ -25,7 +25,7 @@
 import { computed, useSlots, defineEmits } from 'vue'
 
 const props = defineProps<{
-  modelValue?: string | number | boolean | Record<string, any>
+  modelValue?: string | number | boolean | Record<string, any> | null
   popperClass?: string
   iconStart?: string
   iconColor?: string
