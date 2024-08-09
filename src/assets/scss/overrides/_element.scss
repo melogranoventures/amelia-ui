@@ -77,6 +77,13 @@
   // Element Dropdown
   .el-select-dropdown {
     padding: 8px 0px;
+
+    // Header & Footer
+    .el-select-dropdown__header,
+    .el-select-dropdown__footer {
+      padding: 0;
+      border: none;
+    }
   }
 
   // Dropdown List
@@ -219,7 +226,6 @@
 
 // Tooltip
 .el-tooltip {
-
   // Trigger
   &__trigger {
     outline: none;

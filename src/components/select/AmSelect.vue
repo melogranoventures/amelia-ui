@@ -10,12 +10,18 @@
       'is-icon-start': props.iconStart || !!useSlots()['prefix'],
       'is-icon-colored': props.iconColor,
       'is-clearable': localModelValue && props.clearable,
-      'has-value': !!localModelValue
+      'has-value': localModelValue !== undefined && localModelValue !== null && localModelValue !== ''
     }"
   >
     <template #prefix>
       <AmIcon v-if="iconStart && !useSlots()['prefix']" :name="iconStart" />
       <slot v-if="!!useSlots()['prefix']" name="prefix" />
+    </template>
+    <template v-if="!!useSlots()['header']" #header>
+      <slot name="header" />
+    </template>
+    <template v-if="!!useSlots()['footer']" #footer>
+      <slot name="footer" />
     </template>
     <slot />
   </ElSelect>
