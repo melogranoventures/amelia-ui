@@ -251,7 +251,12 @@ onUnmounted(() => {
     // Hover via Label
     &:hover .el-form-item__label + .el-form-item__content .el-input__wrapper,
     &:hover .el-form-item__label + .el-form-item__content .el-select__wrapper,
-    &:hover .el-form-item__label + .el-form-item__content .m-input-wrapper {
+    &:hover
+      .el-form-item__label
+      + .el-form-item__content
+      .am-phone-input.m-phone-number-input
+      .m-input
+      .m-input-wrapper {
       border-color: var(--map-brand-primary-symbol-0);
     }
 
@@ -431,12 +436,17 @@ onUnmounted(() => {
     // Label
     &.has-value .el-form-item__label {
       color: var(--map-status-error-symbol-2);
+
+      // Hover
+      &:hover {
+        color: var(--map-brand-primary-symbol-0);
+      }
     }
 
     // Element Wrapper
     .el-input .el-input__wrapper,
     .el-select .el-select__wrapper {
-      border-color: var(--map-status-error-symbol-2);
+      border-color: var(--map-status-error-stroke-2);
     }
 
     // Form Item Element Hovered
@@ -445,6 +455,11 @@ onUnmounted(() => {
       .el-form-item__label {
         color: var(--map-brand-primary-symbol-0);
       }
+    }
+
+    // Phone Input
+    .am-phone-input.m-phone-number-input .m-input .m-input-wrapper {
+      border-color: var(--map-status-error-stroke-2);
     }
   }
 

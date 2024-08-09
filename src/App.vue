@@ -4,34 +4,6 @@
   </AmButtonOption>
   <div>
     <AmForm ref="form" :model="ruleForm" :rules="rules" @submit.prevent>
-      <AmDropdown placement="bottom-start" trigger="click">
-        <AmButtonOption icon-start="dots" />
-        <template #dropdown>
-          <AmDropdownMenu>
-            <!-- TODO: Redesign - Internationalization -->
-            <template>
-              <AmDropdownItem icon="list-view"> Table view </AmDropdownItem>
-              <AmDropdownItem icon="grid-view"> Grid view </AmDropdownItem>
-            </template>
-
-            <AmDropdownItem
-              icon="table"
-              command="openEditTableDialog"
-              class="amd-page-toolbar__tools-mobile-and-tablet__edit-table"
-            >
-              Edit Table
-            </AmDropdownItem>
-            <AmDropdownItem divided icon="settings">Settings</AmDropdownItem>
-            <AmDropdownItem
-              icon="export"
-              command="openExportDialog"
-            >
-              Export
-            </AmDropdownItem>
-            <slot name="toolsMobile" />
-          </AmDropdownMenu>
-        </template>
-      </AmDropdown>
       <AmFormItem label="Input" prop="input">
         <AmInput v-model="ruleForm.input" style="width: 240px" />
       </AmFormItem>

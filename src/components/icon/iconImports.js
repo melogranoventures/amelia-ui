@@ -775,7 +775,7 @@ import FlagsVir from '@/assets/icons/flags/vir.svg?component'
 import FlagsVnm from '@/assets/icons/flags/vnm.svg?component'
 import FlagsVut from '@/assets/icons/flags/vut.svg?component'
 import FlagsWsm from '@/assets/icons/flags/wsm.svg?component'
-import FlagsXk from '@/assets/icons/flags/xk.svg?component'
+import FlagsXkx from '@/assets/icons/flags/xkx.svg?component'
 import FlagsYem from '@/assets/icons/flags/yem.svg?component'
 import FlagsZaf from '@/assets/icons/flags/zaf.svg?component'
 import FlagsZmb from '@/assets/icons/flags/zmb.svg?component'
@@ -1563,7 +1563,7 @@ export default {
     vnm: FlagsVnm,
     vut: FlagsVut,
     wsm: FlagsWsm,
-    xk: FlagsXk,
+    xkx: FlagsXkx,
     yem: FlagsYem,
     zaf: FlagsZaf,
     zmb: FlagsZmb,
