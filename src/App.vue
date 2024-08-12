@@ -8,6 +8,10 @@
         <AmInput v-model="ruleForm.input" style="width: 240px" />
       </AmFormItem>
       <br />
+      <AmFormItem label="Input" prop="input">
+        <AmInput v-model="ruleForm.input" style="width: 240px" filled />
+      </AmFormItem>
+      <br />
       <AmFormItem label="Phone" prop="phone">
         <AmPhoneInput v-model="ruleForm.phone" />
       </AmFormItem>

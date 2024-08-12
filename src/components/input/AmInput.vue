@@ -49,6 +49,7 @@ import type { IconCategory } from '@/types/icon-types'
 interface Props {
   modelValue: string | number | null | undefined
   type?: 'text' | 'textarea' | 'password'
+  disabled?: boolean
   iconStart?: string
   iconEnd?: string
   iconStartCategory?: IconCategory
@@ -159,6 +160,11 @@ const localModelValue = computed({
         background-color: var(--map-base-danube-fill--3);
         border-color: var(--map-base-danube-fill--3);
       }
+
+      // Input Inner
+      .el-input__inner {
+        background-color: transparent;
+      }
     }
   }
 
@@ -262,6 +268,29 @@ const localModelValue = computed({
     &:focus,
     &.is-focus {
       border-color: var(--map-brand-primary-stroke-0);
+    }
+  }
+
+  // Filled
+  &.is-filled {
+    // Element Textarea Inner
+    .el-textarea__inner {
+      background-color: var(--map-base-danube-fill--3);
+      border-color: var(--map-base-danube-fill--3);
+
+      // Hover
+      &:hover {
+        background-color: var(--map-base-danube-fill--4);
+        border-color: var(--map-base-danube-fill--4);
+      }
+
+      // Active & Focus
+      &:active,
+      &:focus,
+      &.is-focus {
+        background-color: var(--map-base-danube-fill--3);
+        border-color: var(--map-base-danube-fill--3);
+      }
     }
   }
 

@@ -228,13 +228,14 @@ onUnmounted(() => {
       cursor: text;
       top: 50%;
       transform: translateY(-50%);
-      background-color: var(--theme-ground-level-1-foreground);
       transform-origin: top left;
       color: var(--map-base-yankees-text-0);
       opacity: 0.8;
       font-size: 16px;
       font-style: normal;
       font-weight: 400;
+      border-radius: 4px;
+      background-color: transparent;
       transition:
         top 200ms ease,
         left 200ms ease,
@@ -249,7 +250,7 @@ onUnmounted(() => {
     }
 
     // Hover via Label
-    &:hover .el-form-item__label + .el-form-item__content .el-input__wrapper,
+    &:hover .el-form-item__label + .el-form-item__content :not(.is-filled) .el-input__wrapper,
     &:hover .el-form-item__label + .el-form-item__content .el-select__wrapper,
     &:hover
       .el-form-item__label
@@ -258,6 +259,11 @@ onUnmounted(() => {
       .m-input
       .m-input-wrapper {
       border-color: var(--map-brand-primary-symbol-0);
+    }
+
+    // Hover via Label Filled
+    &:hover .el-form-item__label + .el-form-item__content .is-filled .el-input__wrapper {
+      background-color: var(--map-base-danube-fill--4);
     }
 
     // Error Message
@@ -353,6 +359,7 @@ onUnmounted(() => {
       top: 0 !important;
       padding: 0 4px;
       margin: 0 4px;
+      background-color: var(--theme-ground-level-1-foreground);
       @include flipProperty('left', 'right', 16px);
 
       // Hover
@@ -427,6 +434,7 @@ onUnmounted(() => {
       font-size: 14px;
       font-style: normal;
       font-weight: 700;
+      border-radius: 4px;
       @include flipProperty('left', 'right', 16px);
     }
   }
