@@ -32,7 +32,7 @@ const createTemplate = (args: AmDatePickerProps) => {
     })
     .join(' ')
 
-  return `<AmDatePicker v-bind="args" />`
+  return `<AmDatePicker ${propsString} v-bind="args" />`
 }
 
 const baseTemplate = () => ({

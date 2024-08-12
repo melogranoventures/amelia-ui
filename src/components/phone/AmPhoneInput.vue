@@ -3,7 +3,7 @@
     v-model="localModelValue"
     class="am-phone-input"
     v-bind="{ ...$props, ...$attrs }"
-    fetch-country
+    :fetch-country="fetchCountry"
     label=""
     show-code-on-list
     :translations="{
@@ -27,9 +27,14 @@ import { computed } from 'vue'
 import 'maz-ui/styles'
 import AmIcon from '../icon/AmIcon.vue'
 
-const props = defineProps<{
+interface Props {
   modelValue?: string | undefined
-}>()
+  fetchCountry?: boolean
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  fetchCountry: true
+})
 
 const emit = defineEmits(['update:modelValue', 'blur'])
 

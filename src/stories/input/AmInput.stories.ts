@@ -48,7 +48,7 @@ const createTemplate = (args: AmInputProps) => {
     })
     .join(' ')
 
-  return `<AmInput v-bind="args" />`
+  return `<AmInput ${propsString} v-bind="args" />`
 }
 
 const baseTemplate = () => ({
