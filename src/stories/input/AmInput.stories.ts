@@ -105,12 +105,3 @@ export const Filled: Story = {
     modelValue: ''
   }
 }
-
-export const Disabled: Story = {
-  render: baseTemplate().render,
-  args: {
-    ...meta.args,
-    disabled: true,
-    modelValue: 'Disabled Input'
-  }
-}

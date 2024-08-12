@@ -20,6 +20,8 @@ import { computed, h, shallowRef } from 'vue'
 
 const props = defineProps<{
   modelValue?: string | number | Date | [DateModelType, DateModelType] | null
+  disabled?: boolean
+  clearable?: boolean
 }>()
 
 const emit = defineEmits(['update:modelValue'])
