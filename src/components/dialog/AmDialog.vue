@@ -4,7 +4,6 @@
       v-model="localModelValue"
       v-bind="{ ...$attrs, ...$props }"
       :show-close="false"
-      :append-to-body="true"
       :style="{ bottom: dialogBottom + 'px' }"
       class="am-dialog"
       @open="onOpen()"
