@@ -1,6 +1,6 @@
 <template>
   <div
-    class="am-avatar am-flex am-align-items-center am-justify-content-center"
+    class="am-avatar"
     :class="[`size-${props.size}`]"
   >
     <img v-if="props.src && !isError" :src="props.src" alt="" @error="handleError" />
@@ -45,6 +45,10 @@ $sizes: (
   background-color: var(--map-base-danube-fill--3);
   overflow: hidden;
   border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 
   & > img {
     display: block;
