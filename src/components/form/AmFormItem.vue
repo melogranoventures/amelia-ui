@@ -7,7 +7,8 @@
           'has-value': hasValue,
           'is-active': isFormItemActive,
           'is-form-element-hovered': isContentHovered,
-          'is-disabled': isFormItemDisabled
+          'is-disabled': isFormItemDisabled,
+          'is-message-borderless': props.messageType === 'borderless'
         },
         getFormItemTypeClass()
       ]"
@@ -22,6 +23,14 @@
 
 <script setup lang="ts">
 import { onUnmounted, onMounted, ref } from 'vue'
+
+interface Props {
+  messageType?: 'filled' | 'borderless'
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  messageType: 'filled'
+})
 
 const formItem = ref<HTMLElement | null>(null)
 const hasValue = ref(false)
@@ -474,6 +483,21 @@ onUnmounted(() => {
   // Element Validation Icon
   .el-input__validateIcon {
     display: none;
+  }
+
+  // Message Borderless
+  .is-message-borderless {
+    // Error Message
+    .el-form-item__error {
+      border: none;
+      background: transparent;
+      padding: 2px 4px;
+
+      // Icon
+      &:before {
+        display: none;
+      }
+    }
   }
 }
 </style>
