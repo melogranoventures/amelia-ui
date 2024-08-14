@@ -17,20 +17,28 @@
         <slot name="label" />
       </template>
       <slot />
+      <div v-if="showTranslate" class="am-form-item__translate" @click="onClickTranslate">
+        <AmIcon name="globe" color="var(--map-base-danube-symbol-1)" size="xxs" />
+        <span class="medium-12">Translate</span>
+      </div>
     </ElFormItem>
   </div>
 </template>
 
 <script setup lang="ts">
-import { onUnmounted, onMounted, ref } from 'vue'
+import { onUnmounted, onMounted, ref, nextTick } from 'vue'
+import AmIcon from '../icon/AmIcon.vue'
 
 interface Props {
   messageType?: 'filled' | 'borderless'
+  showTranslate?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
   messageType: 'filled'
 })
+
+const emit = defineEmits(['translate'])
 
 const formItem = ref<HTMLElement | null>(null)
 const hasValue = ref(false)
@@ -82,8 +90,10 @@ const checkPhoneValue = (phoneInput: HTMLInputElement) => {
 }
 
 const updateFormItemActiveState = () => {
-  const focusedElement = formItem.value?.querySelector('.is-focused')
-  isFormItemActive.value = !!focusedElement
+  nextTick(() => {
+    const focusedElement = formItem.value?.querySelector('.is-focused')
+    isFormItemActive.value = !!focusedElement
+  })
 }
 
 const adjustLabelPosition = async () => {
@@ -160,6 +170,10 @@ const getFormItemType = () => {
 
 const getFormItemTypeClass = () => {
   return `am-form-item-${getFormItemType()}`
+}
+
+const onClickTranslate = () => {
+  emit('translate')
 }
 
 onMounted(() => {
@@ -352,6 +366,37 @@ onUnmounted(() => {
         }
       }
     }
+
+    // Message Borderless
+    &.is-message-borderless {
+      // Error Message
+      .el-form-item__error {
+        border: none;
+        background: transparent;
+        padding: 2px 4px;
+
+        // Icon
+        &:before {
+          display: none;
+        }
+      }
+    }
+
+    // Form Element Hovered
+    &.is-form-element-hovered {
+      // Translate
+      .am-form-item__translate {
+        // Text
+        span {
+          color: var(--map-brand-primary-symbol-0);
+        }
+
+        // Icon
+        .am-icon svg path {
+          fill: var(--map-brand-primary-symbol-0);
+        }
+      }
+    }
   }
 
   // Label Up
@@ -399,7 +444,7 @@ onUnmounted(() => {
       color: var(--map-base-danube-symbol-1);
     }
 
-    // Form Item Element Hovered
+    // Form Element Hovered
     &.is-form-element-hovered:not(.is-disabled) {
       // Label
       .el-form-item__label {
@@ -421,6 +466,19 @@ onUnmounted(() => {
       // Label
       &.has-value .el-form-item__label {
         color: var(--map-brand-primary-symbol-0);
+      }
+    }
+
+    // Translate
+    .am-form-item__translate {
+      // Text
+      span {
+        color: var(--map-brand-primary-symbol-0);
+      }
+
+      // Icon
+      .am-icon svg path {
+        fill: var(--map-brand-primary-symbol-0);
       }
     }
   }
@@ -466,7 +524,7 @@ onUnmounted(() => {
       border-color: var(--map-status-error-stroke-2);
     }
 
-    // Form Item Element Hovered
+    // Form Element Hovered
     &.is-form-element-hovered.has-value {
       // Label
       .el-form-item__label {
@@ -485,17 +543,41 @@ onUnmounted(() => {
     display: none;
   }
 
-  // Message Borderless
-  .is-message-borderless {
-    // Error Message
-    .el-form-item__error {
-      border: none;
-      background: transparent;
-      padding: 2px 4px;
+  // Translate
+  &__translate {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 0 4px 2px;
+    position: absolute;
+    z-index: 2;
+    top: -8px;
+    background-color: var(--theme-ground-level-1-foreground);
+    cursor: pointer;
+    @include flipProperty('right', 'left', 16px);
+
+    // Icon
+    .am-icon {
+      height: 16px;
+      width: 16px;
+    }
+
+    // Text
+    span {
+      color: var(--map-base-danube-symbol-1);
+      user-select: none;
+    }
+
+    // Hover
+    &:hover {
+      // Text
+      span {
+        color: var(--map-brand-primary-symbol-0);
+      }
 
       // Icon
-      &:before {
-        display: none;
+      .am-icon svg path {
+        fill: var(--map-brand-primary-symbol-0);
       }
     }
   }

@@ -8,15 +8,19 @@
       class="am-dialog"
       @open="onOpen()"
     >
-      <template v-if="$slots.header || props.title" #header>
+      <template #header>
         <slot v-if="$slots.header" name="header" />
         <div v-else ref="dialogHeader" class="am-dialog__header">
           <div class="am-dialog__header__drag-handle" />
-          <div class="am-dialog__header__title">
-            <span class="medium-18">{{ props.title }}</span>
-            <slot name="titleButton" />
+          <div v-if="props.title" class="am-flex am-flex-direction-column am-gap-8 am-pb-24">
+            <div class="am-dialog__header__title">
+              <span class="medium-18">{{ props.title }}</span>
+              <slot name="titleButton" />
+            </div>
+            <span v-if="props.subtitle" class="regular-16 text-secondary">
+              {{props.subtitle }}
+            </span>
           </div>
-          <span v-if="$props.subtitle" class="regular-16 text-secondary">{{ props.subtitle }}</span>
           <div v-if="showClose" class="am-dialog__header__close">
             <AmButtonAction
               priority="secondary"
@@ -146,7 +150,6 @@ const calculateDialogHeight = () => {
       box-sizing: border-box;
       display: flex;
       flex-direction: column;
-      gap: 8px;
 
       // Tablet And Up
       @include tablet-and-up {
@@ -160,7 +163,7 @@ const calculateDialogHeight = () => {
         border-radius: 100px;
         opacity: 0.4;
         background: var(--map-base-danube-fill-0);
-        margin: 16px auto 8px;
+        margin: 16px auto 16px;
 
         // Tablet And Up
         @include tablet-and-up {
@@ -192,7 +195,7 @@ const calculateDialogHeight = () => {
 
     // Body
     .el-dialog__body {
-      padding: 24px 16px;
+      padding: 0 16px 24px;
       width: 100%;
       height: 100%;
       box-sizing: border-box;
@@ -202,7 +205,7 @@ const calculateDialogHeight = () => {
 
       // Tablet And Up
       @include tablet-and-up {
-        padding: 24px;
+        padding: 0 24px 24px;
         height: initial;
         max-height: unset;
       }

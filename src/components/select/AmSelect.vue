@@ -1,6 +1,7 @@
 <template>
   <ElSelect
     v-model="localModelValue"
+    ref="selectRef"
     class="am-select"
     :style="{ width: props.fullWidth ? '100%' : undefined }"
     v-bind="{ ...$props, ...$attrs }"
@@ -10,7 +11,8 @@
       'is-icon-start': props.iconStart || !!useSlots()['prefix'],
       'is-icon-colored': props.iconColor,
       'is-clearable': localModelValue && props.clearable,
-      'has-value': localModelValue !== undefined && localModelValue !== null && localModelValue !== ''
+      'has-value':
+        localModelValue !== undefined && localModelValue !== null && localModelValue !== ''
     }"
   >
     <template #prefix>
@@ -28,7 +30,8 @@
 </template>
 
 <script setup lang="ts">
-import { computed, useSlots, defineEmits } from 'vue'
+import { nextTick } from 'process'
+import { computed, useSlots, ref } from 'vue'
 
 const props = defineProps<{
   modelValue?: string | number | boolean | Record<string, any> | null
@@ -41,12 +44,17 @@ const props = defineProps<{
 
 const emit = defineEmits(['update:modelValue'])
 
+const selectRef = ref()
+
 const localModelValue = computed({
   get() {
     return props.modelValue
   },
   set(value) {
     emit('update:modelValue', value)
+    nextTick(() => {
+      selectRef.value.inputRef.blur()
+    })
   }
 })
 </script>

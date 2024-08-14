@@ -1,5 +1,5 @@
 <template>
-  <div class="am-date-picker">
+  <div ref="amDatePickerRef" class="am-date-picker">
     <ElConfigProvider>
       <ElDatePicker
         v-model="localModelValue"
@@ -16,7 +16,7 @@
 <script setup lang="ts">
 import { AmIcon } from '@/index'
 import type { DateModelType } from 'element-plus'
-import { computed, h, shallowRef } from 'vue'
+import { computed, h, nextTick, ref, shallowRef } from 'vue'
 
 const props = defineProps<{
   modelValue?: string | number | Date | [DateModelType, DateModelType] | null
@@ -25,6 +25,8 @@ const props = defineProps<{
 }>()
 
 const emit = defineEmits(['update:modelValue'])
+
+const amDatePickerRef = ref()
 
 const prefixIcon = shallowRef({
   render() {
@@ -42,6 +44,9 @@ const localModelValue = computed({
   },
   set(value) {
     emit('update:modelValue', value)
+    nextTick(() => {
+      amDatePickerRef.value.querySelector('.el-input__inner').blur()
+    })
   }
 })
 </script>
