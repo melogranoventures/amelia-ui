@@ -4,12 +4,10 @@
   </AmButtonOption>
   <div>
     <AmForm ref="form" :model="ruleForm" :rules="rules" @submit.prevent>
-      <AmFormItem label="Input" prop="input" show-translate>
-        <AmInput v-model="ruleForm.input" />
-      </AmFormItem>
       <br />
-      <AmFormItem label="Date Picker" prop="datepicker" show-translate>
-        <AmDatePicker v-model="ruleForm.datepicker" />
+      <br />
+      <AmFormItem label="Label Field" prop="input" show-translate tooltip="Lorem ipsum dolor sit amet">
+        <AmInput v-model="ruleForm.input" />
       </AmFormItem>
       <br />
       <AmFormItem label="Select" prop="select" show-translate>
@@ -17,10 +15,6 @@
           <AmOption value="Option 1" />
           <AmOption value="Option 2" />
         </AmSelect>
-      </AmFormItem>
-      <br />
-      <AmFormItem label="Phone" prop="phone" show-translate>
-        <AmPhoneInput v-model="ruleForm.phone" />
       </AmFormItem>
       <br />
       <AmButtonAction @click="submitForm()">Submit</AmButtonAction>
@@ -31,6 +25,8 @@
 
 <script setup lang="ts">
 import { nextTick, ref, watch } from 'vue'
+import AmButtonAction from './components/button/AmButtonAction.vue'
+import AmIcon from './components/icon/AmIcon.vue'
 
 const theme = ref<'light' | 'dark'>('light')
 

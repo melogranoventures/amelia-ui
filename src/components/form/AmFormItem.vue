@@ -8,13 +8,23 @@
           'is-active': isFormItemActive,
           'is-form-element-hovered': isContentHovered,
           'is-disabled': isFormItemDisabled,
-          'is-message-borderless': props.messageType === 'borderless'
+          'is-message-borderless': props.messageType === 'borderless',
+          'is-with-tooltip': props.tooltip
         },
         getFormItemTypeClass()
       ]"
     >
       <template #label>
-        <slot name="label" />
+        <span>{{ props.label }}</span>
+        <AmTooltip v-if="tooltip" :content="tooltip" class="am-form-item__tooltip">
+          <AmIcon
+            name="question-circle"
+            type="outline"
+            size="l"
+            color="var(--map-base-danube-symbol-2)"
+            @click.prevent
+          />
+        </AmTooltip>
       </template>
       <slot />
       <div v-if="showTranslate" class="am-form-item__translate" @click="onClickTranslate">
@@ -32,6 +42,8 @@ import AmIcon from '../icon/AmIcon.vue'
 interface Props {
   messageType?: 'filled' | 'borderless'
   showTranslate?: boolean
+  tooltip?: string
+  label?: string
   labelBackground?:
     | 'var(--theme-ground-level-1-foreground)'
     | 'var(--theme-ground-level-2-foreground)'
@@ -257,23 +269,25 @@ onUnmounted(() => {
       transform: translateY(-50%);
       transform-origin: top left;
       color: var(--map-base-yankees-text-0);
-      opacity: 0.8;
       font-size: 16px;
       font-style: normal;
       font-weight: 400;
       border-radius: 4px;
+      display: flex;
+      flex-direction: row;
+      gap: 2px;
       background-color: transparent;
       transition:
-        top 200ms ease,
-        left 200ms ease,
-        right 200ms ease,
-        padding 200ms ease,
-        transform 200ms ease,
         font-size 200ms ease,
-        font-weight 200ms ease,
-        margin 200ms ease,
         color 200ms ease;
       @include flipProperty('left', 'right', 16px);
+
+      // Span
+      > span {
+        display: flex;
+        line-height: 19px;
+        opacity: 0.8;
+      }
     }
 
     // Hover via Label
@@ -401,6 +415,34 @@ onUnmounted(() => {
         }
       }
     }
+
+    // With Tooltip
+    &.is-with-tooltip {
+      // Asterisk
+      &.is-required:not(.is-no-asterisk):not(.has-value):not(.is-active):before {
+        @include flipProperty('padding-right', 'padding-left', 2px);
+      }
+
+      // Tooltip
+      .am-form-item__tooltip {
+        cursor: pointer;
+        background-color: v-bind('labelBackground');
+        height: 16px;
+        width: 16px;
+        position: absolute;
+        top: -20px;
+        transition: none;
+        -webkit-tap-highlight-color: transparent;
+        @include flipProperty('padding-right', 'padding-left', 4px);
+        @include flipProperty('left', 'right', 13px);
+
+        // Icon
+        .am-icon {
+          height: 16px;
+          width: 16px;
+        }
+      }
+    }
   }
 
   // Label Up
@@ -414,7 +456,7 @@ onUnmounted(() => {
       font-size: 12px;
       font-weight: 500;
       line-height: 16px;
-      top: 0 !important;
+      top: -1px !important;
       padding: 0 4px;
       margin: 0 4px;
       background-color: v-bind('labelBackground');
@@ -424,11 +466,28 @@ onUnmounted(() => {
       &:hover {
         color: var(--map-brand-primary-symbol-0);
       }
+
+      // Span
+      > span {
+        transition:
+        // top 200ms ease,
+          font-size 0s ease-in,
+          padding 200ms ease-in;
+        opacity: 1;
+      }
+
+      // Tooltip
+      .am-form-item__tooltip {
+        position: relative;
+        top: 1px;
+        @include flipProperty('padding-right', 'padding-left', 0);
+        @include flipProperty('left', 'right', 0);
+      }
     }
 
     // Asterisk
-    .is-required:not(.is-no-asterisk) > .el-form-item__label:after,
-    &.is-required:not(.is-no-asterisk) > .el-form-item__label:after {
+    .is-required:not(.is-no-asterisk) > .el-form-item__label > span:after,
+    &.is-required:not(.is-no-asterisk) > .el-form-item__label > span:after {
       width: 7px;
       content: '*';
       color: var(--map-status-error-symbol-1);
