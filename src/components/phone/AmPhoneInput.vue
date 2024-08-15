@@ -341,7 +341,7 @@ function getThreeLetterCode(twoLetterCode) {
             font-size: 16px;
             font-style: normal;
             font-weight: 400;
-            padding: 0 16px 0 4px;
+            padding: 0 12px 0 4px;
             color: var(--map-base-yankees-text-0);
             box-shadow: none;
             outline: none;
@@ -349,7 +349,7 @@ function getThreeLetterCode(twoLetterCode) {
 
             // RTL
             @include rtl {
-              padding: 0 4px 0 16px;
+              padding: 0 4px 0 12px;
             }
           }
 
@@ -564,7 +564,7 @@ function getThreeLetterCode(twoLetterCode) {
         bottom: unset;
         height: 100%;
         @include flipProperty('left', 'right', 0);
-        @include flipProperty('padding-left', 'padding-right', 16px);
+        @include flipProperty('padding-left', 'padding-right', 12px);
         @include flipProperty('padding-right', 'padding-left', 4px);
 
         // Icon

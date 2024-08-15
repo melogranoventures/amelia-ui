@@ -93,7 +93,7 @@ const localModelValue = computed({
       display: flex;
       border-radius: 8px;
       box-shadow: none;
-      padding: 0 16px;
+      padding: 0 12px;
       border: 1px solid var(--map-base-danube-stroke-1);
       overflow: hidden;
       background-color: var(--theme-ground-level-1-foreground);
@@ -261,6 +261,7 @@ const localModelValue = computed({
     border: 1px solid var(--map-base-danube-stroke-1);
     background-color: var(--theme-ground-level-1-foreground);
     box-shadow: unset;
+    padding: 12px;
 
     // Hover, Active & Focus
     &:hover,
