@@ -32,10 +32,14 @@ import AmIcon from '../icon/AmIcon.vue'
 interface Props {
   messageType?: 'filled' | 'borderless'
   showTranslate?: boolean
+  labelBackground?:
+    | 'var(--theme-ground-level-1-foreground)'
+    | 'var(--theme-ground-level-2-foreground)'
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  messageType: 'filled'
+  messageType: 'filled',
+  labelBackground: 'var(--theme-ground-level-1-foreground)'
 })
 
 const emit = defineEmits(['translate'])
@@ -413,7 +417,7 @@ onUnmounted(() => {
       top: 0 !important;
       padding: 0 4px;
       margin: 0 4px;
-      background-color: var(--theme-ground-level-1-foreground);
+      background-color: v-bind('labelBackground');
       @include flipProperty('left', 'right', 16px);
 
       // Hover
@@ -429,7 +433,7 @@ onUnmounted(() => {
       content: '*';
       color: var(--map-status-error-symbol-1);
       z-index: 2;
-      background-color: var(--theme-ground-level-1-foreground);
+      background-color: v-bind('labelBackground');
       font-size: 14px;
       font-style: normal;
       font-weight: 700;
@@ -497,7 +501,7 @@ onUnmounted(() => {
       color: var(--map-status-error-symbol-1);
       z-index: 2;
       transform: translate(0, -50%);
-      background-color: var(--theme-ground-level-1-foreground);
+      background-color: v-bind('labelBackground');
       font-size: 14px;
       font-style: normal;
       font-weight: 700;
@@ -552,7 +556,7 @@ onUnmounted(() => {
     position: absolute;
     z-index: 2;
     top: -8px;
-    background-color: var(--theme-ground-level-1-foreground);
+    background-color: v-bind('labelBackground');
     cursor: pointer;
     @include flipProperty('right', 'left', 16px);
 

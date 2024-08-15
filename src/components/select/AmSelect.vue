@@ -14,6 +14,7 @@
       'has-value':
         localModelValue !== undefined && localModelValue !== null && localModelValue !== ''
     }"
+    :teleported="false"
   >
     <template #prefix>
       <AmIcon v-if="iconStart && !useSlots()['prefix']" :name="iconStart" />
@@ -30,17 +31,23 @@
 </template>
 
 <script setup lang="ts">
-import { nextTick } from 'process'
-import { computed, useSlots, ref } from 'vue'
+import { computed, useSlots, ref, nextTick } from 'vue'
 
-const props = defineProps<{
+interface Props {
   modelValue?: string | number | boolean | Record<string, any> | null
   popperClass?: string
   iconStart?: string
   iconColor?: string
   clearable?: boolean
   fullWidth?: boolean
-}>()
+  popperBackground?:
+    | 'var(--theme-ground-level-1-foreground)'
+    | 'var(--theme-ground-level-2-foreground)'
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  popperBackground: 'var(--theme-ground-level-2-foreground)'
+})
 
 const emit = defineEmits(['update:modelValue'])
 
@@ -167,5 +174,10 @@ const localModelValue = computed({
       }
     }
   }
+}
+
+// Popper
+.am-select-popper {
+  background-color: v-bind('popperBackground');
 }
 </style>
