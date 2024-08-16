@@ -16,7 +16,7 @@
     >
       <template #label>
         <span>{{ props.label }}</span>
-        <AmTooltip v-if="tooltip" :content="tooltip" class="am-form-item__tooltip">
+        <AmTooltip v-if="tooltip" :content="tooltip" placement="top" class="am-form-item__tooltip">
           <AmIcon
             name="question-circle"
             type="outline"
@@ -432,6 +432,7 @@ onUnmounted(() => {
         position: absolute;
         top: -20px;
         transition: none;
+        box-sizing: content-box;
         -webkit-tap-highlight-color: transparent;
         @include flipProperty('padding-right', 'padding-left', 4px);
         @include flipProperty('left', 'right', 13px);
@@ -440,6 +441,15 @@ onUnmounted(() => {
         .am-icon {
           height: 16px;
           width: 16px;
+        }
+      }
+
+      // Not Required
+      &:not(.is-required) {
+        // Tooltip
+        .am-form-item__tooltip {
+          left: 0;
+          padding: 0 4px;
         }
       }
     }

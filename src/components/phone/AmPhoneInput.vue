@@ -508,22 +508,23 @@ function getThreeLetterCode(twoLetterCode) {
               -webkit-tap-highlight-color: transparent;
               color: var(--map-base-yankees-text-0);
 
-              // Hover
-              &:hover {
+              // Hover & Keyboard Selected
+              &:hover,
+              &.--is-keyboard-selected {
                 background: var(--theme-hover);
               }
 
               // Selected
-              &.--is-keyboard-selected.--is-selected {
-                background: var(--theme-main-brand-o10);
+              &.--is-selected {
+                background: var(--theme-main-brand-o10) !important;
 
                 // Item
                 .m-country-selector__select__item {
-                  color: var(--theme-main-brand-0);
+                  color: var(--theme-main-brand-0) !important;
 
                   // Code
                   :nth-child(2) {
-                    color: var(--theme-main-brand-0);
+                    color: var(--theme-main-brand-0) !important;
                   }
                 }
               }

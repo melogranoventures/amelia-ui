@@ -3,10 +3,28 @@
     Switch Theme
   </AmButtonOption>
   <div>
+    <br />
+    <br />
+    <br />
+    <br />
+    <AmTooltip
+      :visible="tooltip"
+      class="box-item"
+      content=" Top Left"
+      placement="bottom"
+    >
+      <AmButtonAction>top-start</AmButtonAction>
+    </AmTooltip>
+
     <AmForm ref="form" :model="ruleForm" :rules="rules" @submit.prevent>
       <br />
       <br />
-      <AmFormItem label="Label Field" prop="input" show-translate tooltip="Lorem ipsum dolor sit amet">
+      <AmFormItem
+        label="Label Field"
+        prop="input"
+        show-translate
+        tooltip="Lorem ipsum dolor sit amet"
+      >
         <AmInput v-model="ruleForm.input" />
       </AmFormItem>
       <br />
@@ -37,6 +55,8 @@ const ruleForm = ref({
   datepicker: '',
   phone: ''
 })
+
+const tooltip = ref(true)
 
 const form = ref()
 

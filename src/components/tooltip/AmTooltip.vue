@@ -1,6 +1,24 @@
 <template>
   <div class="am-tooltip">
-    <ElTooltip v-model="localModelValue" popper-class="am-tooltip-popper" v-bind="$attrs">
+    <ElTooltip
+      v-model="localModelValue"
+      popper-class="am-tooltip-popper"
+      :effect="props.effect"
+      v-bind="$attrs"
+      :popper-options="{
+        modifiers: [
+          {
+            name: 'maxWidth',
+            enabled: true,
+            fn: ({ state }) => {
+              state.styles.popper.maxWidth = props.maxWidth
+            },
+            phase: 'beforeWrite',
+            requires: ['computeStyles']
+          }
+        ]
+      }"
+    >
       <slot />
     </ElTooltip>
   </div>
@@ -9,9 +27,16 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-const props = defineProps<{
+interface Props {
   modelValue?: boolean
-}>()
+  effect?: 'dark' | 'light'
+  maxWidth?: string
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  effect: 'light',
+  maxWidth: '320px'
+})
 
 const emit = defineEmits(['update:modelValue'])
 
@@ -30,7 +55,7 @@ const localModelValue = computed({
 .am-tooltip-popper {
   // Element Popper
   &.el-popper {
-    box-shadow: var(--shadow-500);
+    box-shadow: var(--shadow-100);
     border-radius: 8px;
     border: none;
     font-size: 12px;
