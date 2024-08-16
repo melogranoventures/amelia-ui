@@ -6,6 +6,7 @@
     :fetch-country="fetchCountry"
     label=""
     show-code-on-list
+    :ignored-countries="['AC', 'GP', 'MF', 'CX', 'KN', 'WF', 'YT', 'RE', 'SH', 'PM']"
     :translations="{
       phoneInput: {
         example: ''
@@ -52,7 +53,6 @@ const onBlur = () => {
 }
 
 const countryMapper = {
-  AC: 'asc',
   AD: 'and',
   AE: 'are',
   AF: 'afg',
@@ -104,7 +104,6 @@ const countryMapper = {
   CU: 'cub',
   CV: 'cpv',
   CW: 'cuw',
-  CX: 'cx',
   CY: 'cyp',
   CZ: 'cze',
   DE: 'deu',
@@ -137,7 +136,6 @@ const countryMapper = {
   GL: 'grl',
   GM: 'gmb',
   GN: 'gin',
-  GP: 'glp',
   GQ: 'gnq',
   GR: 'grc',
   GT: 'gtm',
@@ -189,7 +187,6 @@ const countryMapper = {
   MC: 'mco',
   MD: 'mda',
   ME: 'mne',
-  MF: 'maf',
   MG: 'mdg',
   MH: 'mhl',
   MK: 'mkd',
@@ -228,14 +225,12 @@ const countryMapper = {
   PH: 'phl',
   PK: 'pak',
   PL: 'pol',
-  PM: 'spm',
   PR: 'pri',
   PS: 'pse',
   PT: 'prt',
   PW: 'plw',
   PY: 'pry',
   QA: 'qat',
-  RE: 'reu',
   RO: 'rou',
   RS: 'srb',
   RU: 'rus',
@@ -246,7 +241,6 @@ const countryMapper = {
   SD: 'sdn',
   SE: 'swe',
   SG: 'sgp',
-  SH: 'shn',
   SI: 'svn',
   SJ: 'sjm',
   SK: 'svk',
@@ -293,13 +287,12 @@ const countryMapper = {
   WS: 'wsm',
   XK: 'xkx',
   YE: 'yem',
-  YT: 'myt',
   ZA: 'zaf',
   ZM: 'zmb',
   ZW: 'zwe'
 }
 
-function getThreeLetterCode(twoLetterCode) {
+function getThreeLetterCode(twoLetterCode: string) {
   return countryMapper[twoLetterCode.toUpperCase()] || null
 }
 </script>

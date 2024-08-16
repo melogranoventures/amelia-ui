@@ -3,22 +3,7 @@
     Switch Theme
   </AmButtonOption>
   <div>
-    <br />
-    <br />
-    <br />
-    <br />
-    <AmTooltip
-      :visible="tooltip"
-      class="box-item"
-      content=" Top Left"
-      placement="bottom"
-    >
-      <AmButtonAction>top-start</AmButtonAction>
-    </AmTooltip>
-
     <AmForm ref="form" :model="ruleForm" :rules="rules" @submit.prevent>
-      <br />
-      <br />
       <AmFormItem
         label="Label Field"
         prop="input"
@@ -35,6 +20,10 @@
         </AmSelect>
       </AmFormItem>
       <br />
+      <AmFormItem label="Select" prop="select" show-translate>
+        <AmPhoneInput v-model="ruleForm.phone" />
+      </AmFormItem>
+      <br />
       <AmButtonAction @click="submitForm()">Submit</AmButtonAction>
     </AmForm>
     <br />
@@ -45,6 +34,7 @@
 import { nextTick, ref, watch } from 'vue'
 import AmButtonAction from './components/button/AmButtonAction.vue'
 import AmIcon from './components/icon/AmIcon.vue'
+import AmPhoneInput from './components/phone/AmPhoneInput.vue'
 
 const theme = ref<'light' | 'dark'>('light')
 

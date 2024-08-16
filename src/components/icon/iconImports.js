@@ -584,6 +584,7 @@ import FlagsBtn from '@/assets/icons/flags/btn.svg?component'
 import FlagsBwa from '@/assets/icons/flags/bwa.svg?component'
 import FlagsCaf from '@/assets/icons/flags/caf.svg?component'
 import FlagsCan from '@/assets/icons/flags/can.svg?component'
+import FlagsCck from '@/assets/icons/flags/cck.svg?component'
 import FlagsChe from '@/assets/icons/flags/che.svg?component'
 import FlagsChl from '@/assets/icons/flags/chl.svg?component'
 import FlagsChn from '@/assets/icons/flags/chn.svg?component'
@@ -610,6 +611,7 @@ import FlagsDza from '@/assets/icons/flags/dza.svg?component'
 import FlagsEcu from '@/assets/icons/flags/ecu.svg?component'
 import FlagsEgy from '@/assets/icons/flags/egy.svg?component'
 import FlagsEri from '@/assets/icons/flags/eri.svg?component'
+import FlagsEsh from '@/assets/icons/flags/esh.svg?component'
 import FlagsEsp from '@/assets/icons/flags/esp.svg?component'
 import FlagsEst from '@/assets/icons/flags/est.svg?component'
 import FlagsEth from '@/assets/icons/flags/eth.svg?component'
@@ -633,6 +635,7 @@ import FlagsGrc from '@/assets/icons/flags/grc.svg?component'
 import FlagsGrd from '@/assets/icons/flags/grd.svg?component'
 import FlagsGrl from '@/assets/icons/flags/grl.svg?component'
 import FlagsGtm from '@/assets/icons/flags/gtm.svg?component'
+import FlagsGuf from '@/assets/icons/flags/guf.svg?component'
 import FlagsGum from '@/assets/icons/flags/gum.svg?component'
 import FlagsGuy from '@/assets/icons/flags/guy.svg?component'
 import FlagsHi from '@/assets/icons/flags/hi.svg?component'
@@ -644,6 +647,7 @@ import FlagsHun from '@/assets/icons/flags/hun.svg?component'
 import FlagsIdn from '@/assets/icons/flags/idn.svg?component'
 import FlagsImn from '@/assets/icons/flags/imn.svg?component'
 import FlagsInd from '@/assets/icons/flags/ind.svg?component'
+import FlagsIot from '@/assets/icons/flags/iot.svg?component'
 import FlagsIrl from '@/assets/icons/flags/irl.svg?component'
 import FlagsIrn from '@/assets/icons/flags/irn.svg?component'
 import FlagsIrq from '@/assets/icons/flags/irq.svg?component'
@@ -681,8 +685,8 @@ import FlagsMdv from '@/assets/icons/flags/mdv.svg?component'
 import FlagsMex from '@/assets/icons/flags/mex.svg?component'
 import FlagsMhl from '@/assets/icons/flags/mhl.svg?component'
 import FlagsMkd from '@/assets/icons/flags/mkd.svg?component'
-import FlagsMli from '@/assets/icons/flags/mli.svg?component'
 import FlagsMl from '@/assets/icons/flags/ml.svg?component'
+import FlagsMli from '@/assets/icons/flags/mli.svg?component'
 import FlagsMlt from '@/assets/icons/flags/mlt.svg?component'
 import FlagsMmr from '@/assets/icons/flags/mmr.svg?component'
 import FlagsMne from '@/assets/icons/flags/mne.svg?component'
@@ -698,6 +702,7 @@ import FlagsMys from '@/assets/icons/flags/mys.svg?component'
 import FlagsNam from '@/assets/icons/flags/nam.svg?component'
 import FlagsNato from '@/assets/icons/flags/nato.svg?component'
 import FlagsNc from '@/assets/icons/flags/nc.svg?component'
+import FlagsNcl from '@/assets/icons/flags/ncl.svg?component'
 import FlagsNer from '@/assets/icons/flags/ner.svg?component'
 import FlagsNfk from '@/assets/icons/flags/nfk.svg?component'
 import FlagsNga from '@/assets/icons/flags/nga.svg?component'
@@ -722,6 +727,7 @@ import FlagsPri from '@/assets/icons/flags/pri.svg?component'
 import FlagsPrk from '@/assets/icons/flags/prk.svg?component'
 import FlagsPrt from '@/assets/icons/flags/prt.svg?component'
 import FlagsPry from '@/assets/icons/flags/pry.svg?component'
+import FlagsPse from '@/assets/icons/flags/pse.svg?component'
 import FlagsPyf from '@/assets/icons/flags/pyf.svg?component'
 import FlagsQat from '@/assets/icons/flags/qat.svg?component'
 import FlagsRou from '@/assets/icons/flags/rou.svg?component'
@@ -731,6 +737,7 @@ import FlagsSau from '@/assets/icons/flags/sau.svg?component'
 import FlagsSdn from '@/assets/icons/flags/sdn.svg?component'
 import FlagsSen from '@/assets/icons/flags/sen.svg?component'
 import FlagsSgp from '@/assets/icons/flags/sgp.svg?component'
+import FlagsSjm from '@/assets/icons/flags/sjm.svg?component'
 import FlagsSlb from '@/assets/icons/flags/slb.svg?component'
 import FlagsSle from '@/assets/icons/flags/sle.svg?component'
 import FlagsSlv from '@/assets/icons/flags/slv.svg?component'
@@ -1372,6 +1379,7 @@ export default {
     bwa: FlagsBwa,
     caf: FlagsCaf,
     can: FlagsCan,
+    cck: FlagsCck,
     che: FlagsChe,
     chl: FlagsChl,
     chn: FlagsChn,
@@ -1398,6 +1406,7 @@ export default {
     ecu: FlagsEcu,
     egy: FlagsEgy,
     eri: FlagsEri,
+    esh: FlagsEsh,
     esp: FlagsEsp,
     est: FlagsEst,
     eth: FlagsEth,
@@ -1421,6 +1430,7 @@ export default {
     grd: FlagsGrd,
     grl: FlagsGrl,
     gtm: FlagsGtm,
+    guf: FlagsGuf,
     gum: FlagsGum,
     guy: FlagsGuy,
     hi: FlagsHi,
@@ -1432,6 +1442,7 @@ export default {
     idn: FlagsIdn,
     imn: FlagsImn,
     ind: FlagsInd,
+    iot: FlagsIot,
     irl: FlagsIrl,
     irn: FlagsIrn,
     irq: FlagsIrq,
@@ -1469,8 +1480,8 @@ export default {
     mex: FlagsMex,
     mhl: FlagsMhl,
     mkd: FlagsMkd,
-    mli: FlagsMli,
     ml: FlagsMl,
+    mli: FlagsMli,
     mlt: FlagsMlt,
     mmr: FlagsMmr,
     mne: FlagsMne,
@@ -1486,6 +1497,7 @@ export default {
     nam: FlagsNam,
     nato: FlagsNato,
     nc: FlagsNc,
+    ncl: FlagsNcl,
     ner: FlagsNer,
     nfk: FlagsNfk,
     nga: FlagsNga,
@@ -1510,6 +1522,7 @@ export default {
     prk: FlagsPrk,
     prt: FlagsPrt,
     pry: FlagsPry,
+    pse: FlagsPse,
     pyf: FlagsPyf,
     qat: FlagsQat,
     rou: FlagsRou,
@@ -1519,6 +1532,7 @@ export default {
     sdn: FlagsSdn,
     sen: FlagsSen,
     sgp: FlagsSgp,
+    sjm: FlagsSjm,
     slb: FlagsSlb,
     sle: FlagsSle,
     slv: FlagsSlv,
@@ -1567,6 +1581,6 @@ export default {
     yem: FlagsYem,
     zaf: FlagsZaf,
     zmb: FlagsZmb,
-    zwe: FlagsZwe
+    zwe: FlagsZwe,
   }
 }
