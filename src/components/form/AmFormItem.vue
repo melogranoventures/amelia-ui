@@ -26,6 +26,12 @@
           />
         </AmTooltip>
       </template>
+      <template v-slot:error="{ error }">
+        <div class="el-form-item__error">
+          <AmIcon name="warning" size="l" color="var(--map-status-error-symbol-2)" outer-size="16px" />
+          {{ error }}
+        </div>
+      </template>
       <slot />
       <div v-if="showTranslate" class="am-form-item__translate" @click="onClickTranslate">
         <AmIcon name="globe" color="var(--map-base-danube-symbol-1)" size="xxs" />
@@ -199,6 +205,12 @@ onMounted(() => {
     checkInputValue(input)
   }
 
+  const textarea = formItem.value?.querySelector('.el-textarea__inner') as HTMLInputElement | null
+
+  if (textarea) {
+    checkInputValue(textarea)
+  }
+
   const select = formItem.value?.querySelector('.el-select') as HTMLElement | null
   const selectInput = select?.querySelector('.el-select__input') as HTMLElement | null
 
@@ -310,6 +322,7 @@ onUnmounted(() => {
     // Error Message
     .el-form-item__error {
       display: flex;
+      align-items: center;
       padding: 6px 8px;
       gap: 4px;
       border-radius: 8px;
@@ -319,16 +332,6 @@ onUnmounted(() => {
       font-size: 12px;
       font-style: normal;
       font-weight: 400;
-
-      // Before
-      &:before {
-        color: var(--map-status-error-symbol-2);
-        font-size: 16px;
-        width: 16px;
-        font-family: 'icomoon', serif;
-        content: '\e908';
-        font-style: normal;
-      }
     }
 
     // Disabled
@@ -435,7 +438,7 @@ onUnmounted(() => {
         box-sizing: content-box;
         -webkit-tap-highlight-color: transparent;
         @include flipProperty('padding-right', 'padding-left', 4px);
-        @include flipProperty('left', 'right', 13px);
+        @include flipProperty('left', 'right', 12px);
 
         // Icon
         .am-icon {

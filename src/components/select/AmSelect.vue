@@ -64,6 +64,20 @@ const localModelValue = computed({
     })
   }
 })
+
+const focus = () => {
+  selectRef.value?.focus()
+}
+
+const blur = () => {
+  selectRef.value?.blur()
+  selectRef.value.inputRef.blur()
+}
+
+defineExpose({
+  focus,
+  blur
+})
 </script>
 
 <style lang="scss">

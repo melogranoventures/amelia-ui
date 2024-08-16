@@ -20,12 +20,14 @@ type Props = {
   color?: string
   colorHover?: string
   size?: 'l' | 'd' | 's' | 'xs' | 'xxs'
+  outerSize?: string
 }
 
 const props = withDefaults(defineProps<Props>(), {
   category: 'global',
   type: 'fill',
-  size: 'd'
+  size: 'd',
+  outerSize: '24px'
 })
 
 const iconComponent = shallowRef()
@@ -54,8 +56,8 @@ watchEffect(() => {
 <style scoped lang="scss">
 // Icon
 .am-icon {
-  width: 24px;
-  height: 24px;
+  width: v-bind('outerSize');
+  height: v-bind('outerSize');
   display: flex;
   align-items: center;
   justify-content: center;

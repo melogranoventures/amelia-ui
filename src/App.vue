@@ -4,6 +4,8 @@
   </AmButtonOption>
   <div>
     <AmForm ref="form" :model="ruleForm" :rules="rules" @submit.prevent>
+      <br />
+      <br />
       <AmFormItem
         label="Label Field"
         prop="input"
@@ -13,7 +15,16 @@
         <AmInput v-model="ruleForm.input" />
       </AmFormItem>
       <br />
-      <AmFormItem label="Select" prop="select" show-translate>
+      <AmFormItem
+        label="Label Field"
+        prop="input"
+        show-translate
+        tooltip="Lorem ipsum dolor sit amet"
+      >
+        <AmInput v-model="ruleForm.input" type="textarea" />
+      </AmFormItem>
+      <br />
+      <AmFormItem label="Select" prop="select" tooltip="Lorem ipsum dolor sit amet" show-translate>
         <AmSelect v-model="ruleForm.select">
           <AmOption value="Option 1" />
           <AmOption value="Option 2" />
