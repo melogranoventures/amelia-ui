@@ -28,7 +28,12 @@
       </template>
       <template v-slot:error="{ error }">
         <div class="el-form-item__error">
-          <AmIcon name="warning" size="l" color="var(--map-status-error-symbol-2)" outer-size="16px" />
+          <AmIcon
+            name="warning"
+            size="l"
+            color="var(--map-status-error-symbol-2)"
+            outer-size="16px"
+          />
           {{ error }}
         </div>
       </template>
@@ -289,6 +294,7 @@ onUnmounted(() => {
       flex-direction: row;
       gap: 2px;
       background-color: transparent;
+      max-width: calc(100% - 52px);
       transition:
         font-size 200ms ease,
         color 200ms ease;
@@ -299,6 +305,10 @@ onUnmounted(() => {
         display: flex;
         line-height: 19px;
         opacity: 0.8;
+        text-overflow: ellipsis;
+        overflow: hidden;
+        white-space: nowrap;
+        display: inline;
       }
     }
 
@@ -473,6 +483,7 @@ onUnmounted(() => {
       padding: 0 4px;
       margin: 0 4px;
       background-color: v-bind('labelBackground');
+      max-width: 100%;
       @include flipProperty('left', 'right', 16px);
 
       // Hover
@@ -483,7 +494,6 @@ onUnmounted(() => {
       // Span
       > span {
         transition:
-        // top 200ms ease,
           font-size 0s ease-in,
           padding 200ms ease-in;
         opacity: 1;
