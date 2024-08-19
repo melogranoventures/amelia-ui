@@ -26,6 +26,7 @@
       v-if="props.iconStart && !props.loading"
       :name="props.iconStart"
       :category="props.iconStartCategory"
+      :type="props.iconStartType"
       size="d"
       class="am-button-option__icon-start"
     />
@@ -36,6 +37,7 @@
       v-if="props.iconEnd"
       :name="props.iconEnd"
       :category="props.iconEndCategory"
+      :type="props.iconEndType"
       size="d"
       class="am-button-option__icon-end"
     />
@@ -60,6 +62,8 @@ interface Props {
   iconEnd?: string
   iconStartCategory?: IconCategory
   iconEndCategory?: IconCategory
+  iconStartType?: 'fill' | 'line' | 'outline'
+  iconEndType?: 'fill' | 'line' | 'outline'
   fullWidth?: boolean
 }
 

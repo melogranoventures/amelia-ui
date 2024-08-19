@@ -39,6 +39,10 @@ $font-weight-bold: 700;
   }
 }
 
+.text-align-center {
+  text-align: center;
+}
+
 /* Regular */
 .regular-68 {
   @include text-style(68, 76, $font-weight-regular);

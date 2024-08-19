@@ -7,7 +7,7 @@ import { ref } from 'vue'
 type AmFilterProps = ComponentProps<typeof AmFilter>
 
 const defaultArgs: AmFilterProps & { default: string } = {
-  modelValue: '',
+  modelValue: [],
   size: 'd',
   popperClass: '',
   icon: '',
