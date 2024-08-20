@@ -16,12 +16,14 @@
 <script setup lang="ts">
 import { AmIcon } from '@/index'
 import type { DateModelType } from 'element-plus'
+import { dayjs } from 'element-plus'
 import { computed, h, nextTick, ref, shallowRef } from 'vue'
 
 const props = defineProps<{
   modelValue?: string | number | Date | [DateModelType, DateModelType] | null
   disabled?: boolean
   clearable?: boolean
+  weekStart?: number
 }>()
 
 const emit = defineEmits(['update:modelValue'])
@@ -37,6 +39,8 @@ const prefixIcon = shallowRef({
     })
   }
 })
+
+dayjs['en'].weekStart = props.weekStart !== undefined ? props.weekStart : 1
 
 const localModelValue = computed({
   get() {
@@ -376,21 +380,20 @@ const localModelValue = computed({
             // Table Row
             tr {
               display: flex;
-              justify-content: center;
 
               // Data Cell
               td {
                 padding: 0;
                 border-radius: 4px;
-                flex: 1;
                 display: flex;
                 cursor: default;
+                width: 70px;
                 @include transition(0.1s);
 
                 // Today
                 &.today {
                   // Cell Text
-                  .cell {
+                  .el-date-table-cell__text {
                     color: var(--map-brand-primary-symbol-0);
                     font-weight: 500;
                   }
@@ -401,7 +404,7 @@ const localModelValue = computed({
                   background: var(--map-brand-primary-fill-0);
 
                   // Cell Text
-                  .cell {
+                  .el-date-table-cell__text {
                     color: $primitive-white;
                     background: var(--map-brand-primary-fill-0);
                   }
@@ -421,7 +424,6 @@ const localModelValue = computed({
                   padding: 0;
                   display: flex;
                   align-items: center;
-                  justify-content: center;
                   font-size: 12px;
                   font-style: normal;
                   font-weight: 400;

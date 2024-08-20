@@ -118,7 +118,11 @@ const checkPhoneValue = (phoneInput: HTMLInputElement) => {
 
 const updateFormItemActiveState = () => {
   nextTick(() => {
-    const focusedElement = formItem.value?.querySelector('.is-focused')
+    const focusedElement =
+      getFormItemType() === 'datepicker'
+        ? formItem.value?.querySelector('[aria-expanded="true"]')
+        : formItem.value?.querySelector('.is-focused')
+
     isFormItemActive.value = !!focusedElement
   })
 }
