@@ -1,5 +1,6 @@
 <template>
   <ElInput
+    ref="elInputRef"
     v-bind="{ ...$attrs, ...$props }"
     v-model="localModelValue"
     :class="[
@@ -43,7 +44,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, useSlots } from 'vue'
+import { computed, ref, useSlots } from 'vue'
 import type { IconCategory } from '@/types/icon-types'
 
 interface Props {
@@ -73,6 +74,8 @@ const slots = useSlots()
 
 const emit = defineEmits(['update:modelValue', 'input'])
 
+const elInputRef = ref()
+
 const localModelValue = computed({
   get() {
     return props.modelValue
@@ -80,6 +83,14 @@ const localModelValue = computed({
   set(value) {
     emit('update:modelValue', value)
   }
+})
+
+const focus = () => {
+  elInputRef.value?.focus()
+}
+
+defineExpose({
+  focus
 })
 </script>
 
@@ -96,7 +107,7 @@ const localModelValue = computed({
       padding: 0 12px;
       border: 1px solid var(--map-base-danube-stroke-1);
       overflow: hidden;
-      background-color: var(--theme-ground-level-1-foreground);
+      background-color: transparent;
       outline: none;
       gap: 4px;
       @include transition(border-color);
@@ -128,7 +139,7 @@ const localModelValue = computed({
         opacity: 0.8;
         border: none;
         box-shadow: none;
-        background-color: var(--theme-ground-level-1-foreground);
+        background-color: transparent;
       }
 
       // Active & Focus
@@ -259,9 +270,10 @@ const localModelValue = computed({
     border-radius: 8px;
     box-shadow: none;
     border: 1px solid var(--map-base-danube-stroke-1);
-    background-color: var(--theme-ground-level-1-foreground);
+    background-color: transparent;
     box-shadow: unset;
     padding: 12px;
+    opacity: 0.8;
 
     // Hover, Active & Focus
     &:hover,
@@ -302,7 +314,7 @@ const localModelValue = computed({
       box-shadow: none;
       cursor: not-allowed;
       pointer-events: none;
-      background-color: var(--theme-ground-level-1-foreground);
+      background-color: transparent;
     }
   }
 }

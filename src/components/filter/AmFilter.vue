@@ -6,19 +6,13 @@
       {
         'is-clearable': showClearButton,
         'is-open': isOpen,
-        'has-value': Array.isArray(localModelValue)
-          ? localModelValue.length > 0
-          : localModelValue,
-        'is-disabled': props.disabled,
+        'has-value': Array.isArray(localModelValue) ? localModelValue.length > 0 : localModelValue,
+        'is-disabled': props.disabled
       }
     ]"
   >
     <div class="am-filter__input-wrapper">
-      <div
-        ref="filterInputRef"
-        class="am-filter__input"
-        @click="openFilterOptions(isMobile)"
-      >
+      <div ref="filterInputRef" class="am-filter__input" @click="openFilterOptions(isMobile)">
         <AmIcon
           :name="props.icon"
           :category="props.iconCategory"
@@ -38,10 +32,7 @@
           </div>
         </template>
 
-        <div
-          v-if="showClearButton"
-          class="am-filter__input__clear am-filter__icon"
-        >
+        <div v-if="showClearButton" class="am-filter__input__clear am-filter__icon">
           <AmIcon class="am-filter__icon" name="close" size="s" @click.stop="clearSelection" />
         </div>
         <div v-else class="am-filter__input__arrow am-filter__icon">
@@ -87,6 +78,7 @@
         :show-arrow="false"
         :width="popoverWidth"
         virtual-triggering
+        popper-class="am-filter__popover"
       >
         <AmFilterItems
           :options="options"
@@ -104,13 +96,13 @@ import { ref, unref, computed } from 'vue'
 import type { IconCategory } from '@/types/icon-types'
 import AmDialog from '@/components/dialog/AmDialog.vue'
 import AmPopover from '@/components/popover/AmPopover.vue'
-import { onClickOutside } from "@vueuse/core"
+import { onClickOutside } from '@vueuse/core'
 import utilResponsive from '@/utils/utilResponsive'
 
 const { isMobile } = utilResponsive()
 
 interface Props {
-  modelValue: (string|number)[]
+  modelValue: (string | number)[]
   size?: 'l' | 'm' | 'd' | 's' | 'xs'
   popperClass?: string
   icon?: string
@@ -126,13 +118,13 @@ interface Props {
     label: string
     icon?: string
     iconColor?: string
-    iconCategory?: IconCategory,
+    iconCategory?: IconCategory
     children?: Array<{
       value: string | number
       label: string
       icon?: string
       iconColor?: string
-      iconCategory?: IconCategory,
+      iconCategory?: IconCategory
     }>
   }>
   popoverWidth?: string
@@ -206,8 +198,8 @@ const closeFilterOptions = () => {
   isOpen.value = false
 }
 
-const selectOption = (value: (number|string)) => {
-  const valueIndex = localModelValue.value.findIndex(entity => entity === value)
+const selectOption = (value: number | string) => {
+  const valueIndex = localModelValue.value.findIndex((entity) => entity === value)
 
   if (valueIndex === -1) {
     localModelValue.value.push(value)
@@ -216,8 +208,8 @@ const selectOption = (value: (number|string)) => {
   }
 }
 
-const selectTempOption = (value: (number|string)) => {
-  const valueIndex = tempModelValue.value.findIndex(entity => entity === value)
+const selectTempOption = (value: number | string) => {
+  const valueIndex = tempModelValue.value.findIndex((entity) => entity === value)
 
   if (valueIndex === -1) {
     tempModelValue.value.push(value)
@@ -292,6 +284,11 @@ const resetFilters = () => {
     &__clear,
     &__arrow {
       margin-left: auto;
+    }
+
+    // Popover
+    &__popover {
+      background: var(--theme-ground-level-2-foreground);
     }
   }
 
@@ -467,16 +464,6 @@ const resetFilters = () => {
       --input-height: 40px;
       --icon-top: calc((40px - 24px) / 2);
     }
-  }
-}
-</style>
-
-<style lang="scss">
-// Filter Dialog
-.am-filter__dialog {
-  // Dialog Body
-  &.am-dialog.el-dialog .el-dialog__body {
-    padding: 16px;
   }
 }
 </style>

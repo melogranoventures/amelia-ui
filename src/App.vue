@@ -24,15 +24,6 @@
         <AmInput v-model="ruleForm.input" type="textarea" />
       </AmFormItem>
       <br />
-      <AmFormItem
-        label="Date Picker"
-        prop="datepicker"
-        show-translate
-        tooltip="Lorem ipsum dolor sit amet"
-      >
-        <AmDatePicker v-model="ruleForm.datepicker" />
-      </AmFormItem>
-      <br />
       <AmFormItem label="Select" prop="select" tooltip="Lorem ipsum dolor sit amet" show-translate>
         <AmSelect v-model="ruleForm.select">
           <AmOption value="Option 1" />

@@ -13,10 +13,10 @@
     <div v-for="(option, index) in filteredOptions" :key="index">
       <div
         class="am-filter-item"
-        :class="{ 'parent': option.children }"
-        @click="option.children ? undefined: onSelect(option)"
+        :class="{ parent: option.children }"
+        @click="option.children ? undefined : onSelect(option)"
       >
-        <div class="am-flex am-align-items-center">
+        <div class="am-flex am-align-items-center am-gap-4">
           <AmButtonOption
             v-if="option.children"
             type="ghost"
@@ -25,10 +25,14 @@
             icon-start-category="arrows"
             size="xxs"
             class="am-mr-8 am-filter-item__collapse-button"
-            :class="{ 'collapsed': collapsedCategories.includes(option.value) }"
+            :class="{ collapsed: collapsedCategories.includes(option.value) }"
             @click="toggleCategory(option.value)"
           />
-          <AmAvatar v-if="option.thumbPath !== undefined" :src="option.thumbPath" class="am-mr-16" />
+          <AmAvatar
+            v-if="option.thumbPath !== undefined"
+            :src="option.thumbPath"
+            class="am-mr-16"
+          />
           <AmIcon v-if="option.icon" :name="option.icon" :color="option.iconColor" />
 
           {{ option.label }}
@@ -45,8 +49,8 @@
       <div
         v-if="option.children"
         class="am-filter-item__children__wrapper"
-        :class="{ 'collapsed': collapsedCategories.includes(option.value) }">
-
+        :class="{ collapsed: collapsedCategories.includes(option.value) }"
+      >
         <div class="am-filter-item__children__items">
           <div
             v-for="(child, index) in option.children"
@@ -60,17 +64,15 @@
         </div>
       </div>
       <!-- Children -->
-
     </div>
     <!-- /Parent -->
 
     <!-- Empty State -->
-    <div
-      v-if="!filteredOptions.length"
-      class="am-py-16"
-    >
+    <div v-if="!filteredOptions.length" class="am-py-16">
       <div class="medium-14 am-mb-8 text-align-center">No results for “xx”</div>
-      <div class="regular-12 text-align-center">Try adjusting your search to find what your are looking for.</div>
+      <div class="regular-12 text-align-center">
+        Try adjusting your search to find what your are looking for.
+      </div>
     </div>
     <!-- /Empty State -->
   </div>
@@ -96,10 +98,9 @@ interface Option {
 
 interface Props {
   options?: Array<Option>
-  selectedItems: (number|string)[],
-  searchable: boolean,
+  selectedItems: (number | string)[]
+  searchable: boolean
 }
-
 
 const props = defineProps<Props>()
 
@@ -133,7 +134,7 @@ const onSelect = (option: Option) => {
 
 const isOptionSelected = (option: Option) => {
   if (option.children) {
-    return option.children.every(child => props.selectedItems.includes(child.value))
+    return option.children.every((child) => props.selectedItems.includes(child.value))
   }
 
   return props.selectedItems.includes(option.value)
@@ -141,8 +142,10 @@ const isOptionSelected = (option: Option) => {
 
 const isOptionIndeterminate = (option: Option) => {
   if (option.children) {
-    return !option.children.every(child => props.selectedItems.includes(child.value)) &&
-      option.children.some(child => props.selectedItems.includes(child.value))
+    return (
+      !option.children.every((child) => props.selectedItems.includes(child.value)) &&
+      option.children.some((child) => props.selectedItems.includes(child.value))
+    )
   }
 
   return false
@@ -154,7 +157,9 @@ const filterOptions = (filterText: string) => {
 
   filteredOptions.value = optionsToFilter.filter((option: Option) => {
     if (option.children) {
-      const filteredChildren = option.children.filter((child: Option) => child.label.toLowerCase().includes(filterText.toLowerCase()))
+      const filteredChildren = option.children.filter((child: Option) =>
+        child.label.toLowerCase().includes(filterText.toLowerCase())
+      )
       option.children = filteredChildren
 
       return filteredChildren.length
@@ -164,8 +169,10 @@ const filterOptions = (filterText: string) => {
   })
 }
 
-const toggleCategory = (categoryValue: number|string) => {
-  const valueIndex = collapsedCategories.value.findIndex(collapsedCategory => collapsedCategory === categoryValue)
+const toggleCategory = (categoryValue: number | string) => {
+  const valueIndex = collapsedCategories.value.findIndex(
+    (collapsedCategory) => collapsedCategory === categoryValue
+  )
 
   if (valueIndex === -1) {
     collapsedCategories.value.push(categoryValue)
@@ -181,9 +188,10 @@ const toggleCategory = (categoryValue: number|string) => {
   justify-content: space-between;
   align-items: center;
   font-size: 16px;
-  padding: 8px 16px;
+  padding: 8px 20px 8px 4px;
   cursor: pointer;
-  margin: 0 -16px;
+  margin: 0px -12px;
+  color: var(--theme-main-text-0);
 
   &.parent {
     margin: 0;
@@ -214,6 +222,7 @@ const toggleCategory = (categoryValue: number|string) => {
       .am-filter-item {
         margin: 0;
         padding: 8px;
+        border-radius: 4px;
       }
     }
 

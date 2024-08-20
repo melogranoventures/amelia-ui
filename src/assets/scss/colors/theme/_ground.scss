@@ -17,7 +17,7 @@
 :root .am-theme-dark {
   --theme-divider: #{$primitive-divider-dark};
   --theme-hover: #{$primitive-hover-dark};
-  --theme-tint: rgba(7, 14, 22, 0.2);
+  --theme-tint: rgba(7, 14, 22, 0.5);
   --theme-skeleton: #{hex-to-rgba($primitive-base-danube-dark-0, 0.1)};
   --theme-skeleton-to: #{hex-to-rgba($primitive-base-danube-dark-0, 0.15)};
   --theme-bottom-sheet: #{$primitive-ground-dark-1};
