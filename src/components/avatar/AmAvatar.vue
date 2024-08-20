@@ -4,13 +4,28 @@
     :class="[`size-${props.size}`]"
   >
     <img v-if="props.src && !isError" :src="props.src" alt="" @error="handleError" />
-    <User v-else class="am-avatar__default" />
+    <AmIcon
+      v-else
+      name="user"
+      :size="iconSize[props.size].size"
+      :outer-size="iconSize[props.size].outerSize"
+      color="var(--map-base-danube-fill-3)"
+    />
   </div>
 </template>
 
 <script setup lang="ts">
-import User from '@/assets/images/avatar/user.svg'
 import { ref } from 'vue'
+
+const iconSize = {
+  xxs: { size: 'xxs', outerSize: '24px' },
+  xs: { size: 'xs', outerSize: '24px' },
+  s: { size: 's', outerSize: '24px' },
+  d: { size: 'd', outerSize: '24px' },
+  m: { size: 'xl', outerSize: '28px' },
+  l: { size: 'xxl', outerSize: '32px' },
+  xl: { size: 'xxl', outerSize: '32px' },
+}
 
 interface Props {
   size?: 'xxs'| 'xs' | 's' | 'd' | 'm' | 'l' | 'xl',
@@ -31,13 +46,13 @@ const handleError = () => {
 
 <style lang="scss">
 $sizes: (
-  'xxs': ('wrapper': 18px, 'default': 12px),
-  'xs': ('wrapper': 24px, 'default': 16px),
-  's': ('wrapper': 32px, 'default': 20px),
-  'd': ('wrapper': 40px, 'default': 24px),
-  'm': ('wrapper': 48px, 'default': 28px),
-  'l': ('wrapper': 56px, 'default': 32px),
-  'xl': ('wrapper': 64px, 'default': 32px)
+  'xxs': ('wrapper': 18px),
+  'xs': ('wrapper': 24px),
+  's': ('wrapper': 32px),
+  'd': ('wrapper': 40px),
+  'm': ('wrapper': 48px),
+  'l': ('wrapper': 56px),
+  'xl': ('wrapper': 64px)
 );
 
 // Badge base styles
@@ -63,13 +78,6 @@ $sizes: (
         @if $blockType == 'wrapper' {
           height: $value;
           width: $value;
-        }
-
-        @if $blockType == 'default' {
-          .am-avatar__default {
-            height: $value;
-            width: $value;
-          }
         }
       }
     }

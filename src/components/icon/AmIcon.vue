@@ -19,7 +19,7 @@ type Props = {
   type?: 'fill' | 'line' | 'outline'
   color?: string
   colorHover?: string
-  size?: 'l' | 'd' | 's' | 'xs' | 'xxs'
+  size?: 'xxl' | 'xl' | 'l' | 'd' | 's' | 'xs' | 'xxs'
   outerSize?: string
 }
 
@@ -65,6 +65,18 @@ watchEffect(() => {
 
   // SVG
   &__svg {
+    // XX Large
+    &.size-xxl {
+      width: 32px;
+      height: 32px;
+    }
+
+    // Extra Large
+    &.size-xl {
+      width: 28px;
+      height: 28px;
+    }
+
     // Large
     &.size-l {
       width: 24px;
