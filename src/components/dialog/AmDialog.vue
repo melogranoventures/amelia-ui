@@ -12,13 +12,16 @@
         <slot v-if="$slots.header" name="header" />
         <div v-else ref="dialogHeader" class="am-dialog__header">
           <div class="am-dialog__header__drag-handle" />
-          <div v-if="props.title" class="am-flex am-flex-direction-column am-gap-8 am-pb-24">
-            <div class="am-dialog__header__title">
+          <div
+            v-if="props.title"
+            class="am-dialog__header__title am-flex am-flex-direction-column am-gap-8"
+          >
+            <div class="am-flex am-gap-8 am-justify-content-between am-align-items-center">
               <span class="medium-18">{{ props.title }}</span>
               <slot name="titleButton" />
             </div>
             <span v-if="props.subtitle" class="regular-16 text-secondary">
-              {{props.subtitle }}
+              {{ props.subtitle }}
             </span>
           </div>
           <div v-if="showClose" class="am-dialog__header__close">
@@ -173,10 +176,12 @@ const calculateDialogHeight = () => {
 
       // Title
       &__title {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 8px;
+        padding-bottom: 16px;
+
+        // Tablet And Up
+        @include tablet-and-up {
+          padding-bottom: 24px;
+        }
       }
 
       // Close
