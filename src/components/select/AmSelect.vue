@@ -5,7 +5,10 @@
     class="am-select"
     :style="{ width: props.fullWidth ? '100%' : undefined }"
     v-bind="{ ...$props, ...$attrs }"
-    :popper-class="'am-select-popper' + (props.popperClass ? ' ' + props.popperClass : '')"
+    :popper-class="
+      `am-select-popper ${props.popperBackground}` +
+      (props.popperClass ? ' ' + props.popperClass : '')
+    "
     placeholder=""
     :class="{
       'is-icon-start': props.iconStart || !!useSlots()['prefix'],
@@ -14,7 +17,6 @@
       'has-value':
         localModelValue !== undefined && localModelValue !== null && localModelValue !== ''
     }"
-    :teleported="false"
   >
     <template #prefix>
       <AmIcon v-if="iconStart && !useSlots()['prefix']" :name="iconStart" />
@@ -40,13 +42,11 @@ interface Props {
   iconColor?: string
   clearable?: boolean
   fullWidth?: boolean
-  popperBackground?:
-    | 'var(--theme-ground-level-1-foreground)'
-    | 'var(--theme-ground-level-2-foreground)'
+  popperBackground?: 'level-2-foreground' | 'level-1-foreground'
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  popperBackground: 'var(--theme-ground-level-2-foreground)'
+  popperBackground: 'level-2-foreground'
 })
 
 const emit = defineEmits(['update:modelValue'])
@@ -192,6 +192,14 @@ defineExpose({
 
 // Popper
 .am-select-popper {
-  background-color: v-bind('popperBackground');
+  // Level 1 Foreground
+  &.level-1-foreground {
+    background: var(--theme-ground-level-1-foreground);
+  }
+
+  // Level 2 Foreground
+  &.level-2-foreground {
+    background: var(--theme-ground-level-2-foreground);
+  }
 }
 </style>

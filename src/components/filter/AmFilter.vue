@@ -104,6 +104,7 @@
       :width="popoverWidth"
       virtual-triggering
       popper-class="am-filter-popover"
+      popper-background="level-2-foreground"
       @before-enter="isOpen = true"
       @before-leave="isOpen = false"
     >
@@ -502,11 +503,6 @@ const resetFilters = () => {
     gap: 0;
     padding: 8px 0;
     border-radius: 4px;
-
-    // Light
-    &.is-light {
-      background: var(--theme-ground-level-2-foreground);
-    }
   }
 }
 </style>

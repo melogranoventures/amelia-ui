@@ -3,7 +3,10 @@
     <ElPopover
       ref="elPopoverRef"
       v-bind="{ ...$props, ...$attrs }"
-      :popper-class="'am-popover-popper' + (props.popperClass ? ' ' + props.popperClass : '')"
+      :popper-class="
+        `am-popover-popper ${props.popperBackground}` +
+        (props.popperClass ? ' ' + props.popperClass : '')
+      "
     >
       <template #reference>
         <slot name="reference" />
@@ -14,18 +17,20 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, type Ref } from 'vue'
 import { ElPopover } from 'element-plus'
 
 interface Props {
   popperClass?: string
+  popperBackground?: 'level-2-background' | 'level-2-foreground' | 'level-1-foreground'
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  popperClass: undefined
+  popperClass: undefined,
+  popperBackground: 'level-2-background'
 })
 
-const elPopoverRef = ref<typeof ElPopover>()
+const elPopoverRef: Ref<typeof ElPopover> = ref()
 
 const hide = () => {
   elPopoverRef.value?.hide()
@@ -53,25 +58,11 @@ defineExpose({
     display: flex;
     gap: 4px;
     flex-direction: column;
+    color: var(--map-base-yankees-text--1);
 
-    // Arrow
-    .el-popper__arrow {
-      // Before
-      &::before {
-        border: none;
-        background: var(--theme-bw);
-      }
-    }
-
-    // Light
-    &.is-light {
+    // Level 2 Background
+    &.level-2-background {
       background: var(--theme-ground-level-2-background);
-      color: var(--map-base-yankees-text--1);
-
-      // Title
-      .el-popover__title {
-        color: var(--map-base-yankees-text-0);
-      }
 
       // Arrow
       .el-popper__arrow::before {
@@ -79,9 +70,24 @@ defineExpose({
       }
     }
 
-    // Dark
-    &.is-dark {
-      color: var(--theme-wb);
+    // Level 1 Foreground
+    &.level-1-foreground {
+      background: var(--theme-ground-level-1-foreground);
+
+      // Arrow
+      .el-popper__arrow::before {
+        background: var(--theme-ground-level-1-foreground);
+      }
+    }
+
+    // Level 2 Foreground
+    &.level-2-foreground {
+      background: var(--theme-ground-level-2-foreground);
+
+      // Arrow
+      .el-popper__arrow::before {
+        background: var(--theme-ground-level-2-foreground);
+      }
     }
 
     // Title
@@ -91,7 +97,7 @@ defineExpose({
       font-weight: 500;
       line-height: 16px;
       margin-bottom: 0;
-      color: var(--theme-wb);
+      color: var(--map-base-yankees-text-0);
     }
   }
 }
