@@ -67,6 +67,7 @@ defineExpose({
       // Arrow
       .el-popper__arrow::before {
         background: var(--theme-ground-level-2-background);
+        border-color: var(--theme-ground-level-2-background);
       }
     }
 
@@ -77,6 +78,7 @@ defineExpose({
       // Arrow
       .el-popper__arrow::before {
         background: var(--theme-ground-level-1-foreground);
+        border-color: var(--theme-ground-level-1-foreground);
       }
     }
 
@@ -87,6 +89,7 @@ defineExpose({
       // Arrow
       .el-popper__arrow::before {
         background: var(--theme-ground-level-2-foreground);
+        border-color: var(--theme-ground-level-2-foreground);
       }
     }
 
