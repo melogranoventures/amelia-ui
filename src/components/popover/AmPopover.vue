@@ -1,7 +1,7 @@
 <template>
   <div class="am-popover">
     <ElPopover
-      ref="popper"
+      ref="elPopoverRef"
       v-bind="{ ...$props, ...$attrs }"
       :popper-class="'am-popover-popper' + (props.popperClass ? ' ' + props.popperClass : '')"
     >
@@ -14,12 +14,25 @@
 </template>
 
 <script setup lang="ts">
+import { ref } from 'vue'
+import { ElPopover } from 'element-plus'
+
 interface Props {
   popperClass?: string
 }
 
 const props = withDefaults(defineProps<Props>(), {
   popperClass: undefined
+})
+
+const elPopoverRef = ref<typeof ElPopover>()
+
+const hide = () => {
+  elPopoverRef.value?.hide()
+}
+
+defineExpose({
+  hide
 })
 </script>
 
