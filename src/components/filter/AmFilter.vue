@@ -11,92 +11,121 @@
       }
     ]"
   >
-    <div class="am-filter__input-wrapper">
-      <div ref="filterInputRef" class="am-filter__input" @click="openFilterOptions(isMobile)">
-        <AmIcon
-          :name="props.icon"
-          :category="props.iconCategory"
-          :color="props.iconColor"
-          :size="props.size"
-          class="am-filter__icon"
-        />
-        <span v-if="!localModelValue.length">
-          {{ props.placeholder }}
-        </span>
-        <template v-if="localModelValue.length">
-          <div class="am-filter__input__tag">
-            {{ getTags() }}
-          </div>
-          <div v-if="localModelValue.length > 1" class="am-filter__input__tag">
-            +{{ localModelValue.length - 1 }}
-          </div>
-        </template>
+    <!-- Button -->
+    <div ref="filterButtonRef" class="am-filter__button" @click="openFilterOptions(isMobile)">
+      <!-- Icon -->
+      <AmIcon
+        :name="props.icon"
+        :category="props.iconCategory"
+        :color="props.iconColor"
+        :size="props.size"
+        class="am-filter__icon"
+      />
+      <!-- /Icon -->
 
-        <div v-if="showClearButton" class="am-filter__input__clear am-filter__icon">
-          <AmIcon class="am-filter__icon" name="close" size="s" @click.stop="clearSelection" />
+      <!-- Placeholder -->
+      <span v-if="!localModelValue.length" class="am-filter__button__placeholder text-opacity-80">
+        {{ props.placeholder }}
+      </span>
+      <!-- /Placeholder -->
+
+      <!-- Tags -->
+      <template v-if="localModelValue.length">
+        <div class="am-filter__button__tag">
+          {{ getTags() }}
         </div>
-        <div v-else class="am-filter__input__arrow am-filter__icon">
-          <AmIcon name="arrow-down" category="arrows" size="xs" />
+        <div v-if="localModelValue.length > 1" class="am-filter__button__tag">
+          +{{ localModelValue.length - 1 }}
         </div>
+      </template>
+      <!-- /Tags -->
+
+      <!-- Clear -->
+      <div v-if="showClearButton" class="am-filter__button__clear am-filter__icon">
+        <AmIcon class="am-filter__icon" name="close" size="s" @click.stop="clearSelection" />
       </div>
+      <!-- /Clear -->
 
-      <AmDialog
-        v-if="isMobile"
-        v-model="isOpen"
-        class="am-filter__dialog"
-        :title="props.placeholder"
-        :show-close="false"
-        @closed="closeFilterOptions()"
-      >
-        <template v-if="clearable" #titleButton>
-          <!-- TODO: Redesign - Internationalization -->
-          <AmButtonAction priority="danger" @click="resetFilters()"> Reset </AmButtonAction>
-        </template>
-        <div class="am-filter__dialog__body">
-          <AmFilterItems
-            :options="options"
-            :selectedItems="tempModelValue"
-            :searchable="searchable"
-            @select="selectTempOption"
-          />
-        </div>
-        <template #footer>
-          <!-- TODO: Redesign - Internationalization -->
-          <AmButtonAction priority="secondary" full-width @click="closeFilterOptions()">
-            Cancel
-          </AmButtonAction>
-          <AmButtonAction full-width @click="applySelection">Apply</AmButtonAction>
-        </template>
-      </AmDialog>
+      <!-- Arrow -->
+      <div v-else class="am-filter__button__arrow am-filter__icon">
+        <AmIcon name="arrow-down" category="arrows" size="xs" />
+      </div>
+      <!-- /Arrow -->
+    </div>
+    <!-- /Button -->
 
-      <AmPopover
-        v-else
-        ref="filterPopoverRef"
-        trigger="click"
-        placement="bottom-start"
-        :virtual-ref="filterInputRef"
-        :show-arrow="false"
-        :width="popoverWidth"
-        virtual-triggering
-        popper-class="am-filter__popover"
-      >
+    <!-- Mobile Filter -->
+    <AmDialog
+      v-if="isMobile"
+      v-model="isOpen"
+      class="am-filter__dialog"
+      :title="props.placeholder"
+      :show-close="false"
+      @closed="closeFilterOptions()"
+    >
+      <!-- Reset Button -->
+      <template v-if="clearable" #titleButton>
+        <!-- TODO: Redesign - Internationalization -->
+        <AmButtonAction priority="danger" @click="resetFilters()">Reset</AmButtonAction>
+      </template>
+      <!-- Reset Button -->
+
+      <!-- Body -->
+      <div class="am-filter__dialog__body">
         <AmFilterItems
           :options="options"
-          :selectedItems="localModelValue"
+          :selectedItems="tempModelValue"
           :searchable="searchable"
-          @select="selectOption"
+          @select="selectTempOption"
         />
-      </AmPopover>
-    </div>
+      </div>
+      <!-- /Body -->
+
+      <!-- Footer -->
+      <template #footer>
+        <!-- TODO: Redesign - Internationalization -->
+        <AmButtonAction priority="secondary" full-width @click="closeFilterOptions()">
+          Cancel
+        </AmButtonAction>
+        <AmButtonAction full-width @click="applySelection">Apply</AmButtonAction>
+      </template>
+      <!-- /Footer -->
+    </AmDialog>
+    <!-- /Mobile Filter -->
+
+    <!-- Tablet & Up Filter -->
+    <AmPopover
+      v-else
+      ref="filterPopoverRef"
+      trigger="click"
+      placement="bottom-start"
+      :virtual-ref="filterButtonRef"
+      :show-arrow="false"
+      :width="popoverWidth"
+      virtual-triggering
+      popper-class="am-filter-popover"
+      @before-enter="isOpen = true"
+      @before-leave="isOpen = false"
+    >
+      <!-- Items -->
+      <AmFilterItems
+        :options="options"
+        :selectedItems="localModelValue"
+        :searchable="searchable"
+        @select="selectOption"
+      />
+      <!-- /Items -->
+    </AmPopover>
+    <!-- /Tablet & Up Filter -->
   </div>
 </template>
 
 <script setup lang="ts">
+import { onClickOutside } from '@vueuse/core'
 import { ref, unref, computed } from 'vue'
-import type { IconCategory } from '@/types/icon-types'
 import AmDialog from '@/components/dialog/AmDialog.vue'
 import AmPopover from '@/components/popover/AmPopover.vue'
-import { onClickOutside } from '@vueuse/core'
+import type { IconCategory } from '@/types/icon-types'
 import utilResponsive from '@/utils/utilResponsive'
 
 const { isMobile } = utilResponsive()
@@ -140,10 +169,10 @@ const props = withDefaults(defineProps<Props>(), {
 const emit = defineEmits(['update:modelValue', 'visibleChange', 'change'])
 
 const isOpen = ref(false)
-const filterInputRef = ref(null)
+const filterButtonRef = ref(null)
 const filterPopoverRef = ref(null)
 
-onClickOutside(filterInputRef, () => {
+onClickOutside(filterButtonRef, () => {
   unref(filterPopoverRef)
 })
 
@@ -244,10 +273,13 @@ const resetFilters = () => {
 
 // Filter
 .am-filter {
+  --placeholder-font-size: 16px;
+  --placeholder-line-height: 24px;
   position: relative;
   -webkit-tap-highlight-color: transparent;
 
-  &__input {
+  // Button
+  &__button {
     display: flex;
     background: var(--map-base-danube-fill--3);
     border-radius: 24px;
@@ -257,11 +289,13 @@ const resetFilters = () => {
     gap: 4px;
     cursor: pointer;
     color: var(--map-base-yankees-text-0);
+    height: var(--button-height);
     @include transition(all, 0.3s);
 
-    // Text
-    span {
-      opacity: 0.8;
+    // Placeholder
+    &__placeholder {
+      font-size: var(--placeholder-font-size);
+      line-height: var(--placeholder-line-height);
     }
 
     // Tag
@@ -283,12 +317,7 @@ const resetFilters = () => {
     // Clear & Arrow
     &__clear,
     &__arrow {
-      margin-left: auto;
-    }
-
-    // Popover
-    &__popover {
-      background: var(--theme-ground-level-2-foreground);
+      @include flipProperty('margin-left', 'margin-right', auto);
     }
   }
 
@@ -296,20 +325,20 @@ const resetFilters = () => {
   &__suffix--arrow {
     z-index: 2;
     position: absolute;
-    right: 12px;
     top: var(--icon-top, 8px);
     pointer-events: none;
     @include transition(transform, 0.3s);
+    @include flipProperty('right', 'left', 12px);
   }
 
   // Clear
   &__suffix--clear {
     display: none;
     position: absolute;
-    right: 12px;
     top: var(--icon-top, 8px);
     pointer-events: none;
     cursor: pointer;
+    @include flipProperty('right', 'left', 12px);
   }
 
   // Icon
@@ -372,12 +401,12 @@ const resetFilters = () => {
           opacity: 0.4;
           position: absolute;
           top: 0;
-          left: 0;
           width: 100%;
           height: 100%;
           border-radius: 24px;
           z-index: 0;
           @include transition();
+          @include flipProperty('left', 'right', 0);
         }
       }
     }
@@ -386,12 +415,12 @@ const resetFilters = () => {
   // Open
   &.is-open {
     // Mobile Filter
-    .am-filter__input:not(.is-icon-only) {
+    .am-filter__button:not(.is-icon-only) {
       background: var(--theme-main-danube-o10);
       border: 1px solid var(--map-brand-primary-stroke-0);
 
       // Arrow
-      .am-filter__input__arrow {
+      .am-filter__button__arrow {
         transform: rotate(180deg);
         transition: var(--el-transition-duration);
       }
@@ -432,37 +461,51 @@ const resetFilters = () => {
 
   // Size
   &.size {
+    // XS
     &-xs {
-      --input-height: 28px;
+      --button-height: 28px;
       --icon-top: calc((28px - 24px) / 2);
-
-      .el-select__selection {
-        font-size: 14px;
-      }
+      --placeholder-font-size: 14px;
+      --placeholder-line-height: 20px;
     }
 
+    // S
     &-s {
-      --input-height: 36px;
+      --button-height: 36px;
       --icon-top: calc((36px - 24px) / 2);
-
-      .el-select__selection {
-        font-size: 14px;
-      }
     }
 
+    // M
     &-m {
-      --input-height: 44px;
+      --button-height: 44px;
       --icon-top: calc((44px - 24px) / 2);
     }
 
+    // L
     &-l {
-      --input-height: 48px;
+      --button-height: 48px;
       --icon-top: calc((48px - 24px) / 2);
     }
 
+    // D
     &-d {
-      --input-height: 40px;
+      --button-height: 40px;
       --icon-top: calc((40px - 24px) / 2);
+    }
+  }
+}
+
+// Filter Popover
+.am-filter-popover {
+  // Element Popper
+  &.el-popper {
+    gap: 0;
+    padding: 8px 0;
+    border-radius: 4px;
+
+    // Light
+    &.is-light {
+      background: var(--theme-ground-level-2-foreground);
     }
   }
 }

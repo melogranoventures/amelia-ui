@@ -1,22 +1,25 @@
 <template>
   <div>
+    <!-- Search -->
     <AmInput
       v-if="searchable"
       v-model="filterText"
       size="small"
       :iconStart="'search'"
       placeholder="Search"
-      class="am-mb-8"
+      class="am-filter-search am-mb-8"
     />
+    <!-- /Search -->
 
-    <!-- Parent -->
+    <!-- Options -->
     <div v-for="(option, index) in filteredOptions" :key="index">
+      <!-- Item Or Parent -->
       <div
         class="am-filter-item"
         :class="{ parent: option.children }"
         @click="option.children ? undefined : onSelect(option)"
       >
-        <div class="am-flex am-align-items-center am-gap-4">
+        <div class="am-flex am-align-items-center am-gap-8">
           <AmButtonOption
             v-if="option.children"
             type="ghost"
@@ -24,7 +27,7 @@
             icon-start="arrow-down"
             icon-start-category="arrows"
             size="xxs"
-            class="am-mr-8 am-filter-item__collapse-button"
+            class="am-filter-item__collapse-button"
             :class="{ collapsed: collapsedCategories.includes(option.value) }"
             @click="toggleCategory(option.value)"
           />
@@ -34,16 +37,15 @@
             class="am-mr-16"
           />
           <AmIcon v-if="option.icon" :name="option.icon" :color="option.iconColor" />
-
           {{ option.label }}
         </div>
-
         <AmCheckbox
           :indeterminate="isOptionIndeterminate(option)"
           :model-value="isOptionSelected(option)"
           @change="option.children ? onSelect(option) : undefined"
         />
       </div>
+      <!-- /Item Or Parent -->
 
       <!-- Children -->
       <div
@@ -65,12 +67,12 @@
       </div>
       <!-- Children -->
     </div>
-    <!-- /Parent -->
+    <!-- /Options -->
 
     <!-- Empty State -->
-    <div v-if="!filteredOptions.length" class="am-py-16">
-      <div class="medium-14 am-mb-8 text-align-center">No results for “xx”</div>
-      <div class="regular-12 text-align-center">
+    <div v-if="!filteredOptions.length" class="am-p-16">
+      <div class="medium-14 am-mb-8 text-align-center text-opacity-80">No results for “xx”</div>
+      <div class="regular-12 text-align-center text-opacity-80">
         Try adjusting your search to find what your are looking for.
       </div>
     </div>
@@ -183,30 +185,55 @@ const toggleCategory = (categoryValue: number | string) => {
 </script>
 
 <style scoped lang="scss">
+// Search
+.am-filter-search {
+  // Tablet & Up
+  @include tablet-and-up {
+    padding: 0 8px;
+  }
+}
+
+// Filter Item
 .am-filter-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
   font-size: 16px;
-  padding: 8px 20px 8px 4px;
+  padding: 8px 16px;
   cursor: pointer;
-  margin: 0px -12px;
+  margin: 0px -16px;
   color: var(--theme-main-text-0);
+  line-height: 36px;
 
+  // Tablet & Up
+  @include tablet-and-up {
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 20px;
+    margin: 0;
+    padding: 8px;
+  }
+
+  // Parent
   &.parent {
     margin: 0;
     padding: 8px 8px 8px 0;
   }
 
+  // Collapse Button
   &__collapse-button {
     transition: 200ms ease;
 
+    // Collapsed
     &.collapsed {
       rotate: -90deg;
     }
   }
 
+  // Children
   &__children {
+    // Wrapper
     &__wrapper {
       border-left: 1px solid var(--theme-divider);
       padding-left: 8px;
@@ -215,10 +242,12 @@ const toggleCategory = (categoryValue: number | string) => {
       grid-template-rows: 1fr;
       transition: grid-template-rows 200ms;
 
+      // Collapsed
       &.collapsed {
         grid-template-rows: 0fr;
       }
 
+      // Item
       .am-filter-item {
         margin: 0;
         padding: 8px;
@@ -226,14 +255,15 @@ const toggleCategory = (categoryValue: number | string) => {
       }
     }
 
+    // Items
     &__items {
       overflow: hidden;
     }
   }
 
+  // Hover
   &:not(.parent):hover {
     background: var(--theme-hover);
-    border-radius: 4px;
   }
 }
 </style>
