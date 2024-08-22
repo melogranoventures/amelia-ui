@@ -7,9 +7,8 @@ import Components from 'unplugin-vue-components/vite'
 import { ElementPlusResolver } from 'unplugin-vue-components/resolvers'
 import svgLoader from 'vite-svg-loader'
 import dts from 'vite-plugin-dts'
-import fs from 'fs'
 import { UnpluginVueComponentsResolver } from 'maz-ui/resolvers'
-import modifyChevronDownFile from './plugins/modify-chevron-down-file'
+import modifyMazIcons from './plugins/modify-maz-icons'
 
 export default defineConfig({
   plugins: [
@@ -25,7 +24,7 @@ export default defineConfig({
       outDir: './dist/types',
       exclude: ['**/stories/**/*']
     }),
-    modifyChevronDownFile()
+    modifyMazIcons()
   ],
   build: {
     lib: {

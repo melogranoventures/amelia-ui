@@ -14,6 +14,14 @@
     }"
     @blur="onBlur()"
   >
+    <template #no-results>
+      <div class="am-flex am-gap-8 am-flex-direction-column am-align-items-center am-px-16 am-py-8">
+        <span class="medium-14 text-opacity-80">No results</span>
+        <span class="regular-12 text-opacity-80 text-align-center">
+          Try adjusting your search to find what your are looking for.
+        </span>
+      </div>
+    </template>
     <template #selector-flag="{ countryCode }">
       <AmIcon :category="'flags'" size="l" :name="getThreeLetterCode(countryCode)" />
     </template>
