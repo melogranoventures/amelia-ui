@@ -87,7 +87,7 @@ const handleMouseDown = (event: Event) => {
 }
 </script>
 
-<style scoped lang="scss">
+<style lang="scss">
 $icon-start: '.am-button-option__icon-start';
 $icon-end: '.am-button-option__icon-end';
 $transition: '.am-button-option__transition';

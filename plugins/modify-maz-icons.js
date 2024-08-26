@@ -18,7 +18,6 @@ import path from 'path'
   prevent the Vue lifecycle hooks (like onMount and onBeforeMount) from 
   firing multiple times unnecessarily.
 */
-
 export default function modifyMazIconsFiles() {
   // Define an array of icon names to match
   const iconsToModify = ['chevron-down', 'magnifying-glass', 'no-symbol', 'eye-slash', 'eye']

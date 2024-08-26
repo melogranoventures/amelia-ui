@@ -11,6 +11,9 @@ import { UnpluginVueComponentsResolver } from 'maz-ui/resolvers'
 import modifyMazIcons from './plugins/modify-maz-icons'
 
 export default defineConfig({
+  server: {
+    port: 5174
+  },
   plugins: [
     vue(),
     svgLoader(),

@@ -73,7 +73,7 @@ const getIconSize = () => {
 }
 </script>
 
-<style scoped lang="scss">
+<style lang="scss">
 $icon-start: '.am-button-expanding__icon-start';
 $icon-end: '.am-button-expanding__icon-end';
 $transition: '.am-button-expanding__transition';
@@ -214,6 +214,12 @@ $transition: '.am-button-expanding__transition';
     );
   }
 
+  // Icons
+  &__icon-start,
+  &__icon-end {
+    fill: $primitive-white;
+  }
+
   // Define sizes in a map
   $sizes: (
     'l': (
@@ -281,17 +287,6 @@ $transition: '.am-button-expanding__transition';
         padding: 0;
       }
     }
-  }
-}
-</style>
-
-<style lang="scss">
-// Button Expanding
-.am-button-expanding {
-  // Icons
-  &__icon-start,
-  &__icon-end {
-    fill: $primitive-white;
   }
 }
 </style>

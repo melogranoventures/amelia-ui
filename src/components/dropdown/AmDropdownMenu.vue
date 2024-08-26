@@ -4,7 +4,7 @@
   </ElDropdownMenu>
 </template>
 
-<style scoped lang="scss">
+<style lang="scss">
 // Dropdown Menu
 .am-dropdown-menu {
   border: none;

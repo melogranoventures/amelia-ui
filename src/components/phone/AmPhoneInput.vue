@@ -567,7 +567,7 @@ function getThreeLetterCode(twoLetterCode: string) {
         height: 100%;
         @include flipProperty('left', 'right', 0);
         @include flipProperty('padding-left', 'padding-right', 12px);
-        @include flipProperty('padding-right', 'padding-left', 4px);
+        @include flipProperty('padding-right', 'padding-left', 8px);
 
         // Icon
         .am-icon {

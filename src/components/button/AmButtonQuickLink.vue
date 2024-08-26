@@ -13,7 +13,7 @@
   </div>
 </template>
 
-<style scoped lang="scss">
+<style lang="scss">
 // Button Quick Link
 .am-button-quick-link {
   box-sizing: border-box;
@@ -40,25 +40,7 @@
   // Hover
   &:hover {
     color: var(--map-brand-primary-symbol-0);
-  }
 
-  // Active
-  &:active {
-    color: var(--map-brand-primary-symbol-1);
-  }
-
-  // Focus
-  &:focus {
-    box-shadow: 0 0 0 4px var(--theme-main-brand-o40);
-  }
-}
-</style>
-
-<style lang="scss">
-// Button Quick Link
-.am-button-quick-link {
-  // Hover
-  &:hover {
     // Icon
     svg * {
       fill: var(--map-brand-primary-symbol-0);
@@ -67,12 +49,19 @@
   }
 
   // Active
-  &:hover {
+  &:active {
+    color: var(--map-brand-primary-symbol-1);
+
     // Icon
     svg * {
       fill: var(--map-brand-primary-symbol-1);
       stroke: var(--map-brand-primary-symbol-1);
     }
+  }
+
+  // Focus
+  &:focus {
+    box-shadow: 0 0 0 4px var(--theme-main-brand-o40);
   }
 }
 </style>

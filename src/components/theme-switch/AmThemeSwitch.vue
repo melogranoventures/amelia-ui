@@ -48,7 +48,7 @@ function toggleTheme() {
 }
 </script>
 
-<style scoped lang="scss">
+<style lang="scss">
 // Theme Switch
 .am-theme-switch {
   position: relative;
@@ -98,31 +98,6 @@ function toggleTheme() {
     }
   }
 
-  // Dark
-  &.is-dark {
-    // Background
-    .am-theme-switch__background {
-      // Light
-      &--light {
-        opacity: 0;
-      }
-
-      // Dark
-      &--dark {
-        opacity: 1;
-      }
-    }
-
-    // Images
-    .am-theme-switch__images {
-      transform: rotate(-180deg);
-    }
-  }
-}
-</style>
-
-<style lang="scss">
-.am-theme-switch {
   // SVG
   g {
     @include transition(fill-opacity, 0.3s);
@@ -166,6 +141,24 @@ function toggleTheme() {
           fill-opacity: 0.15;
         }
       }
+    }
+
+    // Background
+    .am-theme-switch__background {
+      // Light
+      &--light {
+        opacity: 0;
+      }
+
+      // Dark
+      &--dark {
+        opacity: 1;
+      }
+    }
+
+    // Images
+    .am-theme-switch__images {
+      transform: rotate(-180deg);
     }
   }
 }

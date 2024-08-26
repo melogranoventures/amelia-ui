@@ -50,7 +50,7 @@ const getIconColor = () => {
 }
 </script>
 
-<style scoped lang="scss">
+<style lang="scss">
 // Alert
 .am-alert {
   display: inline-flex;
@@ -108,12 +108,6 @@ const getIconColor = () => {
       }
     }
   }
-}
-</style>
-
-<style lang="scss">
-// Alert
-.am-alert {
 
   // Icon
   .am-icon {

@@ -149,7 +149,7 @@ const clearInput = () => {
 }
 </script>
 
-<style scoped lang="scss">
+<style lang="scss">
 // Search
 .am-search {
   position: relative;
@@ -176,10 +176,25 @@ const clearInput = () => {
     @include flipProperty('padding-right', 'padding-left', 15px);
   }
 
+  // Hover, Focus, Has Value
+  &:hover,
+  &:focus-within,
+  &.has-value {
+    // Icon
+    .am-search__icon-search svg {
+      fill: var(--map-brand-primary-symbol-0);
+    }
+  }
+
   // Expanded
   &.is-expanded {
     width: 100%;
     cursor: text;
+  }
+
+  // Icon
+  .am-search__icon-search svg {
+    @include transition(all, 0.2s);
   }
 
   // Icon Search
@@ -335,26 +350,6 @@ const clearInput = () => {
         height: 48px;
       }
     }
-  }
-}
-</style>
-
-<style lang="scss">
-// Search
-.am-search {
-  // Hover, Focus, Has Value
-  &:hover,
-  &:focus-within,
-  &.has-value {
-    // Icon
-    .am-search__icon-search svg {
-      fill: var(--map-brand-primary-symbol-0);
-    }
-  }
-
-  // Icon
-  .am-search__icon-search svg {
-    @include transition(all, 0.2s);
   }
 }
 </style>

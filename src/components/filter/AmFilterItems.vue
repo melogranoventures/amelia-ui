@@ -184,7 +184,7 @@ const toggleCategory = (categoryValue: number | string) => {
 }
 </script>
 
-<style scoped lang="scss">
+<style lang="scss">
 // Search
 .am-filter-search {
   // Tablet & Up

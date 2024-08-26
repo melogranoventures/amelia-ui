@@ -53,7 +53,7 @@ watchEffect(() => {
 })
 </script>
 
-<style scoped lang="scss">
+<style lang="scss">
 // Icon
 .am-icon {
   width: v-bind('outerSize');
@@ -106,15 +106,7 @@ watchEffect(() => {
       width: 14px;
       height: 14px;
     }
-  }
-}
-</style>
 
-<style lang="scss">
-// Icon
-.am-icon {
-  // SVG
-  &__svg {
     // Global & Arrows
     &.category-global,
     &.category-arrows {

@@ -111,7 +111,7 @@ const getIconSize = () => {
 }
 </script>
 
-<style scoped lang="scss">
+<style lang="scss">
 $icon-start: '.am-button-action__icon-start';
 $icon-end: '.am-button-action__icon-end';
 $transition: '.am-button-action__transition';

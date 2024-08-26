@@ -43,9 +43,6 @@
 
 <script setup lang="ts">
 import { nextTick, ref, watch } from 'vue'
-import AmButtonAction from './components/button/AmButtonAction.vue'
-import AmIcon from './components/icon/AmIcon.vue'
-import AmPhoneInput from './components/phone/AmPhoneInput.vue'
 
 const theme = ref<'light' | 'dark'>('light')
 
@@ -132,7 +129,7 @@ function toggleTheme() {
 }
 </script>
 
-<style scoped lang="scss">
+<style lang="scss">
 .theme-switch {
   position: fixed;
   bottom: 32px;

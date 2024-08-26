@@ -14,7 +14,6 @@
 </template>
 
 <script setup lang="ts">
-import { AmIcon } from '@/index'
 import type { DateModelType } from 'element-plus'
 import { dayjs } from 'element-plus'
 import { computed, h, nextTick, ref, shallowRef } from 'vue'
@@ -30,15 +29,15 @@ const emit = defineEmits(['update:modelValue'])
 
 const amDatePickerRef = ref()
 
-const prefixIcon = shallowRef({
-  render() {
-    return h(AmIcon, {
-      name: 'calendar-mark',
-      size: 'xs',
-      color: 'var(--map-base-danube-symbol-2)'
-    })
-  }
-})
+// const prefixIcon = shallowRef({
+//   render() {
+//     return h(AmIcon, {
+//       name: 'calendar-mark',
+//       size: 'xs',
+//       color: 'var(--map-base-danube-symbol-2)'
+//     })
+//   }
+// })
 
 dayjs['en'].weekStart = props.weekStart !== undefined ? props.weekStart : 1
 

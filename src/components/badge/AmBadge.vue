@@ -32,7 +32,7 @@ const props = withDefaults(defineProps<Props>(), {
 })
 </script>
 
-<style scoped lang="scss">
+<style lang="scss">
 // Define variables for common values
 $badge-heights: (
   'l': 32px,
