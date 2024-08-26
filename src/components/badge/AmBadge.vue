@@ -23,6 +23,7 @@ interface Props {
     | 'leaf'
     | 'ocean'
     | 'skyBlue'
+    | 'primary'
   size?: 's' | 'd' | 'l' | 'xl'
 }
 
@@ -124,6 +125,10 @@ $badge-radius: 16px;
         'skyBlue': (
           var(--theme-accent-sky-blue-o10),
           var(--map-accent-sky-blue-symbol-1)
+        ),
+        'primary': (
+          var(--theme-main-brand-o10),
+          var(--map-brand-primary-symbol-1)
         )
       )
   {

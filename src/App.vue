@@ -3,6 +3,10 @@
     Switch Theme
   </AmButtonOption>
   <div>
+    <AmBadge color="ocean">Badge</AmBadge>
+    <br />
+    <br />
+    <AmBadgeGroup title="Total" color="ocean">Badge</AmBadgeGroup>
     <AmForm ref="form" :model="ruleForm" :rules="rules" @submit.prevent>
       <br />
       <br />

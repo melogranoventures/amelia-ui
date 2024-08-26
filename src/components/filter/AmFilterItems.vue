@@ -12,11 +12,16 @@
     <!-- /Search -->
 
     <!-- Options -->
-    <div v-for="(option, index) in filteredOptions" :key="index">
+    <div
+      v-for="(option, index) in filteredOptions"
+      :key="index"
+      class="am-filter-options"
+      :class="{ 'am-filter-options--parent': option.children }"
+    >
       <!-- Item Or Parent -->
       <div
         class="am-filter-item"
-        :class="{ parent: option.children }"
+        :class="{ 'am-filter-item--parent': option.children }"
         @click="option.children ? undefined : onSelect(option)"
       >
         <div class="am-flex am-align-items-center am-gap-8">
@@ -193,30 +198,37 @@ const toggleCategory = (categoryValue: number | string) => {
   }
 }
 
+// Options
+.am-filter-options {
+  // Parent
+  &--parent {
+    // Tablet & Up
+    @include tablet-and-up {
+      padding: 0 16px;
+    }
+  }
+}
+
 // Filter Item
 .am-filter-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 16px;
   padding: 8px 16px;
   cursor: pointer;
   margin: 0px -16px;
   color: var(--theme-main-text-0);
+  font-size: 16px;
   line-height: 36px;
+  font-weight: 400;
 
   // Tablet & Up
   @include tablet-and-up {
-    font-size: 14px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: 20px;
     margin: 0;
-    padding: 8px;
   }
 
   // Parent
-  &.parent {
+  &--parent {
     margin: 0;
     padding: 8px 8px 8px 0;
   }
@@ -262,7 +274,7 @@ const toggleCategory = (categoryValue: number | string) => {
   }
 
   // Hover
-  &:not(.parent):hover {
+  &:not(.am-filter-item--parent):hover {
     background: var(--theme-hover);
   }
 }
