@@ -40,6 +40,8 @@ export { default as AmTooltip } from '@/components/tooltip/AmTooltip.vue'
 export { default as AmUpload } from '@/components/upload/AmUpload.vue'
 export { default as AmAvatar } from '@/components/avatar/AmAvatar.vue'
 export { default as AmGroupButton } from '@/components/group-button/AmGroupButton.vue'
+export { default as AmMenu } from '@/components/menu/AmMenu.vue'
+export { default as AmMenuItem } from '@/components/menu/AmMenuItem.vue'
 
 // Plugins
 export { default as AmMessage } from '@/plugins/amMessage.ts'
