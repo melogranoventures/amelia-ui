@@ -16,7 +16,7 @@
     >
       <template #label>
         <span>{{ props.label }}</span>
-        <AmTooltip v-if="tooltip" :content="tooltip" placement="top" class="am-form-item__tooltip">
+        <AmTooltip v-if="tooltip" :content="tooltip" raw-content placement="top" class="am-form-item__tooltip">
           <AmIcon
             name="question-circle"
             type="outline"
