@@ -16,7 +16,13 @@
     >
       <template #label>
         <span>{{ props.label }}</span>
-        <AmTooltip v-if="tooltip" :content="tooltip" raw-content placement="top" class="am-form-item__tooltip">
+        <AmTooltip
+          v-if="tooltip"
+          :content="tooltip"
+          raw-content
+          placement="top"
+          class="am-form-item__tooltip"
+        >
           <AmIcon
             name="question-circle"
             type="outline"
@@ -454,6 +460,8 @@ onUnmounted(() => {
         border: none;
         background: transparent;
         padding: 2px 4px;
+        line-height: 16px;
+        align-items: flex-start;
 
         // Icon
         &:before {
@@ -467,7 +475,7 @@ onUnmounted(() => {
       // Translate
       .am-form-item__translate {
         @include transition();
-        
+
         // Text
         span {
           color: var(--map-brand-primary-symbol-0);
