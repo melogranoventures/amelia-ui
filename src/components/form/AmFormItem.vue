@@ -49,6 +49,9 @@
 <script setup lang="ts">
 import { onUnmounted, onMounted, ref, nextTick } from 'vue'
 import AmIcon from '../icon/AmIcon.vue'
+import utilResponsive from '@/utils/utilResponsive'
+
+const { isMobile } = utilResponsive()
 
 interface Props {
   messageType?: 'filled' | 'borderless'
@@ -73,7 +76,8 @@ const isFormItemActive = ref(false)
 const isContentHovered = ref(false)
 const isFormItemDisabled = ref(false)
 let resizeObserver: ResizeObserver | null = null
-let mutationObserver: MutationObserver | null = null
+let mutationDisabledClassObserver: MutationObserver | null = null
+let mutationVisibleChangeObserver: MutationObserver | null = null
 
 const checkInputValue = (input: HTMLInputElement) => {
   const checkValue = () => {
@@ -118,12 +122,14 @@ const checkPhoneValue = (phoneInput: HTMLInputElement) => {
 
 const updateFormItemActiveState = () => {
   nextTick(() => {
-    const focusedElement =
-      getFormItemType() === 'datepicker'
-        ? formItem.value?.querySelector('[aria-expanded="true"]')
-        : formItem.value?.querySelector('.is-focused')
+    setTimeout(() => {
+      const focusedElement =
+        getFormItemType() === 'datepicker'
+          ? formItem.value?.querySelector('[aria-expanded="true"]')
+          : formItem.value?.querySelector('.is-focused')
 
-    isFormItemActive.value = !!focusedElement
+      isFormItemActive.value = !!focusedElement
+    }, 50)
   })
 }
 
@@ -153,7 +159,7 @@ const addHoverListeners = () => {
 
   if (contentElement) {
     contentElement.addEventListener('mouseenter', () => {
-      isContentHovered.value = true
+      isContentHovered.value = !isMobile.value ? true : false
     })
 
     contentElement.addEventListener('mouseleave', () => {
@@ -167,12 +173,19 @@ const checkForDisabledClass = () => {
   isFormItemDisabled.value = !!disabledElement
 }
 
-const observeMutations = () => {
-  mutationObserver = new MutationObserver(() => {
+const checkForDatePickerExpansion = () => {
+  const datepickerElement = formItem.value?.querySelector('.el-date-editor')
+  if (datepickerElement) {
+    updateFormItemActiveState()
+  }
+}
+
+const observeDisabledClassMutations = () => {
+  mutationDisabledClassObserver = new MutationObserver(() => {
     checkForDisabledClass()
   })
 
-  mutationObserver.observe(formItem.value as Node, {
+  mutationDisabledClassObserver.observe(formItem.value as Node, {
     childList: true,
     subtree: true,
     attributes: true,
@@ -181,6 +194,19 @@ const observeMutations = () => {
 
   // Initial check
   checkForDisabledClass()
+}
+
+const observeVisibleChangeMutations = () => {
+  mutationVisibleChangeObserver = new MutationObserver(() => {
+    checkForDatePickerExpansion()
+  })
+
+  mutationVisibleChangeObserver.observe(formItem.value as Node, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ['aria-expanded']
+  })
 }
 
 const getFormItemType = () => {
@@ -254,15 +280,25 @@ onMounted(() => {
   addHoverListeners()
 
   // Observe mutations to check for disabled class
-  observeMutations()
+  observeDisabledClassMutations()
+
+  // Observe mutations for datepicker visible change
+  if (getFormItemType() === 'datepicker') {
+    observeVisibleChangeMutations()
+  }
 })
 
 onUnmounted(() => {
   if (resizeObserver) {
     resizeObserver.disconnect()
   }
-  if (mutationObserver) {
-    mutationObserver.disconnect()
+
+  if (mutationDisabledClassObserver) {
+    mutationDisabledClassObserver.disconnect()
+  }
+
+  if (mutationVisibleChangeObserver) {
+    mutationVisibleChangeObserver.disconnect()
   }
 })
 </script>
@@ -279,6 +315,16 @@ onUnmounted(() => {
       display: flex;
       flex-direction: column;
       gap: 2px;
+
+      // First Child
+      > div:nth-child(1) {
+        // Hover
+        &:hover:not(.is-filled) .el-input__wrapper,
+        &:hover .el-select__wrapper,
+        &:hover .am-phone-input.m-phone-number-input .m-input .m-input-wrapper {
+          border-color: var(--map-brand-primary-stroke-0);
+        }
+      }
     }
 
     // Label
@@ -314,18 +360,17 @@ onUnmounted(() => {
         white-space: nowrap;
         display: inline;
       }
-    }
 
-    // Hover via Label
-    &:hover .el-form-item__label + .el-form-item__content :not(.is-filled) .el-input__wrapper,
-    &:hover .el-form-item__label + .el-form-item__content .el-select__wrapper,
-    &:hover
-      .el-form-item__label
-      + .el-form-item__content
-      .am-phone-input.m-phone-number-input
-      .m-input
-      .m-input-wrapper {
-      border-color: var(--map-brand-primary-symbol-0);
+      // Hover via Label
+      &:hover + .el-form-item__content :not(.is-filled) .el-input__wrapper,
+      &:hover + .el-form-item__content .el-select__wrapper,
+      &:hover
+        + .el-form-item__content
+        .am-phone-input.m-phone-number-input
+        .m-input
+        .m-input-wrapper {
+        border-color: var(--map-brand-primary-stroke-0);
+      }
     }
 
     // Hover via Label Filled
@@ -421,6 +466,8 @@ onUnmounted(() => {
     &.is-form-element-hovered {
       // Translate
       .am-form-item__translate {
+        @include transition();
+        
         // Text
         span {
           color: var(--map-brand-primary-symbol-0);
@@ -563,13 +610,18 @@ onUnmounted(() => {
     .am-form-item__translate {
       // Text
       span {
-        color: var(--map-brand-primary-symbol-0);
+        color: var(--map-brand-primary-symbol-0) !important;
       }
 
       // Icon
       .am-icon svg path {
-        fill: var(--map-brand-primary-symbol-0);
+        fill: var(--map-brand-primary-symbol-0) !important;
       }
+    }
+
+    // Input Wrapper
+    .el-input__wrapper {
+      border-color: var(--map-brand-primary-stroke-0) !important;
     }
   }
 
@@ -625,6 +677,19 @@ onUnmounted(() => {
     // Phone Input
     .am-phone-input.m-phone-number-input .m-input .m-input-wrapper {
       border-color: var(--map-status-error-stroke-2);
+    }
+
+    // Translate
+    .am-form-item__translate {
+      // Text
+      span {
+        color: var(--map-status-error-symbol-2);
+      }
+
+      // Icon
+      .am-icon svg path {
+        fill: var(--map-status-error-symbol-2);
+      }
     }
   }
 

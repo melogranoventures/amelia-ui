@@ -69,7 +69,31 @@ const localModelValue = computed({
 
       // Input Wrapper
       .el-input__wrapper {
+        display: flex;
+        border-radius: 8px;
+        box-shadow: none;
+        padding: 0 12px;
+        border: 1px solid var(--map-base-danube-stroke-1);
+        overflow: hidden;
+        background-color: transparent;
+        outline: none;
+        gap: 4px;
         height: 40px;
+        @include transition(border-color);
+
+        // Input
+        input {
+          padding: 0;
+          font-size: 16px;
+          font-style: normal;
+          font-weight: 400;
+          line-height: 22px;
+          color: var(--map-base-yankees-text-0);
+          opacity: 0.8;
+          border: none;
+          box-shadow: none;
+          background-color: transparent;
+        }
 
         // Suffix
         .el-input__suffix {
