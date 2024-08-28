@@ -9,6 +9,7 @@ declare module 'vue' {
   export interface GlobalComponents {
     AmAlert: typeof import('./src/components/alert/AmAlert.vue')['default']
     AmAvatar: typeof import('./src/components/avatar/AmAvatar.vue')['default']
+    AmAvatarUpload: typeof import('./src/components/avatar-upload/AmAvatarUpload.vue')['default']
     AmBadge: typeof import('./src/components/badge/AmBadge.vue')['default']
     AmBadgeGroup: typeof import('./src/components/badge/AmBadgeGroup.vue')['default']
     AmBreadcrumb: typeof import('./src/components/breadcrumb/AmBreadcrumb.vue')['default']

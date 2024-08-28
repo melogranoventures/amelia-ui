@@ -77,11 +77,11 @@
     gap: #{$value}px;
   }
 
-  .am-gap-y-#{$value} {
+  .am-gap-column-#{$value} {
     column-gap: #{$value}px;
   }
 
-  .am-gap-x-#{$value} {
+  .am-gap-row-#{$value} {
     row-gap: #{$value}px;
   }
 }

@@ -42,6 +42,7 @@ export { default as AmAvatar } from '@/components/avatar/AmAvatar.vue'
 export { default as AmGroupButton } from '@/components/group-button/AmGroupButton.vue'
 export { default as AmMenu } from '@/components/menu/AmMenu.vue'
 export { default as AmMenuItem } from '@/components/menu/AmMenuItem.vue'
+export { default as AmAvatarUpload } from '@/components/avatar-upload/AmAvatarUpload.vue'
 
 // Plugins
 export { default as AmMessage } from '@/plugins/amMessage.ts'
