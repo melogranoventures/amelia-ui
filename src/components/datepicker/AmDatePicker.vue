@@ -89,7 +89,6 @@ const localModelValue = computed({
           font-weight: 400;
           line-height: 22px;
           color: var(--map-base-yankees-text-0);
-          opacity: 0.8;
           border: none;
           box-shadow: none;
           background-color: transparent;

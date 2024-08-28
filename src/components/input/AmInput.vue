@@ -136,7 +136,6 @@ defineExpose({
         font-weight: 400;
         line-height: 22px;
         color: var(--map-base-yankees-text-0);
-        opacity: 0.8;
         border: none;
         box-shadow: none;
         background-color: transparent;
@@ -191,7 +190,6 @@ defineExpose({
       .el-input__inner {
         color: var(--map-base-yankees-text-0);
         -webkit-text-fill-color: var(--map-base-yankees-text-0);
-        opacity: 0.8;
       }
 
       // Icons
@@ -273,7 +271,6 @@ defineExpose({
     background-color: transparent;
     box-shadow: unset;
     padding: 12px;
-    opacity: 0.8;
 
     // Hover, Active & Focus
     &:hover,

@@ -1,16 +1,5 @@
 <template>
   <div>
-    <!-- Search -->
-    <AmInput
-      v-if="searchable"
-      v-model="filterText"
-      size="small"
-      :iconStart="'search'"
-      placeholder="Search"
-      class="am-filter-search am-mb-8"
-    />
-    <!-- /Search -->
-
     <!-- Options -->
     <div
       v-for="(option, index) in filteredOptions"
@@ -76,8 +65,10 @@
 
     <!-- Empty State -->
     <div v-if="!filteredOptions.length" class="am-p-16">
-      <div class="medium-14 am-mb-8 text-align-center text-opacity-80">No results for “xx”</div>
-      <div class="regular-12 text-align-center text-opacity-80">
+      <div class="medium-14 am-mb-8 text-align-center">
+        {{ `No results for "${filterText}"` }}
+      </div>
+      <div class="regular-12 text-align-center">
         Try adjusting your search to find what your are looking for.
       </div>
     </div>
@@ -88,8 +79,7 @@
 <script setup lang="ts">
 import type { IconCategory } from '@/types/icon-types'
 import AmCheckbox from '@/components/checkbox/AmCheckbox.vue'
-import AmInput from '@/components/input/AmInput.vue'
-import { ref, watch } from 'vue'
+import { computed, ref } from 'vue'
 import AmButtonOption from '@/components/button/AmButtonOption.vue'
 import AmAvatar from '@/components/avatar/AmAvatar.vue'
 
@@ -106,19 +96,31 @@ interface Option {
 interface Props {
   options?: Array<Option>
   selectedItems: (number | string)[]
-  searchable: boolean
+  filterText: string
 }
 
 const props = defineProps<Props>()
 
 const emit = defineEmits(['select'])
 
-const filterText = ref('')
-const filteredOptions = ref(props.options)
 const collapsedCategories = ref([])
 
-watch(filterText, () => {
-  filterOptions(filterText.value)
+const filteredOptions = computed(() => {
+  const optionsToFilter = JSON.parse(JSON.stringify(props.options))
+  if (!props.filterText) return optionsToFilter
+
+  return optionsToFilter.filter((option: Option) => {
+    if (option.children) {
+      const filteredChildren = option.children.filter((child: Option) =>
+        child.label.toLowerCase().includes(props.filterText.toLowerCase())
+      )
+      option.children = filteredChildren
+
+      return filteredChildren.length > 0
+    }
+
+    return option.label.toLowerCase().includes(props.filterText.toLowerCase())
+  })
 })
 
 const onSelect = (option: Option) => {
@@ -158,24 +160,6 @@ const isOptionIndeterminate = (option: Option) => {
   return false
 }
 
-const filterOptions = (filterText: string) => {
-  const optionsToFilter = JSON.parse(JSON.stringify(props.options))
-  if (!filterText) filteredOptions.value = optionsToFilter
-
-  filteredOptions.value = optionsToFilter.filter((option: Option) => {
-    if (option.children) {
-      const filteredChildren = option.children.filter((child: Option) =>
-        child.label.toLowerCase().includes(filterText.toLowerCase())
-      )
-      option.children = filteredChildren
-
-      return filteredChildren.length
-    }
-
-    return option.label.toLowerCase().includes(filterText.toLowerCase())
-  })
-}
-
 const toggleCategory = (categoryValue: number | string) => {
   const valueIndex = collapsedCategories.value.findIndex(
     (collapsedCategory) => collapsedCategory === categoryValue
@@ -194,7 +178,7 @@ const toggleCategory = (categoryValue: number | string) => {
 .am-filter-search {
   // Tablet & Up
   @include tablet-and-up {
-    padding: 0 8px;
+    padding: 0 16px;
   }
 }
 

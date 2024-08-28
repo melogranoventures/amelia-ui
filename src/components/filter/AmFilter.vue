@@ -24,15 +24,15 @@
       <!-- /Icon -->
 
       <!-- Placeholder -->
-      <span v-if="!localModelValue.length" class="am-filter__button__placeholder text-opacity-80">
+      <span v-if="!localModelValue.length" class="am-filter__button__placeholder">
         {{ props.placeholder }}
       </span>
       <!-- /Placeholder -->
 
       <!-- Tags -->
       <template v-if="localModelValue.length">
-        <div class="am-filter__button__tag">
-          {{ getTags() }}
+        <div class="am-filter__button__tag am-filter__button__tag--with-label">
+          <span class=text-cut>{{ getTags() }}</span>
         </div>
         <div v-if="localModelValue.length > 1" class="am-filter__button__tag">
           +{{ localModelValue.length - 1 }}
@@ -72,12 +72,25 @@
 
       <!-- Body -->
       <div class="am-filter__dialog__body">
+        <!-- Search -->
+        <AmInput
+          v-if="searchable"
+          v-model="filterText"
+          size="small"
+          :iconStart="'search'"
+          placeholder="Search"
+          class="am-filter-search am-mb-16"
+        />
+        <!-- /Search -->
+
+        <!-- Items -->
         <AmFilterItems
           :options="options"
           :selectedItems="tempModelValue"
-          :searchable="searchable"
+          :filter-text="filterText"
           @select="selectTempOption"
         />
+        <!-- /Items -->
       </div>
       <!-- /Body -->
 
@@ -106,15 +119,29 @@
       popper-class="am-filter-popover"
       popper-background="level-2-foreground"
       @before-enter="isOpen = true"
-      @before-leave="isOpen = false"
+      @after-leave="closeFilterOptions()"
     >
-      <!-- Items -->
-      <AmFilterItems
-        :options="options"
-        :selectedItems="localModelValue"
-        :searchable="searchable"
-        @select="selectOption"
+      <!-- Search -->
+      <AmInput
+        v-if="searchable"
+        v-model="filterText"
+        size="small"
+        :iconStart="'search'"
+        placeholder="Search"
+        class="am-filter-search am-mb-8"
       />
+      <!-- /Search -->
+
+      <!-- Items -->
+      <AmScrollbar>
+        <AmFilterItems
+          class="am-filter-popover__items"
+          :options="options"
+          :selectedItems="localModelValue"
+          :filter-text="filterText"
+          @select="selectOption"
+        />
+      </AmScrollbar>
       <!-- /Items -->
     </AmPopover>
     <!-- /Tablet & Up Filter -->
@@ -124,8 +151,6 @@
 <script setup lang="ts">
 import { onClickOutside } from '@vueuse/core'
 import { ref, unref, computed } from 'vue'
-import AmDialog from '@/components/dialog/AmDialog.vue'
-import AmPopover from '@/components/popover/AmPopover.vue'
 import type { IconCategory } from '@/types/icon-types'
 import utilResponsive from '@/utils/utilResponsive'
 
@@ -172,6 +197,7 @@ const emit = defineEmits(['update:modelValue', 'visibleChange', 'change'])
 const isOpen = ref(false)
 const filterButtonRef = ref(null)
 const filterPopoverRef = ref(null)
+const filterText = ref('')
 
 onClickOutside(filterButtonRef, () => {
   unref(filterPopoverRef)
@@ -226,6 +252,7 @@ const openFilterOptions = (isMobile: boolean) => {
 
 const closeFilterOptions = () => {
   isOpen.value = false
+  filterText.value = ''
 }
 
 const selectOption = (value: number | string) => {
@@ -278,6 +305,7 @@ const resetFilters = () => {
   --placeholder-line-height: 24px;
   position: relative;
   -webkit-tap-highlight-color: transparent;
+  max-width: 100%;
 
   // Button
   &__button {
@@ -313,6 +341,11 @@ const resetFilters = () => {
       font-weight: 400;
       line-height: 20px;
       color: var(--map-brand-primary-symbol-1);
+
+      // Tag With Label
+      &--with-label {
+        overflow: auto;
+      }
     }
 
     // Clear & Arrow
@@ -503,6 +536,11 @@ const resetFilters = () => {
     gap: 0;
     padding: 16px 0;
     border-radius: 4px;
+  }
+
+  // Items
+  &__items {
+    max-height: 400px;
   }
 }
 </style>

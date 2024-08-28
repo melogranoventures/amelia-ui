@@ -19,11 +19,6 @@ $font-weight-bold: 700;
   color: var(--theme-main-text--2) !important;
 }
 
-/* Text With Opacity */
-.text-opacity-80 {
-  opacity: 0.8;
-}
-
 /* Link */
 .text-link {
   color: var(--map-brand-primary-symbol-0) !important;
@@ -42,6 +37,13 @@ $font-weight-bold: 700;
 /* Text Align */
 .text-align-center {
   text-align: center;
+}
+
+/* Three Dots */
+.text-cut {
+  text-overflow: ellipsis;
+  overflow: hidden; 
+  white-space: nowrap;
 }
 
 /* Regular */

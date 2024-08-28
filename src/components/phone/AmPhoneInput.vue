@@ -16,8 +16,8 @@
   >
     <template #no-results>
       <div class="am-flex am-gap-8 am-flex-direction-column am-align-items-center am-px-16 am-py-8">
-        <span class="medium-14 text-opacity-80">No results</span>
-        <span class="regular-12 text-opacity-80 text-align-center">
+        <span class="medium-14">No results</span>
+        <span class="regular-12 text-align-center">
           Try adjusting your search to find what your are looking for.
         </span>
       </div>
@@ -346,7 +346,6 @@ function getThreeLetterCode(twoLetterCode: string) {
             color: var(--map-base-yankees-text-0);
             box-shadow: none;
             outline: none;
-            opacity: 0.8;
 
             // RTL
             @include rtl {
@@ -464,7 +463,6 @@ function getThreeLetterCode(twoLetterCode: string) {
                   // Placeholder
                   &::placeholder {
                     color: var(--map-base-yankees-text--1);
-                    opacity: 0.8;
                   }
                 }
               }
@@ -606,7 +604,6 @@ function getThreeLetterCode(twoLetterCode: string) {
           font-size: 16px;
           font-style: normal;
           font-weight: 400;
-          opacity: 0.8;
           @include flipProperty('left', 'right', 4px);
         }
       }

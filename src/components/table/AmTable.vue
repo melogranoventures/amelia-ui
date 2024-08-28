@@ -100,7 +100,7 @@
                     v-if="column.sortable"
                     size="xxs"
                     type="ghost"
-                    icon-start="arrow-square-sort-vertical"
+                    icon-start="arrow-down-up"
                     icon-start-category="arrows"
                   />
                 </div>

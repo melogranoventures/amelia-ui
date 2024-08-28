@@ -360,7 +360,6 @@ onUnmounted(() => {
       > span {
         display: flex;
         line-height: 19px;
-        opacity: 0.8;
         text-overflow: ellipsis;
         overflow: hidden;
         white-space: nowrap;
