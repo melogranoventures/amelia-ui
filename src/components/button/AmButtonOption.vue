@@ -118,6 +118,7 @@ $transition: '.am-button-option__transition';
   #{$icon-start},
   #{$icon-end} {
     fill: var(--map-base-danube-symbol-2);
+    stroke: var(--map-base-danube-symbol-2);
   }
 
   // Transition

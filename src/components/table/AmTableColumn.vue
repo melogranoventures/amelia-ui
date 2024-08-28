@@ -10,6 +10,7 @@ interface TableColumn {
   fixed?: boolean | ('left' | 'right')
   type?: 'default' | 'selection' | 'scroll'
   slot?: any
+  sortable?: boolean
 }
 
 export type { TableColumn }

@@ -94,7 +94,16 @@
                     @click="scrollToNextColumn"
                   />
                 </div>
-                <span v-else>{{ column.label }}</span>
+                <div class="am-flex am-align-items-center am-gap-4" v-else>
+                  <span class="text-secondary">{{ column.label }}</span>
+                  <AmButtonOption
+                    v-if="column.sortable"
+                    size="xxs"
+                    type="ghost"
+                    icon-start="arrow-square-sort-vertical"
+                    icon-start-category="arrows"
+                  />
+                </div>
               </div>
             </template>
           </div>
@@ -154,6 +163,7 @@ import type { TableColumn } from './AmTableColumn.vue'
 import AmTableColumn from './AmTableColumn.vue'
 import AmCheckbox from '../checkbox/AmCheckbox.vue'
 import AmButtonAction from '../button/AmButtonAction.vue'
+import AmButtonOption from '../button/AmButtonOption.vue'
 import AmSkeletonItem from '../skeleton/AmSkeletonItem.vue'
 
 interface RowData {

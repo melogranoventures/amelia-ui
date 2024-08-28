@@ -3,45 +3,15 @@
     Switch Theme
   </AmButtonOption>
   <div>
-    <AmBadge color="ocean">Badge</AmBadge>
-    <br />
-    <br />
-    <AmBadgeGroup title="Total" color="ocean">Badge</AmBadgeGroup>
-    <AmForm ref="form" :model="ruleForm" :rules="rules" @submit.prevent>
-      <br />
-      <br />
-      <AmFormItem
-        label="Label Field"
-        prop="input"
-        show-translate
-        tooltip="Lorem ipsum dolor sit amet"
-      >
-        <AmInput v-model="ruleForm.input" />
-      </AmFormItem>
-      <br />
-      <AmFormItem
-        label="Label Field"
-        prop="input"
-        show-translate
-        tooltip="Lorem ipsum dolor sit amet"
-      >
-        <AmInput v-model="ruleForm.input" type="textarea" />
-      </AmFormItem>
-      <br />
-      <AmFormItem label="Select" prop="select" tooltip="Lorem ipsum dolor sit amet" show-translate>
-        <AmSelect v-model="ruleForm.select">
-          <AmOption value="Option 1" />
-          <AmOption value="Option 2" />
-        </AmSelect>
-      </AmFormItem>
-      <br />
-      <AmFormItem label="Select" prop="select" show-translate>
-        <AmPhoneInput v-model="ruleForm.phone" />
-      </AmFormItem>
-      <br />
-      <AmButtonAction @click="submitForm()">Submit</AmButtonAction>
-    </AmForm>
-    <br />
+    <AmTable
+      :data="tableData"
+      :default-sort="{ prop: 'date', order: 'descending' }"
+      style="width: 100%"
+    >
+      <AmTableColumn prop="date" label="Date" :sortable="true" width="180" />
+      <AmTableColumn prop="name" label="Name" :sortable="true" width="180" />
+      <AmTableColumn prop="address" width="500" :sortable="true" label="Address" />
+    </AmTable>
   </div>
 </template>
 
@@ -49,6 +19,29 @@
 import { nextTick, ref, watch } from 'vue'
 
 const theme = ref<'light' | 'dark'>('light')
+
+const tableData = [
+  {
+    date: '2016-05-03',
+    name: 'Tom',
+    address: 'No. 189, Grove St, Los Angeles'
+  },
+  {
+    date: '2016-05-02',
+    name: 'Tom',
+    address: 'No. 189, Grove St, Los Angeles'
+  },
+  {
+    date: '2016-05-04',
+    name: 'Tom',
+    address: 'No. 189, Grove St, Los Angeles'
+  },
+  {
+    date: '2016-05-01',
+    name: 'Tom',
+    address: 'No. 189, Grove St, Los Angeles'
+  }
+]
 
 const ruleForm = ref({
   input: '',
