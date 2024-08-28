@@ -22,12 +22,12 @@ import { ElPopover } from 'element-plus'
 
 interface Props {
   popperClass?: string
-  popperBackground?: 'level-2-background' | 'level-2-foreground' | 'level-1-foreground'
+  popperBackground?: 'level-2-foreground' | 'level-1-foreground'
 }
 
 const props = withDefaults(defineProps<Props>(), {
   popperClass: undefined,
-  popperBackground: 'level-2-background'
+  popperBackground: 'level-2-foreground'
 })
 
 const elPopoverRef: Ref<typeof ElPopover> = ref()
