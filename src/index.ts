@@ -2,6 +2,8 @@
 
 // Components
 export { default as AmAlert } from '@/components/alert/AmAlert.vue'
+export { default as AmAvatar } from '@/components/avatar/AmAvatar.vue'
+export { default as AmAvatarUpload } from '@/components/avatar-upload/AmAvatarUpload.vue'
 export { default as AmBadge } from '@/components/badge/AmBadge.vue'
 export { default as AmBadgeGroup } from '@/components/badge/AmBadgeGroup.vue'
 export { default as AmBreadcrumb } from '@/components/breadcrumb/AmBreadcrumb.vue'
@@ -21,9 +23,12 @@ export { default as AmDropdownMenu } from '@/components/dropdown/AmDropdownMenu.
 export { default as AmFilter } from '@/components/filter/AmFilter.vue'
 export { default as AmForm } from '@/components/form/AmForm.vue'
 export { default as AmFormItem } from '@/components/form/AmFormItem.vue'
+export { default as AmGroupButton } from '@/components/group-button/AmGroupButton.vue'
 export { default as AmIcon } from '@/components/icon/AmIcon.vue'
 export { default as AmInput } from '@/components/input/AmInput.vue'
 export { default as AmLogo } from '@/components/logo/AmLogo.vue'
+export { default as AmMenu } from '@/components/menu/AmMenu.vue'
+export { default as AmMenuItem } from '@/components/menu/AmMenuItem.vue'
 export { default as AmOption } from '@/components/select/AmOption.vue'
 export { default as AmPagination } from '@/components/pagination/AmPagination.vue'
 export { default as AmPhoneInput } from '@/components/phone/AmPhoneInput.vue'
@@ -38,11 +43,6 @@ export { default as AmTableColumn } from '@/components/table/AmTableColumn.vue'
 export { default as AmThemeSwitch } from '@/components/theme-switch/AmThemeSwitch.vue'
 export { default as AmTooltip } from '@/components/tooltip/AmTooltip.vue'
 export { default as AmUpload } from '@/components/upload/AmUpload.vue'
-export { default as AmAvatar } from '@/components/avatar/AmAvatar.vue'
-export { default as AmGroupButton } from '@/components/group-button/AmGroupButton.vue'
-export { default as AmMenu } from '@/components/menu/AmMenu.vue'
-export { default as AmMenuItem } from '@/components/menu/AmMenuItem.vue'
-export { default as AmAvatarUpload } from '@/components/avatar-upload/AmAvatarUpload.vue'
 
 // Plugins
 export { default as AmMessage } from '@/plugins/amMessage.ts'
