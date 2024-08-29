@@ -131,6 +131,9 @@ defineExpose({
         // Input
         .el-select__input {
           cursor: pointer;
+          border: none;
+          outline: none;
+          box-shadow: none;
         }
       }
 
