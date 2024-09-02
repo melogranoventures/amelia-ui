@@ -9,7 +9,6 @@ const defaultArgs: AmSearchProps = {
   width: '100%',
   variant: 'outlined',
   size: 'd',
-  label: '',
   placeholder: ''
 }
 
@@ -27,7 +26,6 @@ const meta: Meta<typeof AmSearch> = {
       control: 'select',
       options: ['l', 'm', 'd']
     },
-    label: { control: 'text' },
     placeholder: { control: 'text' },
     modelValue: { if: { arg: 'parent', exists: true } }
   },
@@ -83,7 +81,6 @@ export const WithLabel: Story = {
   render: baseTemplate().render,
   args: {
     ...meta.args,
-    label: 'Search'
   }
 }
 
@@ -91,7 +88,6 @@ export const WithLabelAndPlaceholder: Story = {
   render: baseTemplate().render,
   args: {
     ...meta.args,
-    label: 'Search for customers',
     placeholder: 'John Doe'
   }
 }

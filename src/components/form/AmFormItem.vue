@@ -351,6 +351,7 @@ onUnmounted(() => {
       gap: 2px;
       background-color: transparent;
       max-width: calc(100% - 52px);
+      color: var(--map-base-yankees-text--1);
       transition:
         font-size 200ms ease,
         color 200ms ease;

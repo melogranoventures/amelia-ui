@@ -32,7 +32,7 @@
       <!-- Tags -->
       <template v-if="localModelValue.length">
         <div class="am-filter__button__tag am-filter__button__tag--with-label">
-          <span class=text-cut>{{ getTags() }}</span>
+          <span class="text-cut">{{ getTags() }}</span>
         </div>
         <div v-if="localModelValue.length > 1" class="am-filter__button__tag">
           +{{ localModelValue.length - 1 }}
@@ -73,14 +73,9 @@
       <!-- Body -->
       <div class="am-filter__dialog__body">
         <!-- Search -->
-        <AmInput
-          v-if="searchable"
-          v-model="filterText"
-          size="small"
-          :iconStart="'search'"
-          placeholder="Search"
-          class="am-filter-search am-mb-16"
-        />
+        <div class="am-filter__search am-mb-16">
+          <AmSearch v-if="searchable" v-model="filterText" placeholder="Search" />
+        </div>
         <!-- /Search -->
 
         <!-- Items -->
@@ -122,14 +117,9 @@
       @after-leave="closeFilterOptions()"
     >
       <!-- Search -->
-      <AmInput
-        v-if="searchable"
-        v-model="filterText"
-        size="small"
-        :iconStart="'search'"
-        placeholder="Search"
-        class="am-filter-search am-mb-8"
-      />
+      <div class="am-filter__search am-mb-8">
+        <AmSearch v-if="searchable" v-model="filterText" placeholder="Search" />
+      </div>
       <!-- /Search -->
 
       <!-- Items -->
@@ -379,6 +369,14 @@ const resetFilters = () => {
   .am-filter__icon {
     fill: var(--map-base-danube-symbol-2);
     @include transition();
+  }
+
+  // Search
+  &__search {
+    // Tablet & Up
+    @include tablet-and-up {
+      padding: 0 16px;
+    }
   }
 
   // Hover (Only Desktop)

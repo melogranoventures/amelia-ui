@@ -13,19 +13,13 @@
     @click.stop="focusCursor"
   >
     <AmIcon name="search" color="var(--map-base-danube-symbol-2)" class="am-search__icon-search" />
-    <div
-      v-show="!isInputFocused && localModelValue.length === 0"
-      class="am-search__label regular-16"
-    >
-      {{ props.label }}
-    </div>
     <input
       :value="localModelValue"
       v-show="isInputExpanded"
       class="regular-16"
       ref="input"
       type="text"
-      :placeholder="isInputFocused || isMobile ? props.placeholder : ''"
+      :placeholder="props.placeholder"
       v-bind="$attrs"
       @input="updateInput"
       @focus="onInputFocus"
@@ -53,8 +47,8 @@ interface Props {
   width?: string
   variant?: 'outlined' | 'filled'
   size?: 'l' | 'm' | 'd'
-  label?: string
   placeholder?: string
+  shouldCollapseOnMobile?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -62,8 +56,8 @@ const props = withDefaults(defineProps<Props>(), {
   width: '100%',
   variant: 'outlined',
   size: 'd',
-  label: '',
-  placeholder: ''
+  placeholder: '',
+  shouldCollapseOnMobile: true
 })
 
 const emit = defineEmits([
@@ -277,6 +271,8 @@ const clearInput = () => {
     text-overflow: ellipsis;
     box-shadow: none;
     margin: 0;
+    box-shadow: none !important;
+    outline: none !important;
     @include flipProperty('padding-left', 'padding-right', 35px);
     @include flipProperty('padding-right', 'padding-left', 7px);
     @include flipProperty('left', 'right', 0);

@@ -3,6 +3,9 @@
     Switch Theme
   </AmButtonOption>
   <div>
+    <AmSearch v-model="ruleForm.input" placeholder="Search customers..." />
+    <br />
+    <br />
     <AmTable
       :data="tableData"
       :default-sort="{ prop: 'date', order: 'descending' }"
@@ -17,6 +20,7 @@
 
 <script setup lang="ts">
 import { nextTick, ref, watch } from 'vue'
+import AmSearch from './components/search/AmSearch.vue';
 
 const theme = ref<'light' | 'dark'>('light')
 
