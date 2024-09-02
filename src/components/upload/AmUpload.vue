@@ -131,19 +131,6 @@ function formatFileSize(bytes: number) {
       // Hover
       &:hover {
         border: 1px solid var(--map-brand-primary-stroke-0);
-
-        // Image
-        .am-upload__container__image {
-          // Path
-          path {
-            fill: var(--map-brand-primary-fill-0);
-          }
-
-          // Rect
-          rect {
-            fill: var(--map-brand-primary-fill--3);
-          }
-        }
       }
     }
   }

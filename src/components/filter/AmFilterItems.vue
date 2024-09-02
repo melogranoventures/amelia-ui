@@ -174,14 +174,6 @@ const toggleCategory = (categoryValue: number | string) => {
 </script>
 
 <style lang="scss">
-// Search
-.am-filter-search {
-  // Tablet & Up
-  @include tablet-and-up {
-    padding: 0 16px;
-  }
-}
-
 // Options
 .am-filter-options {
   // Parent
