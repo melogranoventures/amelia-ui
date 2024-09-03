@@ -538,6 +538,11 @@ import OnlineChannelsMsTeams from '@/assets/icons/online-channels/ms-teams.svg?c
 import OnlineChannelsZoom from '@/assets/icons/online-channels/zoom.svg?component'
 import OnlineChannelsWordpress from '@/assets/icons/online-channels/wordpress.svg?component'
 
+// Calendars Icons
+import CalendarsGoogleCalendar from '@/assets/icons/calendars/google-calendar.svg?component'
+import CalendarsOutlookCalendar from '@/assets/icons/calendars/outlook-calendar.svg?component'
+import CalendarsAppleCalendar from '@/assets/icons/calendars/apple-calendar.svg?component'
+
 // Payment Methods Icons
 import PaymentMethodsMollie from '@/assets/icons/payment-methods/mollie.svg?component'
 import PaymentMethodsPaypal from '@/assets/icons/payment-methods/paypal.svg?component'
@@ -1332,6 +1337,11 @@ export default {
     'ms-teams': OnlineChannelsMsTeams,
     zoom: OnlineChannelsZoom,
     wordpress: OnlineChannelsWordpress
+  },
+  calendars: {
+    'google-calendar': CalendarsGoogleCalendar,
+    'outlook-calendar': CalendarsOutlookCalendar,
+    'apple-calendar': CalendarsAppleCalendar
   },
   'payment-methods': {
     mollie: PaymentMethodsMollie,
