@@ -5,11 +5,12 @@
       :class="[
         {
           'has-value': hasValue,
+          'has-prefix': hasPrefix,
           'is-active': isFormItemActive,
           'is-form-element-hovered': isContentHovered,
           'is-disabled': isFormItemDisabled,
           'is-message-borderless': props.messageType === 'borderless',
-          'is-with-tooltip': props.tooltip
+          'is-with-tooltip': props.tooltip,
         },
         getFormItemTypeClass()
       ]"
@@ -78,6 +79,7 @@ const emit = defineEmits(['translate'])
 
 const formItem = ref<HTMLElement | null>(null)
 const hasValue = ref(false)
+const hasPrefix = ref(false)
 const isFormItemActive = ref(false)
 const isContentHovered = ref(false)
 const isFormItemDisabled = ref(false)
@@ -256,6 +258,8 @@ onMounted(() => {
   const selectInput = select?.querySelector('.el-select__input') as HTMLElement | null
 
   if (select) {
+    hasPrefix.value = select.classList.contains('is-icon-start')
+
     if (selectInput) {
       checkSelectValue(selectInput)
     }
@@ -376,6 +380,12 @@ onUnmounted(() => {
         .m-input
         .m-input-wrapper {
         border-color: var(--map-brand-primary-stroke-0);
+      }
+    }
+
+    &.has-prefix {
+      .el-form-item__label {
+        @include flipProperty('left', 'right', 40px);
       }
     }
 

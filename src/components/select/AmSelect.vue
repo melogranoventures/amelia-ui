@@ -115,11 +115,6 @@ defineExpose({
         border: 1px solid var(--map-brand-primary-stroke-0);
       }
 
-      // Prefix
-      .el-select__prefix {
-        display: none;
-      }
-
       // Selection
       .el-select__selection {
         // Placeholder
