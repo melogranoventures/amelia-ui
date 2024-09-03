@@ -11,6 +11,7 @@ interface TableColumn {
   type?: 'default' | 'selection' | 'scroll'
   slot?: any
   sortable?: boolean
+  sortOrder?: 'asc' | 'desc' | null
 }
 
 export type { TableColumn }

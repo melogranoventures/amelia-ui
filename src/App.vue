@@ -6,21 +6,24 @@
     <AmSearch v-model="ruleForm.input" placeholder="Search customers..." />
     <br />
     <br />
+    <AmIcon name="arrow-alt-square-up" category="arrows" color="blue" />
+    <br />
+    <br />
     <AmTable
       :data="tableData"
       :default-sort="{ prop: 'date', order: 'descending' }"
       style="width: 100%"
     >
-      <AmTableColumn prop="date" label="Date" :sortable="true" width="180" />
-      <AmTableColumn prop="name" label="Name" :sortable="true" width="180" />
-      <AmTableColumn prop="address" width="500" :sortable="true" label="Address" />
+      <AmTableColumn prop="date" label="Date" :sortable="true" :width="180" />
+      <AmTableColumn prop="name" label="Name" :sortable="true" :width="180" />
+      <AmTableColumn prop="address" :width="500" label="Address" />
     </AmTable>
   </div>
 </template>
 
 <script setup lang="ts">
 import { nextTick, ref, watch } from 'vue'
-import AmSearch from './components/search/AmSearch.vue';
+import AmSearch from './components/search/AmSearch.vue'
 
 const theme = ref<'light' | 'dark'>('light')
 

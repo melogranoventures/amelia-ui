@@ -96,12 +96,16 @@
                 </div>
                 <div class="am-flex am-align-items-center am-gap-4" v-else>
                   <span class="text-secondary">{{ column.label }}</span>
-                  <AmButtonOption
+                  <AmIcon
                     v-if="column.sortable"
-                    size="xxs"
-                    type="ghost"
-                    icon-start="arrow-down-up"
-                    icon-start-category="arrows"
+                    class="am-table__header__sort"
+                    :class="getColumnSortClass(column)"
+                    size="xs"
+                    color="var(--theme-main-text--1)"
+                    name="arrow-down-up"
+                    category="arrows"
+                    outer-size="20px"
+                    @click="handleSort(column)"
                   />
                 </div>
               </div>
@@ -163,7 +167,6 @@ import type { TableColumn } from './AmTableColumn.vue'
 import AmTableColumn from './AmTableColumn.vue'
 import AmCheckbox from '../checkbox/AmCheckbox.vue'
 import AmButtonAction from '../button/AmButtonAction.vue'
-import AmButtonOption from '../button/AmButtonOption.vue'
 import AmSkeletonItem from '../skeleton/AmSkeletonItem.vue'
 
 interface RowData {
@@ -184,7 +187,7 @@ const props = withDefaults(defineProps<Props>(), {
 
 const slots = useSlots()
 
-const emit = defineEmits(['rowClick', 'deleteCheckedRows'])
+const emit = defineEmits(['rowClick', 'deleteCheckedRows', 'sort'])
 
 const columns = ref<TableColumn[]>([])
 const hiddenColumns = ref<HTMLElement | null>(null)
@@ -244,6 +247,30 @@ const tableWidth = computed(() => scrollBarRef.value?.getWrapRef().clientWidth |
 const remainingSpace = computed(() => {
   return Math.max(tableWidth.value - totalColumnWidth.value, 0)
 })
+
+const handleSort = (column: TableColumn) => {
+  columns.value.forEach((col) => {
+    if (col !== column) {
+      col.sortOrder = null
+    }
+  })
+
+  if (column.sortOrder === null) {
+    column.sortOrder = 'asc'
+  } else if (column.sortOrder === 'asc') {
+    column.sortOrder = 'desc'
+  } else {
+    column.sortOrder = null
+  }
+
+  emit('sort', column.prop, column.sortOrder)
+}
+
+const getColumnSortClass = (column: TableColumn) => {
+  if (column.sortOrder === 'asc') return 'am-table__header__sort--asc'
+  if (column.sortOrder === 'desc') return 'am-table__header__sort--desc'
+  return ''
+}
 
 watch(
   () => props.data,
@@ -558,6 +585,13 @@ watch(
     // Combine all columns in the order: fixed left, non-fixed, fixed right
     newColumns.push(...fixedLeftColumns, ...nonFixedColumns, ...fixedRightColumns)
 
+    // Add sort prop to all that have sortable "true"
+    newColumns.forEach((column) => {
+      if (column.sortable) {
+        column.sortOrder = null
+      }
+    })
+
     // Update the columns ref
     columns.value = newColumns
 
@@ -710,6 +744,27 @@ watch(
         display: flex;
         align-items: center;
         gap: 6px;
+      }
+    }
+
+    // Sort
+    &__sort {
+      border-radius: 4px;
+
+      // Hover
+      &:hover {
+        cursor: pointer;
+        background: var(--theme-hover);
+      }
+
+      // Ascending
+      &--asc path:nth-child(1) {
+        fill: var(--map-brand-primary-symbol-0) !important;
+      }
+
+      // Descending
+      &--desc path:nth-child(2) {
+        fill: var(--map-brand-primary-symbol-0) !important;
       }
     }
   }

@@ -1,12 +1,9 @@
 <template>
-  <div
-    class="am-avatar"
-    :class="[`size-${props.size}`]"
-  >
+  <div class="am-avatar" :class="[`size-${props.size}`]">
     <img v-if="props.src && !isError" :src="props.src" alt="" @error="handleError" />
     <AmIcon
       v-else
-      name="user"
+      :name="props.icon"
       :size="iconSize[props.size].size"
       :outer-size="iconSize[props.size].outerSize"
       color="var(--map-base-danube-fill-3)"
@@ -29,12 +26,14 @@ const iconSize = {
 
 interface Props {
   size?: 'xxs'| 'xs' | 's' | 'd' | 'm' | 'l' | 'xl',
-  src?: string
+  src?: string,
+  icon?: string
 }
 
 const props = withDefaults(defineProps<Props>(), {
   size: 'd',
-  src: null
+  src: null,
+  icon: 'user'
 })
 
 const isError = ref<boolean>(false)
@@ -46,13 +45,27 @@ const handleError = () => {
 
 <style lang="scss">
 $sizes: (
-  'xxs': ('wrapper': 18px),
-  'xs': ('wrapper': 24px),
-  's': ('wrapper': 32px),
-  'd': ('wrapper': 40px),
-  'm': ('wrapper': 48px),
-  'l': ('wrapper': 56px),
-  'xl': ('wrapper': 64px)
+  'xxs': (
+    'wrapper': 18px
+  ),
+  'xs': (
+    'wrapper': 24px
+  ),
+  's': (
+    'wrapper': 32px
+  ),
+  'd': (
+    'wrapper': 40px
+  ),
+  'm': (
+    'wrapper': 48px
+  ),
+  'l': (
+    'wrapper': 56px
+  ),
+  'xl': (
+    'wrapper': 64px
+  )
 );
 
 // Badge base styles
