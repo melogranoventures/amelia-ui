@@ -3,6 +3,7 @@
     <div
       class="am-avatar-upload__inner"
       :style="{ 'background-image': imageSrc ? `url(${ imageSrc })` : undefined }"
+      @click="replaceFile"
     >
       <!-- Empty State -->
       <div v-if="!imageSrc" class="am-flex am-flex-direction-column am-align-items-center">
@@ -30,7 +31,7 @@
           type="ghost"
           priority="danger"
           :size="isLargeSize ? 'd': 'xxs'"
-          @click="deleteFile"
+          @click.stop="deleteFile"
         />
       </template>
 
@@ -44,10 +45,12 @@ import AmIcon from '@/components/icon/AmIcon.vue'
 import AmButtonAction from '@/components/button/AmButtonAction.vue'
 
 const props = withDefaults(defineProps<{
-  imageSrc?: string,
-  size: 'l' | 'd'
+  imageSrc?: string | null,
+  size: 'l' | 'd',
+  multiple: boolean,
 }>(), {
-  size: 'l'
+  size: 'l',
+  multiple: false
 })
 
 const emit = defineEmits(['delete', 'replace'])

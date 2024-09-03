@@ -13,6 +13,7 @@
       }
     ]"
     :placeholder="''"
+    :type="localInputType"
     @input="(eventValue: string) => $emit('input', eventValue)"
     @change="(eventValue: string) => $emit('update:modelValue', eventValue)"
   >
@@ -28,6 +29,26 @@
         />
       </slot>
     </template>
+
+    <template v-if="props.passwordInput" #suffix>
+      <AmIcon
+        v-if="localInputType === 'password'"
+        color="var(--map-base-danube-symbol-2)"
+        name="eye-opened"
+        type="fill"
+        class="am-input__password-toggle"
+        @click="togglePasswordVisibility"
+      />
+      <AmIcon
+        v-else
+        color="var(--map-base-danube-symbol-2)"
+        name="eye-closed"
+        type="fill"
+        class="am-input__password-toggle"
+        @click="togglePasswordVisibility"
+      />
+    </template>
+
     <template v-if="!!slots['suffix'] || props.iconEnd" #suffix>
       <slot name="suffix">
         <AmIcon
@@ -44,7 +65,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, useSlots } from 'vue'
+import { computed, type Ref, ref, useSlots } from 'vue'
 import type { IconCategory } from '@/types/icon-types'
 
 interface Props {
@@ -59,6 +80,7 @@ interface Props {
   iconEndType?: 'fill' | 'line' | 'outline'
   filled?: boolean
   inputSize?: 'd' | 'l' | 'xl'
+  passwordInput: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -67,8 +89,11 @@ const props = withDefaults(defineProps<Props>(), {
   iconEndCategory: 'global',
   iconStartType: 'fill',
   iconEndType: 'fill',
-  inputSize: 'd'
+  inputSize: 'd',
+  passwordInput: false
 })
+
+const localInputType: Ref<'text' | 'textarea' | 'password'> = ref(props.type)
 
 const slots = useSlots()
 
@@ -84,6 +109,16 @@ const localModelValue = computed({
     emit('update:modelValue', value)
   }
 })
+
+const togglePasswordVisibility = () => {
+  if (localInputType.value === 'password') {
+    localInputType.value = 'text'
+
+    return
+  }
+
+  localInputType.value = 'password'
+}
 
 const focus = () => {
   elInputRef.value?.focus()
@@ -254,6 +289,10 @@ defineExpose({
     svg {
       display: none;
     }
+  }
+
+  &__password-toggle {
+    cursor: pointer;
   }
 }
 
