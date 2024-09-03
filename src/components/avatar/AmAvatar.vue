@@ -6,7 +6,7 @@
     <img v-if="props.src && !isError" :src="props.src" alt="" @error="handleError" />
     <AmIcon
       v-else
-      name="user"
+      :name="props.icon"
       :size="iconSize[props.size].size"
       :outer-size="iconSize[props.size].outerSize"
       color="var(--map-base-danube-fill-3)"
@@ -29,12 +29,14 @@ const iconSize = {
 
 interface Props {
   size?: 'xxs'| 'xs' | 's' | 'd' | 'm' | 'l' | 'xl',
-  src?: string
+  src?: string,
+  icon?: string
 }
 
 const props = withDefaults(defineProps<Props>(), {
   size: 'd',
-  src: null
+  src: null,
+  icon: 'user'
 })
 
 const isError = ref<boolean>(false)
