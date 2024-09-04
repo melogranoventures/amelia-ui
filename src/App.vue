@@ -6,7 +6,13 @@
     <AmSearch v-model="ruleForm.input" placeholder="Search customers..." />
     <br />
     <br />
-    <AmIcon name="arrow-alt-square-up" category="arrows" color="blue" />
+    <AmTabs v-model="activeName" class="demo-tabs">
+      <AmTabPane label="User" name="first">User</AmTabPane>
+      <AmTabPane label="Config" name="second">Config</AmTabPane>
+      <AmTabPane label="Role" name="third">Role</AmTabPane>
+      <AmTabPane label="Task" name="fourth">Task</AmTabPane>
+    </AmTabs>
+
     <br />
     <br />
     <AmTable
@@ -24,6 +30,8 @@
 <script setup lang="ts">
 import { nextTick, ref, watch } from 'vue'
 import AmSearch from './components/search/AmSearch.vue'
+
+const activeName = ref('first')
 
 const theme = ref<'light' | 'dark'>('light')
 
