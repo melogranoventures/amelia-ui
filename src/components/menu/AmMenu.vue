@@ -14,7 +14,6 @@
 
     .am-menu-item {
       border-radius: 4px;
-      height: 48px;
       margin: 0;
 
       &.is-active {
@@ -24,6 +23,25 @@
 
       &:hover {
         background: var(--theme-main-brand-o5);
+      }
+    }
+  }
+
+  &.el-menu--horizontal {
+    flex-direction: row;
+    overflow-x: scroll;
+
+    & > .el-menu-item {
+      border: none;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 10px 16px 8px 16px;
+
+      &.is-active, &:hover {
+        color: var(--map-brand-primary-symbol-0) !important;
+        border: none;
+        background: none;
       }
     }
   }
