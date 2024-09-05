@@ -109,7 +109,8 @@ watchEffect(() => {
 
     // Global & Arrows
     &.category-global,
-    &.category-arrows {
+    &.category-arrows,
+    &.category-text-formatting {
       fill: v-bind('color');
       stroke: v-bind('color');
 

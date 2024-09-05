@@ -546,6 +546,40 @@ import CalendarsGoogleCalendar from '@/assets/icons/calendars/google-calendar.sv
 import CalendarsOutlookCalendar from '@/assets/icons/calendars/outlook-calendar.svg?component'
 import CalendarsAppleCalendar from '@/assets/icons/calendars/apple-calendar.svg?component'
 
+// Text Formatting
+import EditorBgColor from '@/assets/icons/text-formatting/bg-color.svg'
+import EditorCode from '@/assets/icons/text-formatting/code.svg'
+import EditorColor from '@/assets/icons/text-formatting/color.svg'
+import EditorColorCircle from '@/assets/icons/text-formatting/color-circle.svg'
+import EditorHighlight from '@/assets/icons/text-formatting/highlight.svg'
+import EditorHorizontalRule from '@/assets/icons/text-formatting/horizontal-rule.svg'
+import EditorImage from '@/assets/icons/text-formatting/image.svg'
+import EditorInlineCode from '@/assets/icons/text-formatting/inline-code.svg'
+import EditorLetterColor from '@/assets/icons/text-formatting/letter-color.svg'
+import EditorLink from '@/assets/icons/text-formatting/link.svg'
+import EditorListBullet from '@/assets/icons/text-formatting/list-bulleted.svg'
+import EditorListNumbered from '@/assets/icons/text-formatting/list-numbered.svg'
+import EditorParagraph from '@/assets/icons/text-formatting/paragraph.svg'
+import EditorParagraphLeft from '@/assets/icons/text-formatting/paragraph-left.svg'
+import EditorParagraphRight from '@/assets/icons/text-formatting/paragraph-right.svg'
+import EditorQuotes from '@/assets/icons/text-formatting/quotes.svg'
+import EditorRedo from '@/assets/icons/text-formatting/redo.svg'
+import EditorTextAlignCenter from '@/assets/icons/text-formatting/text-align-center.svg'
+import EditorTextAlignJustify from '@/assets/icons/text-formatting/text-align-justify.svg'
+import EditorTextAlignLeft from '@/assets/icons/text-formatting/text-align-left.svg'
+import EditorTextAlignRight from '@/assets/icons/text-formatting/text-align-right.svg'
+import EditorTextBold from '@/assets/icons/text-formatting/text-bold.svg'
+import EditorTextClearFormat from '@/assets/icons/text-formatting/text-clear-format.svg'
+import EditorTextColor from '@/assets/icons/text-formatting/text-color.svg'
+import EditorTextItalic from '@/assets/icons/text-formatting/text-italic.svg'
+import EditorTextStrikethrough from '@/assets/icons/text-formatting/text-strikethrough.svg'
+import EditorTextUnderline from '@/assets/icons/text-formatting/text-underline.svg'
+import EditorTx from '@/assets/icons/text-formatting/tx.svg'
+import EditorType29 from '@/assets/icons/text-formatting/type29.svg'
+import EditorUndo from '@/assets/icons/text-formatting/undo.svg'
+import EditorX2Down from '@/assets/icons/text-formatting/x2-down.svg'
+import EditorX2Up from '@/assets/icons/text-formatting/x2-up.svg'
+
 // Payment Methods Icons
 import PaymentMethodsMollie from '@/assets/icons/payment-methods/mollie.svg?component'
 import PaymentMethodsPaypal from '@/assets/icons/payment-methods/paypal.svg?component'
@@ -1349,6 +1383,41 @@ export default {
     'outlook-calendar': CalendarsOutlookCalendar,
     'apple-calendar': CalendarsAppleCalendar
   },
+  'text-formatting': {
+    'bg-color': EditorBgColor,
+    'code': EditorCode,
+    'color': EditorColor,
+    'color-circle': EditorColorCircle,
+    'highlight': EditorHighlight,
+    'horizontal-rule': EditorHorizontalRule,
+    'image': EditorImage,
+    'inline-code': EditorInlineCode,
+    'letter-color': EditorLetterColor,
+    'link': EditorLink,
+    'list-bulleted': EditorListBullet,
+    'list-numbered': EditorListNumbered,
+    'paragraph': EditorParagraph,
+    'paragraph-left': EditorParagraphLeft,
+    'paragraph-right': EditorParagraphRight,
+    'quotes': EditorQuotes,
+    'redo': EditorRedo,
+    'text-align-center': EditorTextAlignCenter,
+    'text-align-justify': EditorTextAlignJustify,
+    'text-align-left': EditorTextAlignLeft,
+    'text-align-right': EditorTextAlignRight,
+    'text-bold': EditorTextBold,
+    'text-clear-format': EditorTextClearFormat,
+    'text-color': EditorTextColor,
+    'text-italic': EditorTextItalic,
+    'text-strikethrough': EditorTextStrikethrough,
+    'text-underline': EditorTextUnderline,
+    'tx': EditorTx,
+    'type29': EditorType29,
+    'undo': EditorUndo,
+    'x2-down': EditorX2Down,
+    'x2-up': EditorX2Up
+  }
+  ,
   'payment-methods': {
     mollie: PaymentMethodsMollie,
     paypal: PaymentMethodsPaypal,

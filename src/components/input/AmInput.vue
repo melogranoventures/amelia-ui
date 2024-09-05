@@ -80,7 +80,7 @@ interface Props {
   iconEndType?: 'fill' | 'line' | 'outline'
   filled?: boolean
   inputSize?: 'd' | 'l' | 'xl'
-  passwordInput: boolean
+  passwordInput?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
