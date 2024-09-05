@@ -2,10 +2,7 @@
   <el-menu-item class="am-menu-item regular-16" v-bind="{ ...$props, ...$attrs }">
     <AmIcon :color="isActive ? 'var(--map-brand-primary-symbol-0)' : 'var(--map-base-danube-fill-3)'" :name="props.iconName" />
 
-    <span
-      v-if="!props.iconOnly"
-      class="am-mr-8"
-    >
+    <span v-if="!props.iconOnly">
       {{ props.label }}
     </span>
 
@@ -26,5 +23,8 @@ const props = defineProps<{
 </script>
 
 <style scoped lang="scss">
-
+.am-menu-item {
+  display: flex;
+  gap: 8px;
+}
 </style>
