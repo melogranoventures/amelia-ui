@@ -24,17 +24,20 @@
       <!-- /Icon -->
 
       <!-- Placeholder -->
-      <span v-if="!localModelValue.length" class="am-filter__button__placeholder">
+      <span v-if="!isWithValue" class="am-filter__button__placeholder">
         {{ props.placeholder }}
       </span>
       <!-- /Placeholder -->
 
       <!-- Tags -->
-      <template v-if="localModelValue.length">
+      <template v-if="isWithValue">
         <div class="am-filter__button__tag am-filter__button__tag--with-label">
           <span class="text-cut">{{ getTags() }}</span>
         </div>
-        <div v-if="localModelValue.length > 1" class="am-filter__button__tag">
+        <div
+          v-if="Array.isArray(localModelValue) && localModelValue.length > 1"
+          class="am-filter__button__tag"
+        >
           +{{ localModelValue.length - 1 }}
         </div>
       </template>
@@ -73,15 +76,20 @@
       <!-- Body -->
       <div class="am-filter__dialog__body">
         <!-- Search -->
-        <div class="am-filter__search am-mb-16">
-          <AmSearch v-if="searchable" v-model="filterText" placeholder="Search" />
+        <div v-if="searchable" class="am-filter__search am-mb-16">
+          <AmSearch
+            v-model="filterText"
+            placeholder="Search"
+            :should-collapse-on-mobile="false"
+            @update:modelValue="executeRemoteMethod"
+          />
         </div>
         <!-- /Search -->
 
         <!-- Items -->
         <AmFilterItems
           :options="options"
-          :selectedItems="tempModelValue"
+          :selected-items="tempModelValue"
           :filter-text="filterText"
           @select="selectTempOption"
         />
@@ -117,8 +125,13 @@
       @after-leave="closeFilterOptions()"
     >
       <!-- Search -->
-      <div class="am-filter__search am-mb-8">
-        <AmSearch v-if="searchable" v-model="filterText" placeholder="Search" />
+      <div v-if="searchable" class="am-filter__search am-mb-8">
+        <AmSearch
+          v-model="filterText"
+          placeholder="Search"
+          :should-collapse-on-mobile="false"
+          @update:modelValue="executeRemoteMethod"
+        />
       </div>
       <!-- /Search -->
 
@@ -127,7 +140,7 @@
         <AmFilterItems
           class="am-filter-popover__items"
           :options="options"
-          :selectedItems="localModelValue"
+          :selected-items="localModelValue"
           :filter-text="filterText"
           @select="selectOption"
         />
@@ -147,7 +160,7 @@ import utilResponsive from '@/utils/utilResponsive'
 const { isMobile } = utilResponsive()
 
 interface Props {
-  modelValue: (string | number)[]
+  modelValue: (string | number)[] | string | number | null
   size?: 'l' | 'm' | 'd' | 's' | 'xs'
   popperClass?: string
   icon?: string
@@ -173,6 +186,7 @@ interface Props {
     }>
   }>
   popoverWidth?: string
+  remoteMethod?: (search: string) => Promise<void>
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -208,6 +222,12 @@ const showClearButton = computed(() => {
   return props.clearable && (Array.isArray(value) ? value.length : value)
 })
 
+const isWithValue = computed(() => {
+  const value = localModelValue.value
+
+  return Array.isArray(value) ? value.length > 0 : value
+})
+
 const tempModelValue = ref(localModelValue.value)
 
 const getTags = () => {
@@ -220,7 +240,10 @@ const getTags = () => {
       }
     }
 
-    if (option.value === localModelValue.value[0]) {
+    if (
+      option.value ===
+      (Array.isArray(localModelValue.value) ? localModelValue.value[0] : localModelValue.value)
+    ) {
       return option.label
     }
   }
@@ -228,14 +251,25 @@ const getTags = () => {
 
 const clearSelection = () => {
   if (props.clearable) {
-    localModelValue.value = []
-    emit('update:modelValue', [])
+    if (Array.isArray(localModelValue.value)) {
+      localModelValue.value = []
+    } else {
+      localModelValue.value = null
+    }
+
+    emit('update:modelValue', Array.isArray(localModelValue.value) ? [] : null)
   }
 }
 
 const openFilterOptions = (isMobile: boolean) => {
   if (isMobile) {
-    tempModelValue.value = [...localModelValue.value]
+    // check if array
+    if (Array.isArray(localModelValue.value)) {
+      tempModelValue.value = [...localModelValue.value]
+    } else {
+      tempModelValue.value = localModelValue.value
+    }
+
     isOpen.value = true
   }
 }
@@ -246,22 +280,30 @@ const closeFilterOptions = () => {
 }
 
 const selectOption = (value: number | string) => {
-  const valueIndex = localModelValue.value.findIndex((entity) => entity === value)
+  if (Array.isArray(localModelValue.value)) {
+    const valueIndex = localModelValue.value.findIndex((entity) => entity === value)
 
-  if (valueIndex === -1) {
-    localModelValue.value.push(value)
+    if (valueIndex === -1) {
+      localModelValue.value.push(value)
+    } else {
+      localModelValue.value.splice(valueIndex, 1)
+    }
   } else {
-    localModelValue.value.splice(valueIndex, 1)
+    localModelValue.value = value
   }
 }
 
 const selectTempOption = (value: number | string) => {
-  const valueIndex = tempModelValue.value.findIndex((entity) => entity === value)
+  if (Array.isArray(tempModelValue.value)) {
+    const valueIndex = tempModelValue.value.findIndex((entity) => entity === value)
 
-  if (valueIndex === -1) {
-    tempModelValue.value.push(value)
+    if (valueIndex === -1) {
+      tempModelValue.value.push(value)
+    } else {
+      tempModelValue.value.splice(valueIndex, 1)
+    }
   } else {
-    tempModelValue.value.splice(valueIndex, 1)
+    tempModelValue.value = value
   }
 }
 
@@ -274,6 +316,12 @@ const applySelection = () => {
 
 const resetFilters = () => {
   tempModelValue.value = []
+}
+
+const executeRemoteMethod = async (value: string) => {
+  if (props.remoteMethod) {
+    await props.remoteMethod(value)
+  }
 }
 </script>
 

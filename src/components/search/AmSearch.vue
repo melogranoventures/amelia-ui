@@ -68,7 +68,7 @@ const emit = defineEmits([
 ])
 
 const input: Ref<HTMLElement | null> = ref(null)
-const isInputExpanded: Ref<boolean> = ref(!isMobile.value)
+const isInputExpanded: Ref<boolean> = ref(!isMobile.value || !props.shouldCollapseOnMobile)
 const isInputFocused: Ref<boolean> = ref(false)
 const isClearingInput: Ref<boolean> = ref(false)
 const localModelValue: Ref<string> = ref(props.modelValue || '')
@@ -79,6 +79,17 @@ watch(
   () => props.modelValue,
   (newValue) => {
     localModelValue.value = newValue
+  }
+)
+
+watch(
+  () => isMobile.value,
+  (newValue) => {
+    if (newValue === true && props.shouldCollapseOnMobile) {
+      isInputExpanded.value = false
+    } else {
+      isInputExpanded.value = true
+    }
   }
 )
 
@@ -118,7 +129,7 @@ const onInputBlur = (event: Event) => {
     }
 
     const target = event.target as HTMLInputElement
-    if (isMobile.value && !target.value) {
+    if (isMobile.value && !target.value && props.shouldCollapseOnMobile) {
       isInputExpanded.value = false
       emit('toggleInputVisibility', false)
     }
@@ -202,29 +213,10 @@ const clearInput = () => {
     }
   }
 
-  // Label
-  &__label {
-    display: none;
-    position: absolute;
-    line-height: normal;
-    @include flipProperty('left', 'right', 35px);
-
-    // Tablet & Up
-    @include tablet-and-up {
-      display: flex;
-      @include flipProperty('left', 'right', 43px);
-    }
-  }
-
   // Input Focused & Hover
   &.is-input-focused,
   &:hover:not(:focus-within) {
     border-color: var(--map-brand-primary-fill-0);
-
-    // Input
-    input {
-      @include flipProperty('padding-right', 'padding-left', 43px);
-    }
 
     // Close Icon
     .am-search__icon-clear {
@@ -240,8 +232,9 @@ const clearInput = () => {
 
   // Has Value
   &.has-value {
-    // Focus
-    &.is-input-focused {
+    // Input Focused & Hover
+    &.is-input-focused,
+    &:hover:not(:focus-within) {
       // Input
       input {
         @include flipProperty('padding-right', 'padding-left', 35px);

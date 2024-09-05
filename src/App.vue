@@ -3,7 +3,17 @@
     Switch Theme
   </AmButtonOption>
   <div>
-    <AmSearch v-model="ruleForm.input" placeholder="Search customers..." />
+    <AmSearch v-model="ruleForm.input" placeholder="Search customers..." :should-collapse-on-mobile="false" />
+    <br />
+    <br />
+    <AmFilter
+      v-model="status"
+      size="xs"
+      icon="check-circle"
+      placeholder="Status"
+      clearable
+      :options="statusOptions"
+    />
     <br />
     <br />
     <AmTabs v-model="activeName" class="demo-tabs">
@@ -12,7 +22,9 @@
       <AmTabPane label="Role" name="third">Role</AmTabPane>
       <AmTabPane label="Task" name="fourth">Task</AmTabPane>
     </AmTabs>
-
+    <br />
+    <br />
+    <AmIcon name="rejected" color="red" />
     <br />
     <br />
     <AmTable
@@ -66,6 +78,7 @@ const ruleForm = ref({
   phone: ''
 })
 
+const status = ref(null)
 const tooltip = ref(true)
 
 const form = ref()
@@ -104,6 +117,40 @@ const options = [
   {
     value: 'Option5',
     label: 'Option5'
+  }
+]
+
+const statusOptions = [
+  {
+    value: 'approved',
+    label: 'Approved',
+    icon: 'check-circle',
+    iconColor: 'var(--map-status-success-symbol-0)'
+  },
+  {
+    value: 'pending',
+    label: 'Pending',
+    icon: 'arrow-tail-refresh',
+    iconCategory: 'arrows',
+    iconColor: 'var(--map-status-warning-symbol-1)'
+  },
+  {
+    value: 'canceled',
+    label: 'Canceled',
+    icon: 'close-circle',
+    iconColor: 'var(--map-status-error-symbol-1)'
+  },
+  {
+    value: 'rejected',
+    label: 'Rejected',
+    icon: 'rejected',
+    iconColor: 'var(--map-accent-blossom-symbol-2)'
+  },
+  {
+    value: 'no-show',
+    label: 'No-Show',
+    icon: 'user-no-show-1',
+    iconColor: 'var(--map-accent-blossom-symbol-0)'
   }
 ]
 

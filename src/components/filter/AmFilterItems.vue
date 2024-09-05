@@ -10,7 +10,10 @@
       <!-- Item Or Parent -->
       <div
         class="am-filter-item"
-        :class="{ 'am-filter-item--parent': option.children }"
+        :class="{
+          'am-filter-item--parent': option.children,
+          'is-selected': isOptionSelected(option) && !Array.isArray(props.selectedItems)
+        }"
         @click="option.children ? undefined : onSelect(option)"
       >
         <div class="am-flex am-align-items-center am-gap-8">
@@ -30,10 +33,16 @@
             :src="option.thumbPath"
             class="am-mr-16"
           />
-          <AmIcon v-if="option.icon" :name="option.icon" :color="option.iconColor" />
+          <AmIcon
+            v-if="option.icon"
+            :name="option.icon"
+            :category="option.iconCategory || 'global'"
+            :color="option.iconColor"
+          />
           {{ option.label }}
         </div>
         <AmCheckbox
+          v-if="Array.isArray(props.selectedItems)"
           :indeterminate="isOptionIndeterminate(option)"
           :model-value="isOptionSelected(option)"
           @change="option.children ? onSelect(option) : undefined"
@@ -95,7 +104,7 @@ interface Option {
 
 interface Props {
   options?: Array<Option>
-  selectedItems: (number | string)[]
+  selectedItems: (number | string)[] | number | string | null
   filterText: string
 }
 
@@ -142,18 +151,32 @@ const onSelect = (option: Option) => {
 }
 
 const isOptionSelected = (option: Option) => {
-  if (option.children) {
-    return option.children.every((child) => props.selectedItems.includes(child.value))
+  if (Array.isArray(props.selectedItems)) {
+    if (option.children) {
+      return option.children.every((child) =>
+        (props.selectedItems as (string | number)[]).includes(child.value)
+      )
+    }
+
+    return props.selectedItems.includes(option.value)
   }
 
-  return props.selectedItems.includes(option.value)
+  return props.selectedItems === option.value
 }
 
 const isOptionIndeterminate = (option: Option) => {
+  if (!Array.isArray(props.selectedItems)) {
+    return false
+  }
+
   if (option.children) {
     return (
-      !option.children.every((child) => props.selectedItems.includes(child.value)) &&
-      option.children.some((child) => props.selectedItems.includes(child.value))
+      !option.children.every((child) =>
+        (props.selectedItems as (string | number)[]).includes(child.value)
+      ) &&
+      option.children.some((child) =>
+        (props.selectedItems as (string | number)[]).includes(child.value)
+      )
     )
   }
 
@@ -252,6 +275,12 @@ const toggleCategory = (categoryValue: number | string) => {
   // Hover
   &:not(.am-filter-item--parent):hover {
     background: var(--theme-hover);
+  }
+
+  // Selected
+  &.is-selected {
+    background: var(--theme-main-brand-o5);
+    color: var(--map-brand-primary-symbol-0);
   }
 }
 </style>

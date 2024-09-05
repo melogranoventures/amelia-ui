@@ -89,6 +89,7 @@ import GlobalFillPlusSquare from '@/assets/icons/global/fill/plus-square.svg?com
 import GlobalFillPlus from '@/assets/icons/global/fill/plus.svg?component'
 import GlobalFillQuestionCircle from '@/assets/icons/global/fill/question-circle.svg?component'
 import GlobalFillQuestion from '@/assets/icons/global/fill/question.svg?component'
+import GlobalFillRejected from '@/assets/icons/global/fill/rejected.svg?component'
 import GlobalFillRename from '@/assets/icons/global/fill/rename.svg?component'
 import GlobalFillSearch from '@/assets/icons/global/fill/search.svg?component'
 import GlobalFillSend from '@/assets/icons/global/fill/send.svg?component'
@@ -222,6 +223,7 @@ import GlobalLinePlusCircle from '@/assets/icons/global/line/plus-circle.svg?com
 import GlobalLinePlusSquare from '@/assets/icons/global/line/plus-square.svg?component'
 import GlobalLineQuestionCircle from '@/assets/icons/global/line/question-circle.svg?component'
 import GlobalLineQuestion from '@/assets/icons/global/line/question.svg?component'
+import GlobalLineRejected from '@/assets/icons/global/line/rejected.svg?component'
 import GlobalLineRename from '@/assets/icons/global/line/rename.svg?component'
 import GlobalLineSearch from '@/assets/icons/global/line/search.svg?component'
 import GlobalLineSend from '@/assets/icons/global/line/send.svg?component'
@@ -353,6 +355,7 @@ import GlobalOutlinePlusCircle from '@/assets/icons/global/outline/plus-circle.s
 import GlobalOutlinePlusSquare from '@/assets/icons/global/outline/plus-square.svg?component'
 import GlobalOutlineQuestionCircle from '@/assets/icons/global/outline/question-circle.svg?component'
 import GlobalOutlineQuestion from '@/assets/icons/global/outline/question.svg?component'
+import GlobalOutlineRejected from '@/assets/icons/global/outline/rejected.svg?component'
 import GlobalOutlineRename from '@/assets/icons/global/outline/rename.svg?component'
 import GlobalOutlineSearch from '@/assets/icons/global/outline/search.svg?component'
 import GlobalOutlineSend from '@/assets/icons/global/outline/send.svg?component'
@@ -886,6 +889,7 @@ export default {
       plus: GlobalFillPlus,
       'question-circle': GlobalFillQuestionCircle,
       question: GlobalFillQuestion,
+      rejected: GlobalFillRejected,
       rename: GlobalFillRename,
       search: GlobalFillSearch,
       send: GlobalFillSend,
@@ -1019,6 +1023,7 @@ export default {
       'plus-square': GlobalLinePlusSquare,
       'question-circle': GlobalLineQuestionCircle,
       question: GlobalLineQuestion,
+      rejected: GlobalLineRejected,
       rename: GlobalLineRename,
       search: GlobalLineSearch,
       send: GlobalLineSend,
@@ -1150,6 +1155,7 @@ export default {
       'plus-square': GlobalOutlinePlusSquare,
       'question-circle': GlobalOutlineQuestionCircle,
       question: GlobalOutlineQuestion,
+      rejected: GlobalOutlineRejected,
       rename: GlobalOutlineRename,
       search: GlobalOutlineSearch,
       send: GlobalOutlineSend,
@@ -1591,6 +1597,6 @@ export default {
     yem: FlagsYem,
     zaf: FlagsZaf,
     zmb: FlagsZmb,
-    zwe: FlagsZwe,
+    zwe: FlagsZwe
   }
 }
