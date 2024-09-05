@@ -133,6 +133,8 @@ const onInputBlur = (event: Event) => {
       isInputExpanded.value = false
       emit('toggleInputVisibility', false)
     }
+
+    emit('inputBlurred')
     isInputFocused.value = false
   }, 1)
 }
