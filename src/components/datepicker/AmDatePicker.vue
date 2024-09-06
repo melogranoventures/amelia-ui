@@ -7,37 +7,47 @@
         v-bind="{ ...$props, ...$attrs }"
         popper-class="am-date-picker-popper"
         :popper-options="{ placement: 'bottom-start' }"
-        :prefix-icon="null"
+        :prefix-icon="prefixIconComponent"
+        range-separator="—"
       />
     </ElConfigProvider>
   </div>
 </template>
 
 <script setup lang="ts">
+import { AmIcon } from '@/index'
 import type { DateModelType } from 'element-plus'
 import { dayjs } from 'element-plus'
 import { computed, h, nextTick, ref, shallowRef } from 'vue'
 
-const props = defineProps<{
+interface Props {
   modelValue?: string | number | Date | [DateModelType, DateModelType] | null
   disabled?: boolean
   clearable?: boolean
   weekStart?: number
-}>()
+  prefixIcon?: string
+  prefixIconColor?: string
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  prefixIcon: 'calendar-mark',
+  prefixIconColor: 'var(--map-base-danube-symbol-2)'
+})
 
 const emit = defineEmits(['update:modelValue'])
 
 const amDatePickerRef = ref()
 
-// const prefixIcon = shallowRef({
-//   render() {
-//     return h(AmIcon, {
-//       name: 'calendar-mark',
-//       size: 'xs',
-//       color: 'var(--map-base-danube-symbol-2)'
-//     })
-//   }
-// })
+const prefixIconComponent = props.prefixIcon
+  ? shallowRef({
+      render() {
+        return h(AmIcon, {
+          name: props.prefixIcon,
+          color: props.prefixIconColor
+        })
+      }
+    })
+  : null
 
 dayjs['en'].weekStart = props.weekStart !== undefined ? props.weekStart : 1
 
@@ -63,80 +73,103 @@ const localModelValue = computed({
   .am-input {
     width: 100%;
 
-    // Element Input
-    &.el-input {
+    // Input Wrapper
+    .el-input__wrapper,
+    &.el-input__wrapper {
+      display: flex;
+      border-radius: 8px;
+      box-shadow: none;
+      padding: 0 12px;
+      border: 1px solid var(--map-base-danube-stroke-1);
+      overflow: hidden;
+      background-color: transparent;
+      outline: none;
+      gap: 4px;
       height: 40px;
+      box-sizing: border-box;
+      width: 100%;
+      @include transition(border-color);
 
-      // Input Wrapper
-      .el-input__wrapper {
-        display: flex;
-        border-radius: 8px;
+      // Input
+      input {
+        padding: 0;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 22px;
+        color: var(--map-base-yankees-text-0);
+        border: none;
         box-shadow: none;
-        padding: 0 12px;
-        border: 1px solid var(--map-base-danube-stroke-1);
-        overflow: hidden;
         background-color: transparent;
-        outline: none;
-        gap: 4px;
-        height: 40px;
-        @include transition(border-color);
 
-        // Input
-        input {
-          padding: 0;
-          font-size: 16px;
-          font-style: normal;
-          font-weight: 400;
-          line-height: 22px;
-          color: var(--map-base-yankees-text-0);
-          border: none;
-          box-shadow: none;
-          background-color: transparent;
+        // Placeholder
+        &::placeholder {
+          color: var(--map-base-yankees-text--1);
         }
+      }
 
-        // Suffix
-        .el-input__suffix {
-          margin: 0;
+      // Icon
+      .el-input__icon {
+        width: 24px;
+        @include flipProperty('margin-left', 'margin-right', 4px);
+      }
+
+      // Suffix
+      .el-input__suffix {
+        margin: 0;
+        width: 24px;
+
+        // Suffix Inner
+        .el-input__suffix-inner {
           width: 24px;
 
-          // Suffix Inner
-          .el-input__suffix-inner {
-            width: 24px;
+          // Clear Icon
+          .clear-icon {
+            margin: 0;
 
-            // Clear Icon
-            .clear-icon {
-              margin: 0;
+            // Before
+            &:before {
+              color: var(--map-base-danube-symbol-2);
+              font-style: normal;
+              font-family: 'icomoon', serif;
+              content: '\e908' !important;
+              display: flex;
+              justify-content: center;
+              width: 24px;
+              font-size: 24px;
+            }
 
-              // Before
-              &:before {
-                color: var(--map-base-danube-symbol-2);
-                font-style: normal;
-                font-family: 'icomoon', serif;
-                content: '\e908' !important;
-                display: flex;
-                justify-content: center;
-                width: 24px;
-                font-size: 24px;
-              }
-
-              // SVG
-              svg {
-                display: none;
-              }
+            // SVG
+            svg {
+              display: none;
             }
           }
         }
       }
+    }
 
-      // Input Inner
-      .el-input__inner {
-        @include flipProperty('padding-left', 'padding-right', 0);
-      }
+    // Input Inner
+    .el-input__inner {
+      @include flipProperty('padding-left', 'padding-right', 0);
+    }
 
-      // Prefix
-      .el-input__prefix {
-        display: none;
-      }
+    // Prefix
+    .el-input__prefix {
+      display: none;
+    }
+
+    // Range Separator
+    .el-range-separator {
+      color: var(--map-base-yankees-text-0);
+    }
+  }
+
+  // Hover & Active
+  &:hover,
+  [aria-expanded='true'] {
+    // Input Wrapper
+    .el-input__wrapper {
+      border-color: var(--map-brand-primary-stroke-0);
     }
   }
 }
@@ -144,7 +177,6 @@ const localModelValue = computed({
 // Date Picker Popper
 .am-date-picker-popper.el-popper {
   display: flex;
-  padding: 16px;
   flex-direction: column;
   align-items: center;
   border: none;
@@ -154,140 +186,15 @@ const localModelValue = computed({
   border-radius: 4px;
   background: var(--theme-ground-level-2-foreground);
 
-  // Date Picker
-  .el-date-picker {
-    width: 280px;
+  // Date Picker Panel
+  .el-picker-panel {
     border-radius: 0;
     background: var(--theme-ground-level-2-foreground);
 
     // Panel Body
     .el-picker-panel__body {
-      display: flex;
-      flex-direction: column;
-
-      // Header
-      .el-date-picker__header {
-        height: 24px;
-        box-sizing: content-box;
-        margin: 0;
-        padding-bottom: 16px;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-
-        // Label
-        .el-date-picker__header-label {
-          font-size: 16px;
-          font-style: normal;
-          font-weight: 500;
-          padding: 0 2px;
-          color: var(--theme-main-text-0);
-
-          // Hover
-          &:hover {
-            color: var(--map-brand-primary-symbol-0);
-          }
-        }
-
-        // Prev & Next Button
-        .el-date-picker__prev-btn,
-        .el-date-picker__next-btn {
-          display: flex;
-          gap: 2px;
-          line-height: 24px;
-          height: 24px;
-
-          // Icon
-          i {
-            display: none;
-          }
-
-          // Button
-          button {
-            width: 24px;
-            height: 24px;
-            padding: 0;
-            margin: 0;
-            display: flex;
-            border-radius: 4px;
-            text-align: center;
-            align-items: center;
-            justify-content: center;
-
-            // Hover & Active
-            &:hover,
-            &:active {
-              // Before
-              &:before {
-                color: var(--map-brand-primary-symbol-0);
-              }
-            }
-
-            // Before
-            &:before {
-              font-family: 'icomoon', serif;
-              font-size: 20px;
-              color: var(--map-base-danube-symbol-2);
-            }
-          }
-
-          // Previous Year
-          .d-arrow-left:before {
-            content: '\e904';
-
-            // RTL
-            @include rtl {
-              content: '\e905';
-            }
-          }
-
-          // Previous Month
-          .arrow-left:before {
-            content: '\e902';
-
-            // RTL
-            @include rtl {
-              content: '\e903';
-            }
-          }
-
-          // Next Year
-          .d-arrow-right:before {
-            content: '\e905';
-
-            // RTL
-            @include rtl {
-              content: '\e904';
-            }
-          }
-
-          // Next Month
-          .arrow-right:before {
-            content: '\e903';
-
-            // RTL
-            @include rtl {
-              content: '\e902';
-            }
-          }
-        }
-
-        // Prev Button
-        .el-date-picker__prev-btn {
-          @include flipProperty('margin-right', 'margin-left', auto);
-        }
-
-        // Next Button
-        .el-date-picker__next-btn {
-          @include flipProperty('margin-left', 'margin-right', auto);
-        }
-      }
-
       // Content
       .el-picker-panel__content {
-        margin: 0;
-        width: 100%;
-
         // Date Table
         .el-date-table {
           // Table Body
@@ -341,6 +248,11 @@ const localModelValue = computed({
 
               // TD
               td {
+                height: 36px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+
                 // Today
                 &.today {
                   // Cell
@@ -369,16 +281,36 @@ const localModelValue = computed({
                 // Date Cell
                 .el-date-table-cell {
                   padding: 0;
-                  height: 36px;
+                  height: 28px;
                   display: flex;
                   align-items: center;
                   justify-content: center;
+                  line-height: 36px;
+                  width: 100%;
 
                   // Cell Text
                   .el-date-table-cell__text {
                     font-size: 12px;
                     font-style: normal;
                     font-weight: 400;
+                  }
+                }
+
+                // In Range
+                &.in-range {
+                  // Cell
+                  .el-date-table-cell {
+                    background-color: var(--theme-main-danube-o10);
+                  }
+                }
+
+                // Start & End Dates
+                &.start-date,
+                &.end-date {
+                  // Cell
+                  .el-date-table-cell__text {
+                    background-color: var(--map-brand-primary-symbol-0);
+                    color: $primitive-white;
                   }
                 }
               }
@@ -479,6 +411,253 @@ const localModelValue = computed({
           // Hover
           &.available:hover {
             cursor: pointer;
+          }
+        }
+      }
+    }
+  }
+
+  // Date Picker
+  .el-date-picker {
+    width: 280px;
+    padding: 16px;
+    box-sizing: content-box;
+
+    // Panel Body
+    .el-picker-panel__body {
+      display: flex;
+      flex-direction: column;
+
+      // Header
+      .el-date-picker__header {
+        height: 24px;
+        box-sizing: content-box;
+        margin: 0;
+        padding: 0 0 16px 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        // Label
+        .el-date-picker__header-label {
+          font-size: 16px;
+          font-style: normal;
+          font-weight: 500;
+          padding: 0 2px;
+          color: var(--theme-main-text-0);
+
+          // Hover
+          &:hover {
+            color: var(--map-brand-primary-symbol-0);
+          }
+        }
+
+        // Prev & Next Button
+        .el-date-picker__prev-btn,
+        .el-date-picker__next-btn {
+          display: flex;
+          line-height: 24px;
+          height: 24px;
+
+          // Icon
+          i {
+            display: none;
+          }
+
+          // Button
+          button {
+            width: 24px;
+            height: 24px;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            border-radius: 4px;
+            text-align: center;
+            align-items: center;
+            justify-content: center;
+
+            // Hover & Active
+            &:hover,
+            &:active {
+              // Before
+              &:before {
+                color: var(--map-brand-primary-symbol-0);
+              }
+            }
+
+            // Before
+            &:before {
+              font-family: 'icomoon', serif;
+              font-size: 20px;
+              color: var(--map-base-danube-symbol-2);
+            }
+          }
+
+          // Previous Year
+          .d-arrow-left:before {
+            content: '\e904';
+
+            // RTL
+            @include rtl {
+              content: '\e905';
+            }
+          }
+
+          // Previous Month
+          .arrow-left:before {
+            content: '\e902';
+
+            // RTL
+            @include rtl {
+              content: '\e903';
+            }
+          }
+
+          // Next Year
+          .d-arrow-right:before {
+            content: '\e905';
+
+            // RTL
+            @include rtl {
+              content: '\e904';
+            }
+          }
+
+          // Next Month
+          .arrow-right:before {
+            content: '\e903';
+
+            // RTL
+            @include rtl {
+              content: '\e902';
+            }
+          }
+        }
+
+        // Prev Button
+        .el-date-picker__prev-btn {
+          @include flipProperty('margin-right', 'margin-left', auto);
+        }
+
+        // Next Button
+        .el-date-picker__next-btn {
+          @include flipProperty('margin-left', 'margin-right', auto);
+        }
+      }
+
+      // Content
+      .el-picker-panel__content {
+        margin: 0;
+        width: 100%;
+      }
+    }
+  }
+
+  // Date Range
+  .el-date-range-picker {
+    width: 625px;
+
+    // Panel Body
+    .el-picker-panel__body {
+      // Content
+      .el-picker-panel__content {
+        width: 280px;
+        box-sizing: content-box;
+
+        // Left
+        &.is-left {
+          border-right: 1px solid var(--theme-divider);
+        }
+
+        // Header
+        .el-date-range-picker__header {
+          height: 24px;
+          box-sizing: content-box;
+          padding-bottom: 16px;
+
+          // Label
+          div {
+            font-size: 16px;
+            font-style: normal;
+            font-weight: 500;
+            padding: 0 2px;
+            line-height: 24px;
+            color: var(--theme-main-text-0);
+          }
+
+          // Prev & Next Button
+          .el-picker-panel__icon-btn {
+            line-height: 24px;
+            width: 24px;
+            height: 24px;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            border-radius: 4px;
+            text-align: center;
+            align-items: center;
+            justify-content: center;
+
+            // Icon
+            i {
+              display: none;
+            }
+
+            // Hover & Active
+            &:hover,
+            &:active {
+              // Before
+              &:before {
+                color: var(--map-brand-primary-symbol-0);
+              }
+            }
+
+            // Before
+            &:before {
+              font-family: 'icomoon', serif;
+              font-size: 20px;
+              color: var(--map-base-danube-symbol-2);
+            }
+
+            // Previous Year
+            &.d-arrow-left:before {
+              content: '\e904';
+
+              // RTL
+              @include rtl {
+                content: '\e905';
+              }
+            }
+
+            // Previous Month
+            &.arrow-left:before {
+              content: '\e902';
+
+              // RTL
+              @include rtl {
+                content: '\e903';
+              }
+            }
+
+            // Next Year
+            &.d-arrow-right:before {
+              content: '\e905';
+
+              // RTL
+              @include rtl {
+                content: '\e904';
+              }
+            }
+
+            // Next Month
+            &.arrow-right:before {
+              content: '\e903';
+
+              // RTL
+              @include rtl {
+                content: '\e902';
+              }
+            }
           }
         }
       }

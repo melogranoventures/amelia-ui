@@ -345,7 +345,6 @@ onUnmounted(() => {
       top: 50%;
       transform: translateY(-50%);
       transform-origin: top left;
-      color: var(--map-base-yankees-text-0);
       font-size: 16px;
       font-style: normal;
       font-weight: 400;
