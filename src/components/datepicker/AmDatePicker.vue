@@ -4,11 +4,16 @@
       <ElDatePicker
         v-model="localModelValue"
         class="am-input am-input__size__default"
+        :class="{
+          'has-value': Array.isArray(localModelValue) ? localModelValue.length > 0 : localModelValue
+        }"
         v-bind="{ ...$props, ...$attrs }"
         popper-class="am-date-picker-popper"
         :popper-options="{ placement: 'bottom-start' }"
         :prefix-icon="prefixIconComponent"
+        :clear-icon="clearIconComponent"
         range-separator="—"
+        @change="() => emit('change', localModelValue)"
       />
     </ElConfigProvider>
   </div>
@@ -16,17 +21,17 @@
 
 <script setup lang="ts">
 import { AmIcon } from '@/index'
-import type { DateModelType } from 'element-plus'
 import { dayjs } from 'element-plus'
 import { computed, h, nextTick, ref, shallowRef } from 'vue'
 
 interface Props {
-  modelValue?: string | number | Date | [DateModelType, DateModelType] | null
+  modelValue?: string | number | Date | [Date, Date] | [string, string] | null
   disabled?: boolean
   clearable?: boolean
   weekStart?: number
   prefixIcon?: string
   prefixIconColor?: string
+  prefixIconColorWhenActive?: string
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -34,7 +39,7 @@ const props = withDefaults(defineProps<Props>(), {
   prefixIconColor: 'var(--map-base-danube-symbol-2)'
 })
 
-const emit = defineEmits(['update:modelValue'])
+const emit = defineEmits(['update:modelValue', 'change'])
 
 const amDatePickerRef = ref()
 
@@ -49,6 +54,15 @@ const prefixIconComponent = props.prefixIcon
     })
   : null
 
+const clearIconComponent = shallowRef({
+  render() {
+    return h(AmIcon, {
+      name: 'close-circle',
+      color: 'var(--map-base-danube-symbol-2)'
+    })
+  }
+})
+
 dayjs['en'].weekStart = props.weekStart !== undefined ? props.weekStart : 1
 
 const localModelValue = computed({
@@ -58,7 +72,14 @@ const localModelValue = computed({
   set(value) {
     emit('update:modelValue', value)
     nextTick(() => {
-      amDatePickerRef.value.querySelector('.el-input__inner').blur()
+      const datePickerInput = amDatePickerRef.value.querySelector('.el-input__inner')
+      const dateRangePickerInputs = amDatePickerRef.value.querySelectorAll('.el-range-input')
+
+      if (datePickerInput) {
+        datePickerInput.blur()
+      } else if (dateRangePickerInputs.length) {
+        dateRangePickerInputs.forEach((input: { blur: () => any }) => input.blur())
+      }
     })
   }
 })
@@ -72,6 +93,7 @@ const localModelValue = computed({
   // Input
   .am-input {
     width: 100%;
+    height: 40px;
 
     // Input Wrapper
     .el-input__wrapper,
@@ -108,10 +130,31 @@ const localModelValue = computed({
         }
       }
 
+      // Range Input
+      .el-range-input {
+        text-overflow: ellipsis;
+        overflow: hidden;
+        white-space: nowrap;
+      }
+
       // Icon
       .el-input__icon {
         width: 24px;
+      }
+
+      // Range Icon
+      .el-range__icon {
         @include flipProperty('margin-left', 'margin-right', 4px);
+
+        // SVG
+        svg {
+          @include transition(all, 0.2s);
+        }
+      }
+
+      // Clear Icon
+      .el-range__close-icon {
+        @include flipProperty('margin-right', 'margin-left', 4px);
       }
 
       // Suffix
@@ -168,8 +211,38 @@ const localModelValue = computed({
   &:hover,
   [aria-expanded='true'] {
     // Input Wrapper
-    .el-input__wrapper {
+    .el-input__wrapper,
+    &.el-input__wrapper {
       border-color: var(--map-brand-primary-stroke-0);
+
+      // Range Icon
+      .el-range__icon svg {
+        fill: v-bind(prefixIconColorWhenActive);
+      }
+    }
+  }
+
+  // Has Value
+  .has-value {
+    // Input Wrapper
+    .el-input__wrapper,
+    &.el-input__wrapper {
+      // Range Icon
+      .el-range__icon svg {
+        fill: v-bind(prefixIconColorWhenActive);
+      }
+
+      // Close Icon
+      .el-range__close-icon--hidden {
+        opacity: 1;
+        visibility: visible;
+
+        // Tablet & Up
+        @include tablet-and-up {
+          opacity: 0;
+          visibility: hidden;
+        }
+      }
     }
   }
 }
@@ -311,6 +384,17 @@ const localModelValue = computed({
                   .el-date-table-cell__text {
                     background-color: var(--map-brand-primary-symbol-0);
                     color: $primitive-white;
+                  }
+
+                  // Today
+                  &.today {
+                    // Cell
+                    .el-date-table-cell {
+                      // Cell Text
+                      .el-date-table-cell__text {
+                        color: $primitive-white;
+                      }
+                    }
                   }
                 }
               }

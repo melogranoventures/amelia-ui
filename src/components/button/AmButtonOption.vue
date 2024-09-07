@@ -8,11 +8,9 @@
       {
         'is-active': props.active,
         'is-loading': props.loading,
-        'is-icon-start': (props.iconStart || $slots['icon-start']) && $slots.default()[0].children[0].children,
+        'is-icon-start': (props.iconStart || $slots['icon-start']) && $slots.default,
         'is-icon-end': props.iconEnd && $slots.default,
-        'is-icon-only':
-          (props.iconStart || props.iconEnd) &&
-          !$slots.default()[0].children[0].children
+        'is-icon-only': (props.iconStart || props.iconEnd) && !$slots.default
       }
     ]"
     :style="{ width: props.fullWidth ? '100%' : undefined }"
@@ -32,7 +30,7 @@
       size="d"
       class="am-button-option__icon-start"
     />
-    <span v-if="$slots.default()[0].children[0].children">
+    <span v-if="$slots.default">
       <slot />
     </span>
     <AmIcon

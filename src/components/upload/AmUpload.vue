@@ -20,8 +20,8 @@
           <!-- Upload Text -->
 
           <!-- Upload Requirements -->
-          <div v-if="uploadRequirements" class="regular-12 text-muted">
-            {{ uploadRequirements }}
+          <div v-if="props.uploadRequirements" class="regular-12 text-muted">
+            {{ props.uploadRequirements }}
           </div>
           <!-- /Upload Requirements -->
         </div>
