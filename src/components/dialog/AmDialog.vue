@@ -48,7 +48,7 @@ import { useSwipe } from '@vueuse/core'
 import { computed, ref } from 'vue'
 interface Props {
   modelValue: boolean
-  title: string
+  title?: string
   subtitle?: string
   showClose?: boolean
   width?: string

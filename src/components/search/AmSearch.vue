@@ -173,14 +173,14 @@ const clearInput = () => {
   border: 1px solid var(--map-base-danube-stroke-1);
   height: 40px;
   -webkit-tap-highlight-color: transparent;
-  @include flipProperty('padding-left', 'padding-right', 7px);
-  @include flipProperty('padding-right', 'padding-left', 7px);
+  @include flipProperty('padding-left', 'padding-right', 8px);
+  @include flipProperty('padding-right', 'padding-left', 8px);
   @include transition(all, 0.2s);
 
   // Tablet & Up
   @include tablet-and-up {
-    @include flipProperty('padding-left', 'padding-right', 15px);
-    @include flipProperty('padding-right', 'padding-left', 15px);
+    @include flipProperty('padding-left', 'padding-right', 16px);
+    @include flipProperty('padding-right', 'padding-left', 16px);
   }
 
   // Hover, Focus, Has Value
@@ -207,11 +207,11 @@ const clearInput = () => {
   // Icon Search
   &__icon-search {
     position: absolute;
-    @include flipProperty('left', 'right', 7px);
+    @include flipProperty('left', 'right', 8px);
 
     // Tablet & Up
     @include tablet-and-up {
-      @include flipProperty('left', 'right', 15px);
+      @include flipProperty('left', 'right', 16px);
     }
   }
 
@@ -239,11 +239,11 @@ const clearInput = () => {
     &:hover:not(:focus-within) {
       // Input
       input {
-        @include flipProperty('padding-right', 'padding-left', 35px);
+        @include flipProperty('padding-right', 'padding-left', 36px);
 
         // Tablet & Up
         @include tablet-and-up {
-          @include flipProperty('padding-right', 'padding-left', 43px);
+          @include flipProperty('padding-right', 'padding-left', 44px);
         }
       }
     }
@@ -268,14 +268,14 @@ const clearInput = () => {
     margin: 0;
     box-shadow: none !important;
     outline: none !important;
-    @include flipProperty('padding-left', 'padding-right', 35px);
-    @include flipProperty('padding-right', 'padding-left', 7px);
+    @include flipProperty('padding-left', 'padding-right', 36px);
+    @include flipProperty('padding-right', 'padding-left', 8px);
     @include flipProperty('left', 'right', 0);
 
     // Tablet & Up
     @include tablet-and-up {
-      @include flipProperty('padding-left', 'padding-right', 43px);
-      @include flipProperty('padding-right', 'padding-left', 15px);
+      @include flipProperty('padding-left', 'padding-right', 44px);
+      @include flipProperty('padding-right', 'padding-left', 16px);
     }
 
     // Placeholder
@@ -290,11 +290,11 @@ const clearInput = () => {
     cursor: pointer;
     position: absolute;
     height: 100%;
-    @include flipProperty('right', 'left', 7px);
+    @include flipProperty('right', 'left', 8px);
 
     // Tablet & Up
     @include tablet-and-up {
-      @include flipProperty('right', 'left', 15px);
+      @include flipProperty('right', 'left', 16px);
     }
   }
 

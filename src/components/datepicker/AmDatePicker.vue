@@ -142,21 +142,6 @@ const localModelValue = computed({
         width: 24px;
       }
 
-      // Range Icon
-      .el-range__icon {
-        @include flipProperty('margin-left', 'margin-right', 4px);
-
-        // SVG
-        svg {
-          @include transition(all, 0.2s);
-        }
-      }
-
-      // Clear Icon
-      .el-range__close-icon {
-        @include flipProperty('margin-right', 'margin-left', 4px);
-      }
-
       // Suffix
       .el-input__suffix {
         margin: 0;

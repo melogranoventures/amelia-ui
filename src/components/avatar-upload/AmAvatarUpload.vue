@@ -46,8 +46,8 @@ import AmButtonAction from '@/components/button/AmButtonAction.vue'
 
 const props = withDefaults(defineProps<{
   imageSrc?: string | null,
-  size: 'l' | 'd',
-  multiple: boolean,
+  size?: 'l' | 'd',
+  multiple?: boolean,
 }>(), {
   size: 'l',
   multiple: false
