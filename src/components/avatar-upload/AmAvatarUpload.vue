@@ -9,7 +9,7 @@
       <div v-if="!imageSrc" class="am-flex am-flex-direction-column am-align-items-center">
         <AmIcon name="upload-cloud" size="l" color='var(--map-base-danube-fill-3)' class="am-mb-4" />
         <div :class="isLargeSize ? 'medium-14' : 'medium-12'" style="color: var(--map-brand-primary-symbol-1);">Upload Avatar</div>
-        <div :class="isLargeSize ? 'regular-12': 'regular-10'">SVG, PNG, JPG</div>
+        <div :class="isLargeSize ? 'regular-12': 'regular-10'">PNG, JPG, JPEG</div>
       </div>
       <!-- /Empty State -->
 
