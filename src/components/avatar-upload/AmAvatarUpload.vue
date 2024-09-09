@@ -14,7 +14,9 @@
       <!-- /Empty State -->
 
       <template v-else>
-        <div class="am-avatar-upload__inner__replace">
+        <div
+          class="am-avatar-upload__inner__replace"
+        >
           <AmIcon
             name="arrow-tail-refresh"
             category="arrows"
@@ -90,15 +92,22 @@ const replaceFile = () => {
     position: relative;
     cursor: pointer;
 
+    &:hover {
+      .am-avatar-upload__inner__replace {
+        display: flex;
+      }
+    }
+
     &__replace {
       width: 100%;
       height: 100%;
-      display: flex;
+      display: none;
       justify-content: center;
       align-items: center;
       flex-direction: column;
       background: rgba(7, 14, 22, 0.70);
       border-radius: 50%;
+      transition: opacity 0.2s;
     }
 
     &__delete {
