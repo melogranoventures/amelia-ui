@@ -47,6 +47,7 @@ declare module 'vue' {
     AmSelect: typeof import('./src/components/select/AmSelect.vue')['default']
     AmSkeleton: typeof import('./src/components/skeleton/AmSkeleton.vue')['default']
     AmSkeletonItem: typeof import('./src/components/skeleton/AmSkeletonItem.vue')['default']
+    AmStatusDropdownButton: typeof import('./src/components/status-dropdown/AmStatusDropdownButton.vue')['default']
     AmTable: typeof import('./src/components/table/AmTable.vue')['default']
     AmTableCellRenderer: typeof import('./src/components/table/AmTableCellRenderer.vue')['default']
     AmTableColumn: typeof import('./src/components/table/AmTableColumn.vue')['default']

@@ -3,7 +3,36 @@
     Switch Theme
   </AmButtonOption>
   <div>
-    <AmSearch v-model="ruleForm.input" placeholder="Search customers..." :should-collapse-on-mobile="false" />
+    <AmSearch
+      v-model="ruleForm.input"
+      placeholder="Search customers..."
+      :should-collapse-on-mobile="false"
+    />
+    <br />
+    <br />
+    <AmStatusDropdownButton size="l" icon="check-circle" type="success">Active</AmStatusDropdownButton>
+    <br />
+    <AmStatusDropdownButton size="m" icon="check-circle" type="success">Active</AmStatusDropdownButton>
+    <br />
+    <AmStatusDropdownButton icon="check-circle" type="success">Active</AmStatusDropdownButton>
+    <br />
+    <AmStatusDropdownButton size="s" icon="check-circle" type="success">Active</AmStatusDropdownButton>
+    <br />
+    <AmStatusDropdownButton size="xs" icon="check-circle" type="success">Active</AmStatusDropdownButton>
+    <br />
+    <AmStatusDropdownButton icon="close-circle" type="error">Canceled</AmStatusDropdownButton>
+    <br />
+    <AmStatusDropdownButton icon="arrow-tail-refresh" icon-category="arrows" type="warning">Pending</AmStatusDropdownButton>
+    <br />
+    <AmStatusDropdownButton icon="clock-circle" icon-type="outline" type="yellow">Waiting...</AmStatusDropdownButton>
+    <br />
+    <AmStatusDropdownButton icon="rejected" type="dusk">Rejected</AmStatusDropdownButton>
+    <br />
+    <AmStatusDropdownButton icon="user-no-show-1" type="blossom">No-Show</AmStatusDropdownButton>
+    <br />
+    <AmStatusDropdownButton icon="cart" type="deep-denim">Full</AmStatusDropdownButton>
+    <br />
+    <AmStatusDropdownButton icon="cart" type="ocean">Prepaid</AmStatusDropdownButton>
     <br />
     <br />
     <AmFilter
@@ -42,6 +71,7 @@
 <script setup lang="ts">
 import { nextTick, ref, watch } from 'vue'
 import AmSearch from './components/search/AmSearch.vue'
+import AmStatusDropdown from './components/status-dropdown/AmStatusDropdownButton.vue'
 
 const activeName = ref('first')
 
