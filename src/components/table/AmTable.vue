@@ -101,7 +101,7 @@
                     class="am-table__header__sort"
                     :class="getColumnSortClass(column)"
                     size="xs"
-                    color="var(--theme-main-text--1)"
+                    color="var(--map-base-yankees-text--2)"
                     name="arrow-down-up"
                     category="arrows"
                     outer-size="20px"
