@@ -53,3 +53,4 @@ export { default as AmMessage } from '@/plugins/amMessage.ts'
 
 // Types
 export type { UploadUserFile } from 'element-plus'
+export type { IconCategory } from '@/types/icon-types'
