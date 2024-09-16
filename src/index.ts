@@ -3,6 +3,7 @@
 // Components
 export { default as AmAlert } from '@/components/alert/AmAlert.vue'
 export { default as AmAvatar } from '@/components/avatar/AmAvatar.vue'
+export { default as AmAvatarGroup } from '@/components/avatar/AmAvatarGroup.vue'
 export { default as AmAvatarUpload } from '@/components/avatar-upload/AmAvatarUpload.vue'
 export { default as AmBadge } from '@/components/badge/AmBadge.vue'
 export { default as AmBadgeGroup } from '@/components/badge/AmBadgeGroup.vue'

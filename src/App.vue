@@ -3,68 +3,16 @@
     Switch Theme
   </AmButtonOption>
   <div>
-    <AmSearch
-      v-model="ruleForm.input"
-      placeholder="Search customers..."
-      :should-collapse-on-mobile="false"
+    <AmAvatarGroup
+      :avatars="[
+        { src: null, label: 'John Doe1' },
+        { src: null, label: 'John Doe2' },
+        { src: null, label: 'John Doe3' },
+        { src: null, label: 'John Doe4' },
+        { src: null, label: 'John Doe5' }
+      ]"
     />
     <br />
-    <br />
-    <AmStatusDropdownButton size="l" icon="check-circle" type="success">Active</AmStatusDropdownButton>
-    <br />
-    <AmStatusDropdownButton size="m" icon="check-circle" type="success">Active</AmStatusDropdownButton>
-    <br />
-    <AmStatusDropdownButton icon="check-circle" type="success">Active</AmStatusDropdownButton>
-    <br />
-    <AmStatusDropdownButton size="s" icon="check-circle" type="success">Active</AmStatusDropdownButton>
-    <br />
-    <AmStatusDropdownButton size="xs" icon="check-circle" type="success">Active</AmStatusDropdownButton>
-    <br />
-    <AmStatusDropdownButton icon="close-circle" type="error">Canceled</AmStatusDropdownButton>
-    <br />
-    <AmStatusDropdownButton icon="arrow-tail-refresh" icon-category="arrows" type="warning">Pending</AmStatusDropdownButton>
-    <br />
-    <AmStatusDropdownButton icon="clock-circle" icon-type="outline" type="yellow">Waiting...</AmStatusDropdownButton>
-    <br />
-    <AmStatusDropdownButton icon="rejected" type="dusk">Rejected</AmStatusDropdownButton>
-    <br />
-    <AmStatusDropdownButton icon="user-no-show-1" type="blossom">No-Show</AmStatusDropdownButton>
-    <br />
-    <AmStatusDropdownButton icon="cart" type="deep-denim">Full</AmStatusDropdownButton>
-    <br />
-    <AmStatusDropdownButton icon="cart" type="ocean">Prepaid</AmStatusDropdownButton>
-    <br />
-    <br />
-    <AmFilter
-      v-model="status"
-      size="xs"
-      icon="check-circle"
-      placeholder="Status"
-      clearable
-      :options="statusOptions"
-    />
-    <br />
-    <br />
-    <AmTabs v-model="activeName" class="demo-tabs">
-      <AmTabPane label="User" name="first">User</AmTabPane>
-      <AmTabPane label="Config" name="second">Config</AmTabPane>
-      <AmTabPane label="Role" name="third">Role</AmTabPane>
-      <AmTabPane label="Task" name="fourth">Task</AmTabPane>
-    </AmTabs>
-    <br />
-    <br />
-    <AmIcon name="rejected" color="red" />
-    <br />
-    <br />
-    <AmTable
-      :data="tableData"
-      :default-sort="{ prop: 'date', order: 'descending' }"
-      style="width: 100%"
-    >
-      <AmTableColumn prop="date" label="Date" :sortable="true" :width="180" />
-      <AmTableColumn prop="name" label="Name" :sortable="true" :width="180" />
-      <AmTableColumn prop="address" :width="500" label="Address" />
-    </AmTable>
   </div>
 </template>
 
@@ -72,6 +20,7 @@
 import { nextTick, ref, watch } from 'vue'
 import AmSearch from './components/search/AmSearch.vue'
 import AmStatusDropdown from './components/status-dropdown/AmStatusDropdownButton.vue'
+import AmAvatarGroup from './components/avatar/AmAvatarGroup.vue'
 
 const activeName = ref('first')
 

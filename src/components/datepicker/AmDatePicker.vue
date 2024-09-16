@@ -5,7 +5,10 @@
         v-model="localModelValue"
         class="am-input am-input__size__default"
         :class="{
-          'has-value': Array.isArray(localModelValue) ? localModelValue.length > 0 : localModelValue
+          'has-value': Array.isArray(localModelValue)
+            ? localModelValue.length > 0
+            : localModelValue,
+          'is-clearable': props.clearable
         }"
         v-bind="{ ...$props, ...$attrs }"
         popper-class="am-date-picker-popper"
@@ -82,6 +85,10 @@ const localModelValue = computed({
       }
     })
   }
+})
+
+const prefixIconColorWhenActiveComputed = computed(() => {
+  return props.prefixIconColorWhenActive || props.prefixIconColor
 })
 </script>
 
@@ -202,7 +209,7 @@ const localModelValue = computed({
 
       // Range Icon
       .el-range__icon svg {
-        fill: v-bind(prefixIconColorWhenActive);
+        fill: v-bind(prefixIconColorWhenActiveComputed);
       }
     }
   }
@@ -214,18 +221,25 @@ const localModelValue = computed({
     &.el-input__wrapper {
       // Range Icon
       .el-range__icon svg {
-        fill: v-bind(prefixIconColorWhenActive);
+        fill: v-bind(prefixIconColorWhenActiveComputed);
       }
+    }
 
-      // Close Icon
-      .el-range__close-icon--hidden {
-        opacity: 1;
-        visibility: visible;
+    // Clearable
+    &.is-clearable {
+      // Input Wrapper
+      .el-input__wrapper,
+      &.el-input__wrapper {
+        // Close Icon
+        .el-range__close-icon--hidden {
+          opacity: 1;
+          visibility: visible;
 
-        // Tablet & Up
-        @include tablet-and-up {
-          opacity: 0;
-          visibility: hidden;
+          // Tablet & Up
+          @include tablet-and-up {
+            opacity: 0;
+            visibility: hidden;
+          }
         }
       }
     }

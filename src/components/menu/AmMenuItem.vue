@@ -31,7 +31,7 @@ const props = defineProps<{
 }>()
 </script>
 
-<style scoped lang="scss">
+<style lang="scss">
 .am-menu-item {
   display: flex;
   gap: 8px;

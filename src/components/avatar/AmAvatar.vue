@@ -1,12 +1,15 @@
 <template>
   <div class="am-avatar" :class="[`size-${props.size}`]">
-    <img v-if="props.src && !isError" :src="props.src" alt="" @error="handleError" />
+    <span v-if="$slots.default" :class="getRemainingFontSize()">
+      <slot />
+    </span>
+    <img v-else-if="props.src && !isError" :src="props.src" alt="" @error="handleError" />
     <AmIcon
       v-else
       :name="props.icon"
       :size="iconSize[props.size].size"
       :outer-size="iconSize[props.size].outerSize"
-      color="var(--map-base-danube-fill-3)"
+      :color="props.iconColor"
     />
   </div>
 </template>
@@ -21,25 +24,37 @@ const iconSize = {
   d: { size: 'd', outerSize: '24px' },
   m: { size: 'xl', outerSize: '28px' },
   l: { size: 'xxl', outerSize: '32px' },
-  xl: { size: 'xxl', outerSize: '32px' },
+  xl: { size: 'xxl', outerSize: '32px' }
 }
 
 interface Props {
-  size?: 'xxs'| 'xs' | 's' | 'd' | 'm' | 'l' | 'xl',
-  src?: string,
+  size?: 'xxs' | 'xs' | 's' | 'd' | 'm' | 'l' | 'xl'
+  src?: string
   icon?: string
+  iconColor?: string
 }
 
 const props = withDefaults(defineProps<Props>(), {
   size: 'd',
   src: null,
-  icon: 'user'
+  icon: 'user',
+  iconColor: 'var(--map-base-danube-fill-3)'
 })
 
 const isError = ref<boolean>(false)
 
 const handleError = () => {
   isError.value = true
+}
+
+const getRemainingFontSize = () => {
+  if (props.size === 'xxs') return 'medium-10'
+  if (props.size === 'xs') return 'medium-12'
+  if (props.size === 's') return 'medium-14'
+  if (props.size === 'd') return 'medium-16'
+  if (props.size === 'm') return 'medium-18'
+  if (props.size === 'l') return 'medium-20'
+  if (props.size === 'xl') return 'medium-24'
 }
 </script>
 

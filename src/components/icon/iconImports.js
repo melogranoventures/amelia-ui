@@ -13,6 +13,8 @@ import GlobalFillCalendarOff from '@/assets/icons/global/fill/calendar-off.svg?c
 import GlobalFillCalendarSearch from '@/assets/icons/global/fill/calendar-search.svg?component'
 import GlobalFillCalendarSpecialDate from '@/assets/icons/global/fill/calendar-special-date.svg?component'
 import GlobalFillCart from '@/assets/icons/global/fill/cart.svg?component'
+import GlobalFillCartCheck from '@/assets/icons/global/fill/cart-check.svg?component'
+import GlobalFillCartCross from '@/assets/icons/global/fill/cart-cross.svg?component'
 import GlobalFillCc from '@/assets/icons/global/fill/cc.svg?component'
 import GlobalFillChatRoundDots from '@/assets/icons/global/fill/chat-round-dots.svg?component'
 import GlobalFillCheck1 from '@/assets/icons/global/fill/check-1.svg?component'
@@ -153,6 +155,8 @@ import GlobalLineCalendarOff from '@/assets/icons/global/line/calendar-off.svg?c
 import GlobalLineCalendarSearch from '@/assets/icons/global/line/calendar-search.svg?component'
 import GlobalLineCalendarSpecialDate from '@/assets/icons/global/line/calendar-special-date.svg?component'
 import GlobalLineCart from '@/assets/icons/global/line/cart.svg?component'
+import GlobalLineCartCheck from '@/assets/icons/global/line/cart-check.svg?component'
+import GlobalLineCartCross from '@/assets/icons/global/line/cart-cross.svg?component'
 import GlobalLineCc from '@/assets/icons/global/line/cc.svg?component'
 import GlobalLineChatRoundDots from '@/assets/icons/global/line/chat-round-dots.svg?component'
 import GlobalLineCheck1 from '@/assets/icons/global/line/check-1.svg?component'
@@ -284,6 +288,8 @@ import GlobalOutlineCalendarOff from '@/assets/icons/global/outline/calendar-off
 import GlobalOutlineCalendarSearch from '@/assets/icons/global/outline/calendar-search.svg?component'
 import GlobalOutlineCalendarSpecialDate from '@/assets/icons/global/outline/calendar-special-date.svg?component'
 import GlobalOutlineCart from '@/assets/icons/global/outline/cart.svg?component'
+import GlobalOutlineCartCheck from '@/assets/icons/global/outline/cart-check.svg?component'
+import GlobalOutlineCartCross from '@/assets/icons/global/outline/cart-cross.svg?component'
 import GlobalOutlineCc from '@/assets/icons/global/outline/cc.svg?component'
 import GlobalOutlineChatRoundDots from '@/assets/icons/global/outline/chat-round-dots.svg?component'
 import GlobalOutlineCheck1 from '@/assets/icons/global/outline/check-1.svg?component'
@@ -847,6 +853,8 @@ export default {
       'calendar-search': GlobalFillCalendarSearch,
       'calendar-special-date': GlobalFillCalendarSpecialDate,
       cart: GlobalFillCart,
+      'cart-check': GlobalFillCartCheck,
+      'cart-cross': GlobalFillCartCross,
       cc: GlobalFillCc,
       'chat-round-dots': GlobalFillChatRoundDots,
       'check-1': GlobalFillCheck1,
@@ -987,6 +995,8 @@ export default {
       'calendar-search': GlobalLineCalendarSearch,
       'calendar-special-date': GlobalLineCalendarSpecialDate,
       cart: GlobalLineCart,
+      'cart-check': GlobalLineCartCheck,
+      'cart-cross': GlobalLineCartCross,
       cc: GlobalLineCc,
       'chat-round-dots': GlobalLineChatRoundDots,
       'check-1': GlobalLineCheck1,
@@ -1118,6 +1128,8 @@ export default {
       'calendar-search': GlobalOutlineCalendarSearch,
       'calendar-special-date': GlobalOutlineCalendarSpecialDate,
       cart: GlobalOutlineCart,
+      'cart-check': GlobalOutlineCartCheck,
+      'cart-cross': GlobalOutlineCartCross,
       cc: GlobalOutlineCc,
       'chat-round-dots': GlobalOutlineChatRoundDots,
       'check-1': GlobalOutlineCheck1,
@@ -1385,22 +1397,22 @@ export default {
   },
   'text-formatting': {
     'bg-color': EditorBgColor,
-    'code': EditorCode,
-    'color': EditorColor,
+    code: EditorCode,
+    color: EditorColor,
     'color-circle': EditorColorCircle,
-    'highlight': EditorHighlight,
+    highlight: EditorHighlight,
     'horizontal-rule': EditorHorizontalRule,
-    'image': EditorImage,
+    image: EditorImage,
     'inline-code': EditorInlineCode,
     'letter-color': EditorLetterColor,
-    'link': EditorLink,
+    link: EditorLink,
     'list-bulleted': EditorListBullet,
     'list-numbered': EditorListNumbered,
-    'paragraph': EditorParagraph,
+    paragraph: EditorParagraph,
     'paragraph-left': EditorParagraphLeft,
     'paragraph-right': EditorParagraphRight,
-    'quotes': EditorQuotes,
-    'redo': EditorRedo,
+    quotes: EditorQuotes,
+    redo: EditorRedo,
     'text-align-center': EditorTextAlignCenter,
     'text-align-justify': EditorTextAlignJustify,
     'text-align-left': EditorTextAlignLeft,
@@ -1411,13 +1423,12 @@ export default {
     'text-italic': EditorTextItalic,
     'text-strikethrough': EditorTextStrikethrough,
     'text-underline': EditorTextUnderline,
-    'tx': EditorTx,
-    'type29': EditorType29,
-    'undo': EditorUndo,
+    tx: EditorTx,
+    type29: EditorType29,
+    undo: EditorUndo,
     'x2-down': EditorX2Down,
     'x2-up': EditorX2Up
-  }
-  ,
+  },
   'payment-methods': {
     mollie: PaymentMethodsMollie,
     paypal: PaymentMethodsPaypal,

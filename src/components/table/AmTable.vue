@@ -94,7 +94,7 @@
                     @click="scrollToNextColumn"
                   />
                 </div>
-                <div class="am-flex am-align-items-center am-gap-4" v-else>
+                <div class="am-flex am-align-items-center am-gap-8" v-else>
                   <span class="text-secondary">{{ column.label }}</span>
                   <AmIcon
                     v-if="column.sortable"
