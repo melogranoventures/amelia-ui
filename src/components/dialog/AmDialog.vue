@@ -16,7 +16,7 @@
             v-if="props.title"
             class="am-dialog__header__title am-flex am-flex-direction-column am-gap-8"
           >
-            <div class="am-flex am-gap-8 am-justify-content-between am-align-items-center">
+            <div class="am-flex am-gap-8 am-justify-content-between am-align-items-center am-mr-16">
               <span class="medium-18">{{ props.title }}</span>
               <slot name="titleButton" />
             </div>
@@ -35,7 +35,9 @@
           </div>
         </div>
       </template>
-      <slot />
+      <div v-if="!!$slots.default" class="am-dialog__body">
+        <slot />
+      </div>
       <template v-if="$slots.footer" #footer>
         <slot name="footer" />
       </template>
@@ -49,7 +51,7 @@ import { computed, ref } from 'vue'
 interface Props {
   modelValue: boolean
   title?: string
-  subtitle?: string
+  subtitle?: string | null
   showClose?: boolean
   width?: string
 }
@@ -198,9 +200,8 @@ const calculateDialogHeight = () => {
       }
     }
 
-    // Body
+    // Element Body
     .el-dialog__body {
-      padding: 0 16px 24px;
       width: 100%;
       height: 100%;
       box-sizing: border-box;
@@ -210,9 +211,18 @@ const calculateDialogHeight = () => {
 
       // Tablet And Up
       @include tablet-and-up {
-        padding: 0 24px 24px;
         height: initial;
         max-height: unset;
+      }
+
+      // Body
+      .am-dialog__body {
+        padding: 0 16px 24px;
+
+        // Tablet And Up
+        @include tablet-and-up {
+          padding: 0 24px 24px;
+        }
       }
     }
 
