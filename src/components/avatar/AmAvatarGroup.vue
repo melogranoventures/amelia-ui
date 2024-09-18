@@ -9,7 +9,7 @@
       :icon="icon"
       :iconColor="iconColor"
     />
-    <AmAvatar :size="size">+{{ remainingNumber }}</AmAvatar>
+    <AmAvatar v-if="remainingNumber > 0" :size="size">+{{ remainingNumber }}</AmAvatar>
   </div>
 </template>
 
