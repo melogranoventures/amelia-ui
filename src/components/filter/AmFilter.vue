@@ -91,6 +91,7 @@
           :options="options"
           :selected-items="tempModelValue"
           :filter-text="filterText"
+          :loading="isLoading"
           @select="selectTempOption"
         />
         <!-- /Items -->
@@ -142,6 +143,7 @@
           :options="options"
           :selected-items="localModelValue"
           :filter-text="filterText"
+          :loading="isLoading"
           @select="selectOption"
         />
       </AmScrollbar>
@@ -153,7 +155,7 @@
 
 <script setup lang="ts">
 import { onClickOutside } from '@vueuse/core'
-import { ref, unref, computed } from 'vue'
+import { ref, unref, computed, type Ref } from 'vue'
 import type { IconCategory } from '@/types/icon-types'
 import utilResponsive from '@/utils/utilResponsive'
 
@@ -198,10 +200,11 @@ const props = withDefaults(defineProps<Props>(), {
 
 const emit = defineEmits(['update:modelValue', 'visibleChange', 'change'])
 
-const isOpen = ref(false)
+const isOpen: Ref<boolean> = ref(false)
+const isLoading: Ref<boolean> = ref(false)
 const filterButtonRef = ref(null)
 const filterPopoverRef = ref(null)
-const filterText = ref('')
+const filterText: Ref<string> = ref('')
 
 onClickOutside(filterButtonRef, () => {
   unref(filterPopoverRef)
@@ -263,7 +266,6 @@ const clearSelection = () => {
 
 const openFilterOptions = (isMobile: boolean) => {
   if (isMobile) {
-    // check if array
     if (Array.isArray(localModelValue.value)) {
       tempModelValue.value = [...localModelValue.value]
     } else {
@@ -272,6 +274,8 @@ const openFilterOptions = (isMobile: boolean) => {
 
     isOpen.value = true
   }
+
+  executeRemoteMethod('')
 }
 
 const closeFilterOptions = () => {
@@ -320,7 +324,9 @@ const resetFilters = () => {
 
 const executeRemoteMethod = async (value: string) => {
   if (props.remoteMethod) {
+    isLoading.value = true
     await props.remoteMethod(value)
+    isLoading.value = false
   }
 }
 </script>

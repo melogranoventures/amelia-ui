@@ -14,9 +14,11 @@
           <div class="am-dialog__header__drag-handle" />
           <div
             v-if="props.title"
-            class="am-dialog__header__title am-flex am-flex-direction-column am-gap-8"
+            class="am-dialog__header__title-wrapper am-flex am-flex-direction-column am-gap-8"
           >
-            <div class="am-flex am-gap-8 am-justify-content-between am-align-items-center am-mr-16">
+            <div
+              class="am-dialog__header__title am-flex am-gap-8 am-justify-content-between am-align-items-center"
+            >
               <span class="medium-18">{{ props.title }}</span>
               <slot name="titleButton" />
             </div>
@@ -176,13 +178,21 @@ const calculateDialogHeight = () => {
         }
       }
 
-      // Title
-      &__title {
+      // Title Wrapper
+      &__title-wrapper {
         padding-bottom: 16px;
 
         // Tablet And Up
         @include tablet-and-up {
           padding-bottom: 24px;
+        }
+      }
+
+      // Title
+      &__title {
+        // Tablet And Up
+        @include tablet-and-up {
+          margin-right: 16px;
         }
       }
 

@@ -1,79 +1,91 @@
 <template>
   <div>
     <!-- Options -->
-    <div
-      v-for="(option, index) in filteredOptions"
-      :key="index"
-      class="am-filter-options"
-      :class="{ 'am-filter-options--parent': option.children }"
-    >
-      <!-- Item Or Parent -->
+    <template v-if="!loading">
       <div
-        class="am-filter-item"
-        :class="{
-          'am-filter-item--parent': option.children,
-          'is-selected': isOptionSelected(option) && !Array.isArray(props.selectedItems)
-        }"
-        @click="option.children ? undefined : onSelect(option)"
+        v-for="(option, index) in filteredOptions"
+        :key="index"
+        class="am-filter-options"
+        :class="{ 'am-filter-options--parent': option.children }"
       >
-        <div class="am-flex am-align-items-center am-gap-8">
-          <AmButtonOption
-            v-if="option.children"
-            type="ghost"
-            icon-start-type="outline"
-            icon-start="arrow-down"
-            icon-start-category="arrows"
-            size="xxs"
-            class="am-filter-item__collapse-button"
-            :class="{ collapsed: collapsedCategories.includes(option.value) }"
-            @click="toggleCategory(option.value)"
+        <!-- Item Or Parent -->
+        <div
+          class="am-filter-item"
+          :class="{
+            'am-filter-item--parent': option.children,
+            'is-selected': isOptionSelected(option) && !Array.isArray(props.selectedItems)
+          }"
+          @click="option.children ? undefined : onSelect(option)"
+        >
+          <div class="am-flex am-align-items-center am-gap-8">
+            <AmButtonOption
+              v-if="option.children"
+              type="ghost"
+              icon-start-type="outline"
+              icon-start="arrow-down"
+              icon-start-category="arrows"
+              size="xxs"
+              class="am-filter-item__collapse-button"
+              :class="{ collapsed: collapsedCategories.includes(option.value) }"
+              @click="toggleCategory(option.value)"
+            />
+            <AmAvatar
+              v-if="option.thumbPath !== undefined"
+              :src="option.thumbPath"
+              class="am-mr-16"
+            />
+            <AmIcon
+              v-if="option.icon"
+              :name="option.icon"
+              :category="option.iconCategory || 'global'"
+              :color="option.iconColor"
+            />
+            {{ option.label }}
+          </div>
+          <AmCheckbox
+            v-if="Array.isArray(props.selectedItems)"
+            :indeterminate="isOptionIndeterminate(option)"
+            :model-value="isOptionSelected(option)"
+            @change="option.children ? onSelect(option) : undefined"
           />
-          <AmAvatar
-            v-if="option.thumbPath !== undefined"
-            :src="option.thumbPath"
-            class="am-mr-16"
-          />
-          <AmIcon
-            v-if="option.icon"
-            :name="option.icon"
-            :category="option.iconCategory || 'global'"
-            :color="option.iconColor"
-          />
-          {{ option.label }}
         </div>
-        <AmCheckbox
-          v-if="Array.isArray(props.selectedItems)"
-          :indeterminate="isOptionIndeterminate(option)"
-          :model-value="isOptionSelected(option)"
-          @change="option.children ? onSelect(option) : undefined"
-        />
-      </div>
-      <!-- /Item Or Parent -->
+        <!-- /Item Or Parent -->
 
-      <!-- Children -->
-      <div
-        v-if="option.children"
-        class="am-filter-item__children__wrapper"
-        :class="{ collapsed: collapsedCategories.includes(option.value) }"
-      >
-        <div class="am-filter-item__children__items">
-          <div
-            v-for="(child, index) in option.children"
-            :key="index"
-            class="am-filter-item"
-            @click="onSelect(child)"
-          >
-            {{ child.label }}
-            <AmCheckbox :model-value="isOptionSelected(child)" />
+        <!-- Children -->
+        <div
+          v-if="option.children"
+          class="am-filter-item__children__wrapper"
+          :class="{ collapsed: collapsedCategories.includes(option.value) }"
+        >
+          <div class="am-filter-item__children__items">
+            <div
+              v-for="(child, index) in option.children"
+              :key="index"
+              class="am-filter-item"
+              @click="onSelect(child)"
+            >
+              {{ child.label }}
+              <AmCheckbox :model-value="isOptionSelected(child)" />
+            </div>
           </div>
         </div>
+        <!-- Children -->
       </div>
-      <!-- Children -->
-    </div>
+    </template>
     <!-- /Options -->
 
+    <!-- Skeleton -->
+    <AmSkeleton v-if="loading">
+      <template #template>
+        <div v-for="n in 10" :key="n" class="am-filter-options--parent am-py-8">
+          <AmSkeletonItem style="height: 36px" />
+        </div>
+      </template>
+    </AmSkeleton>
+    <!-- /Skeleton -->
+
     <!-- Empty State -->
-    <div v-if="!filteredOptions.length" class="am-p-16">
+    <div v-if="!filteredOptions.length && !loading" class="am-p-16">
       <div class="medium-14 am-mb-8 text-align-center">
         {{ `No results for "${filterText}"` }}
       </div>
@@ -106,6 +118,7 @@ interface Props {
   options?: Array<Option>
   selectedItems: (number | string)[] | number | string | null
   filterText: string
+  loading: boolean
 }
 
 const props = defineProps<Props>()
