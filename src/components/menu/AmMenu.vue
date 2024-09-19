@@ -18,6 +18,7 @@
   .am-menu {
     &.el-menu {
       border-right: none;
+      background-color: transparent;
       display: flex;
       flex-direction: column;
       gap: 4px;
@@ -50,6 +51,7 @@
           flex-direction: column;
           gap: 2px;
           padding: 10px 16px 12px;
+          color: var(--theme-main-text-0);
 
           &.is-active, &:hover, &:focus {
             color: var(--map-brand-primary-symbol-0) !important;

@@ -131,6 +131,8 @@ defineExpose({
           box-shadow: none;
           padding: 0;
           margin-left: 4px;
+          background-color: transparent;
+          color: var(--map-base-yankees-text-0);
         }
       }
 
