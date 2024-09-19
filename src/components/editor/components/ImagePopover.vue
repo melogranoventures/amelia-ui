@@ -1,0 +1,105 @@
+<template>
+  <AmPopover
+    trigger="click"
+    ref="popoverRef"
+    :width="showUrlInput ? 475 : 200"
+    :placement="showUrlInput ? 'bottom-end' : 'bottom'"
+    @hide="onHide"
+  >
+    <template v-if="!showUrlInput">
+      <AmButtonAction
+        type="ghost"
+        priority="secondary"
+        @click="showUrlInput = true"
+      >
+        Insert Image By URL
+      </AmButtonAction>
+
+      <el-upload
+        :auto-upload="false"
+        :show-file-list="false"
+        :on-change="uploadImage"
+      >
+        <template #trigger>
+          <AmButtonAction
+            type="ghost"
+            priority="secondary"
+          >
+            Upload Image
+          </AmButtonAction>
+        </template>
+      </el-upload>
+    </template>
+
+    <template v-else>
+      <div class="am-flex am-gap-8">
+        <AmButtonAction
+          type="ghost"
+          priority="secondary"
+          icon-start-category="arrows"
+          icon-start-type="outline"
+          icon-start="arrow-tail-left"
+          @click="showUrlInput = false"
+        />
+        <AmInput placeholder="Image Url" v-model="imageUrl" />
+        <AmButtonAction @click="applyImageUrl">Save</AmButtonAction>
+      </div>
+    </template>
+
+    <template #reference>
+      <AmButtonOption
+        size="s"
+        type="ghost"
+        icon-start-category="text-formatting"
+        icon-start="image"
+      />
+    </template>
+  </AmPopover>
+</template>
+
+<script setup lang="ts">
+import { ref, unref } from 'vue'
+import { Editor } from '@tiptap/vue-3';
+import AmButtonOption from '@/components/button/AmButtonOption.vue'
+import AmButtonAction from '@/components/button/AmButtonAction.vue'
+import type { UploadFile } from 'element-plus'
+import AmInput from '@/components/input/AmInput.vue'
+
+const props = defineProps<{
+  editor: Editor,
+}>()
+
+const popoverRef = ref(null)
+const showUrlInput = ref<boolean>(false)
+const imageUrl = ref<string | null>(null)
+
+const uploadImage = async (file: UploadFile) => {
+  const url = await readFileDataUrl(file.raw)
+  props.editor.commands.setImage({ src: url })
+  unref(popoverRef).hide()
+}
+
+const applyImageUrl = () => {
+  props.editor.commands.setImage({ src: imageUrl.value })
+  unref(popoverRef).hide()
+}
+
+const readFileDataUrl = (file: File): Promise<any> => {
+  const reader = new FileReader()
+
+  return new Promise((resolve, reject) => {
+    reader.onload = readerEvent => resolve(readerEvent.target.result);
+    reader.onerror = reject;
+
+    reader.readAsDataURL(file)
+  });
+}
+
+const onHide = () => {
+  imageUrl.value = null
+}
+</script>
+
+<style lang="scss">
+
+</style>

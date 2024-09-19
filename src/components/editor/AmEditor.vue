@@ -1,6 +1,15 @@
 <template>
-  <div class="am-editor">
-    <EditorContent class="am-editor__content am-p-12" :editor="editor" />
+  <div
+    class="am-editor"
+    :class="{
+      'is-focused': editor?.isFocused
+    }"
+  >
+    <editor-content
+      class="am-editor__content am-p-12"
+      :editor="editor"
+      @mousedown="focus"
+    />
 
     <div v-if="editor" class="am-editor__control">
       <AmButtonOption
@@ -88,109 +97,82 @@
         size="s"
         type="ghost"
         icon-start-category="text-formatting"
-        icon-start="color"
+        icon-start="paragraph-left"
+        :active="editor.isActive('outdent')"
+        @click="editor.chain().focus().outdent().run()"
       />
 
       <AmButtonOption
         size="s"
         type="ghost"
         icon-start-category="text-formatting"
-        icon-start="bg-color"
+        icon-start="paragraph-right"
+        :active="editor.isActive('indent')"
+        @click="editor.chain().focus().indent().run()"
       />
 
-      <AmButtonOption
-        size="s"
-        type="ghost"
-        icon-start-category="text-formatting"
-        icon-start="link"
-      />
+      <TextAlignPopover :editor="editor" />
 
-      <AmButtonOption
-        size="s"
-        type="ghost"
-        icon-start-category="text-formatting"
-        icon-start="tx"
-        @click="editor.chain().focus().unsetAllMarks().run()"
-      />
-
-      <AmButtonOption
-        size="s"
-        type="ghost"
-        icon-start-category="text-formatting"
-        icon-start="image"
-      />
-
-      <AmPopover
-        ref="textAlignPopover"
-        trigger="click"
-        width="auto"
-      >
+      <ColorPopover :editor="editor" text-style-property="color">
         <template #reference>
           <AmButtonOption
             size="s"
             type="ghost"
             icon-start-category="text-formatting"
-            :icon-start="`text-align-${ editor.getAttributes(editor.state.selection.$anchor.node().type.name).textAlign }`"
+            icon-start="color"
           />
         </template>
+      </ColorPopover>
 
-        <AmButtonOption
-          size="s"
-          type="ghost"
-          icon-start-category="text-formatting"
-          icon-start="text-align-left"
-          :active="editor.isActive({ textAlign: 'left' })"
-          @click="setTextAlignment('left')"
-        />
+      <ColorPopover :editor="editor" text-style-property="backgroundColor">
+        <template #reference>
+          <AmButtonOption
+            size="s"
+            type="ghost"
+            icon-start-category="text-formatting"
+            icon-start="bg-color"
+          />
+        </template>
+      </ColorPopover>
 
-        <AmButtonOption
-          size="s"
-          type="ghost"
-          icon-start-category="text-formatting"
-          icon-start="text-align-right"
-          :active="editor.isActive({ textAlign: 'right' })"
-          @click="setTextAlignment('right')"
-        />
+      <HeadingPopover :editor="editor" />
 
-        <AmButtonOption
-          size="s"
-          type="ghost"
-          icon-start-category="text-formatting"
-          icon-start="text-align-center"
-          :active="editor.isActive({ textAlign: 'center' })"
-          @click="setTextAlignment('center')"
-        />
+      <FontFamilyPopover :editor="editor" />
 
-        <AmButtonOption
-          size="s"
-          type="ghost"
-          icon-start-category="text-formatting"
-          icon-start="text-align-justify"
-          :active="editor.isActive({ textAlign: 'justify' })"
-          @click="setTextAlignment('justify')"
-        />
-      </AmPopover>
+      <LinkPopover :editor="editor" />
+
+      <ImagePopover :editor="editor" />
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
 import { useEditor, EditorContent } from '@tiptap/vue-3'
-import StarterKit from '@tiptap/starter-kit'
-import Underline from '@tiptap/extension-underline'
-import Subscript from '@tiptap/extension-subscript'
-import Superscript from '@tiptap/extension-superscript'
+import { Document } from '@tiptap/extension-document'
+import { Text } from '@tiptap/extension-text'
+import { Paragraph } from '@tiptap/extension-paragraph'
+import { computed, watch } from 'vue'
+import { Color } from '@tiptap/extension-color'
+import { Bold } from '@tiptap/extension-bold'
+import TextStyle from '@tiptap/extension-text-style'
 import TextAlign from '@tiptap/extension-text-align'
-import AmButtonOption from '@/components/button/AmButtonOption.vue'
-import { computed, type Ref, ref, watch } from 'vue'
+import { Heading } from '@tiptap/extension-heading'
+import { Italic } from '@tiptap/extension-italic'
+import { Underline } from '@tiptap/extension-underline'
+import { Strike } from '@tiptap/extension-strike'
+import { Blockquote } from '@tiptap/extension-blockquote'
+import { BulletList } from '@tiptap/extension-bullet-list'
+import { ListItem } from '@tiptap/extension-list-item'
+import { OrderedList } from '@tiptap/extension-ordered-list'
+import { Superscript } from '@tiptap/extension-superscript'
+import { Subscript } from '@tiptap/extension-subscript'
+import Indent from './extensions/indent.ts'
+import { FontFamily } from '@tiptap/extension-font-family'
+import { Link } from '@tiptap/extension-link'
+import { Image } from '@tiptap/extension-image'
+import { TextBackgroundColor } from './extensions/textBackgroundColor.ts'
 
-interface Props {
-  modelValue?: string
-}
-
-const props = defineProps<Props>()
-
-const textAlignPopover: Ref = ref(null)
+const props = defineProps<{ modelValue?: string }>()
 
 const emit = defineEmits(['update:modelValue', 'input'])
 
@@ -203,6 +185,42 @@ const localModelValue = computed({
   }
 })
 
+const editor = useEditor({
+  extensions: [
+    Document,
+    Text,
+    Paragraph,
+    Bold,
+    Italic,
+    Underline,
+    Strike,
+    Blockquote,
+    TextStyle,
+    Color,
+    TextAlign.configure({
+      types: ['heading', 'paragraph'],
+    }),
+    Heading,
+    BulletList,
+    OrderedList,
+    ListItem,
+    Superscript,
+    Subscript,
+    Indent,
+    FontFamily,
+    Link.configure({
+      openOnClick: false,
+      defaultProtocol: 'https',
+    }),
+    Image,
+    TextBackgroundColor
+  ],
+  content: localModelValue.value,
+  onUpdate: () => {
+    localModelValue.value = editor.value.getHTML()
+  },
+})
+
 watch(localModelValue, () => {
   const isSame = editor.value.getHTML() === localModelValue.value
 
@@ -213,20 +231,23 @@ watch(localModelValue, () => {
   editor.value.commands.setContent(localModelValue.value)
 })
 
-const editor = useEditor({
-  extensions: [StarterKit, Underline, Subscript, Superscript, TextAlign.configure({
-    types: ['heading', 'paragraph'],
-  })],
-  content: localModelValue.value,
-  onUpdate: () => {
-    localModelValue.value = editor.value.getHTML()
-  },
-})
-
-const setTextAlignment = (alignment: string) => {
-  editor.value.chain().focus().setTextAlign(alignment).run()
-  textAlignPopover.value.hide()
+const focus = () => {
+  editor.value.commands.focus()
 }
+
+const hasContent = () => {
+  const nodesArray = editor?.value?.getJSON()?.content
+
+  return !(Array.isArray(nodesArray) &&
+    nodesArray.length === 1 &&
+    !nodesArray[0].hasOwnProperty("content"));
+}
+
+defineExpose({
+  editor,
+  focus,
+  hasContent
+})
 </script>
 
 <style lang="scss">
@@ -236,10 +257,22 @@ const setTextAlignment = (alignment: string) => {
 
   &__content {
     min-height: 80px;
+    cursor: text;
 
     :first-child {
       margin: 0;
       outline: none;
+    }
+
+    img {
+      display: block;
+      height: auto;
+      margin: 1.5rem 0;
+      max-width: 100%;
+    }
+
+    a {
+      cursor: pointer;
     }
   }
 

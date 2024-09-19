@@ -147,7 +147,7 @@ function formatFileSize(bytes: number) {
     &__text {
       display: flex;
       flex-direction: column;
-      justify-content: flex;
+      justify-content: center;
       align-items: center;
     }
 

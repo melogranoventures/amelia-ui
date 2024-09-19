@@ -59,6 +59,7 @@ defineExpose({
     gap: 4px;
     flex-direction: column;
     color: var(--map-base-yankees-text--1);
+    max-width: 93%;
 
     // Level 2 Background
     &.level-2-background {
