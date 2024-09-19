@@ -29,7 +29,7 @@ const iconSize = {
 
 interface Props {
   size?: 'xxs' | 'xs' | 's' | 'd' | 'm' | 'l' | 'xl'
-  src?: string
+  src?: string | null
   icon?: string
   iconColor?: string
 }

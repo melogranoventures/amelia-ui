@@ -13,6 +13,12 @@
       ]"
     />
     <br />
+    <AmTabs v-model="activeName" class="demo-tabs">
+      <AmTabPane label="User" name="first">User</AmTabPane>
+      <AmTabPane label="Config" name="second">Config</AmTabPane>
+      <AmTabPane label="Role" name="third">Role</AmTabPane>
+      <AmTabPane label="Task" name="fourth">Task</AmTabPane>
+    </AmTabs>
   </div>
 </template>
 

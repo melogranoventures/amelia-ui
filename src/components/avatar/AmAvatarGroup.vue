@@ -21,7 +21,7 @@ const {
   icon = 'user',
   iconColor = 'var(--map-base-danube-fill-3)'
 } = defineProps<{
-  avatars: { src: string | null; label: string }[]
+  avatars: { src?: string | null; label: string }[]
   size?: 'xxs' | 'xs' | 's' | 'd' | 'm' | 'l' | 'xl'
   max?: number
   icon?: string

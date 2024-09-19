@@ -9,11 +9,13 @@
       @open="onOpen()"
     >
       <template #header>
-        <slot v-if="$slots.header" name="header" />
-        <div v-else ref="dialogHeader" class="am-dialog__header">
+        <div ref="dialogHeader" class="am-dialog__header">
           <div class="am-dialog__header__drag-handle" />
+          <div v-if="$slots.header" class="am-dialog__header__title-wrapper">
+            <slot name="header" />
+          </div>
           <div
-            v-if="props.title"
+            v-if="props.title && !$slots.header"
             class="am-dialog__header__title-wrapper am-flex am-flex-direction-column am-gap-8"
           >
             <div

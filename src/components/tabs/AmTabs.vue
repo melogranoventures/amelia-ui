@@ -31,6 +31,11 @@
           &::after {
             content: none;
           }
+
+          // Scrollable
+          &.is-scrollable {
+            padding: 0;
+          }
         }
 
         // Active Bar
@@ -46,6 +51,7 @@
           font-weight: 500;
           color: var(--map-base-yankees-text--1);
           display: flex;
+          line-height: 22px;
           height: 40px;
           padding: 8px 16px;
           justify-content: center;
@@ -94,6 +100,67 @@
           &:first-of-type {
             background-color: red;
           }
+        }
+      }
+
+      // Next And Prev
+      .el-tabs__nav-next,
+      .el-tabs__nav-prev {
+        width: 48px;
+        line-height: 42px;
+        display: flex;
+        z-index: 3;
+
+        // Icon
+        i {
+          display: none;
+        }
+
+        // Before
+        &:before {
+          display: flex;
+          justify-content: center;
+          font-family: 'icomoon', serif;
+          color: var(--map-base-danube-symbol-2);
+          padding: 0 8px;
+          font-weight: 400;
+          font-size: 24px;
+        }
+
+        // Disabled
+        &.is-disabled {
+          // Before
+          &:before {
+            display: none;
+          }
+        }
+      }
+
+      // Next
+      .el-tabs__nav-next {
+        background: linear-gradient(
+          to left,
+          var(--theme-ground-level-1-foreground) 40px,
+          transparent
+        );
+
+        // Before
+        &:before {
+          content: '\e903';
+        }
+      }
+
+      // Prev
+      .el-tabs__nav-prev {
+        background: linear-gradient(
+          to right,
+          var(--theme-ground-level-1-foreground) 40px,
+          transparent
+        );
+
+        // Before
+        &:before {
+          content: '\e902';
         }
       }
     }
