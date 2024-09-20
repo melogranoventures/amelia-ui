@@ -112,7 +112,7 @@ const replaceFile = () => {
 
     &__delete {
       border-radius: 50%;
-      background-color: var(--primitive-white);
+      background-color: var(--theme-wb);
       position: absolute;
       bottom: 0;
       right: 0;

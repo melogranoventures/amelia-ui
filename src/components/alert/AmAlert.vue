@@ -3,14 +3,16 @@
     <div class="am-alert__icon">
       <AmIcon :name="getIconName()" :color="getIconColor()" size="xs" />
     </div>
-    <span class="medium-12">{{ props.title }}</span>
+    <div v-if="props.title" class="am-alert__title medium-12">{{ props.title }}</div>
+    <div v-if="props.description" class="am-alert__desc regular-12">{{ props.description }}</div>
   </div>
 </template>
 
 <script setup lang="ts">
 interface Props {
   type?: 'info' | 'success' | 'warning' | 'error'
-  title: string
+  title?: string
+  description?: string
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -62,8 +64,10 @@ const getIconColor = () => {
   background: var(--map-accent-sky-blue-fill--4);
   border-radius: 4px;
 
+  $title_and_desc: ".am-alert__title, .am-alert__desc";
+
   // Content
-  span {
+  #{$title_and_desc} {
     color: var(--map-accent-sky-blue-symbol-2);
     text-align: start;
   }
@@ -81,7 +85,7 @@ const getIconColor = () => {
       background: var(--map-status-success-fill--4);
 
       // Content
-      span {
+      #{$title_and_desc} {
         color: var(--map-status-success-symbol-2);
       }
     }
@@ -92,7 +96,7 @@ const getIconColor = () => {
       background: var(--map-status-warning-fill--4);
 
       // Content
-      span {
+      #{$title_and_desc} {
         color: var(--map-status-warning-symbol-2);
       }
     }
@@ -103,7 +107,7 @@ const getIconColor = () => {
       background: var(--map-status-error-fill--4);
 
       // Content
-      span {
+      #{$title_and_desc} {
         color: var(--map-status-error-symbol-2);
       }
     }

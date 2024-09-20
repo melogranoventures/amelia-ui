@@ -255,6 +255,10 @@ defineExpose({
   border: 1px solid var(--map-base-danube-fill-1);
   border-radius: 8px;
 
+  &:hover {
+    border-color: var(--map-brand-primary-stroke-0);
+  }
+
   &__content {
     min-height: 80px;
     cursor: text;

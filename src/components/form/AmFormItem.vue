@@ -442,6 +442,17 @@ const onLabelClick = () => {
       // Label
       .el-form-item__label {
         cursor: not-allowed;
+        color: var(--map-base-yankees-text--1) !important;
+      }
+
+      .el-form-item__content {
+        > div:nth-child(1) {
+          .el-input__wrapper,
+          .el-select__wrapper,
+          .am-phone-input.m-phone-number-input .m-input .m-input-wrapper {
+            border-color: var(--map-base-yankees-text--1) !important;
+          }
+        }
       }
     }
 
