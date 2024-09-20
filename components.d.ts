@@ -57,6 +57,7 @@ declare module 'vue' {
     AmThemeSwitch: typeof import('./src/components/theme-switch/AmThemeSwitch.vue')['default']
     AmTooltip: typeof import('./src/components/tooltip/AmTooltip.vue')['default']
     AmUpload: typeof import('./src/components/upload/AmUpload.vue')['default']
+    ColorPopover: typeof import('./src/components/editor/components/ColorPopover.vue')['default']
     ElBreadcrumb: typeof import('element-plus/es')['ElBreadcrumb']
     ElBreadcrumbItem: typeof import('element-plus/es')['ElBreadcrumbItem']
     ElCheckbox: typeof import('element-plus/es')['ElCheckbox']
@@ -85,6 +86,11 @@ declare module 'vue' {
     ElTabs: typeof import('element-plus/es')['ElTabs']
     ElTooltip: typeof import('element-plus/es')['ElTooltip']
     ElUpload: typeof import('element-plus/es')['ElUpload']
+    FontFamilyPopover: typeof import('./src/components/editor/components/FontFamilyPopover.vue')['default']
+    HeadingPopover: typeof import('./src/components/editor/components/HeadingPopover.vue')['default']
+    ImagePopover: typeof import('./src/components/editor/components/ImagePopover.vue')['default']
+    LinkPopover: typeof import('./src/components/editor/components/LinkPopover.vue')['default']
     MazPhoneNumberInput: typeof import('maz-ui/components/MazPhoneNumberInput')['default']
+    TextAlignPopover: typeof import('./src/components/editor/components/TextAlignPopover.vue')['default']
   }
 }

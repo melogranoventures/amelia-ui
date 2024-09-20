@@ -16,7 +16,7 @@
       ]"
     >
       <template #label>
-        <span>{{ props.label }}</span>
+        <span @click="onLabelClick">{{ props.label }}</span>
         <AmTooltip
           v-if="tooltip"
           :content="tooltip"
@@ -57,6 +57,7 @@
 import { onUnmounted, onMounted, ref, nextTick } from 'vue'
 import AmIcon from '../icon/AmIcon.vue'
 import utilResponsive from '@/utils/utilResponsive'
+import type { Editor } from '@tiptap/core'
 
 const { isMobile } = utilResponsive()
 
@@ -68,6 +69,7 @@ interface Props {
   labelBackground?:
     | 'var(--theme-ground-level-1-foreground)'
     | 'var(--theme-ground-level-2-foreground)'
+  inputRef?: { focus?: Function, editor?: Editor, hasContent?: Function }
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -128,6 +130,18 @@ const checkPhoneValue = (phoneInput: HTMLInputElement) => {
   phoneInput.addEventListener('blur', checkValue)
 }
 
+const checkEditorValue = () => {
+  nextTick(() => {
+    const checkValue = () => {
+      hasValue.value = props?.inputRef?.hasContent()
+    }
+
+    checkValue()
+
+    props.inputRef?.editor.on('blur', checkValue)
+  });
+}
+
 const updateFormItemActiveState = () => {
   nextTick(() => {
     setTimeout(() => {
@@ -147,7 +161,7 @@ const adjustLabelPosition = async () => {
   ) as HTMLInputElement | null
   const label = formItem.value?.querySelector('.el-form-item__label') as HTMLElement | null
 
-  if (contentElement && label && getFormItemType() !== 'textarea') {
+  if (contentElement && label && !['textarea', 'editor'].includes(getFormItemType())) {
     const inputHeight = contentElement.clientHeight
     label.style.top = `${inputHeight / 2}px`
     label.style.transform = `translateY(-50%)`
@@ -228,6 +242,8 @@ const getFormItemType = () => {
     return 'textarea'
   } else if (formItem.value?.querySelector('.el-input')) {
     return 'input'
+  }  else if (formItem.value?.querySelector('.am-editor')) {
+    return 'editor'
   } else {
     return ''
   }
@@ -279,6 +295,10 @@ onMounted(() => {
     checkPhoneValue(phoneInput)
   }
 
+  if (getFormItemType() === 'editor') {
+    checkEditorValue()
+  }
+
   // Watch for focus and blur events on the entire form item
   formItem.value?.addEventListener('focusin', updateFormItemActiveState)
   formItem.value?.addEventListener('focusout', updateFormItemActiveState)
@@ -311,6 +331,12 @@ onUnmounted(() => {
     mutationVisibleChangeObserver.disconnect()
   }
 })
+
+const onLabelClick = () => {
+  if (props.inputRef?.focus) {
+    props.inputRef.focus()
+  }
+}
 </script>
 
 <style lang="scss">
@@ -428,7 +454,7 @@ onUnmounted(() => {
     }
 
     // Textarea
-    &.am-form-item-textarea {
+    &.am-form-item-textarea, &.am-form-item-editor {
       // Label
       .el-form-item__label {
         top: 22px;

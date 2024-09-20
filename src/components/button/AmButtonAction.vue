@@ -127,6 +127,7 @@ $type-ghost: '.am-button-action__type__ghost';
   align-items: center;
   white-space: nowrap;
   justify-content: center;
+  flex-shrink: 0;
   -webkit-tap-highlight-color: transparent;
   user-select: none;
   outline: none;

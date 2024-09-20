@@ -2,6 +2,10 @@
   <AmButtonOption class="theme-switch" active input-size="l" type="border" @click="toggleTheme">
     Switch Theme
   </AmButtonOption>
+
+  <AmEditor v-model="editorState" />
+
+
   <div>
     <AmAvatarGroup
       :avatars="[
@@ -65,6 +69,7 @@ const ruleForm = ref({
 
 const status = ref(null)
 const tooltip = ref(true)
+const editorState = ref('')
 
 const form = ref()
 
