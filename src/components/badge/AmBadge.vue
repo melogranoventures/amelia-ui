@@ -3,7 +3,7 @@
     ref="badge"
     class="am-badge medium-12"
     :class="[`size-${props.size}`, `color-${props.color}`]"
-    :style="rawColor ? { background: `${rawColor}20`, color: rawColor } : undefined"
+    :style="rawColor ?{ background: rawColor, color: isDark(rawColor) ? 'var(--theme-wb)' : 'var(--theme-bw)' } : undefined"
   >
     <div ref="badgeContent" class="am-badge__content">
       <slot />
@@ -12,6 +12,8 @@
 </template>
 
 <script setup lang="ts">
+import { isDark } from '@/utils/utilColor.ts'
+
 interface Props {
   color?:
     | 'white'
