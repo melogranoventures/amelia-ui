@@ -6,7 +6,10 @@
     <AmScrollbar ref="scrollBarRef" @scroll="syncPosition()">
       <div class="am-table__holder" :class="{ isLoading: props.isLoading }">
         <div class="am-table__header">
-          <div class="am-table__header__row" :class="{ 'is-checked': checkedCount > 0 }">
+          <div
+            class="am-table__header__row"
+            :class="{ 'is-checked': checkedCount > 0, 'am-pl-20': props.groupBy }"
+          >
             <div v-if="checkedCount > 0" class="am-table__actions">
               <AmCheckbox v-model="checkAll" :indeterminate="isIndeterminate" />
               <div class="am-table__actions__content">
@@ -54,7 +57,7 @@
             <template v-else>
               <div
                 class="am-table__header__cell regular-12"
-                v-for="(column, index) in columns"
+                v-for="(column, index) in displayedColumns"
                 :key="index"
                 :style="getColumnStyle(column, index)"
                 :class="{
@@ -112,45 +115,82 @@
             </template>
           </div>
         </div>
-        <AmSkeleton :loading="props.isLoading" class="am-table__body">
+        <AmSkeleton :loading="props.isLoading">
           <template #template>
-            <AmSkeletonItem v-for="n in 10" :key="n" style="height: 64px" />
+            <div class="am-table__body am-gap-8">
+              <AmSkeletonItem v-for="n in 10" :key="n" style="height: 64px" />
+            </div>
           </template>
           <template #default>
-            <div class="am-table__body">
-              <div
-                class="am-table__body__row"
-                v-for="(row, rowIndex) in reactiveData"
-                :key="rowIndex"
-                :class="{ selected: row.checked }"
-                @click="handleRowClick(row)"
-              >
+            <div class="am-table__body" :class="[props.groupBy ? 'am-gap-24' : 'am-gap-8']">
+              <div v-for="(group, groupIndex) in groupedData" :key="groupIndex">
+                <!-- Grouping logic: Display parent row if groupBy is provided -->
                 <div
-                  class="am-table__body__cell regular-14"
-                  v-for="(column, colIndex) in columns"
-                  :key="colIndex"
-                  :style="getColumnStyle(column, colIndex)"
-                  :class="{
-                    'am-table__body__cell--fixed-left':
-                      column.fixed === 'left' || column.fixed === true,
-                    'am-table__body__cell--fixed-right': column.fixed === 'right',
-                    'is-last-column': isLastLeftFixedColumn(colIndex),
-                    'is-first-column': isFirstRightFixedColumn(colIndex)
-                  }"
+                  v-if="props.groupBy && group.parent"
+                  class="am-table__body__row am-table__body__row--parent"
+                  :class="{ collapsed: isExpanded(group) }"
+                  @click="toggleExpand(group)"
                 >
-                  <div class="am-table__body__cell__content">
-                    <AmCheckbox
-                      v-model="row.checked"
-                      v-if="column.type === 'selection'"
-                      @click.stop
+                  <div class="am-flex am-align-items-center am-gap-8">
+                    <AmButtonAction
+                      priority="secondary"
+                      type="ghost"
+                      size="xs"
+                      icon-start="arrow-down"
+                      icon-start-category="arrows"
+                      icon-start-type="outline"
                     />
-                    <AmTableCellRenderer v-else :column="column" :row="row" :index="rowIndex">
-                      <template #default="{ row, column }">
-                        {{ row[column.prop] }}
-                      </template>
-                    </AmTableCellRenderer>
+                    <AmCheckbox
+                      v-if="hasSelectionColumn"
+                      :model-value="groupCheckedState[group.parent]"
+                      class="am-mr-16"
+                      :indeterminate="isGroupIndeterminate(group)"
+                      @click.stop
+                      @change="toggleGroupCheck(group)"
+                    />
+                    <span class="medium-18">{{ group.parent }}</span>
                   </div>
                 </div>
+                <!-- /Grouping logic: Display parent row if groupBy is provided -->
+
+                <!-- Child rows, shown only if expanded or if grouping is not applied -->
+                <template v-if="!props.groupBy || isExpanded(group)">
+                  <div
+                    v-for="(row, rowIndex) in group.rows"
+                    :key="rowIndex"
+                    class="am-table__body__row"
+                    :class="{ 'am-pl-20': props.groupBy }"
+                    @click="handleRowClick(row)"
+                  >
+                    <div
+                      class="am-table__body__cell regular-14"
+                      v-for="(column, colIndex) in displayedColumns"
+                      :key="colIndex"
+                      :style="getColumnStyle(column, colIndex)"
+                      :class="{
+                        'am-table__body__cell--fixed-left':
+                          column.fixed === 'left' || column.fixed === true,
+                        'am-table__body__cell--fixed-right': column.fixed === 'right',
+                        selected: row.checked
+                      }"
+                    >
+                      <div class="am-table__body__cell__content">
+                        <AmCheckbox
+                          v-model="row.checked"
+                          v-if="column.type === 'selection'"
+                          @click.stop
+                          @change="toggleRowCheck(group)"
+                        />
+                        <AmTableCellRenderer v-else :column="column" :row="row" :index="rowIndex">
+                          <template #default="{ row, column }">
+                            {{ row[column.prop] }}
+                          </template>
+                        </AmTableCellRenderer>
+                      </div>
+                    </div>
+                  </div>
+                </template>
+                <!-- /Child rows, shown only if expanded or if grouping is not applied -->
               </div>
             </div>
           </template>
@@ -169,6 +209,12 @@ import AmCheckbox from '../checkbox/AmCheckbox.vue'
 import AmButtonAction from '../button/AmButtonAction.vue'
 import AmSkeletonItem from '../skeleton/AmSkeletonItem.vue'
 
+interface GroupedRow {
+  isParent: boolean
+  parent?: string
+  rows: Array<any>
+}
+
 interface RowData {
   [key: string]: any
   checked?: boolean
@@ -178,6 +224,7 @@ interface Props {
   data: RowData[] | null
   isLoading?: boolean
   isBulkDeleteLoading?: boolean
+  groupBy?: string
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -191,49 +238,57 @@ const emit = defineEmits(['rowClick', 'deleteCheckedRows', 'sort'])
 
 const columns = ref<TableColumn[]>([])
 const hiddenColumns = ref<HTMLElement | null>(null)
-const reactiveData = ref<RowData[] | null>(props.data)
 const scrollBarRef = ref<any | null>(null)
 const leftColumnOffsets = ref<number[]>([])
 const rightColumnOffsets = ref<number[]>([])
 const deleteConfirmationVisible = ref<boolean>(false)
 const hasHorizontalScroll = ref<boolean>(false)
+const expandedGroups = ref(new Set())
+const groupCheckedState = ref<Record<string, boolean>>({})
+const groupedData = ref<GroupedRow[]>([])
 
 const checkAll = computed({
-  get: () =>
-    reactiveData.value &&
-    reactiveData.value.length > 0 &&
-    reactiveData.value.every((row) => row.checked),
+  get: () => {
+    return groupedData.value.every((group) => group.rows.every((row) => row.checked))
+  },
   set: (value: boolean) => {
-    if (reactiveData.value) {
-      reactiveData.value.forEach((row) => {
+    groupedData.value.forEach((group) => {
+      group.rows.forEach((row) => {
         row.checked = value
       })
-    }
+      groupCheckedState.value[group.parent] = value
+    })
 
-    if (value === false && deleteConfirmationVisible.value === true) {
+    if (!value && deleteConfirmationVisible.value === true) {
       deleteConfirmationVisible.value = false
     }
   }
 })
 
 const isIndeterminate = computed(() => {
-  if (!reactiveData.value) return false
-  const checkedCount = reactiveData.value.filter((row) => row.checked).length
-  return checkedCount > 0 && checkedCount < reactiveData.value.length
+  const totalRows = groupedData.value.reduce((acc, group) => acc + group.rows.length, 0)
+  const checkedRows = groupedData.value.reduce(
+    (acc, group) => acc + group.rows.filter((row) => row.checked).length,
+    0
+  )
+  return checkedRows > 0 && checkedRows < totalRows
 })
 
-const checkedCount = computed(() =>
-  reactiveData.value ? reactiveData.value.filter((row) => row.checked).length : 0
-)
+const checkedCount = computed(() => {
+  return groupedData.value.reduce(
+    (acc, group) => acc + group.rows.filter((row) => row.checked).length,
+    0
+  )
+})
 
 const totalNonFixedColumnWidth = computed(() => {
-  return columns.value.reduce((total, column) => {
+  return displayedColumns.value.reduce((total, column) => {
     return total + (column.width || 0)
   }, 0)
 })
 
 const totalColumnWidth = computed(() => {
-  return columns.value.reduce((total, column) => {
+  return displayedColumns.value.reduce((total, column) => {
     if (column.type === 'selection') return total + 56
     if (column.type === 'scroll') return total + 86
     return total + (column.width || 0)
@@ -246,6 +301,21 @@ const tableWidth = computed(() => scrollBarRef.value?.getWrapRef().clientWidth |
 // Calculate remaining space to distribute
 const remainingSpace = computed(() => {
   return Math.max(tableWidth.value - totalColumnWidth.value, 0)
+})
+
+const displayedColumns = computed(() => {
+  return columns.value.filter((column) => {
+    // If column type is 'selection' or 'scroll', it should always be displayed
+    if (column.type === 'selection' || column.type === 'scroll') {
+      return true
+    }
+    // If groupBy is undefined or column.prop is not equal to groupBy, display the column
+    return props.groupBy === undefined || column.prop !== props.groupBy
+  })
+})
+
+const hasSelectionColumn = computed(() => {
+  return columns.value.some((column) => column.type === 'selection')
 })
 
 const handleSort = (column: TableColumn) => {
@@ -274,8 +344,8 @@ const getColumnSortClass = (column: TableColumn) => {
 
 watch(
   () => props.data,
-  (newData) => {
-    reactiveData.value = newData ? [...newData] : null
+  () => {
+    updateGroupedData()
   },
   { deep: true }
 )
@@ -298,7 +368,70 @@ watch(
   }
 )
 
+watch(
+  () => (slots.default ? slots.default() : []),
+  (newSlotContent) => {
+    const newColumns: TableColumn[] = []
+    const fixedLeftColumns: TableColumn[] = []
+    const fixedRightColumns: TableColumn[] = []
+    const nonFixedColumns: TableColumn[] = []
+
+    const extractColumns = (vNodes: any, depth = 0) => {
+      for (const node of vNodes) {
+        // Check if the node is an AmTableColumn
+        if (node.type === AmTableColumn && node.props) {
+          const columnProps = node.props as TableColumn
+
+          // Extract the slot if it exists
+          const slot = node.children ? node.children.default : null
+
+          // Add the slot to the columnProps
+          const columnPropsWithSlot = { ...columnProps, slot }
+
+          // Check the fixed property and push into the respective array
+          if (columnProps.fixed === 'left' || columnProps.fixed === true) {
+            fixedLeftColumns.push(columnPropsWithSlot)
+          } else if (columnProps.fixed === 'right') {
+            fixedRightColumns.push(columnPropsWithSlot)
+          } else {
+            nonFixedColumns.push(columnPropsWithSlot)
+          }
+        } else if (node.children && Array.isArray(node.children)) {
+          // Recursively extract columns from children
+          extractColumns(node.children, depth + 1)
+        }
+      }
+    }
+
+    // Extract columns from new slot content
+    extractColumns(newSlotContent)
+
+    // Combine all columns in the order: fixed left, non-fixed, fixed right
+    newColumns.push(...fixedLeftColumns, ...nonFixedColumns, ...fixedRightColumns)
+
+    // Add sort prop to all that have sortable "true"
+    newColumns.forEach((column) => {
+      if (column.sortable) {
+        column.sortOrder = null
+      }
+    })
+
+    // Update the columns ref
+    columns.value = newColumns
+
+    // Update offsets and scroll positions
+    nextTick(() => {
+      calculateOffsets()
+      checkHorizontalScroll()
+      syncPosition()
+    })
+  },
+  { deep: true, immediate: true }
+)
+
 onMounted(() => {
+  updateGroupedData()
+
   nextTick(() => {
     calculateOffsets()
     checkHorizontalScroll()
@@ -457,7 +590,7 @@ const getColumnStyle = (column: TableColumn, index: number) => {
 }
 
 const getTotalFixedLeftWidth = () => {
-  return columns.value.reduce((totalWidth, column, index) => {
+  return displayedColumns.value.reduce((totalWidth, column, index) => {
     if (column.fixed === 'left' || column.fixed === true) {
       const columnElement = document.querySelectorAll('.am-table__header__cell')[
         index
@@ -469,7 +602,7 @@ const getTotalFixedLeftWidth = () => {
 }
 
 const getTotalFixedRightWidth = () => {
-  return columns.value.reduce((totalWidth, column, index) => {
+  return displayedColumns.value.reduce((totalWidth, column, index) => {
     if (column.fixed === 'right') {
       const columnElement = document.querySelectorAll('.am-table__header__cell')[
         index
@@ -486,7 +619,7 @@ const scrollToNextColumn = () => {
 
   const fixedRightWidth = getTotalFixedRightWidth()
   const { scrollLeft, offsetWidth } = wrapRef
-  const nextColumnIndex = columns.value.findIndex((_column, index) => {
+  const nextColumnIndex = displayedColumns.value.findIndex((_column, index) => {
     const columnElement = document.querySelectorAll('.am-table__header__cell')[index] as HTMLElement
     return (
       columnElement.offsetLeft + columnElement.offsetWidth >
@@ -513,9 +646,9 @@ const scrollToPreviousColumn = () => {
   const fixedLeftWidth = getTotalFixedLeftWidth()
   const { scrollLeft, offsetWidth } = wrapRef
   const fixedRightWidth = getTotalFixedRightWidth()
-  const previousColumnIndex = [...columns.value].reverse().findIndex((_column, index) => {
+  const previousColumnIndex = [...displayedColumns.value].reverse().findIndex((_column, index) => {
     const columnElement = document.querySelectorAll('.am-table__header__cell')[
-      columns.value.length - 1 - index
+      displayedColumns.value.length - 1 - index
     ] as HTMLElement
     return columnElement.offsetLeft < scrollLeft + fixedLeftWidth
   })
@@ -540,70 +673,88 @@ const handleRowClick = (row: any) => {
 }
 
 const confirmDelete = () => {
-  const checkedRows = reactiveData.value ? reactiveData.value.filter((row) => row.checked) : []
+  const checkedRows = groupedData.value
+    .reduce((acc, group) => [...acc, ...group.rows], [])
+    .filter((row) => row.checked)
+
   emit('deleteCheckedRows', checkedRows)
 }
 
-watch(
-  () => (slots.default ? slots.default() : []),
-  (newSlotContent) => {
-    const newColumns: TableColumn[] = []
-    const fixedLeftColumns: TableColumn[] = []
-    const fixedRightColumns: TableColumn[] = []
-    const nonFixedColumns: TableColumn[] = []
+const isExpanded = (group: GroupedRow) => {
+  return expandedGroups.value.has(group.parent)
+}
 
-    const extractColumns = (vNodes: any, depth = 0) => {
-      for (const node of vNodes) {
-        // Check if the node is an AmTableColumn
-        if (node.type === AmTableColumn && node.props) {
-          const columnProps = node.props as TableColumn
+const toggleExpand = (group: GroupedRow) => {
+  if (expandedGroups.value.has(group.parent)) {
+    expandedGroups.value.delete(group.parent)
+  } else {
+    expandedGroups.value.add(group.parent)
+  }
+}
 
-          // Extract the slot if it exists
-          const slot = node.children ? node.children.default : null
+const isGroupIndeterminate = (group: GroupedRow) => {
+  const groupRows = group.rows
+  const checkedCount = groupRows.filter((row) => row.checked).length
+  return checkedCount > 0 && checkedCount < groupRows.length
+}
 
-          // Add the slot to the columnProps
-          const columnPropsWithSlot = { ...columnProps, slot }
+const toggleRowCheck = (group: GroupedRow) => {
+  debugger
+  // Check if all rows in the group are checked
+  const allChecked = group.rows.every((row) => row.checked)
 
-          // Check the fixed property and push into the respective array
-          if (columnProps.fixed === 'left' || columnProps.fixed === true) {
-            fixedLeftColumns.push(columnPropsWithSlot)
-          } else if (columnProps.fixed === 'right') {
-            fixedRightColumns.push(columnPropsWithSlot)
-          } else {
-            nonFixedColumns.push(columnPropsWithSlot)
+  // Update the groupCheckedState for the group
+  groupCheckedState.value[group.parent] = allChecked
+}
+
+const toggleGroupCheck = (group: GroupedRow) => {
+  const allChecked = group.rows.every((row) => row.checked)
+  group.rows.forEach((row) => {
+    row.checked = !allChecked
+  })
+
+  groupCheckedState.value[group.parent] = !allChecked
+}
+
+// Function to update groupedData based on groupBy
+const updateGroupedData = () => {
+  if (!props.groupBy) {
+    // If no groupBy, process the flat data and initialize the `checked` field
+    groupedData.value =
+      props.data?.map((row) => ({
+        isParent: false,
+        rows: [
+          {
+            ...row,
+            checked: row.checked !== undefined ? row.checked : false // Ensure 'checked' is initialized
           }
-        } else if (node.children && Array.isArray(node.children)) {
-          // Recursively extract columns from children
-          extractColumns(node.children, depth + 1)
+        ]
+      })) || []
+  } else {
+    // If groupBy is provided, group the data
+    const groups: Record<string, GroupedRow> = {}
+    props.data?.forEach((row) => {
+      const groupKey = row[props.groupBy]
+
+      if (!groups[groupKey]) {
+        groups[groupKey] = {
+          isParent: true,
+          parent: groupKey,
+          rows: []
         }
+        expandedGroups.value.add(groupKey)
       }
-    }
 
-    // Extract columns from new slot content
-    extractColumns(newSlotContent)
-
-    // Combine all columns in the order: fixed left, non-fixed, fixed right
-    newColumns.push(...fixedLeftColumns, ...nonFixedColumns, ...fixedRightColumns)
-
-    // Add sort prop to all that have sortable "true"
-    newColumns.forEach((column) => {
-      if (column.sortable) {
-        column.sortOrder = null
-      }
+      // Initialize 'checked' for each row in the group
+      groups[groupKey].rows.push({
+        ...row,
+        checked: row.checked !== undefined ? row.checked : false
+      })
     })
 
-    // Update the columns ref
-    columns.value = newColumns
-
-    // Update offsets and scroll positions
-    nextTick(() => {
-      calculateOffsets()
-      checkHorizontalScroll()
-      syncPosition()
-    })
-  },
-  { deep: true, immediate: true }
-)
+    groupedData.value = Object.values(groups)
+  }
+}
 </script>
 
 <style lang="scss">
@@ -771,8 +922,6 @@ watch(
 
   // Body
   &__body {
-    gap: 8px;
-
     // Row
     &__row {
       border-radius: 8px;
@@ -813,6 +962,31 @@ watch(
             // Content
             .am-table__body__cell__content {
               border-right: 1px solid var(--map-brand-primary-stroke--2);
+            }
+          }
+        }
+      }
+
+      // Parent
+      &--parent {
+        height: 48px;
+        padding: 8px;
+
+        // Icon
+        .am-icon {
+          // Icon
+          svg {
+            @include transition();
+          }
+        }
+
+        // Collapsed
+        &.collapsed {
+          // Icon
+          .am-icon {
+            // Icon
+            svg {
+              transform: rotate(180deg);
             }
           }
         }
