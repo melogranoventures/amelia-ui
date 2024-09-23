@@ -25,6 +25,11 @@
     <template v-if="!!useSlots()['header']" #header>
       <slot name="header" />
     </template>
+
+    <template v-if="!!useSlots()['empty']" #empty>
+      <slot name="empty" />
+    </template>
+
     <template v-if="!!useSlots()['footer']" #footer>
       <slot name="footer" />
     </template>
@@ -201,6 +206,12 @@ defineExpose({
   // Level 2 Foreground
   &.level-2-foreground {
     background: var(--theme-ground-level-2-foreground);
+  }
+
+  .el-select-dropdown.am-select-popper  {
+    .el-select-dropdown__empty {
+      padding: 0;
+    }
   }
 }
 </style>
