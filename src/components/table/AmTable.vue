@@ -125,32 +125,34 @@
             <div class="am-table__body" :class="[props.groupBy ? 'am-gap-24' : 'am-gap-8']">
               <div v-for="(group, groupIndex) in groupedData" :key="groupIndex">
                 <!-- Grouping logic: Display parent row if groupBy is provided -->
-                <div
-                  v-if="props.groupBy && group.parent"
-                  class="am-table__body__row am-table__body__row--parent"
-                  :class="{ collapsed: isExpanded(group) }"
-                  @click="toggleExpand(group)"
-                >
-                  <div class="am-flex am-align-items-center am-gap-8">
-                    <AmButtonAction
-                      priority="secondary"
-                      type="ghost"
-                      size="xs"
-                      icon-start="arrow-down"
-                      icon-start-category="arrows"
-                      icon-start-type="outline"
-                    />
-                    <AmCheckbox
-                      v-if="hasSelectionColumn"
-                      :model-value="groupCheckedState[group.parent]"
-                      class="am-mr-16"
-                      :indeterminate="isGroupIndeterminate(group)"
-                      @click.stop
-                      @change="toggleGroupCheck(group)"
-                    />
-                    <span class="medium-18">{{ group.parent }}</span>
+                <template v-if="props.groupBy && group.parent">
+                  <div
+                    class="am-table__body__row am-table__body__row--parent"
+                    :class="{ collapsed: isExpanded(group) }"
+                    @click="toggleExpand(group)"
+                  >
+                    <div class="am-flex am-align-items-center am-gap-8">
+                      <AmButtonAction
+                        priority="secondary"
+                        type="ghost"
+                        size="xs"
+                        icon-start="arrow-down"
+                        icon-start-category="arrows"
+                        icon-start-type="outline"
+                      />
+                      <AmCheckbox
+                        v-if="hasSelectionColumn"
+                        :model-value="groupCheckedState[group.parent]"
+                        class="am-mr-16"
+                        :indeterminate="isGroupIndeterminate(group)"
+                        @click.stop
+                        @change="toggleGroupCheck(group)"
+                      />
+                      <span class="medium-18">{{ group.parent }}</span>
+                      <!-- This will display the event.date -->
+                    </div>
                   </div>
-                </div>
+                </template>
                 <!-- /Grouping logic: Display parent row if groupBy is provided -->
 
                 <!-- Child rows, shown only if expanded or if grouping is not applied -->
@@ -171,7 +173,8 @@
                         'am-table__body__cell--fixed-left':
                           column.fixed === 'left' || column.fixed === true,
                         'am-table__body__cell--fixed-right': column.fixed === 'right',
-                        selected: row.checked
+                        'is-last-column': isLastLeftFixedColumn(colIndex),
+                        'is-first-column': isFirstRightFixedColumn(colIndex)
                       }"
                     >
                       <div class="am-table__body__cell__content">
@@ -225,11 +228,13 @@ interface Props {
   isLoading?: boolean
   isBulkDeleteLoading?: boolean
   groupBy?: string
+  groupByFormatter?: (value: any) => string
 }
 
 const props = withDefaults(defineProps<Props>(), {
   isLoading: false,
-  isBulkDeleteLoading: false
+  isBulkDeleteLoading: false,
+  groupByFormatter: (value: any) => value
 })
 
 const slots = useSlots()
@@ -699,7 +704,6 @@ const isGroupIndeterminate = (group: GroupedRow) => {
 }
 
 const toggleRowCheck = (group: GroupedRow) => {
-  debugger
   // Check if all rows in the group are checked
   const allChecked = group.rows.every((row) => row.checked)
 
@@ -716,25 +720,27 @@ const toggleGroupCheck = (group: GroupedRow) => {
   groupCheckedState.value[group.parent] = !allChecked
 }
 
-// Function to update groupedData based on groupBy
+const getNestedProperty = (obj: any, path: string) => {
+  return path.split('.').reduce((acc, part) => acc && acc[part], obj)
+}
+
 const updateGroupedData = () => {
   if (!props.groupBy) {
-    // If no groupBy, process the flat data and initialize the `checked` field
     groupedData.value =
       props.data?.map((row) => ({
         isParent: false,
         rows: [
           {
             ...row,
-            checked: row.checked !== undefined ? row.checked : false // Ensure 'checked' is initialized
+            checked: row.checked !== undefined ? row.checked : false
           }
         ]
       })) || []
   } else {
-    // If groupBy is provided, group the data
     const groups: Record<string, GroupedRow> = {}
+
     props.data?.forEach((row) => {
-      const groupKey = row[props.groupBy]
+      const groupKey = props.groupByFormatter(getNestedProperty(row, props.groupBy))
 
       if (!groups[groupKey]) {
         groups[groupKey] = {
@@ -745,7 +751,6 @@ const updateGroupedData = () => {
         expandedGroups.value.add(groupKey)
       }
 
-      // Initialize 'checked' for each row in the group
       groups[groupKey].rows.push({
         ...row,
         checked: row.checked !== undefined ? row.checked : false

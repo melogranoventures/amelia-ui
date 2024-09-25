@@ -5,7 +5,6 @@
 
   <AmEditor v-model="editorState" />
 
-
   <div>
     <AmAvatarGroup
       :avatars="[
@@ -23,6 +22,13 @@
       <AmTabPane label="Role" name="third">Role</AmTabPane>
       <AmTabPane label="Task" name="fourth">Task</AmTabPane>
     </AmTabs>
+    <br />
+    <br />
+    <AmTable :data="tableData" style="width: 100%" group-by="date" :group-by-formatter="formatDate">
+      <AmTableColumn prop="date" label="Date" width="180" />
+      <AmTableColumn prop="name" label="Name" width="180" />
+      <AmTableColumn prop="address" label="Address" width="180" />
+    </AmTable>
   </div>
 </template>
 
@@ -48,7 +54,7 @@ const tableData = [
     address: 'No. 189, Grove St, Los Angeles'
   },
   {
-    date: '2016-05-04',
+    date: '2016-05-02',
     name: 'Tom',
     address: 'No. 189, Grove St, Los Angeles'
   },
@@ -66,6 +72,10 @@ const ruleForm = ref({
   datepicker: '',
   phone: ''
 })
+
+const formatDate = (something) => {
+  return something.slice(1)
+}
 
 const status = ref(null)
 const tooltip = ref(true)
