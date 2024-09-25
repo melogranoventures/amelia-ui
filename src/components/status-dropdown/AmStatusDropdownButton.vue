@@ -5,7 +5,8 @@
       'am-status-dropdown-button__type__' + props.type,
       'am-status-dropdown-button__size__' + props.size,
       {
-        'is-loading': props.loading
+        'is-loading': props.loading,
+        'is-editable': props.isEditable
       }
     ]"
   >
@@ -16,7 +17,12 @@
       :type="props.iconType"
     />
     <span v-if="$slots.default" class="medium-16"><slot></slot></span>
-    <AmIcon class="am-status-dropdown-button__arrow" name="arrow-down" category="arrows" />
+    <AmIcon
+      v-if="props.isEditable"
+      class="am-status-dropdown-button__arrow"
+      name="arrow-down"
+      category="arrows"
+    />
   </div>
 </template>
 
@@ -40,12 +46,14 @@ interface Props {
   iconType?: 'fill' | 'line' | 'outline'
   loading?: boolean
   size?: 'l' | 'm' | 'd' | 's' | 'xs'
+  isEditable?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
   iconCategory: 'global',
   iconType: 'fill',
-  size: 'd'
+  size: 'd',
+  isEditable: true
 })
 </script>
 
@@ -71,7 +79,6 @@ const props = withDefaults(defineProps<Props>(), {
   &.opened {
     // Arrow
     .am-status-dropdown-button__arrow {
-
       // SVG
       .am-icon__svg {
         transform: rotate(180deg);
@@ -163,7 +170,7 @@ const props = withDefaults(defineProps<Props>(), {
       }
 
       // Hover
-      &:hover:not(:active) {
+      &.is-editable:hover:not(:active) {
         background-color: nth($colors, 4);
       }
     }
