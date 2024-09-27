@@ -2,32 +2,36 @@
   <AmButtonOption class="theme-switch" active input-size="l" type="border" @click="toggleTheme">
     Switch Theme
   </AmButtonOption>
-
-  <AmEditor v-model="editorState" />
-
   <div>
-    <AmAvatarGroup
-      :avatars="[
-        { src: null, label: 'John Doe1' },
-        { src: null, label: 'John Doe2' },
-        { src: null, label: 'John Doe3' },
-        { src: null, label: 'John Doe4' },
-        { src: null, label: 'John Doe5' }
-      ]"
-    />
-    <br />
-    <AmTabs v-model="activeName" class="demo-tabs">
-      <AmTabPane label="User" name="first">User</AmTabPane>
-      <AmTabPane label="Config" name="second">Config</AmTabPane>
-      <AmTabPane label="Role" name="third">Role</AmTabPane>
-      <AmTabPane label="Task" name="fourth">Task</AmTabPane>
-    </AmTabs>
-    <br />
-    <br />
     <AmTable :data="tableData" style="width: 100%" group-by="date" :group-by-formatter="formatDate">
+      <AmTableColumn :fixed="true" type="selection" />
       <AmTableColumn prop="date" label="Date" width="180" />
       <AmTableColumn prop="name" label="Name" width="180" />
-      <AmTableColumn prop="address" label="Address" width="180" />
+      <AmTableColumn prop="address" label="Address" width="380" />
+      <AmTableColumn prop="address" label="Address" width="380" />
+      <AmTableColumn prop="address" label="Address" width="380" />
+      <AmTableColumn prop="address" label="Address" width="380" />
+      <AmTableColumn prop="address" label="Address" width="380" />
+      <AmTableColumn prop="address" label="Address" width="380" />
+      <AmTableColumn fixed="right" type="scroll">
+        <template> BUT </template>
+      </AmTableColumn>
+    </AmTable>
+    <br />
+    <br />
+    <AmTable :data="tableData" style="width: 100%" :group-by-formatter="formatDate">
+      <AmTableColumn :fixed="true" type="selection" />
+      <AmTableColumn prop="date" label="Date" width="180" />
+      <AmTableColumn prop="name" label="Name" width="180" />
+      <AmTableColumn prop="address" label="Address" width="380" />
+      <AmTableColumn prop="address" label="Address" width="380" />
+      <AmTableColumn prop="address" label="Address" width="380" />
+      <AmTableColumn prop="address" label="Address" width="380" />
+      <AmTableColumn prop="address" label="Address" width="380" />
+      <AmTableColumn prop="address" label="Address" width="380" />
+      <AmTableColumn fixed="right" type="scroll">
+        <template> BUT </template>
+      </AmTableColumn>
     </AmTable>
   </div>
 </template>

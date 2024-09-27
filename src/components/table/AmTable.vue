@@ -1,57 +1,73 @@
 <template>
-  <div class="am-table" :class="{ 'has-horizontal-scroll': hasHorizontalScroll }">
+  <div
+    class="am-table"
+    :class="{ 'has-horizontal-scroll': hasHorizontalScroll, 'is-grouped': props.groupBy }"
+  >
     <div ref="hiddenColumns" style="display: none">
       <slot />
     </div>
     <AmScrollbar ref="scrollBarRef" @scroll="syncPosition()">
       <div class="am-table__holder" :class="{ isLoading: props.isLoading }">
         <div class="am-table__header">
-          <div
-            class="am-table__header__row"
-            :class="{ 'is-checked': checkedCount > 0, 'am-pl-20': props.groupBy }"
-          >
-            <div v-if="checkedCount > 0" class="am-table__actions">
-              <AmCheckbox v-model="checkAll" :indeterminate="isIndeterminate" />
-              <div class="am-table__actions__content">
-                <!-- TODO: Redesign - Internationalization -->
-                <span class="medium-12 text-secondary">{{ checkedCount }} selected</span>
-                <!-- TODO: Redesign - Internationalization -->
-                <AmPopover
-                  :visible="deleteConfirmationVisible"
-                  placement="bottom"
-                  title="Are you sure you want to delete these items?"
-                  :width="200"
-                  trigger="click"
-                >
-                  <template #reference>
-                    <!-- TODO: Redesign - Internationalization -->
-                    <AmButtonAction
-                      priority="danger"
-                      size="xxs"
-                      @click="deleteConfirmationVisible = true"
-                    >
-                      Delete
-                    </AmButtonAction>
-                  </template>
-                  <div class="am-table__actions__content__delete">
-                    <!-- TODO: Redesign - Internationalization -->
-                    <AmButtonAction
-                      priority="danger"
-                      size="xs"
-                      :loading="props.isBulkDeleteLoading"
-                      @click="confirmDelete"
-                    >
-                      Delete
-                    </AmButtonAction>
-                    <AmButtonAction
-                      priority="secondary"
-                      size="xs"
-                      @click="deleteConfirmationVisible = false"
-                    >
-                      Cancel
-                    </AmButtonAction>
-                  </div>
-                </AmPopover>
+          <div class="am-table__header__row" :class="{ 'is-checked': checkedCount > 0 }">
+            <div v-if="checkedCount > 0" class="am-table__actions am-flex am-align-items-center">
+              <div v-if="props.groupBy">
+                <AmButtonAction
+                  :class="{ expanded: allGroupsExpanded }"
+                  priority="secondary"
+                  type="ghost"
+                  size="xs"
+                  icon-start="arrow-down"
+                  icon-start-category="arrows"
+                  icon-start-type="outline"
+                  @click="toggleExpandAll"
+                />
+              </div>
+              <div class="am-flex am-align-items-center am-gap-16">
+                <div class="am-pl-8">
+                  <AmCheckbox v-model="checkAll" :indeterminate="isIndeterminate" />
+                </div>
+                <div class="am-table__actions__content">
+                  <!-- TODO: Redesign - Internationalization -->
+                  <span class="medium-12 text-secondary">{{ checkedCount }} selected</span>
+                  <!-- TODO: Redesign - Internationalization -->
+                  <AmPopover
+                    :visible="deleteConfirmationVisible"
+                    placement="bottom"
+                    title="Are you sure you want to delete these items?"
+                    :width="200"
+                    trigger="click"
+                  >
+                    <template #reference>
+                      <!-- TODO: Redesign - Internationalization -->
+                      <AmButtonAction
+                        priority="danger"
+                        size="xxs"
+                        @click="deleteConfirmationVisible = true"
+                      >
+                        Delete
+                      </AmButtonAction>
+                    </template>
+                    <div class="am-table__actions__content__delete">
+                      <!-- TODO: Redesign - Internationalization -->
+                      <AmButtonAction
+                        priority="danger"
+                        size="xs"
+                        :loading="props.isBulkDeleteLoading"
+                        @click="confirmDelete"
+                      >
+                        Delete
+                      </AmButtonAction>
+                      <AmButtonAction
+                        priority="secondary"
+                        size="xs"
+                        @click="deleteConfirmationVisible = false"
+                      >
+                        Cancel
+                      </AmButtonAction>
+                    </div>
+                  </AmPopover>
+                </div>
               </div>
             </div>
             <template v-else>
@@ -68,12 +84,24 @@
                   'is-first-column': isFirstRightFixedColumn(index)
                 }"
               >
-                <AmCheckbox
+                <div
                   v-if="column.type === 'selection'"
-                  v-model="checkAll"
-                  :indeterminate="isIndeterminate"
-                  @click.stop
-                />
+                  class="am-flex am-align-items-center am-gap-8"
+                >
+                  <div v-if="props.groupBy">
+                    <AmButtonAction
+                      :class="{ expanded: allGroupsExpanded }"
+                      priority="secondary"
+                      type="ghost"
+                      size="xs"
+                      icon-start="arrow-down"
+                      icon-start-category="arrows"
+                      icon-start-type="outline"
+                      @click="toggleExpandAll"
+                    />
+                  </div>
+                  <AmCheckbox v-model="checkAll" :indeterminate="isIndeterminate" @click.stop />
+                </div>
                 <div
                   v-else-if="column.type === 'scroll' && hasHorizontalScroll"
                   class="am-table__header__cell__scroll"
@@ -117,19 +145,22 @@
         </div>
         <AmSkeleton :loading="props.isLoading">
           <template #template>
-            <div class="am-table__body am-gap-8">
+            <div class="am-table__body am-gap-4">
               <AmSkeletonItem v-for="n in 10" :key="n" style="height: 64px" />
             </div>
           </template>
           <template #default>
-            <div class="am-table__body" :class="[props.groupBy ? 'am-gap-24' : 'am-gap-8']">
-              <div v-for="(group, groupIndex) in groupedData" :key="groupIndex">
+            <div class="am-table__body" :class="[props.groupBy ? 'am-gap-24' : 'am-gap-4']">
+              <div
+                v-for="(group, groupIndex) in groupedData"
+                :key="groupIndex"
+                class="am-table__body__group"
+              >
                 <!-- Grouping logic: Display parent row if groupBy is provided -->
                 <template v-if="props.groupBy && group.parent">
                   <div
                     class="am-table__body__row am-table__body__row--parent"
-                    :class="{ collapsed: isExpanded(group) }"
-                    @click="toggleExpand(group)"
+                    :class="{ expanded: isExpanded(group) }"
                   >
                     <div class="am-flex am-align-items-center am-gap-8">
                       <AmButtonAction
@@ -139,6 +170,7 @@
                         icon-start="arrow-down"
                         icon-start-category="arrows"
                         icon-start-type="outline"
+                        @click="toggleExpand(group)"
                       />
                       <AmCheckbox
                         v-if="hasSelectionColumn"
@@ -149,7 +181,6 @@
                         @change="toggleGroupCheck(group)"
                       />
                       <span class="medium-18">{{ group.parent }}</span>
-                      <!-- This will display the event.date -->
                     </div>
                   </div>
                 </template>
@@ -157,38 +188,40 @@
 
                 <!-- Child rows, shown only if expanded or if grouping is not applied -->
                 <template v-if="!props.groupBy || isExpanded(group)">
-                  <div
-                    v-for="(row, rowIndex) in group.rows"
-                    :key="rowIndex"
-                    class="am-table__body__row"
-                    :class="{ 'am-pl-20': props.groupBy }"
-                    @click="handleRowClick(row)"
-                  >
+                  <div class="am-flex am-flex-direction-column am-gap-4">
                     <div
-                      class="am-table__body__cell regular-14"
-                      v-for="(column, colIndex) in displayedColumns"
-                      :key="colIndex"
-                      :style="getColumnStyle(column, colIndex)"
-                      :class="{
-                        'am-table__body__cell--fixed-left':
-                          column.fixed === 'left' || column.fixed === true,
-                        'am-table__body__cell--fixed-right': column.fixed === 'right',
-                        'is-last-column': isLastLeftFixedColumn(colIndex),
-                        'is-first-column': isFirstRightFixedColumn(colIndex)
-                      }"
+                      v-for="(row, rowIndex) in group.rows"
+                      :key="rowIndex"
+                      class="am-table__body__row"
+                      :class="{ selected: row.checked }"
+                      @click="handleRowClick(row)"
                     >
-                      <div class="am-table__body__cell__content">
-                        <AmCheckbox
-                          v-model="row.checked"
-                          v-if="column.type === 'selection'"
-                          @click.stop
-                          @change="toggleRowCheck(group)"
-                        />
-                        <AmTableCellRenderer v-else :column="column" :row="row" :index="rowIndex">
-                          <template #default="{ row, column }">
-                            {{ row[column.prop] }}
-                          </template>
-                        </AmTableCellRenderer>
+                      <div
+                        class="am-table__body__cell regular-14"
+                        v-for="(column, colIndex) in displayedColumns"
+                        :key="colIndex"
+                        :style="getColumnStyle(column, colIndex)"
+                        :class="{
+                          'am-table__body__cell--fixed-left':
+                            column.fixed === 'left' || column.fixed === true,
+                          'am-table__body__cell--fixed-right': column.fixed === 'right',
+                          'is-last-column': isLastLeftFixedColumn(colIndex),
+                          'is-first-column': isFirstRightFixedColumn(colIndex)
+                        }"
+                      >
+                        <div class="am-table__body__cell__content">
+                          <AmCheckbox
+                            v-model="row.checked"
+                            v-if="column.type === 'selection'"
+                            @click.stop
+                            @change="toggleRowCheck(group)"
+                          />
+                          <AmTableCellRenderer v-else :column="column" :row="row" :index="rowIndex">
+                            <template #default="{ row, column }">
+                              {{ row[column.prop] }}
+                            </template>
+                          </AmTableCellRenderer>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -251,6 +284,7 @@ const hasHorizontalScroll = ref<boolean>(false)
 const expandedGroups = ref(new Set())
 const groupCheckedState = ref<Record<string, boolean>>({})
 const groupedData = ref<GroupedRow[]>([])
+const allGroupsExpanded = ref(true)
 
 const checkAll = computed({
   get: () => {
@@ -294,7 +328,7 @@ const totalNonFixedColumnWidth = computed(() => {
 
 const totalColumnWidth = computed(() => {
   return displayedColumns.value.reduce((total, column) => {
-    if (column.type === 'selection') return total + 56
+    if (column.type === 'selection') return total + (props.groupBy ? 80 : 48)
     if (column.type === 'scroll') return total + 86
     return total + (column.width || 0)
   }, 0)
@@ -320,32 +354,8 @@ const displayedColumns = computed(() => {
 })
 
 const hasSelectionColumn = computed(() => {
-  return columns.value.some((column) => column.type === 'selection')
+  return displayedColumns.value.some((column) => column.type === 'selection')
 })
-
-const handleSort = (column: TableColumn) => {
-  columns.value.forEach((col) => {
-    if (col !== column) {
-      col.sortOrder = null
-    }
-  })
-
-  if (column.sortOrder === null) {
-    column.sortOrder = 'asc'
-  } else if (column.sortOrder === 'asc') {
-    column.sortOrder = 'desc'
-  } else {
-    column.sortOrder = null
-  }
-
-  emit('sort', column.prop, column.sortOrder)
-}
-
-const getColumnSortClass = (column: TableColumn) => {
-  if (column.sortOrder === 'asc') return 'am-table__header__sort--asc'
-  if (column.sortOrder === 'desc') return 'am-table__header__sort--desc'
-  return ''
-}
 
 watch(
   () => props.data,
@@ -485,15 +495,18 @@ const checkHorizontalScroll = () => {
 }
 
 const isLastLeftFixedColumn = (index: number) => {
-  const fixedColumns = columns.value.filter(
+  const fixedColumns = displayedColumns.value.filter(
     (column) => column.fixed === 'left' || column.fixed === true
   )
-  return fixedColumns.length > 0 && fixedColumns[fixedColumns.length - 1] === columns.value[index]
+  return (
+    fixedColumns.length > 0 &&
+    fixedColumns[fixedColumns.length - 1] === displayedColumns.value[index]
+  )
 }
 
 const isFirstRightFixedColumn = (index: number) => {
-  const fixedRightColumns = columns.value.filter((column) => column.fixed === 'right')
-  return fixedRightColumns.length > 0 && fixedRightColumns[0] === columns.value[index]
+  const fixedRightColumns = displayedColumns.value.filter((column) => column.fixed === 'right')
+  return fixedRightColumns.length > 0 && fixedRightColumns[0] === displayedColumns.value[index]
 }
 
 const calculateOffsets = () => {
@@ -502,7 +515,7 @@ const calculateOffsets = () => {
   let currentLeftOffset = 0
   let currentRightOffset = 0
 
-  columns.value.forEach((column, index) => {
+  displayedColumns.value.forEach((column, index) => {
     if (column.fixed === 'left' || column.fixed === true) {
       // Use the actual width of the column element
       const columnElement = document.querySelectorAll('.am-table__header__cell')[
@@ -518,8 +531,8 @@ const calculateOffsets = () => {
   })
 
   // Calculate offsets for right fixed columns
-  for (let i = columns.value.length - 1; i >= 0; i--) {
-    const column = columns.value[i]
+  for (let i = displayedColumns.value.length - 1; i >= 0; i--) {
+    const column = displayedColumns.value[i]
     if (column.fixed === 'right') {
       const columnElement = document.querySelectorAll('.am-table__header__cell')[i] as HTMLElement
       if (columnElement) {
@@ -545,7 +558,7 @@ const getFlexGrow = (columnWidth: number) => {
 const getColumnStyle = (column: TableColumn, index: number) => {
   // Define specific widths for selection and scroll columns
   const fixedWidths = {
-    selection: '56px',
+    selection: props.groupBy ? '80px' : '48px',
     scroll: '86px'
   }
 
@@ -660,7 +673,7 @@ const scrollToPreviousColumn = () => {
 
   if (previousColumnIndex !== -1) {
     const previousColumnElement = document.querySelectorAll('.am-table__header__cell')[
-      columns.value.length - 1 - previousColumnIndex
+      displayedColumns.value.length - 1 - previousColumnIndex
     ] as HTMLElement
     wrapRef.scrollTo({
       left:
@@ -695,6 +708,43 @@ const toggleExpand = (group: GroupedRow) => {
   } else {
     expandedGroups.value.add(group.parent)
   }
+
+  allGroupsExpanded.value = expandedGroups.value.size === groupedData.value.length
+}
+
+const toggleExpandAll = () => {
+  if (allGroupsExpanded.value) {
+    expandedGroups.value.clear()
+  } else {
+    groupedData.value.forEach((group) => {
+      expandedGroups.value.add(group.parent)
+    })
+  }
+  allGroupsExpanded.value = !allGroupsExpanded.value
+}
+
+const handleSort = (column: TableColumn) => {
+  columns.value.forEach((col) => {
+    if (col !== column) {
+      col.sortOrder = null
+    }
+  })
+
+  if (column.sortOrder === null) {
+    column.sortOrder = 'asc'
+  } else if (column.sortOrder === 'asc') {
+    column.sortOrder = 'desc'
+  } else {
+    column.sortOrder = null
+  }
+
+  emit('sort', column.prop, column.sortOrder)
+}
+
+const getColumnSortClass = (column: TableColumn) => {
+  if (column.sortOrder === 'asc') return 'am-table__header__sort--asc'
+  if (column.sortOrder === 'desc') return 'am-table__header__sort--desc'
+  return ''
 }
 
 const isGroupIndeterminate = (group: GroupedRow) => {
@@ -760,6 +810,11 @@ const updateGroupedData = () => {
     groupedData.value = Object.values(groups)
   }
 }
+
+defineExpose({
+  checkHorizontalScroll,
+  syncPosition
+})
 </script>
 
 <style lang="scss">
@@ -818,25 +873,22 @@ const updateGroupedData = () => {
 
       // Fixed Left
       &--fixed-left {
-        left: 0;
+        @include flipProperty('left', 'right', 0);
       }
 
       // Fixed Right
       &--fixed-right {
-        right: 0;
+        @include flipProperty('right', 'left', 0);
       }
     }
   }
 
   // Actions
   &__actions {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    padding: 0 12px 0 29px;
+    padding: 0 12px 0 8px;
     position: sticky;
-    left: 0;
     z-index: 1;
+    @include flipProperty('left', 'right', 0);
 
     // Content
     &__content {
@@ -866,6 +918,7 @@ const updateGroupedData = () => {
     &__row {
       flex: 1;
       align-items: center;
+      width: fit-content;
 
       // Checked
       &.is-checked {
@@ -875,6 +928,25 @@ const updateGroupedData = () => {
         width: 100%;
         box-sizing: border-box;
         border-bottom: 1px solid var(--theme-divider);
+      }
+
+      // Icon
+      .am-icon {
+        // Icon
+        svg {
+          @include transition();
+        }
+      }
+
+      // Expanded
+      .expanded {
+        // Icon
+        .am-icon {
+          // Icon
+          svg {
+            transform: rotate(180deg);
+          }
+        }
       }
     }
 
@@ -892,7 +964,7 @@ const updateGroupedData = () => {
 
       // First Of Type
       &:first-of-type {
-        padding-left: 28px;
+        @include flipProperty('padding-left', 'padding-right', 16px);
       }
 
       // Scroll
@@ -934,6 +1006,7 @@ const updateGroupedData = () => {
       box-sizing: border-box;
       cursor: pointer;
       height: 64px;
+      width: fit-content;
 
       // Hover
       &:hover {
@@ -958,7 +1031,11 @@ const updateGroupedData = () => {
           &:first-of-type {
             // Content
             .am-table__body__cell__content {
-              border-left: 1px solid var(--map-brand-primary-stroke--2);
+              @include flipProperty(
+                'border-left',
+                'border-right',
+                1px solid var(--map-brand-primary-stroke--2)
+              );
             }
           }
 
@@ -966,7 +1043,11 @@ const updateGroupedData = () => {
           &:last-of-type {
             // Content
             .am-table__body__cell__content {
-              border-right: 1px solid var(--map-brand-primary-stroke--2);
+              @include flipProperty(
+                'border-right',
+                'border-left',
+                1px solid var(--map-brand-primary-stroke--2)
+              );
             }
           }
         }
@@ -976,6 +1057,12 @@ const updateGroupedData = () => {
       &--parent {
         height: 48px;
         padding: 8px;
+        position: static;
+
+        // Child
+        > div {
+          position: absolute;
+        }
 
         // Icon
         .am-icon {
@@ -985,8 +1072,8 @@ const updateGroupedData = () => {
           }
         }
 
-        // Collapsed
-        &.collapsed {
+        // Expanded
+        &.expanded {
           // Icon
           .am-icon {
             // Icon
@@ -1010,9 +1097,10 @@ const updateGroupedData = () => {
       &:first-of-type {
         // Cell Content
         .am-table__body__cell__content {
-          padding-left: 27px;
-          border-left: 1px solid transparent;
           border-radius: 8px 0 0 8px;
+          @include flipProperty('border-left', 'border-right', 1px solid transparent);
+          @include flipProperty('padding-left', 'padding-right', 15px);
+          @include flipProperty('padding-right', 'padding-left', 16px);
         }
       }
 
@@ -1020,9 +1108,9 @@ const updateGroupedData = () => {
       &:last-of-type {
         // Cell Content
         .am-table__body__cell__content {
-          padding-right: 27px;
-          border-right: 1px solid transparent;
           border-radius: 0 8px 8px 0;
+          @include flipProperty('border-right', 'border-left', 1px solid transparent);
+          @include flipProperty('padding-right', 'padding-left', 27px);
         }
       }
 
@@ -1033,7 +1121,6 @@ const updateGroupedData = () => {
         box-sizing: border-box;
         width: 100%;
         padding: 4px 12px;
-        height: 100%;
         height: 64px;
         border-top: 1px solid transparent;
         border-bottom: 1px solid transparent;
@@ -1069,15 +1156,71 @@ const updateGroupedData = () => {
             overflow-y: hidden;
             pointer-events: none;
             position: absolute;
-            top: -8px;
+            top: -4px;
             touch-action: none;
             width: 10px;
-            right: -10px;
             box-shadow: inset 10px 0 10px -10px rgba(0, 0, 0, 0.15);
+            @include flipProperty('right', 'left', -10px);
 
             // Dark
             @include dark {
               box-shadow: inset 10px 0 10px -10px rgba(0, 0, 0, 0.4);
+            }
+          }
+        }
+      }
+
+      // Header Cell
+      .am-table__header__cell {
+        // Last Column
+        &.is-last-column {
+          // Before
+          &::before {
+            top: 0;
+            height: calc(100% + 5px);
+          }
+        }
+      }
+
+      // Parent Row
+      .am-table__body__row--parent {
+        // Checkbox
+        .am-checkbox {
+          position: relative;
+          // Before
+          &::before {
+            content: '';
+            bottom: -8px;
+            left: 32px;
+            content: '';
+            overflow-x: hidden;
+            overflow-y: hidden;
+            pointer-events: none;
+            position: absolute;
+            top: -36px;
+            touch-action: none;
+            width: 10px;
+            box-shadow: inset 10px 0 10px -10px rgba(0, 0, 0, 0.15);
+            @include flipProperty('right', 'left', -10px);
+
+            // Dark
+            @include dark {
+              box-shadow: inset 10px 0 10px -10px rgba(0, 0, 0, 0.4);
+            }
+          }
+        }
+      }
+
+      // First Group
+      .am-table__body__group:first-of-type {
+        // Parent Row
+        .am-table__body__row--parent {
+          // Checkbox
+          .am-checkbox {
+            position: relative;
+            // Before
+            &::before {
+              top: -16px;
             }
           }
         }
@@ -1103,17 +1246,58 @@ const updateGroupedData = () => {
             overflow-y: hidden;
             pointer-events: none;
             position: absolute;
-            top: -8px;
+            top: -4px;
             touch-action: none;
             width: 10px;
-            left: -10px;
             box-shadow: inset -10px 0 10px -10px rgba(0, 0, 0, 0.15);
+            @include flipProperty('left', 'right', -10px);
 
             // Dark
             @include dark {
               box-shadow: inset -10px 0 10px -10px rgba(0, 0, 0, 0.4);
             }
           }
+        }
+      }
+
+      // Header Cell
+      .am-table__header__cell {
+        // First Column
+        &.is-first-column {
+          // Before
+          &::before {
+            top: 0;
+            height: calc(100% + 5px);
+          }
+        }
+      }
+    }
+  }
+
+  // Is Grouped
+  &.is-grouped {
+    // Header First Cell
+    .am-table__header__cell:first-of-type {
+      @include flipProperty('padding-left', 'padding-right', 8px);
+    }
+
+    // Body First Cell Content
+    .am-table__body__cell:first-of-type .am-table__body__cell__content {
+      @include flipProperty('padding-left', 'padding-right', 47px);
+    }
+
+    // Shadow For Last Column
+    &.has-horizontal-scroll .is-scrolling-middle,
+    &.has-horizontal-scroll .is-scrolling-left {
+      // Header Cell
+      .am-table__header__cell.is-first-column::before {
+        height: calc(100% + 53px);
+      }
+
+      // Last Group Row
+      .am-table__body__group:not(:last-of-type) > div:last-child .am-table__body__row:last-child {
+        .is-first-column::before {
+          height: calc(100% + 72px);
         }
       }
     }
