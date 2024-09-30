@@ -263,8 +263,8 @@ defineExpose({
     min-height: 80px;
     cursor: text;
 
-    :first-child {
-      margin: 0;
+    & > :first-child {
+      margin-top: 0;
       outline: none;
     }
 
@@ -277,6 +277,30 @@ defineExpose({
 
     a {
       cursor: pointer;
+    }
+
+    ul {
+      list-style-type: disc;
+    }
+
+    ol {
+      list-style-type: decimal;
+    }
+
+    ul,
+    ol {
+      padding: 0 1rem;
+
+      li p {
+        margin-top: 0.25em;
+        margin-bottom: 0.25em;
+      }
+    }
+
+    blockquote {
+      border-left: 3px solid var(--map-base-danube-stroke--2);
+      margin: 1.5rem 0;
+      padding-left: 1rem;
     }
   }
 

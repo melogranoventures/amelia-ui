@@ -11,7 +11,7 @@
       :icon-end="isVisible ? 'arrow-up' : 'arrow-down'"
       size="s"
     >
-      Normal
+      {{ getAttributes(props.editor.state, 'heading').level ? `Heading ${ getAttributes(props.editor.state, 'heading').level }` : 'Paragraph' }}
     </AmButtonAction>
     <template #dropdown>
       <AmDropdownMenu>
@@ -33,7 +33,7 @@
 </template>
 
 <script setup lang="ts">
-import { Editor } from '@tiptap/vue-3'
+import { Editor, getAttributes } from '@tiptap/vue-3'
 import type { Level } from '@tiptap/extension-heading';
 import { ref, type Ref } from 'vue'
 
