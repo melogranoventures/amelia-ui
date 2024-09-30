@@ -260,6 +260,7 @@ defineExpose({
   }
 
   &__content {
+    color: var(--map-base-yankees-text--1);
     min-height: 80px;
     cursor: text;
 
