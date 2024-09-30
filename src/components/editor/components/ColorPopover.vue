@@ -2,7 +2,7 @@
   <AmPopover
     trigger="click"
     ref="popoverRef"
-    :width="230"
+    :width="255"
   >
     <div class="am-color-set">
       <div
