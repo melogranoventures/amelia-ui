@@ -21,7 +21,6 @@
         <AmDropdownItem
           v-for="level in 6"
           :command="level"
-          :class="{ active: editor.isActive('heading',{ level }) }"
         >
           <component :is="'h' + level" data-item-type="heading">
             Heading {{ level }}
@@ -53,3 +52,9 @@ const toggleHeading = (level: Level) => {
   props.editor.commands.setParagraph()
 }
 </script>
+
+<style lang="scss">
+.am-dropdown-item__label > * {
+  color: var(--theme-main-text-0);
+}
+</style>
