@@ -952,7 +952,6 @@ defineExpose({
     &__row {
       flex: 1;
       align-items: center;
-      width: fit-content;
 
       // Checked
       &.is-checked {
@@ -1040,7 +1039,6 @@ defineExpose({
       box-sizing: border-box;
       cursor: pointer;
       height: 64px;
-      width: fit-content;
 
       // Hover
       &:hover {
