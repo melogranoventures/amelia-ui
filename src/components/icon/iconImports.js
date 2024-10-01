@@ -454,6 +454,7 @@ import ArrowsFillArrowTailRightUp from '@/assets/icons/arrows/fill/arrow-tail-ri
 import ArrowsFillArrowTailRight from '@/assets/icons/arrows/fill/arrow-tail-right.svg?component'
 import ArrowsFillArrowTailUp from '@/assets/icons/arrows/fill/arrow-tail-up.svg?component'
 import ArrowsFillArrowUp from '@/assets/icons/arrows/fill/arrow-up.svg?component'
+import ArrowsFillArrowLinkRightUp from '@/assets/icons/arrows/fill/arrow-link-right-up.svg?component'
 
 // Arrow Line Icons
 import ArrowsLineArrowAltRoundDown from '@/assets/icons/arrows/line/arrow-alt-round-down.svg?component'
@@ -495,6 +496,7 @@ import ArrowsLineArrowTailRightDown from '@/assets/icons/arrows/line/arrow-tail-
 import ArrowsLineArrowTailRightUp from '@/assets/icons/arrows/line/arrow-tail-right-up.svg?component'
 import ArrowsLineArrowTailRight from '@/assets/icons/arrows/line/arrow-tail-right.svg?component'
 import ArrowsLineArrowTailUp from '@/assets/icons/arrows/line/arrow-tail-up.svg?component'
+import ArrowsLineArrowLinkRightUp from '@/assets/icons/arrows/line/arrow-link-right-up.svg?component'
 
 // Arrow Outline Icons
 import ArrowsOutlineArrowAltRoundDown from '@/assets/icons/arrows/outline/arrow-alt-round-down.svg?component'
@@ -541,6 +543,7 @@ import ArrowsOutlineArrowTailRightUp from '@/assets/icons/arrows/outline/arrow-t
 import ArrowsOutlineArrowTailRight from '@/assets/icons/arrows/outline/arrow-tail-right.svg?component'
 import ArrowsOutlineArrowTailUp from '@/assets/icons/arrows/outline/arrow-tail-up.svg?component'
 import ArrowsOutlineArrowUp from '@/assets/icons/arrows/outline/arrow-up.svg?component'
+import ArrowsOutlineArrowLinkRightUp from '@/assets/icons/arrows/outline/arrow-link-right-up.svg?component'
 
 // Online Channels Icons
 import OnlineChannelsGoogleMeet from '@/assets/icons/online-channels/google-meet.svg?component'
@@ -1297,7 +1300,8 @@ export default {
       'arrow-tail-right-up': ArrowsFillArrowTailRightUp,
       'arrow-tail-right': ArrowsFillArrowTailRight,
       'arrow-tail-up': ArrowsFillArrowTailUp,
-      'arrow-up': ArrowsFillArrowUp
+      'arrow-up': ArrowsFillArrowUp,
+      'arrow-link-right-up': ArrowsFillArrowLinkRightUp
     },
     line: {
       'arrow-alt-round-down': ArrowsLineArrowAltRoundDown,
@@ -1338,7 +1342,8 @@ export default {
       'arrow-tail-right-down': ArrowsLineArrowTailRightDown,
       'arrow-tail-right-up': ArrowsLineArrowTailRightUp,
       'arrow-tail-right': ArrowsLineArrowTailRight,
-      'arrow-tail-up': ArrowsLineArrowTailUp
+      'arrow-tail-up': ArrowsLineArrowTailUp,
+      'arrow-link-right-up': ArrowsLineArrowLinkRightUp
     },
     outline: {
       'arrow-alt-round-down': ArrowsOutlineArrowAltRoundDown,
@@ -1384,7 +1389,8 @@ export default {
       'arrow-tail-right-up': ArrowsOutlineArrowTailRightUp,
       'arrow-tail-right': ArrowsOutlineArrowTailRight,
       'arrow-tail-up': ArrowsOutlineArrowTailUp,
-      'arrow-up': ArrowsOutlineArrowUp
+      'arrow-up': ArrowsOutlineArrowUp,
+      'arrow-link-right-up': ArrowsOutlineArrowLinkRightUp
     }
   },
   'online-channels': {

@@ -11,9 +11,9 @@
       <AmButtonAction
         type="border"
         priority="secondary"
-        icon-start="arrow-square-right-up"
+        icon-start="arrow-link-right-up"
         icon-start-category="arrows"
-        icon-start-type="outline"
+        icon-start-type="line"
         :disabled="!href"
         @click="openLink"
       />
