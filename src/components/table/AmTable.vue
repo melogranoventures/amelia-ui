@@ -334,10 +334,8 @@ const totalColumnWidth = computed(() => {
   }, 0)
 })
 
-// Compute table width
 const tableWidth = computed(() => scrollBarRef.value?.getWrapRef().clientWidth || 0)
 
-// Calculate remaining space to distribute
 const remainingSpace = computed(() => {
   return Math.max(tableWidth.value - totalColumnWidth.value, 0)
 })
@@ -357,6 +355,38 @@ const hasSelectionColumn = computed(() => {
   return displayedColumns.value.some((column) => column.type === 'selection')
 })
 
+const calculatedBeforeHeight = computed(() => {
+  const headerHeight = 52
+  const rowHeight = 64
+  const gapBetweenRows = 4
+  const gapBetweenGroups = 24
+  const groupHeaderHeight = 48
+  const paddingBottom = 12
+
+  if (!props.groupBy) {
+    const numberOfRows = groupedData.value.reduce((total, group) => total + group.rows.length, 0)
+    const height =
+      headerHeight + numberOfRows * rowHeight + (numberOfRows - 1) * gapBetweenRows + paddingBottom
+    return `${height}px`
+  }
+
+  const totalHeight = groupedData.value.reduce((totalHeight, group, index) => {
+    let groupHeight = groupHeaderHeight
+
+    if (expandedGroups.value.has(group.parent)) {
+      const numberOfRows = group.rows.length
+      groupHeight += numberOfRows * rowHeight + (numberOfRows - 1) * gapBetweenRows
+    }
+
+    if (index < groupedData.value.length - 1) {
+      groupHeight += gapBetweenGroups
+    }
+
+    return totalHeight + groupHeight
+  }, headerHeight + paddingBottom)
+
+  return `${totalHeight}px`
+})
 watch(
   () => props.data,
   () => {
@@ -510,6 +540,7 @@ const isFirstRightFixedColumn = (index: number) => {
 }
 
 const calculateOffsets = () => {
+  const wrapRef = scrollBarRef.value.getWrapRef()
   const leftOffsets: number[] = []
   const rightOffsets: number[] = []
   let currentLeftOffset = 0
@@ -518,7 +549,7 @@ const calculateOffsets = () => {
   displayedColumns.value.forEach((column, index) => {
     if (column.fixed === 'left' || column.fixed === true) {
       // Use the actual width of the column element
-      const columnElement = document.querySelectorAll('.am-table__header__cell')[
+      const columnElement = wrapRef.querySelectorAll('.am-table__header__cell')[
         index
       ] as HTMLElement
       if (columnElement) {
@@ -534,7 +565,7 @@ const calculateOffsets = () => {
   for (let i = displayedColumns.value.length - 1; i >= 0; i--) {
     const column = displayedColumns.value[i]
     if (column.fixed === 'right') {
-      const columnElement = document.querySelectorAll('.am-table__header__cell')[i] as HTMLElement
+      const columnElement = wrapRef.querySelectorAll('.am-table__header__cell')[i] as HTMLElement
       if (columnElement) {
         rightOffsets[i] = currentRightOffset
         currentRightOffset += columnElement.offsetWidth
@@ -608,9 +639,11 @@ const getColumnStyle = (column: TableColumn, index: number) => {
 }
 
 const getTotalFixedLeftWidth = () => {
+  const wrapRef = scrollBarRef.value.getWrapRef()
+
   return displayedColumns.value.reduce((totalWidth, column, index) => {
     if (column.fixed === 'left' || column.fixed === true) {
-      const columnElement = document.querySelectorAll('.am-table__header__cell')[
+      const columnElement = wrapRef.querySelectorAll('.am-table__header__cell')[
         index
       ] as HTMLElement
       return totalWidth + (columnElement ? columnElement.offsetWidth : 0)
@@ -638,7 +671,7 @@ const scrollToNextColumn = () => {
   const fixedRightWidth = getTotalFixedRightWidth()
   const { scrollLeft, offsetWidth } = wrapRef
   const nextColumnIndex = displayedColumns.value.findIndex((_column, index) => {
-    const columnElement = document.querySelectorAll('.am-table__header__cell')[index] as HTMLElement
+    const columnElement = wrapRef.querySelectorAll('.am-table__header__cell')[index] as HTMLElement
     return (
       columnElement.offsetLeft + columnElement.offsetWidth >
       scrollLeft + offsetWidth - fixedRightWidth
@@ -646,7 +679,7 @@ const scrollToNextColumn = () => {
   })
 
   if (nextColumnIndex !== -1) {
-    const nextColumnElement = document.querySelectorAll('.am-table__header__cell')[
+    const nextColumnElement = wrapRef.querySelectorAll('.am-table__header__cell')[
       nextColumnIndex
     ] as HTMLElement
     const fixedLeftWidth = getTotalFixedLeftWidth()
@@ -665,14 +698,14 @@ const scrollToPreviousColumn = () => {
   const { scrollLeft, offsetWidth } = wrapRef
   const fixedRightWidth = getTotalFixedRightWidth()
   const previousColumnIndex = [...displayedColumns.value].reverse().findIndex((_column, index) => {
-    const columnElement = document.querySelectorAll('.am-table__header__cell')[
+    const columnElement = wrapRef.querySelectorAll('.am-table__header__cell')[
       displayedColumns.value.length - 1 - index
     ] as HTMLElement
     return columnElement.offsetLeft < scrollLeft + fixedLeftWidth
   })
 
   if (previousColumnIndex !== -1) {
-    const previousColumnElement = document.querySelectorAll('.am-table__header__cell')[
+    const previousColumnElement = wrapRef.querySelectorAll('.am-table__header__cell')[
       displayedColumns.value.length - 1 - previousColumnIndex
     ] as HTMLElement
     wrapRef.scrollTo({
@@ -812,6 +845,7 @@ const updateGroupedData = () => {
 }
 
 defineExpose({
+  calculateOffsets,
   checkHorizontalScroll,
   syncPosition
 })
@@ -1116,7 +1150,7 @@ defineExpose({
 
       // Content
       &__content {
-        display: flex;
+        display: grid;
         align-items: center;
         box-sizing: border-box;
         width: 100%;
@@ -1124,13 +1158,21 @@ defineExpose({
         height: 64px;
         border-top: 1px solid transparent;
         border-bottom: 1px solid transparent;
-      }
 
-      // Data
-      > div:not(.am-checkbox) * {
-        text-overflow: ellipsis;
-        overflow: hidden;
-        white-space: nowrap;
+        //  Data
+        * {
+          text-overflow: ellipsis;
+          overflow: hidden;
+          white-space: nowrap;
+        }
+
+        // Checkbox & Overflow
+        .am-checkbox,
+        .am-checkbox *,
+        .am-overflow-visible,
+        .am-overflow-visible * {
+          overflow: visible;
+        }
       }
     }
   }
@@ -1141,8 +1183,7 @@ defineExpose({
     .is-scrolling-middle,
     .is-scrolling-right {
       // Header & Body Cell
-      .am-table__header__cell,
-      .am-table__body__cell {
+      .am-table__header__cell {
         // Last Column
         &.is-last-column {
           overflow: unset;
@@ -1156,71 +1197,16 @@ defineExpose({
             overflow-y: hidden;
             pointer-events: none;
             position: absolute;
-            top: -4px;
-            touch-action: none;
-            width: 10px;
-            box-shadow: inset 10px 0 10px -10px rgba(0, 0, 0, 0.15);
-            @include flipProperty('right', 'left', -10px);
-
-            // Dark
-            @include dark {
-              box-shadow: inset 10px 0 10px -10px rgba(0, 0, 0, 0.4);
-            }
-          }
-        }
-      }
-
-      // Header Cell
-      .am-table__header__cell {
-        // Last Column
-        &.is-last-column {
-          // Before
-          &::before {
             top: 0;
-            height: calc(100% + 5px);
-          }
-        }
-      }
-
-      // Parent Row
-      .am-table__body__row--parent {
-        // Checkbox
-        .am-checkbox {
-          position: relative;
-          // Before
-          &::before {
-            content: '';
-            bottom: -8px;
-            left: 32px;
-            content: '';
-            overflow-x: hidden;
-            overflow-y: hidden;
-            pointer-events: none;
-            position: absolute;
-            top: -36px;
             touch-action: none;
             width: 10px;
             box-shadow: inset 10px 0 10px -10px rgba(0, 0, 0, 0.15);
+            height: v-bind(calculatedBeforeHeight);
             @include flipProperty('right', 'left', -10px);
 
             // Dark
             @include dark {
               box-shadow: inset 10px 0 10px -10px rgba(0, 0, 0, 0.4);
-            }
-          }
-        }
-      }
-
-      // First Group
-      .am-table__body__group:first-of-type {
-        // Parent Row
-        .am-table__body__row--parent {
-          // Checkbox
-          .am-checkbox {
-            position: relative;
-            // Before
-            &::before {
-              top: -16px;
             }
           }
         }
@@ -1231,8 +1217,7 @@ defineExpose({
     .is-scrolling-middle,
     .is-scrolling-left {
       // Header & Body Cell
-      .am-table__header__cell,
-      .am-table__body__cell {
+      .am-table__header__cell {
         // First Column
         &.is-first-column {
           overflow: unset;
@@ -1246,28 +1231,17 @@ defineExpose({
             overflow-y: hidden;
             pointer-events: none;
             position: absolute;
-            top: -4px;
+            top: 0;
             touch-action: none;
             width: 10px;
             box-shadow: inset -10px 0 10px -10px rgba(0, 0, 0, 0.15);
+            height: v-bind(calculatedBeforeHeight);
             @include flipProperty('left', 'right', -10px);
 
             // Dark
             @include dark {
               box-shadow: inset -10px 0 10px -10px rgba(0, 0, 0, 0.4);
             }
-          }
-        }
-      }
-
-      // Header Cell
-      .am-table__header__cell {
-        // First Column
-        &.is-first-column {
-          // Before
-          &::before {
-            top: 0;
-            height: calc(100% + 5px);
           }
         }
       }
@@ -1284,22 +1258,6 @@ defineExpose({
     // Body First Cell Content
     .am-table__body__cell:first-of-type .am-table__body__cell__content {
       @include flipProperty('padding-left', 'padding-right', 47px);
-    }
-
-    // Shadow For Last Column
-    &.has-horizontal-scroll .is-scrolling-middle,
-    &.has-horizontal-scroll .is-scrolling-left {
-      // Header Cell
-      .am-table__header__cell.is-first-column::before {
-        height: calc(100% + 53px);
-      }
-
-      // Last Group Row
-      .am-table__body__group:not(:last-of-type) > div:last-child .am-table__body__row:last-child {
-        .is-first-column::before {
-          height: calc(100% + 72px);
-        }
-      }
     }
   }
 }

@@ -593,6 +593,7 @@ import EditorX2Up from '@/assets/icons/text-formatting/x2-up.svg'
 
 // Payment Methods Icons
 import PaymentMethodsMollie from '@/assets/icons/payment-methods/mollie.svg?component'
+import PaymentMethodsOliver from '@/assets/icons/payment-methods/oliver.svg?component'
 import PaymentMethodsPaypal from '@/assets/icons/payment-methods/paypal.svg?component'
 import PaymentMethodsRazorpay from '@/assets/icons/payment-methods/razorpay.svg?component'
 import PaymentMethodsStripe from '@/assets/icons/payment-methods/stripe.svg?component'
@@ -933,11 +934,11 @@ export default {
       pin: GlobalFillPin,
       'plus-circle': GlobalFillPlusCircle,
       'plus-square': GlobalFillPlusSquare,
-      'prepaid': GlobalFillPrepaid,
+      prepaid: GlobalFillPrepaid,
       plus: GlobalFillPlus,
       'question-circle': GlobalFillQuestionCircle,
       question: GlobalFillQuestion,
-      'refund': GlobalFillRefund,
+      refund: GlobalFillRefund,
       rejected: GlobalFillRejected,
       rename: GlobalFillRename,
       search: GlobalFillSearch,
@@ -1441,6 +1442,7 @@ export default {
   },
   'payment-methods': {
     mollie: PaymentMethodsMollie,
+    oliver: PaymentMethodsOliver,
     paypal: PaymentMethodsPaypal,
     razorpay: PaymentMethodsRazorpay,
     stripe: PaymentMethodsStripe,

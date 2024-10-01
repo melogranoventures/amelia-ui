@@ -107,7 +107,7 @@ watchEffect(() => {
       height: 14px;
     }
 
-    // Global & Arrows
+    // Global, Arrows & Text Formatting
     &.category-global,
     &.category-arrows,
     &.category-text-formatting {
@@ -159,6 +159,11 @@ watchEffect(() => {
           stroke: inherit;
         }
       }
+    }
+
+    // Online Channels
+    &.category-online-channels {
+      stroke: none;
     }
   }
 

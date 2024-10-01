@@ -16,7 +16,7 @@
       :category="props.iconCategory"
       :type="props.iconType"
     />
-    <span v-if="$slots.default" class="medium-16"><slot></slot></span>
+    <span v-if="$slots.default"><slot></slot></span>
     <AmIcon
       v-if="props.isEditable"
       class="am-status-dropdown-button__arrow"
@@ -92,55 +92,46 @@ const props = withDefaults(defineProps<Props>(), {
     'success': (
       var(--map-status-success-symbol-0),
       var(--theme-accent-success-o10),
-      var(--map-status-success-symbol-0),
       var(--theme-accent-success-o20)
     ),
     'error': (
       var(--map-status-error-symbol-1),
       var(--theme-accent-error-o10),
-      var(--map-status-error-symbol-2),
       var(--theme-accent-error-o20)
     ),
     'warning': (
-      var(--theme-accent-warning-1),
-      var(--theme-accent-warning-o10),
       var(--map-status-warning-symbol-1),
+      var(--theme-accent-warning-o10),
       var(--theme-accent-warning-o20)
     ),
     'dusk': (
-      var(--theme-accent-dusk-0),
-      var(--theme-accent-dusk-o10),
-      var(--map-accent-blossom-symbol-2),
-      var(--theme-accent-dusk-o20)
+      var(--map-accent-dusk-symbol-2),
+      var(--theme-accent-dusk--4),
+      var(--theme-accent-dusk--3)
     ),
     'yellow': (
-      var(--theme-accent-yellow-1),
+      var(--map-accent-yellow-symbol-1),
       var(--theme-accent-yellow-o10),
-      var(--map-accent-yellow-symbol-2),
       var(--theme-accent-yellow-o20)
     ),
     'blossom': (
-      var(--map-accent-blossom-symbol-0),
-      var(--theme-accent-blossom-o10),
-      var(--map-accent-blossom-symbol-0),
-      var(--theme-accent-blossom-o20)
+      var(--map-accent-blossom-symbol-2),
+      var(--theme-accent-blossom--4),
+      var(--theme-accent-blossom--3)
     ),
     'deep-denim': (
-      var(--map-accent-deep-denim-symbol-0),
+      var(--map-accent-deep-denim-symbol-1),
       var(--theme-accent-denim-o10),
-      var(--map-accent-deep-denim-symbol-0),
       var(--theme-accent-denim-o20)
     ),
     'ocean': (
       var(--map-accent-ocean-symbol-0),
       var(--theme-accent-ocean-o10),
-      var(--map-accent-ocean-symbol-0),
       var(--theme-accent-ocean-o20)
     ),
     'raspberry': (
       var(--map-accent-raspberry-symbol-1),
       var(--theme-accent-raspberry-o10),
-      var(--map-accent-raspberry-symbol-2),
       var(--theme-accent-raspberry-o20)
     )
   );
@@ -157,8 +148,8 @@ const props = withDefaults(defineProps<Props>(), {
 
       // Icon
       .am-icon.am-status-dropdown-button__icon .am-icon__svg {
-        fill: nth($colors, 3) !important;
-        stroke: nth($colors, 3) !important;
+        fill: nth($colors, 1) !important;
+        stroke: nth($colors, 1) !important;
         @include transition();
       }
 
@@ -171,7 +162,7 @@ const props = withDefaults(defineProps<Props>(), {
 
       // Hover
       &.is-editable:hover:not(:active) {
-        background-color: nth($colors, 4);
+        background-color: nth($colors, 3);
       }
     }
   }
@@ -181,27 +172,32 @@ const props = withDefaults(defineProps<Props>(), {
     'l': (
       48px,
       8px,
-      18px
+      18px,
+      16px
     ),
     'm': (
       44px,
       8px,
-      14px
+      14px,
+      16px
     ),
     'd': (
       40px,
       8px,
-      12px
+      12px,
+      16px
     ),
     's': (
       36px,
       6px,
-      8px
+      8px,
+      14px
     ),
     'xs': (
       32px,
       6px,
-      6px
+      6px,
+      14px
     )
   );
 
@@ -211,6 +207,8 @@ const props = withDefaults(defineProps<Props>(), {
       height: nth($values, 1);
       gap: nth($values, 2);
       padding: 0 nth($values, 3);
+      font-size: nth($values, 4);
+      font-weight: 500;
     }
   }
 }
