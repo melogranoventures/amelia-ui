@@ -118,6 +118,12 @@ defineExpose({
       // Focused
       &.is-focused {
         border: 1px solid var(--map-brand-primary-stroke-0);
+
+        .el-select__selection {
+          .el-select__placeholder {
+            color: var(--map-base-yankees-text--2);
+          }
+        }
       }
 
       // Selection
@@ -135,9 +141,8 @@ defineExpose({
           outline: none;
           box-shadow: none;
           padding: 0;
-          margin-left: 4px;
           background-color: transparent;
-          color: var(--map-base-yankees-text-0);
+          color: var(--map-base-yankees-text--1);
         }
       }
 
