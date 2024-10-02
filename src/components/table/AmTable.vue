@@ -387,6 +387,11 @@ const calculatedBeforeHeight = computed(() => {
 
   return `${totalHeight}px`
 })
+
+const rowWidth = computed(() => {
+  return hasHorizontalScroll.value ? 'fit-content' : 'auto'
+})
+
 watch(
   () => props.data,
   () => {
@@ -889,6 +894,7 @@ defineExpose({
       display: flex;
       flex-direction: row;
       -webkit-tap-highlight-color: transparent;
+      width: v-bind(rowWidth);
     }
 
     // Cell
