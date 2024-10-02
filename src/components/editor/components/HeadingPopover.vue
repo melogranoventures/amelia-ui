@@ -56,5 +56,6 @@ const toggleHeading = (level: Level) => {
 <style lang="scss">
 .am-dropdown-item__label > * {
   color: var(--theme-main-text-0);
+  margin: 0
 }
 </style>
