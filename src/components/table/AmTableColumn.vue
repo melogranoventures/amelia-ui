@@ -12,6 +12,7 @@ interface TableColumn {
   slot?: any
   sortable?: boolean
   sortOrder?: 'asc' | 'desc' | null
+  'show-label'?: boolean
 }
 
 export type { TableColumn }

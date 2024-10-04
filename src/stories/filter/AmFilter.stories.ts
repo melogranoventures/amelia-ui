@@ -13,7 +13,6 @@ const defaultArgs: AmFilterProps & { default: string } = {
   icon: '',
   iconCategory: 'global',
   iconColor: '',
-  multiple: false,
   clearable: false,
   disabled: false,
   default: 'Filter'
@@ -32,7 +31,6 @@ const meta: Meta<typeof AmFilter> = {
       options: ['global', 'arrows', 'online-channels', 'payment-methods', 'flags']
     },
     iconColor: { control: 'color' },
-    multiple: { control: 'boolean' },
     clearable: { control: 'boolean' },
     disabled: { control: 'boolean' },
     modelValue: { if: { arg: 'parent', exists: true } }
@@ -90,7 +88,6 @@ export const Multiple: Story = {
   render: baseTemplate().render,
   args: {
     ...meta.args,
-    multiple: true
   }
 }
 

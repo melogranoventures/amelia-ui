@@ -126,7 +126,9 @@
                   />
                 </div>
                 <div class="am-flex am-align-items-center am-gap-8" v-else>
-                  <span class="text-secondary">{{ column.label }}</span>
+                  <span v-if="column['show-label'] !== false" class="text-secondary">
+                    {{ column.label }}
+                  </span>
                   <AmIcon
                     v-if="column.sortable"
                     class="am-table__header__sort"

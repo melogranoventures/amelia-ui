@@ -7,12 +7,30 @@
         'is-clearable': showClearButton,
         'is-open': isOpen,
         'has-value': Array.isArray(localModelValue) ? localModelValue.length > 0 : localModelValue,
-        'is-disabled': props.disabled
+        'is-disabled': props.disabled,
+        'is-icon-only': props.showOnlyIconOnMobile
       }
     ]"
   >
+    <!-- Button Mobile With Hide Icon -->
+    <AmButtonOption
+      v-if="isMobile && props.showOnlyIconOnMobile"
+      ref="filterButtonRef"
+      icon-start="sort"
+      type="fill"
+      priority="secondary"
+      :active="isWithValue"
+      @click="openFilterOptions(isMobile)"
+    />
+    <!-- /Button Mobile With Hide Icon -->
+
     <!-- Button -->
-    <div ref="filterButtonRef" class="am-filter__button" @click="openFilterOptions(isMobile)">
+    <div
+      v-else
+      ref="filterButtonRef"
+      class="am-filter__button"
+      @click="openFilterOptions(isMobile)"
+    >
       <!-- Icon -->
       <AmIcon
         :name="props.icon"
@@ -158,6 +176,7 @@ import { onClickOutside } from '@vueuse/core'
 import { ref, unref, computed, type Ref } from 'vue'
 import type { IconCategory } from '@/types/icon-types'
 import utilResponsive from '@/utils/utilResponsive'
+import AmButtonAction from '../button/AmButtonAction.vue'
 
 const { isMobile } = utilResponsive()
 
@@ -168,7 +187,6 @@ interface Props {
   icon?: string
   iconCategory?: IconCategory
   iconColor?: string
-  multiple?: boolean
   clearable?: boolean
   searchable?: boolean
   disabled?: boolean
@@ -188,6 +206,7 @@ interface Props {
     }>
   }>
   popoverWidth?: string
+  showOnlyIconOnMobile?: boolean
   remoteMethod?: (search: string) => Promise<void>
 }
 
@@ -225,10 +244,10 @@ const showClearButton = computed(() => {
   return props.clearable && (Array.isArray(value) ? value.length : value)
 })
 
-const isWithValue = computed(() => {
+const isWithValue = computed((): boolean => {
   const value = localModelValue.value
 
-  return Array.isArray(value) ? value.length > 0 : value
+  return Array.isArray(value) ? value.length > 0 : !!value
 })
 
 const tempModelValue = ref(localModelValue.value)
@@ -294,6 +313,9 @@ const selectOption = (value: number | string) => {
     }
   } else {
     localModelValue.value = value
+    if (filterPopoverRef.value) {
+      filterPopoverRef.value.hide()
+    }
   }
 }
 
@@ -319,7 +341,7 @@ const applySelection = () => {
 }
 
 const resetFilters = () => {
-  tempModelValue.value = []
+  tempModelValue.value = Array.isArray(localModelValue) ? [] : null
 }
 
 const executeRemoteMethod = async (value: string) => {

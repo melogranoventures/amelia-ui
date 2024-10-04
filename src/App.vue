@@ -3,36 +3,31 @@
     Switch Theme
   </AmButtonOption>
   <div>
-    <AmTable :data="tableData" style="width: 100%" group-by="date" :group-by-formatter="formatDate">
-      <AmTableColumn :fixed="true" type="selection" />
-      <AmTableColumn prop="date" label="Date" width="180" />
-      <AmTableColumn prop="name" label="Name" width="180" />
-      <AmTableColumn prop="address" label="Address" width="380" />
-      <AmTableColumn prop="address" label="Address" width="380" />
-      <AmTableColumn prop="address" label="Address" width="380" />
-      <AmTableColumn prop="address" label="Address" width="380" />
-      <AmTableColumn prop="address" label="Address" width="380" />
-      <AmTableColumn prop="address" label="Address" width="380" />
-      <AmTableColumn fixed="right" type="scroll">
-        <template> BUT </template>
-      </AmTableColumn>
-    </AmTable>
-    <br />
-    <br />
-    <AmTable :data="tableData" style="width: 100%" :group-by-formatter="formatDate">
-      <AmTableColumn :fixed="true" type="selection" />
-      <AmTableColumn prop="date" label="Date" width="180" />
-      <AmTableColumn prop="name" label="Name" width="180" />
-      <AmTableColumn prop="address" label="Address" width="380" />
-      <AmTableColumn prop="address" label="Address" width="380" />
-      <AmTableColumn prop="address" label="Address" width="380" />
-      <AmTableColumn prop="address" label="Address" width="380" />
-      <AmTableColumn prop="address" label="Address" width="380" />
-      <AmTableColumn prop="address" label="Address" width="380" />
-      <AmTableColumn fixed="right" type="scroll">
-        <template> BUT </template>
-      </AmTableColumn>
-    </AmTable>
+    <!-- Sort -->
+    <AmFilter
+      v-model="localSort"
+      icon="sort"
+      placeholder="Sort"
+      :clearable="true"
+      :options="[
+        {
+          value: 'date',
+          label: 'Date'
+        },
+        {
+          value: 'name',
+          label: 'Name'
+        },
+        {
+          value: 'address',
+          label: 'Address'
+        }
+      ]"
+      :show-only-icon-on-mobile="true"
+      :searchable="false"
+      class="amd-page-toolbar__actions__sort"
+    />
+    <!-- /Sort -->
   </div>
 </template>
 
@@ -45,6 +40,8 @@ import AmAvatarGroup from './components/avatar/AmAvatarGroup.vue'
 const activeName = ref('first')
 
 const theme = ref<'light' | 'dark'>('light')
+
+const localSort = ref('')
 
 const tableData = [
   {

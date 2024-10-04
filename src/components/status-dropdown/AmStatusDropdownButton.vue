@@ -19,7 +19,7 @@
     <span v-if="$slots.default"><slot></slot></span>
     <AmIcon
       v-if="props.isEditable"
-      class="am-status-dropdown-button__arrow"
+      class="am-status-dropdown-button__arrow am-ml-auto"
       name="arrow-down"
       category="arrows"
     />
@@ -47,13 +47,15 @@ interface Props {
   loading?: boolean
   size?: 'l' | 'm' | 'd' | 's' | 'xs'
   isEditable?: boolean
+  maxWidth?: string
 }
 
 const props = withDefaults(defineProps<Props>(), {
   iconCategory: 'global',
   iconType: 'fill',
   size: 'd',
-  isEditable: true
+  isEditable: true,
+  maxWidth: '200px'
 })
 </script>
 
@@ -68,6 +70,8 @@ const props = withDefaults(defineProps<Props>(), {
   box-sizing: border-box;
   width: fit-content;
   cursor: pointer;
+  width: 100%;
+  max-width: v-bind(maxWidth);
   @include transition();
 
   // Text
