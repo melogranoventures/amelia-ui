@@ -303,6 +303,39 @@ defineExpose({
       margin: 1.5rem 0;
       padding-left: 1rem;
     }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      line-height: 1.1;
+      text-wrap: pretty;
+      color: var(--map-base-yankees-text--1);
+    }
+
+    h1 {
+      font-size: 1.6rem;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+    }
+
+    h3 {
+      font-size: 1.4rem;
+    }
+
+    h4 {
+      font-size: 1.3rem;
+    }
+    h5 {
+      font-size: 1.2rem;
+    }
+    h6 {
+      font-size: 1.1rem;
+    }
   }
 
   &__control {

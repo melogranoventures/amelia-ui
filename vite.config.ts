@@ -55,9 +55,10 @@ export default defineConfig({
   css: {
     preprocessorOptions: {
       scss: {
-        additionalData: `
-          @import "./src/assets/scss/main.scss";
-        `
+        additionalData (source, fp){
+          if (fp.endsWith('module.scss')) return source;
+          return `@import "./src/assets/scss/main.scss"; ${source}`
+        },
       }
     }
   }
