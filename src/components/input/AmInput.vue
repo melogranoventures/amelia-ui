@@ -1,6 +1,6 @@
 <template>
   <ElInput
-    ref="elInputRef"
+    :ref="(el: Ref) => assignRef(el)"
     v-bind="{ ...$attrs, ...$props }"
     v-model="localModelValue"
     :class="[
@@ -14,8 +14,6 @@
     ]"
     :placeholder="''"
     :type="localInputType"
-    @input="(eventValue: string) => $emit('input', eventValue)"
-    @change="(eventValue: string) => $emit('update:modelValue', eventValue)"
   >
     <template v-if="!!slots['prefix'] || props.iconStart" #prefix>
       <slot name="prefix">
@@ -67,10 +65,11 @@
 <script setup lang="ts">
 import { computed, type Ref, ref, useSlots } from 'vue'
 import type { IconCategory } from '@/types/icon-types'
+import { useCurrencyInput, type CurrencyInputOptions } from 'vue-currency-input'
 
 interface Props {
   modelValue: string | number | null | undefined
-  type?: 'text' | 'textarea' | 'password'
+  type?: 'text' | 'textarea' | 'password' | 'currency'
   disabled?: boolean
   iconStart?: string
   iconEnd?: string
@@ -80,7 +79,10 @@ interface Props {
   iconEndType?: 'fill' | 'line' | 'outline'
   filled?: boolean
   inputSize?: 'd' | 'l' | 'xl'
-  passwordInput?: boolean
+  passwordInput?: boolean,
+  currencyOptions?: {
+    currency: string
+  }
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -93,13 +95,39 @@ const props = withDefaults(defineProps<Props>(), {
   passwordInput: false
 })
 
-const localInputType: Ref<'text' | 'textarea' | 'password'> = ref(props.type)
+const localInputType: Ref<'text' | 'textarea' | 'currency' | 'password'> = ref(props.type)
 
 const slots = useSlots()
 
-const emit = defineEmits(['update:modelValue', 'input'])
+const emit = defineEmits(['update:modelValue'])
 
 const elInputRef = ref()
+
+const defaultCurrencyOptions = {
+
+}
+const currencyOptions = {
+  locale: 'ja-JP',
+  currency: 'USD',
+  currencyDisplay: 'narrowSymbol',
+  hideCurrencySymbolOnFocus: false,
+  hideGroupingSeparatorOnFocus: false,
+  hideNegligibleDecimalDigitsOnFocus: false,
+  autoDecimalDigits: false,
+  useGrouping: true,
+  accountingSign: true,
+  ...props.currencyOptions
+}
+
+const { inputRef } = useCurrencyInput(<CurrencyInputOptions>currencyOptions)
+
+const assignRef = (el: Ref) => {
+  if (props.type === 'currency') {
+    inputRef.value = el
+  } else {
+    elInputRef.value = el
+  }
+}
 
 const localModelValue = computed({
   get() {
