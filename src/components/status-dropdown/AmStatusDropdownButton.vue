@@ -70,9 +70,13 @@ const props = withDefaults(defineProps<Props>(), {
   box-sizing: border-box;
   width: fit-content;
   cursor: pointer;
-  width: 100%;
-  max-width: v-bind(maxWidth);
   @include transition();
+
+  // Tablet And Up
+  @include tablet-and-up {
+    width: 100%;
+    max-width: v-bind(maxWidth);
+  }
 
   // Text
   span {

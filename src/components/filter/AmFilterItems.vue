@@ -17,7 +17,7 @@
           }"
           @click="option.children ? undefined : onSelect(option)"
         >
-          <div class="am-flex am-align-items-center am-gap-8">
+          <div class="am-flex am-align-items-center am-gap-4">
             <AmButtonOption
               v-if="option.children"
               type="ghost"
@@ -39,6 +39,7 @@
               :name="option.icon"
               :category="option.iconCategory || 'global'"
               :color="option.iconColor"
+              outer-size="20px"
             />
             {{ option.label }}
           </div>
@@ -226,17 +227,20 @@ const toggleCategory = (categoryValue: number | string) => {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 8px 16px;
+  padding: 15px 16px;
   cursor: pointer;
   margin: 0px -16px;
   color: var(--theme-main-text-0);
   font-size: 16px;
-  line-height: 36px;
+  line-height: 22px;
   font-weight: 400;
 
   // Tablet & Up
   @include tablet-and-up {
     margin: 0;
+    font-size: 14px;
+    line-height: 20px;
+    padding: 8px 16px;
   }
 
   // Parent
@@ -274,8 +278,14 @@ const toggleCategory = (categoryValue: number | string) => {
       // Item
       .am-filter-item {
         margin: 0;
-        padding: 8px;
+        padding: 9px 8px;
         border-radius: 4px;
+        line-height: 22px;
+
+        // Tablet & Up
+        @include tablet-and-up {
+          padding: 7px 8px;
+        }
       }
     }
 
@@ -294,6 +304,12 @@ const toggleCategory = (categoryValue: number | string) => {
   &.is-selected {
     background: var(--theme-main-brand-o5);
     color: var(--map-brand-primary-symbol-0);
+  }
+
+  // Checkbox
+  .el-checkbox {
+    height: 20px;
+    min-height: 20px;
   }
 }
 </style>
