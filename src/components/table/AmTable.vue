@@ -48,8 +48,15 @@
                         Delete
                       </AmButtonAction>
                     </template>
-                    <div class="am-table__actions__content__delete">
+                    <div class="am-table__actions__content__delete am-ml-auto">
                       <!-- TODO: Redesign - Internationalization -->
+                      <AmButtonAction
+                        priority="secondary"
+                        size="xs"
+                        @click="deleteConfirmationVisible = false"
+                      >
+                        Cancel
+                      </AmButtonAction>
                       <AmButtonAction
                         priority="danger"
                         size="xs"
@@ -57,13 +64,6 @@
                         @click="confirmDelete"
                       >
                         Delete
-                      </AmButtonAction>
-                      <AmButtonAction
-                        priority="secondary"
-                        size="xs"
-                        @click="deleteConfirmationVisible = false"
-                      >
-                        Cancel
                       </AmButtonAction>
                     </div>
                   </AmPopover>
