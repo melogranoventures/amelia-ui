@@ -63,7 +63,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, type Ref, ref, useSlots } from 'vue'
+import { computed, onMounted, type Ref, ref, useSlots } from 'vue'
 import type { IconCategory } from '@/types/icon-types'
 import { useCurrencyInput, type CurrencyInputOptions } from 'vue-currency-input'
 
@@ -81,7 +81,8 @@ interface Props {
   inputSize?: 'd' | 'l' | 'xl'
   passwordInput?: boolean,
   currencyOptions?: {
-    currency: string
+    currency: string,
+    precision: number
   }
 }
 
@@ -103,23 +104,20 @@ const emit = defineEmits(['update:modelValue'])
 
 const elInputRef = ref()
 
-const defaultCurrencyOptions = {
-
-}
 const currencyOptions = {
   locale: 'ja-JP',
   currency: 'USD',
   currencyDisplay: 'narrowSymbol',
-  hideCurrencySymbolOnFocus: false,
-  hideGroupingSeparatorOnFocus: false,
-  hideNegligibleDecimalDigitsOnFocus: false,
+  hideCurrencySymbolOnFocus: true,
+  hideGroupingSeparatorOnFocus: true,
+  hideNegligibleDecimalDigitsOnFocus: true,
   autoDecimalDigits: false,
   useGrouping: true,
   accountingSign: true,
   ...props.currencyOptions
 }
 
-const { inputRef } = useCurrencyInput(<CurrencyInputOptions>currencyOptions)
+const { inputRef, formattedValue } = useCurrencyInput(<CurrencyInputOptions>currencyOptions)
 
 const assignRef = (el: Ref) => {
   if (props.type === 'currency') {
@@ -128,6 +126,12 @@ const assignRef = (el: Ref) => {
     elInputRef.value = el
   }
 }
+
+onMounted(() => {
+  if (props.type === 'currency') {
+    localModelValue.value = formattedValue.value
+  }
+})
 
 const localModelValue = computed({
   get() {

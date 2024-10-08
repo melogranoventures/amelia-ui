@@ -2,10 +2,6 @@
   <AmButtonOption class="theme-switch" active input-size="l" type="border" @click="toggleTheme">
     Switch Theme
   </AmButtonOption>
-
-  {{ dd }}
-  <AmInput v-model="dd" type="currency" />
-  <AmInput v-model="aa" />
   <div>
     <!-- Sort -->
     <AmFilter
@@ -83,8 +79,6 @@ const formatDate = (something) => {
   return something.slice(1)
 }
 
-const dd = ref('')
-const aa = ref('')
 const status = ref(null)
 const tooltip = ref(true)
 const editorState = ref('')
