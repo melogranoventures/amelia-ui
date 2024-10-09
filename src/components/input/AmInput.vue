@@ -129,7 +129,7 @@ const assignRef = (el: Ref) => {
 
 onMounted(() => {
   if (props.type === 'currency') {
-    localModelValue.value = formattedValue.value
+    inputRef.value.input.value = formattedValue.value
   }
 })
 
