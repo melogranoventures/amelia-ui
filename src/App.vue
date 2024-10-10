@@ -2,6 +2,10 @@
   <AmButtonOption class="theme-switch" active input-size="l" type="border" @click="toggleTheme">
     Switch Theme
   </AmButtonOption>
+
+  <am-input-number v-model="aa" :min="1" />
+  <div class="am-mb-12" />
+  <am-input v-model="aa" />
   <div>
     <!-- Sort -->
     <AmFilter
@@ -37,6 +41,7 @@ import AmSearch from './components/search/AmSearch.vue'
 import AmStatusDropdown from './components/status-dropdown/AmStatusDropdownButton.vue'
 import AmAvatarGroup from './components/avatar/AmAvatarGroup.vue'
 import AmInput from '@/components/input/AmInput.vue'
+import AmInputNumber from '@/components/input/AmInputNumber.vue'
 
 const activeName = ref('first')
 
@@ -79,6 +84,7 @@ const formatDate = (something) => {
   return something.slice(1)
 }
 
+const aa = ref(1)
 const status = ref(null)
 const tooltip = ref(true)
 const editorState = ref('')

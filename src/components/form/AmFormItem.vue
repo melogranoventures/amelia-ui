@@ -191,7 +191,9 @@ const addHoverListeners = () => {
 }
 
 const checkForDisabledClass = () => {
-  const disabledElement = formItem.value?.querySelector('.is-disabled')
+  const disabledElement = formItem.value?.querySelector(
+    '.el-input.is-disabled, .el-textarea.is-disabled, .el-select.is-disabled, .am-phone-input.is-disabled, .el-input-number.is-disabled'
+  )
   isFormItemDisabled.value = !!disabledElement
 }
 
