@@ -167,6 +167,16 @@ const computedSize = computed(() => {
           }
         }
       }
+
+      // Scrollbar View
+      .el-scrollbar__view {
+        // First Div
+        > div:first-child {
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+        }
+      }
     }
   }
 }

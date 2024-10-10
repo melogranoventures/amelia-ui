@@ -119,6 +119,7 @@ import GlobalFillTimeHistory2 from '@/assets/icons/global/fill/time-history-2.sv
 import GlobalFillTimeHistory3 from '@/assets/icons/global/fill/time-history-3.svg?component'
 import GlobalFillTimer from '@/assets/icons/global/fill/timer.svg?component'
 import GlobalFillTrashBin from '@/assets/icons/global/fill/trash-bin.svg?component'
+import GlobalFillUpcoming from '@/assets/icons/global/fill/upcoming.svg?component'
 import GlobalFillUpdate from '@/assets/icons/global/fill/update.svg?component'
 import GlobalFillUpload from '@/assets/icons/global/fill/upload.svg?component'
 import GlobalFillUploadCloud from '@/assets/icons/global/fill/upload-cloud.svg?component'
@@ -255,6 +256,7 @@ import GlobalLineTimeHistory3 from '@/assets/icons/global/line/time-history-3.sv
 import GlobalLineTimeHistory from '@/assets/icons/global/line/time-history.svg?component'
 import GlobalLineTimer from '@/assets/icons/global/line/timer.svg?component'
 import GlobalLineTrashBin from '@/assets/icons/global/line/trash-bin.svg?component'
+import GlobalLineUpcoming from '@/assets/icons/global/line/upcoming.svg?component'
 import GlobalLineUpdate from '@/assets/icons/global/line/update.svg?component'
 import GlobalLineUploadCloud from '@/assets/icons/global/line/upload-cloud.svg?component'
 import GlobalLineUpload from '@/assets/icons/global/line/upload.svg?component'
@@ -389,6 +391,7 @@ import GlobalOutlineTimeHistory3 from '@/assets/icons/global/outline/time-histor
 import GlobalOutlineTimeHistory from '@/assets/icons/global/outline/time-history.svg?component'
 import GlobalOutlineTimer from '@/assets/icons/global/outline/timer.svg?component'
 import GlobalOutlineTrashBin from '@/assets/icons/global/outline/trash-bin.svg?component'
+import GlobalOutlineUpcoming from '@/assets/icons/global/outline/upcoming.svg?component'
 import GlobalOutlineUpdate from '@/assets/icons/global/outline/update.svg?component'
 import GlobalOutlineUploadCloud from '@/assets/icons/global/outline/upload-cloud.svg?component'
 import GlobalOutlineUpload from '@/assets/icons/global/outline/upload.svg?component'
@@ -965,6 +968,7 @@ export default {
       'time-history': GlobalFillTimeHistory,
       timer: GlobalFillTimer,
       'trash-bin': GlobalFillTrashBin,
+      upcoming: GlobalFillUpcoming,
       update: GlobalFillUpdate,
       'upload-cloud': GlobalFillUploadCloud,
       upload: GlobalFillUpload,
@@ -1101,6 +1105,7 @@ export default {
       'time-history': GlobalLineTimeHistory,
       timer: GlobalLineTimer,
       'trash-bin': GlobalLineTrashBin,
+      upcoming: GlobalLineUpcoming,
       update: GlobalLineUpdate,
       'upload-cloud': GlobalLineUploadCloud,
       upload: GlobalLineUpload,
@@ -1235,6 +1240,7 @@ export default {
       'time-history': GlobalOutlineTimeHistory,
       timer: GlobalOutlineTimer,
       'trash-bin': GlobalOutlineTrashBin,
+      upcoming: GlobalOutlineUpcoming,
       update: GlobalOutlineUpdate,
       'upload-cloud': GlobalOutlineUploadCloud,
       upload: GlobalOutlineUpload,

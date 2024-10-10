@@ -9,6 +9,9 @@
         'is-editable': props.isEditable
       }
     ]"
+    :style="{
+      maxWidth: props.maxWidth !== 'none' ? props.maxWidth : 'fit-content'
+    }"
   >
     <AmIcon
       class="am-status-dropdown-button__icon"
@@ -55,7 +58,7 @@ const props = withDefaults(defineProps<Props>(), {
   iconType: 'fill',
   size: 'd',
   isEditable: true,
-  maxWidth: '200px'
+  maxWidth: 'none'
 })
 </script>
 
