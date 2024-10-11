@@ -73,7 +73,6 @@ defineExpose({
     outline: none;
     gap: 4px;
     @include transition(border-color);
-    box-sizing: border-box;
 
     &:hover {
       box-shadow: none;
@@ -87,6 +86,7 @@ defineExpose({
 
     .el-input__wrapper {
       border: 0;
+      padding: 0;
       box-shadow: none !important;
       background-color: transparent;
 
@@ -117,17 +117,35 @@ defineExpose({
   &__size {
     // Default
     &__d {
-      height: 38px;
+      // Element Input Wrapper
+      .el-input__wrapper {
+        // Native Input
+        input {
+          height: 38px;
+        }
+      }
     }
 
     // Large
     &__l {
-      height: 42px;
+      // Element Input Wrapper
+      .el-input__wrapper {
+        // Native Input
+        input {
+          height: 42px;
+        }
+      }
     }
 
     // Extra Large
     &__xl {
-       height: 46px;
+      // Element Input Wrapper
+      .el-input__wrapper {
+        // Native Input
+        input {
+          height: 46px;
+        }
+      }
     }
   }
 }
