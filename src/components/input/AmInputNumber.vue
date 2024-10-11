@@ -3,12 +3,10 @@
     ref="elInputNumberRef"
     v-bind="{ ...$attrs, ...$props }"
     v-model="localModelValue"
-    :value-on-clear="$props.min"
+    value-on-clear="min"
     :placeholder="''"
     class="am-number-input"
     :class="[`am-number-input__size__${inputSize}`, { 'full-width': fullWidth }]"
-    @input="(eventValue: string) => $emit('input', eventValue)"
-    @change="(eventValue: string) => $emit('update:modelValue', eventValue)"
   >
     <template #decrease-icon>
       <am-button-action :disabled="isMinReached" size="s" icon-start="minus" priority="secondary" type="ghost" />
