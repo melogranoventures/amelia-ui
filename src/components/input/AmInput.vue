@@ -1,6 +1,6 @@
 <template>
   <ElInput
-    :ref="(el: Ref) => assignRef(el)"
+    ref="elInputRef"
     v-bind="{ ...$attrs, ...$props }"
     v-model="localModelValue"
     :class="[
@@ -63,13 +63,13 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, type Ref, ref, useSlots } from 'vue'
+import { computed, type Ref, ref, useSlots } from 'vue'
 import type { IconCategory } from '@/types/icon-types'
-import { useCurrencyInput, type CurrencyInputOptions } from 'vue-currency-input'
+import { format, unformat } from 'v-money3'
 
 interface Props {
   modelValue: string | number | null | undefined
-  type?: 'text' | 'textarea' | 'password' | 'currency'
+  type?: 'text' | 'textarea' | 'password' | 'money'
   disabled?: boolean
   iconStart?: string
   iconEnd?: string
@@ -80,9 +80,12 @@ interface Props {
   filled?: boolean
   inputSize?: 'd' | 'l' | 'xl'
   passwordInput?: boolean,
-  currencyOptions?: {
-    currency: string,
-    precision: number
+  moneyOptions?: {
+    thousands: string,
+    decimal: string,
+    precision: number,
+    suffix: string,
+    prefix: string
   }
 }
 
@@ -93,52 +96,30 @@ const props = withDefaults(defineProps<Props>(), {
   iconStartType: 'fill',
   iconEndType: 'fill',
   inputSize: 'd',
-  passwordInput: false
+  passwordInput: false,
 })
 
-const localInputType: Ref<'text' | 'textarea' | 'currency' | 'password'> = ref(props.type)
+const localInputType: Ref<'text' | 'textarea' | 'password' | 'money'> = ref(props.type)
 
 const slots = useSlots()
 
-const emit = defineEmits(['update:modelValue'])
+const emit = defineEmits(['update:modelValue', 'input'])
 
 const elInputRef = ref()
 
-const currencyOptions = {
-  locale: 'ja-JP',
-  currency: 'USD',
-  currencyDisplay: 'narrowSymbol',
-  hideCurrencySymbolOnFocus: true,
-  hideGroupingSeparatorOnFocus: true,
-  hideNegligibleDecimalDigitsOnFocus: true,
-  autoDecimalDigits: false,
-  useGrouping: true,
-  accountingSign: true,
-  ...props.currencyOptions
-}
-
-const { inputRef, formattedValue } = useCurrencyInput(<CurrencyInputOptions>currencyOptions)
-
-const assignRef = (el: Ref) => {
-  if (props.type === 'currency') {
-    inputRef.value = el
-  } else {
-    elInputRef.value = el
-  }
-}
-
-onMounted(() => {
-  if (props.type === 'currency') {
-    inputRef.value.input.value = formattedValue.value
-  }
-})
-
 const localModelValue = computed({
   get() {
+    if (props.type === 'money') {
+      return format(props.modelValue, props.moneyOptions)
+    }
+
     return props.modelValue
   },
   set(value) {
-    emit('update:modelValue', value)
+    emit('update:modelValue', props.type === 'money' ?
+      unformat(value as string, { ...props.moneyOptions, modelModifiers: { number: true } }) :
+      value
+    )
   }
 })
 
@@ -171,6 +152,7 @@ defineExpose({
       display: flex;
       border-radius: 8px;
       box-shadow: none;
+      padding: 0 12px;
       border: 1px solid var(--map-base-danube-stroke-1);
       overflow: hidden;
       background-color: transparent;

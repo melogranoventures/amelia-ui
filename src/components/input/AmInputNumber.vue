@@ -6,7 +6,7 @@
     :value-on-clear="$props.min"
     :placeholder="''"
     class="am-number-input"
-    :class="`am-number-input__size__${inputSize}`"
+    :class="[`am-number-input__size__${inputSize}`, { 'full-width': fullWidth }]"
     @input="(eventValue: string) => $emit('input', eventValue)"
     @change="(eventValue: string) => $emit('update:modelValue', eventValue)"
   >
@@ -27,7 +27,8 @@ const { inputSize = 'd', modelValue, min, max } = defineProps<{
   modelValue: number
   inputSize?: 'd' | 'l' | 'xl'
   min?: number,
-  max?: number
+  max?: number,
+  fullWidth?: boolean
 }>()
 
 const emit = defineEmits(['update:modelValue', 'input'])
@@ -62,8 +63,6 @@ defineExpose({
 
 <style lang="scss">
 .am-number-input {
-  width: auto;
-
   &.el-input-number {
     border-radius: 8px;
     box-shadow: none;
@@ -74,6 +73,7 @@ defineExpose({
     outline: none;
     gap: 4px;
     @include transition(border-color);
+    box-sizing: border-box;
 
     &:hover {
       box-shadow: none;
@@ -109,39 +109,25 @@ defineExpose({
     }
   }
 
+  &.full-width {
+    width: 100%;
+  }
+
   // Size
   &__size {
     // Default
     &__d {
-      // Element Input Wrapper
-      .el-input__wrapper {
-        // Native Input
-        input {
-          height: 38px;
-        }
-      }
+      height: 38px;
     }
 
     // Large
     &__l {
-      // Element Input Wrapper
-      .el-input__wrapper {
-        // Native Input
-        input {
-          height: 42px;
-        }
-      }
+      height: 42px;
     }
 
     // Extra Large
     &__xl {
-      // Element Input Wrapper
-      .el-input__wrapper {
-        // Native Input
-        input {
-          height: 46px;
-        }
-      }
+       height: 46px;
     }
   }
 }
