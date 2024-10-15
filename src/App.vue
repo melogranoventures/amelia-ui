@@ -5,47 +5,29 @@
 
   <AmAvatar size="xl" icon="package-2" circle-color="red" />
   <br />
-  <am-input-number v-model="aa" :min="1" />
-  <div class="am-mb-12" />
-  <am-input v-model="aa" />
-  <div>
-    <!-- Sort -->
-    <AmFilter
-      v-model="localSort"
-      icon="sort"
-      placeholder="Sort"
-      :clearable="true"
-      :options="[
-        {
-          value: 'date',
-          label: 'Date'
-        },
-        {
-          value: 'name',
-          label: 'Name'
-        },
-        {
-          value: 'address',
-          label: 'Address'
-        }
-      ]"
-      :show-only-icon-on-mobile="true"
-      :searchable="false"
-      class="amd-page-toolbar__actions__sort"
-    />
-    <!-- /Sort -->
-  </div>
+  <AmDatePicker v-model="value1" type="date" placeholder="Pick a day" clearable />
+  <br />
+  <AmSelect
+    v-model="value"
+    placeholder="Select"
+    size="large"
+    :full-width="true"
+    clearable
+  >
+    <AmOption v-for="item in options" :key="item.value" :label="item.label" :value="item.value" />
+  </AmSelect>
+  <br />
 </template>
 
 <script setup lang="ts">
 import { nextTick, ref, watch } from 'vue'
-import AmSearch from './components/search/AmSearch.vue'
-import AmStatusDropdown from './components/status-dropdown/AmStatusDropdownButton.vue'
-import AmAvatarGroup from './components/avatar/AmAvatarGroup.vue'
 import AmInput from '@/components/input/AmInput.vue'
 import AmInputNumber from '@/components/input/AmInputNumber.vue'
 
 const activeName = ref('first')
+
+const value1 = ref('')
+const value = ref('')
 
 const theme = ref<'light' | 'dark'>('light')
 

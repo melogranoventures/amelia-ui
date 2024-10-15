@@ -35,11 +35,13 @@ interface Props {
   prefixIcon?: string
   prefixIconColor?: string
   prefixIconColorWhenActive?: string
+  clearIconType?: 'fill' | 'outline'
 }
 
 const props = withDefaults(defineProps<Props>(), {
   prefixIcon: 'calendar-mark',
-  prefixIconColor: 'var(--map-base-danube-symbol-2)'
+  prefixIconColor: 'var(--map-base-danube-symbol-2)',
+  clearIconType: 'outline'
 })
 
 const emit = defineEmits(['update:modelValue', 'change'])
@@ -61,7 +63,8 @@ const clearIconComponent = shallowRef({
   render() {
     return h(AmIcon, {
       name: 'close-circle',
-      color: 'var(--map-base-danube-symbol-2)'
+      color: 'var(--map-base-danube-symbol-2)',
+      type: props.clearIconType
     })
   }
 })
@@ -161,23 +164,6 @@ const prefixIconColorWhenActiveComputed = computed(() => {
           // Clear Icon
           .clear-icon {
             margin: 0;
-
-            // Before
-            &:before {
-              color: var(--map-base-danube-symbol-2);
-              font-style: normal;
-              font-family: 'icomoon', serif;
-              content: '\e908' !important;
-              display: flex;
-              justify-content: center;
-              width: 24px;
-              font-size: 24px;
-            }
-
-            // SVG
-            svg {
-              display: none;
-            }
           }
         }
       }
