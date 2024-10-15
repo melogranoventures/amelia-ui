@@ -19,7 +19,7 @@
       :category="props.iconCategory"
       :type="props.iconType"
     />
-    <span v-if="$slots.default"><slot></slot></span>
+    <span v-if="$slots.default && showLabel"><slot></slot></span>
     <AmIcon
       v-if="props.isEditable"
       class="am-status-dropdown-button__arrow am-ml-auto"
@@ -32,6 +32,7 @@
 <script setup lang="ts">
 import type { IconCategory } from '@/types/icon-types'
 import AmIcon from '../icon/AmIcon.vue'
+import { computed } from 'vue'
 
 interface Props {
   type:
@@ -51,6 +52,7 @@ interface Props {
   size?: 'l' | 'm' | 'd' | 's' | 'xs'
   isEditable?: boolean
   maxWidth?: string
+  showLabel?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -58,7 +60,12 @@ const props = withDefaults(defineProps<Props>(), {
   iconType: 'fill',
   size: 'd',
   isEditable: true,
-  maxWidth: 'none'
+  maxWidth: 'none',
+  showLabel: true
+})
+
+const computedWidth = computed(() => {
+  return props.maxWidth !== 'none' ? '100%' : 'fit-content'
 })
 </script>
 
@@ -71,15 +78,9 @@ const props = withDefaults(defineProps<Props>(), {
   border-radius: 8px;
   border: 1px solid transparent;
   box-sizing: border-box;
-  width: fit-content;
-  cursor: pointer;
+  width: v-bind(computedWidth);
+  max-width: v-bind(maxWidth);
   @include transition();
-
-  // Tablet And Up
-  @include tablet-and-up {
-    width: 100%;
-    max-width: v-bind(maxWidth);
-  }
 
   // Text
   span {
@@ -96,6 +97,11 @@ const props = withDefaults(defineProps<Props>(), {
         @include transition();
       }
     }
+  }
+
+  // Editable
+  &.is-editable {
+    cursor: pointer;
   }
 
   // Types

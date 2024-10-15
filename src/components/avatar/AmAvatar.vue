@@ -11,6 +11,7 @@
       :outer-size="iconSize[props.size].outerSize"
       :color="props.iconColor"
     />
+    <div v-if="props.circleColor" class="am-avatar__circle" />
   </div>
 </template>
 
@@ -32,6 +33,7 @@ interface Props {
   src?: string | null
   icon?: string
   iconColor?: string
+  circleColor?: string
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -61,38 +63,46 @@ const getRemainingFontSize = () => {
 <style lang="scss">
 $sizes: (
   'xxs': (
-    'wrapper': 18px
+    'wrapper': 18px,
+    'circle': 4px
   ),
   'xs': (
-    'wrapper': 24px
+    'wrapper': 24px,
+    'circle': 6px
   ),
   's': (
-    'wrapper': 32px
+    'wrapper': 32px,
+    'circle': 8px
   ),
   'd': (
-    'wrapper': 40px
+    'wrapper': 40px,
+    'circle': 10px
   ),
   'm': (
-    'wrapper': 48px
+    'wrapper': 48px,
+    'circle': 12px
   ),
   'l': (
-    'wrapper': 56px
+    'wrapper': 56px,
+    'circle': 14px
   ),
   'xl': (
-    'wrapper': 64px
+    'wrapper': 64px,
+    'circle': 16px
   )
 );
 
-// Badge base styles
+// Avatar
 .am-avatar {
   background-color: var(--map-base-danube-fill--3);
-  overflow: hidden;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  position: relative;
 
+  // Image
   & > img {
     display: block;
     width: 100%;
@@ -100,13 +110,26 @@ $sizes: (
     object-fit: cover;
   }
 
+  // Circle
+  &__circle {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    background-color: v-bind(circleColor);
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px var(--theme-ground-level-1-foreground);
+    box-sizing: border-box;
+  }
+
   @each $key, $blocks in $sizes {
-    @each $blockType, $value in $blocks {
-      &.size-#{$key} {
-        @if $blockType == 'wrapper' {
-          height: $value;
-          width: $value;
-        }
+    &.size-#{$key} {
+      height: map-get($blocks, 'wrapper');
+      width: map-get($blocks, 'wrapper');
+
+      // Circle
+      .am-avatar__circle {
+        width: map-get($blocks, 'circle');
+        height: map-get($blocks, 'circle');
       }
     }
   }

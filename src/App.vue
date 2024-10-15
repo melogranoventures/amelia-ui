@@ -3,6 +3,8 @@
     Switch Theme
   </AmButtonOption>
 
+  <AmAvatar size="xl" icon="package-2" circle-color="red" />
+  <br />
   <am-input-number v-model="aa" :min="1" />
   <div class="am-mb-12" />
   <am-input v-model="aa" />

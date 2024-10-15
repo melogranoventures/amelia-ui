@@ -5,31 +5,33 @@
       :key="avatar.src"
       :src="avatar.src"
       :label="avatar.label"
-      :size="size"
-      :icon="icon"
-      :iconColor="iconColor"
+      :size="props.size"
+      :icon="props.icon"
+      :iconColor="props.iconColor"
     />
-    <AmAvatar v-if="remainingNumber > 0" :size="size">+{{ remainingNumber }}</AmAvatar>
+    <AmAvatar v-if="remainingNumber > 0" :size="props.size">+{{ remainingNumber }}</AmAvatar>
   </div>
 </template>
 
 <script setup lang="ts">
-const {
-  avatars = [],
-  size = 'd',
-  max = 3,
-  icon = 'user',
-  iconColor = 'var(--map-base-danube-fill-3)'
-} = defineProps<{
+interface Props {
   avatars: { src?: string | null; label: string }[]
   size?: 'xxs' | 'xs' | 's' | 'd' | 'm' | 'l' | 'xl'
   max?: number
   icon?: string
   iconColor?: string
-}>()
+}
 
-const computedAvatars = avatars.slice(0, max)
-const remainingNumber = avatars.length - max
+const props = withDefaults(defineProps<Props>(), {
+  avatars: () => [],
+  size: 'd',
+  max: 3,
+  icon: 'user',
+  iconColor: 'var(--map-base-danube-fill-3)'
+})
+
+const computedAvatars = props.avatars.slice(0, props.max)
+const remainingNumber = props.avatars.length - props.max
 </script>
 
 <style lang="scss">
