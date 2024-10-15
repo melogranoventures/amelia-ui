@@ -69,7 +69,7 @@
           &.is-active {
             background: var(--theme-ground-level-1-foreground);
             color: var(--map-base-yankees-text-0);
-            box-shadow: var(--shadow-300);
+            box-shadow: var(--shadow-sheet);
 
             // Curved Lines
             &::before,
