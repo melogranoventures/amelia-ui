@@ -7,7 +7,8 @@
       {
         'has-value': localModelValue.length > 0,
         'is-expanded': isInputExpanded,
-        'is-input-focused': isInputFocused
+        'is-input-focused': isInputFocused,
+        'is-disabled': props.disabled
       }
     ]"
     @click.stop="focusCursor"
@@ -20,6 +21,7 @@
       ref="input"
       type="text"
       :placeholder="props.placeholder"
+      :disabled="props.disabled"
       v-bind="$attrs"
       @input="updateInput"
       @focus="onInputFocus"
@@ -49,6 +51,7 @@ interface Props {
   size?: 'l' | 'm' | 'd'
   placeholder?: string
   shouldCollapseOnMobile?: boolean
+  disabled?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -57,7 +60,8 @@ const props = withDefaults(defineProps<Props>(), {
   variant: 'outlined',
   size: 'd',
   placeholder: '',
-  shouldCollapseOnMobile: true
+  shouldCollapseOnMobile: true,
+  disabled: false
 })
 
 const emit = defineEmits([
@@ -183,10 +187,15 @@ const clearInput = () => {
     @include flipProperty('padding-right', 'padding-left', 16px);
   }
 
+  // Disabled
+  &.is-disabled {
+    opacity: 0.5;
+  }
+
   // Hover, Focus, Has Value
-  &:hover,
-  &:focus-within,
-  &.has-value {
+  &:hover:not(.is-disabled),
+  &:focus-within:not(.is-disabled),
+  &.has-value:not(.is-disabled) {
     // Icon
     .am-search__icon-search svg {
       fill: var(--map-brand-primary-symbol-0);
@@ -216,8 +225,8 @@ const clearInput = () => {
   }
 
   // Input Focused & Hover
-  &.is-input-focused,
-  &:hover:not(:focus-within) {
+  &.is-input-focused:not(.is-disabled),
+  &:hover:not(:focus-within):not(.is-disabled) {
     border-color: var(--map-brand-primary-fill-0);
 
     // Close Icon

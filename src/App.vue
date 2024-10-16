@@ -5,6 +5,9 @@
 
   <AmAvatar size="xl" icon="package-2" circle-color="red" />
   <br />
+  <AmSearch v-model="value" placeholder="Search" :disabled="true" />
+  <br />
+  <br />
   <AmButtonAction>
     Fill
   </AmButtonAction>
