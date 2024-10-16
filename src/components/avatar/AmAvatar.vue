@@ -3,7 +3,9 @@
     <span v-if="$slots.default" :class="getRemainingFontSize()">
       <slot />
     </span>
-    <img v-else-if="props.src && !isError" :src="props.src" alt="" @error="handleError" />
+    <div v-else-if="props.src && !isError" class="am-avatar__image">
+      <img :src="props.src" alt="" @error="handleError" />
+    </div>
     <AmIcon
       v-else
       :name="props.icon"
@@ -95,19 +97,26 @@ $sizes: (
 // Avatar
 .am-avatar {
   background-color: var(--map-base-danube-fill--3);
-  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
   position: relative;
+  border-radius: 50%;
 
   // Image
-  & > img {
-    display: block;
+  &__image {
     width: 100%;
     height: 100%;
     object-fit: cover;
+
+    & > img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
   }
 
   // Circle

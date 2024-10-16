@@ -3,7 +3,7 @@
     Switch Theme
   </AmButtonOption>
 
-  <AmAvatar size="xl" icon="package-2" circle-color="red" />
+  <AmAvatar size="xl" icon="package-2" circle-color="red" src="https://ashallendesign.ams3.cdn.digitaloceanspaces.com/rMbsGOyK6i1KjNkbXff8qLohzM1nWQA8HNGwHF0J.png" />
   <br />
   <AmSearch v-model="value" placeholder="Search" :disabled="true" />
   <br />
