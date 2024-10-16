@@ -125,7 +125,7 @@ const calculateDialogHeight = () => {
   background-color: var(--theme-ground-level-2-foreground);
   margin: 0 auto;
   max-height: calc(100% - 78px);
-  box-shadow: var(--shadow-400);
+  box-shadow: var(--shadow-500);
   position: absolute;
   bottom: 0;
   border-radius: 28px 28px 0px 0px;

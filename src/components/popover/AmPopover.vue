@@ -46,7 +46,7 @@ defineExpose({
 .am-popover-popper {
   // Element Popper
   &.el-popper {
-    box-shadow: var(--shadow-500);
+    box-shadow: var(--shadow-300);
     border-radius: 8px;
     border: none;
     font-size: 12px;

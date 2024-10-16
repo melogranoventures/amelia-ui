@@ -484,7 +484,7 @@ function getThreeLetterCode(twoLetterCode: string) {
         // Popper
         .m-select-list {
           transform: translate(0, 4px) !important;
-          box-shadow: var(--shadow-500);
+          box-shadow: var(--shadow-100);
           border-radius: 4px;
           border: none;
           background: var(--theme-ground-level-2-foreground);
