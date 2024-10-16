@@ -5,18 +5,109 @@
 
   <AmAvatar size="xl" icon="package-2" circle-color="red" />
   <br />
-  <AmDatePicker v-model="value1" type="date" placeholder="Pick a day" clearable />
+  <AmButtonAction>
+    Fill
+  </AmButtonAction>
   <br />
-  <AmSelect
-    v-model="value"
-    placeholder="Select"
-    size="large"
-    :full-width="true"
-    clearable
-  >
-    <AmOption v-for="item in options" :key="item.value" :label="item.label" :value="item.value" />
-  </AmSelect>
   <br />
+  <AmButtonAction priority="secondary">
+    Fill Secondary
+  </AmButtonAction>
+  <br />
+  <br />
+  <AmButtonAction priority="success">
+    Fill Success
+  </AmButtonAction>
+  <br />
+  <br />
+  <AmButtonAction priority="warning">
+    Fill Warning
+  </AmButtonAction>
+  <br />
+  <br />
+  <AmButtonAction priority="danger">
+    Fill Danger
+  </AmButtonAction>
+  <br />
+  <br />
+  <AmButtonAction priority="white">
+    Fill White
+  </AmButtonAction>
+  <br />
+  <br />
+  <AmButtonAction type="ghost">
+    Ghost
+  </AmButtonAction>
+  <br />
+  <br />
+  <AmButtonAction priority="secondary" type="ghost">
+    Ghost Secondary
+  </AmButtonAction>
+  <br />
+  <br />
+  <AmButtonAction priority="success" type="ghost">
+    Ghost Success
+  </AmButtonAction>
+  <br />
+  <br />
+  <AmButtonAction priority="warning" type="ghost">
+    Ghost Warning
+  </AmButtonAction>
+  <br />
+  <br />
+  <AmButtonAction priority="danger" type="ghost">
+    Ghost Danger
+  </AmButtonAction>
+  <br />
+  <br />
+  <AmButtonAction priority="white" type="ghost">
+    Ghost White
+  </AmButtonAction>
+  <br />
+  <br />
+  <AmButtonAction type="border">
+    Border
+  </AmButtonAction>
+  <br />
+  <br />
+  <AmButtonAction priority="secondary" type="border">
+    Border Secondary
+  </AmButtonAction>
+  <br />
+  <br />
+  <AmButtonAction priority="success" type="border">
+    Border Success
+  </AmButtonAction>
+  <br />
+  <br />
+  <AmButtonAction priority="warning" type="border">
+    Border Warning
+  </AmButtonAction>
+  <br />
+  <br />
+  <AmButtonAction priority="danger" type="border">
+    Border Danger
+  </AmButtonAction>
+  <br />
+  <br />
+  <AmButtonAction priority="white" type="border">
+    Border White
+  </AmButtonAction>
+  <br />
+  <br />
+  <AmButtonOption>
+    Button Option
+  </AmButtonOption>
+  <br />
+  <br />
+  <AmButtonOption type="ghost">
+    Button Option Ghost
+  </AmButtonOption>
+  <br />
+  <br />
+  <AmButtonOption type="border">
+    Button Option Border
+  </AmButtonOption>
 </template>
 
 <script setup lang="ts">

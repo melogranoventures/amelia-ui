@@ -160,6 +160,16 @@ $type-ghost: '.am-button-action__type__ghost';
       & #{$transition} {
         opacity: 0.05;
       }
+
+      // Ghost and Border types for all priorities except secondary
+      &:not(.am-button-action__priority__secondary) {
+        &#{$type-ghost},
+        &#{$type-border} {
+          & #{$transition} {
+            opacity: 0.1;
+          }
+        }
+      }
     }
   }
 

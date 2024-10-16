@@ -144,6 +144,14 @@ $transition: '.am-button-option__transition';
         fill: var(--map-brand-primary-fill-4);
       }
 
+      // Ghost and Border types
+      &.am-button-option__type__ghost,
+      &.am-button-option__type__border {
+        & #{$transition} {
+          opacity: 0.1;
+        }
+      }
+
       // Icon
       #{$icon-start},
       #{$icon-end} {
@@ -186,6 +194,14 @@ $transition: '.am-button-option__transition';
       & #{$transition} {
         opacity: 0.05;
         fill: var(--theme-bw-o90);
+      }
+
+      // Ghost and Border types
+      &.am-button-option__type__ghost,
+      &.am-button-option__type__border {
+        & #{$transition} {
+          opacity: 0.1;
+        }
       }
     }
   }
