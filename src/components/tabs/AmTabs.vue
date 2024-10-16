@@ -20,7 +20,6 @@
         display: flex;
         gap: 8px;
         border: none;
-        margin-top: 2px;
         margin-left: 2px;
 
         // Wrap
@@ -40,6 +39,7 @@
 
         // Active Bar
         .el-tabs__active-bar {
+          height: 0;
           display: none;
         }
 
