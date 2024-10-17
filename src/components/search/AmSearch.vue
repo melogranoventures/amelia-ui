@@ -187,12 +187,6 @@ const clearInput = () => {
     @include flipProperty('padding-right', 'padding-left', 16px);
   }
 
-  // Disabled
-  &.is-disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-  }
-
   // Hover, Focus, Has Value
   &:hover:not(.is-disabled),
   &:focus-within:not(.is-disabled),
@@ -207,6 +201,17 @@ const clearInput = () => {
   &.is-expanded {
     width: 100%;
     cursor: text;
+  }
+
+  // Disabled
+  &.is-disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+
+    // Input
+    input {
+      cursor: not-allowed;
+    }
   }
 
   // Icon
