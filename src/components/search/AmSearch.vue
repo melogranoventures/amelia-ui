@@ -190,6 +190,7 @@ const clearInput = () => {
   // Disabled
   &.is-disabled {
     opacity: 0.5;
+    cursor: not-allowed;
   }
 
   // Hover, Focus, Has Value
