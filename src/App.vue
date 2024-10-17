@@ -3,114 +3,19 @@
     Switch Theme
   </AmButtonOption>
 
-  <AmAvatar size="xl" icon="package-2" circle-color="red" src="https://ashallendesign.ams3.cdn.digitaloceanspaces.com/rMbsGOyK6i1KjNkbXff8qLohzM1nWQA8HNGwHF0J.png" />
-  <br />
-  <AmSearch v-model="value" placeholder="Search" :disabled="true" />
-  <br />
-  <br />
-  <AmButtonAction>
-    Fill
-  </AmButtonAction>
+  <AmAvatarUpload
+    :image-src="employee.pictureThumbPath"
+    @replace="openMediaModal"
+    @delete="deleteImage"
+  />
   <br />
   <br />
-  <AmButtonAction priority="secondary">
-    Fill Secondary
-  </AmButtonAction>
-  <br />
-  <br />
-  <AmButtonAction priority="success">
-    Fill Success
-  </AmButtonAction>
-  <br />
-  <br />
-  <AmButtonAction priority="warning">
-    Fill Warning
-  </AmButtonAction>
-  <br />
-  <br />
-  <AmButtonAction priority="danger">
-    Fill Danger
-  </AmButtonAction>
-  <br />
-  <br />
-  <AmButtonAction priority="white">
-    Fill White
-  </AmButtonAction>
-  <br />
-  <br />
-  <AmButtonAction type="ghost">
-    Ghost
-  </AmButtonAction>
-  <br />
-  <br />
-  <AmButtonAction priority="secondary" type="ghost">
-    Ghost Secondary
-  </AmButtonAction>
-  <br />
-  <br />
-  <AmButtonAction priority="success" type="ghost">
-    Ghost Success
-  </AmButtonAction>
-  <br />
-  <br />
-  <AmButtonAction priority="warning" type="ghost">
-    Ghost Warning
-  </AmButtonAction>
-  <br />
-  <br />
-  <AmButtonAction priority="danger" type="ghost">
-    Ghost Danger
-  </AmButtonAction>
-  <br />
-  <br />
-  <AmButtonAction priority="white" type="ghost">
-    Ghost White
-  </AmButtonAction>
-  <br />
-  <br />
-  <AmButtonAction type="border">
-    Border
-  </AmButtonAction>
-  <br />
-  <br />
-  <AmButtonAction priority="secondary" type="border">
-    Border Secondary
-  </AmButtonAction>
-  <br />
-  <br />
-  <AmButtonAction priority="success" type="border">
-    Border Success
-  </AmButtonAction>
-  <br />
-  <br />
-  <AmButtonAction priority="warning" type="border">
-    Border Warning
-  </AmButtonAction>
-  <br />
-  <br />
-  <AmButtonAction priority="danger" type="border">
-    Border Danger
-  </AmButtonAction>
-  <br />
-  <br />
-  <AmButtonAction priority="white" type="border">
-    Border White
-  </AmButtonAction>
-  <br />
-  <br />
-  <AmButtonOption>
-    Button Option
-  </AmButtonOption>
-  <br />
-  <br />
-  <AmButtonOption type="ghost">
-    Button Option Ghost
-  </AmButtonOption>
-  <br />
-  <br />
-  <AmButtonOption type="border">
-    Button Option Border
-  </AmButtonOption>
+  <AmAvatar
+    size="xl"
+    icon="package-2"
+    circle-color="red"
+    src="https://ashallendesign.ams3.cdn.digitaloceanspaces.com/rMbsGOyK6i1KjNkbXff8qLohzM1nWQA8HNGwHF0J.png"
+  />
 </template>
 
 <script setup lang="ts">
@@ -126,6 +31,19 @@ const value = ref('')
 const theme = ref<'light' | 'dark'>('light')
 
 const localSort = ref('')
+
+const employee = ref({
+  pictureThumbPath:
+    'https://ashallendesign.ams3.cdn.digitaloceanspaces.com/rMbsGOyK6i1KjNkbXff8qLohzM1nWQA8HNGwHF0J.png'
+})
+
+const openMediaModal = () => {
+  console.log('openMediaModal')
+}
+
+const deleteImage = () => {
+  console.log('deleteImage')
+}
 
 const tableData = [
   {
