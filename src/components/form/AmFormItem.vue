@@ -74,6 +74,7 @@ import { onUnmounted, onMounted, ref, nextTick } from 'vue'
 import AmIcon from '../icon/AmIcon.vue'
 import utilResponsive from '@/utils/utilResponsive'
 import type { Editor } from '@tiptap/core'
+import AmTooltip from '@/components/tooltip/AmTooltip.vue'
 
 const { isMobile } = utilResponsive()
 
@@ -202,7 +203,7 @@ const addHoverListeners = () => {
 
   if (contentElement) {
     contentElement.addEventListener('mouseenter', () => {
-      isContentHovered.value = !isMobile.value ? true : false
+      isContentHovered.value = !isMobile.value
     })
 
     contentElement.addEventListener('mouseleave', () => {
@@ -437,7 +438,6 @@ const infoIconColor = () => {
 
       // Span
       > span {
-        display: flex;
         line-height: 19px;
         text-overflow: ellipsis;
         overflow: hidden;
