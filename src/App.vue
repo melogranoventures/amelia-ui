@@ -16,12 +16,22 @@
     circle-color="red"
     src="https://ashallendesign.ams3.cdn.digitaloceanspaces.com/rMbsGOyK6i1KjNkbXff8qLohzM1nWQA8HNGwHF0J.png"
   />
+
+  <br />
+  <br />
+  <AmForm ref="form" :model="ruleForm" :rules="rules">
+    <AmFormItem label="First name" prop="name" show-translate :show-info="true" info-text="fdsa fdsafdsafdsafdsa fdsafdsafdsafdsa">
+      <AmInput v-model ="ruleForm.name" />
+    </AmFormItem>
+  </AmForm>
 </template>
 
 <script setup lang="ts">
 import { nextTick, ref, watch } from 'vue'
 import AmInput from '@/components/input/AmInput.vue'
 import AmInputNumber from '@/components/input/AmInputNumber.vue'
+import AmForm from '@/components/form/AmForm.vue'
+import AmFormItem from '@/components/form/AmFormItem.vue'
 
 const activeName = ref('first')
 
@@ -69,11 +79,12 @@ const tableData = [
 ]
 
 const ruleForm = ref({
-  input: '',
-  select: '',
-  textarea: '',
-  datepicker: '',
-  phone: ''
+  name: '',
+  // input: '',
+  // select: '',
+  // textarea: '',
+  // datepicker: '',
+  // phone: ''
 })
 
 const formatDate = (something) => {
@@ -88,17 +99,18 @@ const editorState = ref('')
 const form = ref()
 
 const rules = ref({
-  input: [
-    { required: true, message: 'Please input', trigger: 'submit' },
-    { min: 3, max: 5, message: 'Length should be 3 to 5', trigger: 'submit' }
-  ],
-  select: [
-    {
-      required: true,
-      message: 'Please select ',
-      trigger: 'submit'
-    }
-  ]
+  name: { required: true, message: 'Please input name', trigger: 'blur' },
+  // input: [
+  //   { required: true, message: 'Please input', trigger: 'submit' },
+  //   { min: 3, max: 5, message: 'Length should be 3 to 5', trigger: 'submit' }
+  // ],
+  // select: [
+  //   {
+  //     required: true,
+  //     message: 'Please select ',
+  //     trigger: 'submit'
+  //   }
+  // ]
 })
 
 const options = [
