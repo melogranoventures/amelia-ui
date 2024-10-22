@@ -49,6 +49,22 @@
         <AmIcon name="globe" color="var(--map-base-danube-symbol-1)" size="xxs" />
         <span class="medium-12">Translate</span>
       </div>
+      <div
+        v-if="showInfo"
+        class="am-form-item__info"
+        :class="`am-${props.infoType}`"
+      >
+        <AmIcon
+          :name="infoIcon()"
+          type="outline"
+          size="l"
+          :color="infoIconColor()"
+          outer-size="16px"
+        />
+        <div class="am-form-item__info-text">
+          {{ props.infoText }}
+        </div>
+      </div>
     </ElFormItem>
   </div>
 </template>
@@ -58,6 +74,7 @@ import { onUnmounted, onMounted, ref, nextTick } from 'vue'
 import AmIcon from '../icon/AmIcon.vue'
 import utilResponsive from '@/utils/utilResponsive'
 import type { Editor } from '@tiptap/core'
+import AmTooltip from '@/components/tooltip/AmTooltip.vue'
 
 const { isMobile } = utilResponsive()
 
@@ -70,11 +87,16 @@ interface Props {
     | 'var(--theme-ground-level-1-foreground)'
     | 'var(--theme-ground-level-2-foreground)'
   inputRef?: { focus?: Function, editor?: Editor, hasContent?: Function }
+  showInfo?: boolean
+  infoType?:  'default' | 'success' | 'warning' | 'info' | 'error'
+  infoText?: string
 }
 
 const props = withDefaults(defineProps<Props>(), {
   messageType: 'filled',
-  labelBackground: 'var(--theme-ground-level-1-foreground)'
+  labelBackground: 'var(--theme-ground-level-1-foreground)',
+  showInfo: false,
+  infoType: 'default',
 })
 
 const emit = defineEmits(['translate'])
@@ -181,7 +203,7 @@ const addHoverListeners = () => {
 
   if (contentElement) {
     contentElement.addEventListener('mouseenter', () => {
-      isContentHovered.value = !isMobile.value ? true : false
+      isContentHovered.value = !isMobile.value
     })
 
     contentElement.addEventListener('mouseleave', () => {
@@ -339,6 +361,32 @@ const onLabelClick = () => {
     props.inputRef.focus()
   }
 }
+
+const infoIcon = () => {
+  switch (props.infoType) {
+    case 'success':
+      return 'check-circle'
+    case 'warning':
+      return 'warning'
+    default:
+      return 'info'
+  }
+}
+
+const infoIconColor = () => {
+  switch (props.infoType) {
+    case 'success':
+      return 'var(--map-status-success-symbol-1)'
+    case 'warning':
+      return 'var(--map-status-warning-symbol-2)'
+    case 'error':
+      return 'var(--map-status-error-symbol-2)'
+    case 'info':
+      return 'var(--map-brand-primary-symbol-1)'
+    default:
+      return 'var(--map-base-danube-symbol-2)'
+  }
+}
 </script>
 
 <style lang="scss">
@@ -390,7 +438,6 @@ const onLabelClick = () => {
 
       // Span
       > span {
-        display: flex;
         line-height: 19px;
         text-overflow: ellipsis;
         overflow: hidden;
@@ -790,6 +837,54 @@ const onLabelClick = () => {
       .am-icon svg path {
         fill: var(--map-brand-primary-symbol-0);
       }
+    }
+  }
+
+  // Info
+  &__info {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 8px;
+    border-radius: 8px;
+    border: 1px solid var(--am-info-border-color);
+    background-color: var(--am-info-bgr-color);
+
+    &-text {
+      font-size: 12px;
+      font-style: normal;
+      font-weight: 400;
+      color: var(--am-info-text-color);
+    }
+
+    &.am-default {
+      --am-info-text-color: var(--map-base-yankees-text-0);
+      --am-info-border-color: var(--theme-main-danube-o60);
+      --am-info-bgr-color: var(--theme-main-danube-o10);
+    }
+
+    &.am-success {
+      --am-info-text-color: var(--map-status-success-symbol-2);
+      --am-info-border-color: var(--theme-accent-success-o60);
+      --am-info-bgr-color: var(--theme-accent-success-o10);
+    }
+
+    &.am-warning {
+      --am-info-text-color: var(--map-status-warning-symbol-2);
+      --am-info-border-color: var(--theme-accent-warning-o60);
+      --am-info-bgr-color: var(--theme-accent-warning-o10);
+    }
+
+    &.am-error {
+      --am-info-text-color: var(--map-status-error-symbol-2);
+      --am-info-border-color: var(--theme-accent-error-o60);
+      --am-info-bgr-color: var(--theme-accent-error-o10);
+    }
+
+    &.am-info {
+      --am-info-text-color: var(--map-brand-primary-symbol-1);
+      --am-info-border-color: var(--theme-accent-sky-blue-o60);
+      --am-info-bgr-color: var(--theme-accent-sky-blue-o10);
     }
   }
 }
