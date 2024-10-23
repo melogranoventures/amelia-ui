@@ -158,6 +158,14 @@ function formatFileSize(bytes: number) {
       rect {
         @include transition();
       }
+
+      // Dark
+      @include dark {
+        path,
+        rect {
+          fill: var(--map-base-danube-symbol-0);
+        }
+      }
     }
   }
 

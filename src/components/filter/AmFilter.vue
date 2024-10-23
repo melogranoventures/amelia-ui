@@ -17,7 +17,7 @@
       v-if="isMobile && props.showOnlyIconOnMobile"
       ref="filterButtonRef"
       icon-start="sort"
-      type="fill"
+      :type="props.type"
       priority="secondary"
       :active="isWithValue"
       @click="openFilterOptions(isMobile)"
@@ -29,6 +29,7 @@
       v-else
       ref="filterButtonRef"
       class="am-filter__button"
+      :class="{ 'am-filter__button--border': props.type === 'border' }"
       @click="openFilterOptions(isMobile)"
     >
       <!-- Icon -->
@@ -207,6 +208,7 @@ interface Props {
   }>
   popoverWidth?: string
   showOnlyIconOnMobile?: boolean
+  type?: 'fill' | 'border'
   remoteMethod?: (search: string) => Promise<void>
 }
 
@@ -214,7 +216,8 @@ const props = withDefaults(defineProps<Props>(), {
   size: 'd',
   placeholder: '',
   popoverWidth: '325px',
-  searchable: true
+  searchable: true,
+  type: 'fill'
 })
 
 const emit = defineEmits(['update:modelValue', 'visibleChange', 'change'])
@@ -419,6 +422,17 @@ const executeRemoteMethod = async (value: string) => {
     &__arrow {
       @include flipProperty('margin-left', 'margin-right', auto);
     }
+
+    // Border
+    &--border {
+      background: transparent;
+      border: 1px solid var(--map-base-danube-stroke-1);
+
+      // Hover
+      &:hover {
+        border: 1px solid var(--map-brand-primary-stroke-0);
+      }
+    }
   }
 
   // Arrow
@@ -522,7 +536,7 @@ const executeRemoteMethod = async (value: string) => {
 
   // Open
   &.is-open {
-    // Mobile Filter
+    // Filter Button
     .am-filter__button:not(.is-icon-only) {
       background: var(--theme-main-danube-o10);
       border: 1px solid var(--map-brand-primary-stroke-0);
@@ -531,6 +545,11 @@ const executeRemoteMethod = async (value: string) => {
       .am-filter__button__arrow {
         transform: rotate(180deg);
         transition: var(--el-transition-duration);
+      }
+
+      // Border Button
+      &.am-filter__button--border {
+        background-color: transparent;
       }
     }
 

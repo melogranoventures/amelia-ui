@@ -7,11 +7,11 @@
     v-bind="{ ...$props, ...$attrs }"
   >
     <template #header>
-      <div class="am-drawer__back">
+      <div v-if="isMobile || props.showBackButtonAlways" class="am-drawer__back">
         <AmButtonAction
           priority="secondary"
           type="ghost"
-          size="l"
+          :size="isMobile ? 'l' : 's'"
           icon-start="arrow-tail-left"
           icon-start-category="arrows"
           icon-start-type="line"
@@ -49,10 +49,12 @@ const { isMobile } = utilResponsive()
 interface Props {
   modelValue?: boolean
   title: string
+  showBackButtonAlways?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  modelValue: false
+  modelValue: false,
+  showBackButtonAlways: false
 })
 
 const emit = defineEmits(['update:modelValue'])
@@ -133,11 +135,6 @@ const computedSize = computed(() => {
       .am-drawer__back {
         display: flex;
         flex: none;
-
-        // Tablet And Up
-        @include tablet-and-up {
-          display: none;
-        }
       }
 
       // Close

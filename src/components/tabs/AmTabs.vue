@@ -95,11 +95,6 @@
               box-shadow: -8px 8px 0 var(--theme-ground-level-1-foreground);
             }
           }
-
-          // First Of Type
-          &:first-of-type {
-            background-color: red;
-          }
         }
       }
 
