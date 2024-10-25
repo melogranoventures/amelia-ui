@@ -5,29 +5,33 @@
     v-model="localModelValue"
     value-on-clear="min"
     :placeholder="''"
-    class="am-number-input"
-    :class="[`am-number-input__size__${inputSize}`, { 'full-width': fullWidth }]"
+    class="am-input-number"
+    :class="[`am-input-number__size__${inputSize}`, { 'full-width': fullWidth }]"
   >
     <template #decrease-icon>
-      <am-button-action :disabled="isMinReached" size="s" icon-start="minus" priority="secondary" type="ghost" />
+      <AmIcon :disabled="isMinReached" name="minus" color="var(--map-base-danube-symbol-2)" />
     </template>
     <template #increase-icon>
-      <am-button-action :disabled="isMaxReached" size="s" icon-start="plus" priority="secondary" type="ghost" />
+      <AmIcon :disabled="isMaxReached" name="plus" color="var(--map-base-danube-symbol-2)" />
     </template>
   </ElInputNumber>
 </template>
 
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import AmButtonAction from '@/components/button/AmButtonAction.vue'
+import AmIcon from '../icon/AmIcon.vue'
 
-const { inputSize = 'd', modelValue, min, max } = defineProps<{
+interface Props {
   modelValue: number
   inputSize?: 'd' | 'l' | 'xl'
-  min?: number,
-  max?: number,
+  min?: number
+  max?: number
   fullWidth?: boolean
-}>()
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  inputSize: 'd'
+})
 
 const emit = defineEmits(['update:modelValue', 'input'])
 
@@ -35,7 +39,7 @@ const elInputNumberRef = ref()
 
 const localModelValue = computed({
   get() {
-    return modelValue
+    return props.modelValue
   },
   set(value) {
     emit('update:modelValue', value)
@@ -43,12 +47,12 @@ const localModelValue = computed({
 })
 
 const isMinReached = computed(() => {
-  return localModelValue.value <= min;
-});
+  return localModelValue.value <= props.min
+})
 
 const isMaxReached = computed(() => {
-  return localModelValue.value >= max;
-});
+  return localModelValue.value >= props.max
+})
 
 const focus = () => {
   elInputNumberRef.value?.focus()
@@ -60,34 +64,58 @@ defineExpose({
 </script>
 
 <style lang="scss">
-.am-number-input {
+// Input Number
+.am-input-number {
+  // Element Input Number
   &.el-input-number {
-    border-radius: 8px;
-    box-shadow: none;
-    padding: 0 12px;
-    border: 1px solid var(--map-base-danube-stroke-1);
-    overflow: hidden;
-    background-color: transparent;
-    outline: none;
-    gap: 4px;
-    @include transition(border-color);
-
-    &:hover {
-      box-shadow: none;
-      border-color: var(--map-brand-primary-stroke-0);
-    }
-
-    .el-input-number__decrease, .el-input-number__increase {
+    // Decrease and Increase Buttons
+    .el-input-number__decrease,
+    .el-input-number__increase {
+      width: 24px;
       border: 0;
       background: none;
+
+      // Icon
+      svg path {
+        @include transition(fill);
+      }
+
+      // Hover
+      &:hover {
+        // Wrapper
+        ~ .el-input:not(.is-disabled) .el-input__wrapper {
+          border-color: var(--map-brand-primary-stroke-0);
+        }
+
+        // Not Disabled
+        &:not(.is-disabled) {
+          // Icon
+          svg path {
+            fill: var(--map-brand-primary-symbol-0);
+          }
+        }
+      }
+
+      // Disabled
+      &.is-disabled {
+        opacity: 0.5;
+      }
     }
 
+    // Input Wrapper
     .el-input__wrapper {
-      border: 0;
-      padding: 0;
+      border-radius: 8px;
+      padding: 0 40px;
       box-shadow: none !important;
+      border: 1px solid var(--map-base-danube-fill-1);
       background-color: transparent;
 
+      // Hover
+      &:hover {
+        border-color: var(--map-brand-primary-stroke-0);
+      }
+
+      // Native Input
       .el-input__inner {
         box-shadow: none !important;
         border: 0;
@@ -98,47 +126,58 @@ defineExpose({
       }
     }
 
+    // Decrease Button
     .el-input-number__decrease {
-      left: 12px;
+      @include flipProperty(left, right, 12px);
     }
 
+    // Increase Button
     .el-input-number__increase {
-      right: 12px;
+      @include flipProperty(right, left, 12px);
     }
-  }
 
-  &.full-width {
-    width: 100%;
-  }
-
-  // Size
-  &__size {
-    // Default
-    &__d {
-      // Element Input Wrapper
-      .el-input__wrapper {
-        // Native Input
-        input {
-          height: 38px;
+    // Size
+    &.am-input-number__size {
+      // Default
+      &__d {
+        // Element Input Wrapper
+        .el-input__wrapper {
+          // Native Input
+          input {
+            height: 38px;
+          }
         }
       }
-    }
 
-    // Large
-    &__l {
-      // Element Input Wrapper
-      .el-input__wrapper {
+      // Large and Extra Large
+      &__l,
+      &__xl {
+        // Element Input Wrapper
+        .el-input__wrapper {
+          padding: 0 44px;
+        }
+
+        // Decrease Button
+        .el-input-number__decrease {
+          @include flipProperty(left, right, 16px);
+        }
+
+        // Increase Button
+        .el-input-number__increase {
+          @include flipProperty(right, left, 16px);
+        }
+      }
+
+      // Large
+      &__l {
         // Native Input
         input {
           height: 42px;
         }
       }
-    }
 
-    // Extra Large
-    &__xl {
-      // Element Input Wrapper
-      .el-input__wrapper {
+      // Extra Large
+      &__xl {
         // Native Input
         input {
           height: 46px;
@@ -146,6 +185,10 @@ defineExpose({
       }
     }
   }
+
+  // Full Width
+  &.full-width {
+    width: 100%;
+  }
 }
 </style>
-

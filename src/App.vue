@@ -3,27 +3,16 @@
     Switch Theme
   </AmButtonOption>
 
-  <AmAvatarUpload
-    :image-src="employee.pictureThumbPath"
-    @replace="openMediaModal"
-    @delete="deleteImage"
-  />
+  <AmInputNumber v-model="num" :min="1" :max="10" @change="handleChange" />
   <br />
   <br />
-  <AmAvatar
-    size="xl"
-    icon="package-2"
-    circle-color="red"
-    src="https://ashallendesign.ams3.cdn.digitaloceanspaces.com/rMbsGOyK6i1KjNkbXff8qLohzM1nWQA8HNGwHF0J.png"
-  />
-
+  <AmInputNumber v-model="num" :min="1" :max="10" input-size="l" @change="handleChange" />
   <br />
   <br />
-  <AmForm ref="form" :model="ruleForm" :rules="rules">
-    <AmFormItem label="First name" prop="name" show-translate :show-info="true" info-text="fdsa fdsafdsafdsafdsa fdsafdsafdsafdsa">
-      <AmInput v-model ="ruleForm.name" />
-    </AmFormItem>
-  </AmForm>
+  <AmInputNumber v-model="num" :min="1" :max="10" input-size="xl" @change="handleChange" />
+  <br />
+  <br />
+  <el-input-number v-model="num" :min="1" :max="10" @change="handleChange" />
 </template>
 
 <script setup lang="ts">
@@ -34,6 +23,11 @@ import AmForm from '@/components/form/AmForm.vue'
 import AmFormItem from '@/components/form/AmFormItem.vue'
 
 const activeName = ref('first')
+
+const num = ref(1)
+const handleChange = (value: number) => {
+  console.log(value)
+}
 
 const value1 = ref('')
 const value = ref('')
@@ -79,7 +73,7 @@ const tableData = [
 ]
 
 const ruleForm = ref({
-  name: '',
+  name: ''
   // input: '',
   // select: '',
   // textarea: '',
@@ -99,7 +93,7 @@ const editorState = ref('')
 const form = ref()
 
 const rules = ref({
-  name: { required: true, message: 'Please input name', trigger: 'blur' },
+  name: { required: true, message: 'Please input name', trigger: 'blur' }
   // input: [
   //   { required: true, message: 'Please input', trigger: 'submit' },
   //   { min: 3, max: 5, message: 'Length should be 3 to 5', trigger: 'submit' }
