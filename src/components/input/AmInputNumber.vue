@@ -9,17 +9,16 @@
     :class="[`am-input-number__size__${inputSize}`, { 'full-width': fullWidth }]"
   >
     <template #decrease-icon>
-      <AmIcon :disabled="isMinReached" name="minus" color="var(--map-base-danube-symbol-2)" />
+      <AmButtonAction priority="secondary" type="ghost" icon-start="minus" size="xxs" />
     </template>
     <template #increase-icon>
-      <AmIcon :disabled="isMaxReached" name="plus" color="var(--map-base-danube-symbol-2)" />
+      <AmButtonAction priority="secondary" type="ghost" icon-start="plus" size="xxs" />
     </template>
   </ElInputNumber>
 </template>
 
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import AmIcon from '../icon/AmIcon.vue'
 
 interface Props {
   modelValue: number
@@ -42,16 +41,9 @@ const localModelValue = computed({
     return props.modelValue
   },
   set(value) {
+    console.log(value)
     emit('update:modelValue', value)
   }
-})
-
-const isMinReached = computed(() => {
-  return localModelValue.value <= props.min
-})
-
-const isMaxReached = computed(() => {
-  return localModelValue.value >= props.max
 })
 
 const focus = () => {
@@ -71,7 +63,7 @@ defineExpose({
     // Decrease and Increase Buttons
     .el-input-number__decrease,
     .el-input-number__increase {
-      width: 24px;
+      width: 28px;
       border: 0;
       background: none;
 

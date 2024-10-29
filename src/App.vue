@@ -4,9 +4,11 @@
   </AmButtonOption>
 
   <AmInputNumber v-model="num" :min="1" :max="10" @change="handleChange" />
+  <el-input-number v-model="num" :min="1" :max="10" @change="handleChange" />
   <br />
   <br />
-  <AmInputNumber v-model="num" :min="1" :max="10" input-size="l" @change="handleChange" />
+  aaa
+  <AmInput v-model="vas" input-size="l" />
   <br />
   <br />
   <AmInputNumber v-model="num" :min="1" :max="10" input-size="xl" @change="handleChange" />
@@ -25,8 +27,9 @@ import AmFormItem from '@/components/form/AmFormItem.vue'
 const activeName = ref('first')
 
 const num = ref(1)
+const vas = ref('')
 const handleChange = (value: number) => {
-  console.log(value)
+  console.log('handleChange', value)
 }
 
 const value1 = ref('')
