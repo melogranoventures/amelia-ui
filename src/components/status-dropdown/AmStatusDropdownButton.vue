@@ -6,12 +6,10 @@
       'am-status-dropdown-button__size__' + props.size,
       {
         'is-loading': props.loading,
-        'is-editable': props.isEditable
+        'is-editable': props.isEditable,
+        'is-icon-only': !props.showLabel && !props.isEditable
       }
     ]"
-    :style="{
-      maxWidth: props.maxWidth !== 'none' ? props.maxWidth : 'fit-content'
-    }"
   >
     <AmIcon
       class="am-status-dropdown-button__icon"
@@ -19,7 +17,7 @@
       :category="props.iconCategory"
       :type="props.iconType"
     />
-    <span v-if="$slots.default && showLabel"><slot></slot></span>
+    <span v-if="$slots.default && props.showLabel"><slot></slot></span>
     <AmIcon
       v-if="props.isEditable"
       class="am-status-dropdown-button__arrow am-ml-auto"
@@ -67,6 +65,14 @@ const props = withDefaults(defineProps<Props>(), {
 const computedWidth = computed(() => {
   return props.maxWidth !== 'none' ? '100%' : 'fit-content'
 })
+
+const computedMaxWidth = computed(() => {
+  if (!props.showLabel && !props.isEditable) {
+    return '100%'
+  }
+
+  return props.maxWidth !== 'none' ? props.maxWidth : 'fit-content'
+})
 </script>
 
 <style lang="scss">
@@ -79,7 +85,7 @@ const computedWidth = computed(() => {
   border: 1px solid transparent;
   box-sizing: border-box;
   width: v-bind(computedWidth);
-  max-width: v-bind(maxWidth);
+  max-width: v-bind(computedMaxWidth);
   @include transition();
 
   // Text
@@ -226,6 +232,14 @@ const computedWidth = computed(() => {
       padding: 0 nth($values, 3);
       font-size: nth($values, 4);
       font-weight: 500;
+
+      // Icon Only
+      &.is-icon-only {
+        display: flex;
+        justify-content: center;
+        padding: 0;
+        width: nth($values, 1);
+      }
     }
   }
 }
