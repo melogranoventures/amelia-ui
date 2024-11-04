@@ -3,7 +3,7 @@ import '@tiptap/extension-text-style'
 import { Extension } from '@tiptap/core'
 
 export type ColorOptions = {
-  types: string[],
+  types: string[]
 }
 
 declare module '@tiptap/core' {
@@ -14,13 +14,13 @@ declare module '@tiptap/core' {
        * @param color The color to set
        * @example editor.commands.setColor('red')
        */
-      setTextBackgroundColor: (color: string) => ReturnType,
+      setTextBackgroundColor: (color: string) => ReturnType
 
       /**
        * Unset the text color
        * @example editor.commands.unsetColor()
        */
-      unsetTextBackgroundColor: () => ReturnType,
+      unsetTextBackgroundColor: () => ReturnType
     }
   }
 }
@@ -34,7 +34,7 @@ export const TextBackgroundColor = Extension.create<ColorOptions>({
 
   addOptions() {
     return {
-      types: ['textStyle'],
+      types: ['textStyle']
     }
   },
 
@@ -45,35 +45,37 @@ export const TextBackgroundColor = Extension.create<ColorOptions>({
         attributes: {
           backgroundColor: {
             default: null,
-            parseHTML: element => element.style.backgroundColor?.replace(/['"]+/g, ''),
-            renderHTML: attributes => {
+            parseHTML: (element) => element.style.backgroundColor?.replace(/['"]+/g, ''),
+            renderHTML: (attributes) => {
               if (!attributes.backgroundColor) {
                 return {}
               }
 
               return {
-                style: `background-color: ${attributes.backgroundColor}`,
+                style: `background-color: ${attributes.backgroundColor}`
               }
-            },
-          },
-        },
-      },
+            }
+          }
+        }
+      }
     ]
   },
 
   addCommands() {
     return {
-      setTextBackgroundColor: color => ({ chain }) => {
-        return chain()
-          .setMark('textStyle', { backgroundColor: color })
-          .run()
-      },
-      unsetTextBackgroundColor: () => ({ chain }) => {
-        return chain()
-          .setMark('textStyle', { backgroundColor: null })
-          .removeEmptyTextStyle()
-          .run()
-      },
+      setTextBackgroundColor:
+        (color) =>
+        ({ chain }) => {
+          return chain().setMark('textStyle', { backgroundColor: color }).run()
+        },
+      unsetTextBackgroundColor:
+        () =>
+        ({ chain }) => {
+          return chain()
+            .setMark('textStyle', { backgroundColor: null })
+            .removeEmptyTextStyle()
+            .run()
+        }
     }
-  },
+  }
 })

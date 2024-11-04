@@ -11,11 +11,20 @@ const getBrightness = (color: string) => {
 }
 
 const rgbaToHex = (color: string) => {
-  return `#${color.match(/^rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*(\d+\.{0,1}\d*))?\)$/).slice(1).map((n, i) => (i === 3 ? Math.round(parseFloat(n) * 255) : parseFloat(n)).toString(16).padStart(2, '0').replace('NaN', '')).join('')}`
+  return `#${color
+    .match(/^rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*(\d+\.{0,1}\d*))?\)$/)
+    .slice(1)
+    .map((n, i) =>
+      (i === 3 ? Math.round(parseFloat(n) * 255) : parseFloat(n))
+        .toString(16)
+        .padStart(2, '0')
+        .replace('NaN', '')
+    )
+    .join('')}`
 }
 
 const isHex = (color: string) => {
-  return (/^#([0-9a-f]{3}){1,2}$/i).test(color);
+  return /^#([0-9a-f]{3}){1,2}$/i.test(color)
 }
 
 const isDark = (color: string) => {

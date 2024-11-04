@@ -5,7 +5,7 @@ import AmDatePicker from '@/components/datepicker/AmDatePicker.vue'
 type AmDatePickerProps = ComponentProps<typeof AmDatePicker>
 
 const defaultArgs: AmDatePickerProps & { modelValue: string | null } = {
-  modelValue: null,
+  modelValue: null
 }
 
 const meta: Meta<typeof AmDatePicker> = {
@@ -15,9 +15,9 @@ const meta: Meta<typeof AmDatePicker> = {
   argTypes: {
     modelValue: { control: 'text' },
     clearable: { control: 'boolean' },
-    disabled: { control: 'boolean' },
+    disabled: { control: 'boolean' }
   },
-  args: defaultArgs,
+  args: defaultArgs
 }
 
 export default meta
@@ -49,7 +49,7 @@ export const Default: Story = {
   render: baseTemplate().render,
   args: {
     ...meta.args,
-    modelValue: '2024-08-12',
+    modelValue: '2024-08-12'
   }
 }
 
@@ -58,7 +58,7 @@ export const Disabled: Story = {
   args: {
     ...meta.args,
     disabled: true,
-    modelValue: '2024-08-12',
+    modelValue: '2024-08-12'
   }
 }
 
@@ -67,6 +67,6 @@ export const Clearable: Story = {
   args: {
     ...meta.args,
     clearable: true,
-    modelValue: '2024-08-12',
+    modelValue: '2024-08-12'
   }
 }

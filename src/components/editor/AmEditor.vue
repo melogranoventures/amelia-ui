@@ -5,11 +5,7 @@
       'is-focused': editor?.isFocused
     }"
   >
-    <editor-content
-      class="am-editor__content am-p-12"
-      :editor="editor"
-      @mousedown="focus"
-    />
+    <editor-content class="am-editor__content am-p-12" :editor="editor" @mousedown="focus" />
 
     <div v-if="editor" class="am-editor__control">
       <AmButtonOption
@@ -198,7 +194,7 @@ const editor = useEditor({
     TextStyle,
     Color,
     TextAlign.configure({
-      types: ['heading', 'paragraph'],
+      types: ['heading', 'paragraph']
     }),
     Heading,
     BulletList,
@@ -210,7 +206,7 @@ const editor = useEditor({
     FontFamily,
     Link.configure({
       openOnClick: false,
-      defaultProtocol: 'https',
+      defaultProtocol: 'https'
     }),
     Image,
     TextBackgroundColor
@@ -218,7 +214,7 @@ const editor = useEditor({
   content: localModelValue.value,
   onUpdate: () => {
     localModelValue.value = editor.value.getHTML()
-  },
+  }
 })
 
 watch(localModelValue, () => {
@@ -238,9 +234,11 @@ const focus = () => {
 const hasContent = () => {
   const nodesArray = editor?.value?.getJSON()?.content
 
-  return !(Array.isArray(nodesArray) &&
+  return !(
+    Array.isArray(nodesArray) &&
     nodesArray.length === 1 &&
-    !nodesArray[0].hasOwnProperty("content"));
+    !nodesArray[0].hasOwnProperty('content')
+  )
 }
 
 defineExpose({

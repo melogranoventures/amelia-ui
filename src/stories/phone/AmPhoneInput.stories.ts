@@ -5,7 +5,7 @@ import AmPhoneInput from '@/components/phone/AmPhoneInput.vue'
 type AmPhoneInputProps = ComponentProps<typeof AmPhoneInput>
 
 const defaultArgs: AmPhoneInputProps & { modelValue: string } = {
-  modelValue: '',
+  modelValue: ''
 }
 
 const meta: Meta<typeof AmPhoneInput> = {
@@ -13,7 +13,7 @@ const meta: Meta<typeof AmPhoneInput> = {
   component: AmPhoneInput,
   tags: ['autodocs'],
   argTypes: {
-    modelValue: { control: 'text' },
+    modelValue: { control: 'text' }
   },
   args: defaultArgs
 }

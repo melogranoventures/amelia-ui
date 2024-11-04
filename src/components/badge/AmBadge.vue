@@ -3,7 +3,14 @@
     ref="badge"
     class="am-badge medium-12"
     :class="[`size-${props.size}`, `color-${props.color}`]"
-    :style="rawColor ?{ background: rawColor, color: isDark(rawColor) ? 'var(--primitive-white)' : 'var(--primitive-black)' } : undefined"
+    :style="
+      rawColor
+        ? {
+            background: rawColor,
+            color: isDark(rawColor) ? 'var(--primitive-white)' : 'var(--primitive-black)'
+          }
+        : undefined
+    "
   >
     <div ref="badgeContent" class="am-badge__content">
       <slot />
@@ -27,7 +34,7 @@ interface Props {
     | 'ocean'
     | 'skyBlue'
     | 'primary'
-  size?: 's' | 'd' | 'l' | 'xl',
+  size?: 's' | 'd' | 'l' | 'xl'
   rawColor?: string
 }
 

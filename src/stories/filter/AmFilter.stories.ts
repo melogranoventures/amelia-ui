@@ -87,7 +87,7 @@ export const Default: Story = {
 export const Multiple: Story = {
   render: baseTemplate().render,
   args: {
-    ...meta.args,
+    ...meta.args
   }
 }
 

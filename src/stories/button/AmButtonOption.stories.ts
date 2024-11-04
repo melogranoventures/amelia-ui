@@ -4,7 +4,7 @@ import AmButtonOption from '@/components/button/AmButtonOption.vue'
 
 type AmButtonOptionProps = ComponentProps<typeof AmButtonOption>
 
-const defaultArgs: AmButtonOptionProps & { default: string }  = {
+const defaultArgs: AmButtonOptionProps & { default: string } = {
   type: 'fill',
   size: 'd',
   disabled: false,

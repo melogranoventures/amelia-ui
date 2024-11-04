@@ -1,15 +1,11 @@
 <template>
-  <AmPopover
-    trigger="click"
-    ref="popoverRef"
-    :width="255"
-  >
+  <AmPopover trigger="click" ref="popoverRef" :width="255">
     <div class="am-color-set">
       <div
         v-for="color in COLOR_SET"
         :key="color"
         :style="{
-          'background-color': color,
+          'background-color': color
         }"
         class="am-color-set__item"
         :class="{ 'color--selected': selectedColor === color }"
@@ -20,29 +16,15 @@
 
     <AmForm>
       <AmFormItem label="Hex">
-        <AmInput
-          ref="hexInputRef"
-          v-model="hexColor"
-          autofocus
-          maxlength="7"
-        />
+        <AmInput ref="hexInputRef" v-model="hexColor" autofocus maxlength="7" />
       </AmFormItem>
 
       <div class="am-flex am-gap-16 am-mt-24">
-        <AmButtonAction
-          class="am-flex-1"
-          type="border"
-          size="s"
-          @click.prevent="apply()"
-        >
+        <AmButtonAction class="am-flex-1" type="border" size="s" @click.prevent="apply()">
           Reset
         </AmButtonAction>
 
-        <AmButtonAction
-          class="am-flex-1"
-          size="s"
-          @click.prevent="apply(hexColor)"
-        >
+        <AmButtonAction class="am-flex-1" size="s" @click.prevent="apply(hexColor)">
           Save
         </AmButtonAction>
       </div>
@@ -62,17 +44,17 @@ import AmFormItem from '@/components/form/AmFormItem.vue'
 import { COLOR_SET } from '@/components/editor/utils/colorUtil.ts'
 
 const props = defineProps<{
-  editor: Editor,
+  editor: Editor
   textStyleProperty: 'color' | 'backgroundColor'
 }>()
 
 const selectedColor = computed<string>(() => {
-  return getMarkAttributes(props.editor.state, 'textStyle')[props.textStyleProperty] || null;
-});
+  return getMarkAttributes(props.editor.state, 'textStyle')[props.textStyleProperty] || null
+})
 
 const hexInputRef = ref(null)
-const popoverRef = ref(null);
-const hexColor = ref(null);
+const popoverRef = ref(null)
+const hexColor = ref(null)
 
 const apply = (color?: string) => {
   hexInputRef.value.focus()

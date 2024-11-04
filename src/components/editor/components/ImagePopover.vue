@@ -7,26 +7,13 @@
     @hide="onHide"
   >
     <template v-if="!showUrlInput">
-      <AmButtonAction
-        type="ghost"
-        priority="secondary"
-        @click="showUrlInput = true"
-      >
+      <AmButtonAction type="ghost" priority="secondary" @click="showUrlInput = true">
         Insert Image By URL
       </AmButtonAction>
 
-      <el-upload
-        :auto-upload="false"
-        :show-file-list="false"
-        :on-change="uploadImage"
-      >
+      <el-upload :auto-upload="false" :show-file-list="false" :on-change="uploadImage">
         <template #trigger>
-          <AmButtonAction
-            type="ghost"
-            priority="secondary"
-          >
-            Upload Image
-          </AmButtonAction>
+          <AmButtonAction type="ghost" priority="secondary"> Upload Image </AmButtonAction>
         </template>
       </el-upload>
     </template>
@@ -59,14 +46,14 @@
 
 <script setup lang="ts">
 import { ref, unref } from 'vue'
-import { Editor } from '@tiptap/vue-3';
+import { Editor } from '@tiptap/vue-3'
 import AmButtonOption from '@/components/button/AmButtonOption.vue'
 import AmButtonAction from '@/components/button/AmButtonAction.vue'
 import type { UploadFile } from 'element-plus'
 import AmInput from '@/components/input/AmInput.vue'
 
 const props = defineProps<{
-  editor: Editor,
+  editor: Editor
 }>()
 
 const popoverRef = ref(null)
@@ -88,11 +75,11 @@ const readFileDataUrl = (file: File): Promise<any> => {
   const reader = new FileReader()
 
   return new Promise((resolve, reject) => {
-    reader.onload = readerEvent => resolve(readerEvent.target.result);
-    reader.onerror = reject;
+    reader.onload = (readerEvent) => resolve(readerEvent.target.result)
+    reader.onerror = reject
 
     reader.readAsDataURL(file)
-  });
+  })
 }
 
 const onHide = () => {
@@ -100,6 +87,4 @@ const onHide = () => {
 }
 </script>
 
-<style lang="scss">
-
-</style>
+<style lang="scss"></style>

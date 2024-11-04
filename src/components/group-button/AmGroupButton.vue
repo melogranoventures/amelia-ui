@@ -37,17 +37,29 @@ const props = withDefaults(defineProps<Props>(), {
 
       // Primary Fill
       &.am-button-action__priority__primary.am-button-action__type__fill {
-        @include flipProperty('border-right-color', 'border-left-color', var(--map-brand-primary-symbol--1) !important);
+        @include flipProperty(
+          'border-right-color',
+          'border-left-color',
+          var(--map-brand-primary-symbol--1) !important
+        );
       }
 
       // Secondary Fill
       &.am-button-action__priority__secondary.am-button-action__type__fill {
-        @include flipProperty('border-right-color', 'border-left-color', var(--map-base-danube-fill--2) !important);
+        @include flipProperty(
+          'border-right-color',
+          'border-left-color',
+          var(--map-base-danube-fill--2) !important
+        );
       }
 
       // Secondary Border
       &.am-button-action__priority__secondary.am-button-action__type__border {
-        @include flipProperty('border-right-color', 'border-left-color', var(--map-base-danube-stroke-1) !important);
+        @include flipProperty(
+          'border-right-color',
+          'border-left-color',
+          var(--map-base-danube-stroke-1) !important
+        );
       }
     }
   }

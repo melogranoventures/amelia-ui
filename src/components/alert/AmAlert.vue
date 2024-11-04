@@ -64,7 +64,7 @@ const getIconColor = () => {
   background: var(--map-accent-sky-blue-fill--4);
   border-radius: 4px;
 
-  $title_and_desc: ".am-alert__title, .am-alert__desc";
+  $title_and_desc: '.am-alert__title, .am-alert__desc';
 
   // Content
   #{$title_and_desc} {

@@ -10,7 +10,7 @@
           'is-form-element-hovered': isContentHovered,
           'is-disabled': isFormItemDisabled,
           'is-message-borderless': props.messageType === 'borderless',
-          'is-with-tooltip': props.tooltip,
+          'is-with-tooltip': props.tooltip
         },
         getFormItemTypeClass()
       ]"
@@ -49,11 +49,7 @@
         <AmIcon name="globe" color="var(--map-base-danube-symbol-1)" size="xxs" />
         <span class="medium-12">Translate</span>
       </div>
-      <div
-        v-if="showInfo"
-        class="am-form-item__info"
-        :class="`am-${props.infoType}`"
-      >
+      <div v-if="showInfo" class="am-form-item__info" :class="`am-${props.infoType}`">
         <AmIcon
           :name="infoIcon()"
           type="outline"
@@ -86,9 +82,9 @@ interface Props {
   labelBackground?:
     | 'var(--theme-ground-level-1-foreground)'
     | 'var(--theme-ground-level-2-foreground)'
-  inputRef?: { focus?: Function, editor?: Editor, hasContent?: Function }
+  inputRef?: { focus?: Function; editor?: Editor; hasContent?: Function }
   showInfo?: boolean
-  infoType?:  'default' | 'success' | 'warning' | 'info' | 'error'
+  infoType?: 'default' | 'success' | 'warning' | 'info' | 'error'
   infoText?: string
 }
 
@@ -96,7 +92,7 @@ const props = withDefaults(defineProps<Props>(), {
   messageType: 'filled',
   labelBackground: 'var(--theme-ground-level-1-foreground)',
   showInfo: false,
-  infoType: 'default',
+  infoType: 'default'
 })
 
 const emit = defineEmits(['translate'])
@@ -161,7 +157,7 @@ const checkEditorValue = () => {
     checkValue()
 
     props.inputRef?.editor.on('blur', checkValue)
-  });
+  })
 }
 
 const updateFormItemActiveState = () => {
@@ -266,7 +262,7 @@ const getFormItemType = () => {
     return 'textarea'
   } else if (formItem.value?.querySelector('.el-input')) {
     return 'input'
-  }  else if (formItem.value?.querySelector('.am-editor')) {
+  } else if (formItem.value?.querySelector('.am-editor')) {
     return 'editor'
   } else {
     return ''
@@ -514,7 +510,8 @@ const infoIconColor = () => {
     }
 
     // Textarea
-    &.am-form-item-textarea, &.am-form-item-editor {
+    &.am-form-item-textarea,
+    &.am-form-item-editor {
       // Label
       .el-form-item__label {
         top: 22px;

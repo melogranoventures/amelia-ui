@@ -80,7 +80,7 @@ export const Filled: Story = {
 export const WithLabel: Story = {
   render: baseTemplate().render,
   args: {
-    ...meta.args,
+    ...meta.args
   }
 }
 

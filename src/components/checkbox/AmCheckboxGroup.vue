@@ -11,7 +11,7 @@
 
 <script setup lang="ts">
 import type { CheckboxGroupValueType, CheckboxValueType } from 'element-plus'
-import { computed } from 'vue';
+import { computed } from 'vue'
 
 const props = defineProps<{
   modelValue?: CheckboxGroupValueType | undefined

@@ -1,18 +1,18 @@
-import { Extension } from '@tiptap/core';
+import { Extension } from '@tiptap/core'
 import { createIndentCommand, IndentProps } from '../utils/indentUtil.ts'
 
 export interface IndentOptions {
-  types: string[];
-  minIndent: number;
-  maxIndent: number;
+  types: string[]
+  minIndent: number
+  maxIndent: number
 }
 
 declare module '@tiptap/core' {
   interface Commands<ReturnType> {
     indent: {
-      indent: () => ReturnType;
-      outdent: () => ReturnType;
-    };
+      indent: () => ReturnType
+      outdent: () => ReturnType
+    }
   }
 }
 
@@ -24,8 +24,8 @@ const Indent = Extension.create<IndentOptions>({
       buttonIcon: ['', ''],
       types: ['paragraph', 'heading', 'blockquote'],
       minIndent: IndentProps.min,
-      maxIndent: IndentProps.max,
-    };
+      maxIndent: IndentProps.max
+    }
   },
 
   addGlobalAttributes() {
@@ -36,23 +36,23 @@ const Indent = Extension.create<IndentOptions>({
           indent: {
             default: 0,
             parseHTML: (element) => {
-             const indent = element.style.textIndent;
+              const indent = element.style.textIndent
 
-              return (indent ? parseInt(indent, 10) : 0) || 0;
+              return (indent ? parseInt(indent, 10) : 0) || 0
             },
             renderHTML: (attributes) => {
               if (!attributes.indent) {
-                return {};
+                return {}
               }
 
-              return { 'style': `text-indent: ${attributes.indent}rem;` }
+              return { style: `text-indent: ${attributes.indent}rem;` }
               // return { 'class': `am-indent-${ attributes.indent }` }
               // return { 'data-indent': attributes.indent };
-            },
-          },
-        },
-      },
-    ];
+            }
+          }
+        }
+      }
+    ]
   },
 
   addCommands() {
@@ -60,22 +60,22 @@ const Indent = Extension.create<IndentOptions>({
       indent: () =>
         createIndentCommand({
           delta: IndentProps.more,
-          types: this.options.types,
+          types: this.options.types
         }),
       outdent: () =>
         createIndentCommand({
           delta: IndentProps.less,
-          types: this.options.types,
-        }),
-    };
+          types: this.options.types
+        })
+    }
   },
 
   addKeyboardShortcuts() {
     return {
       Tab: () => this.editor.commands.indent(),
-      'Shift-Tab': () => this.editor.commands.outdent(),
-    };
-  },
-});
+      'Shift-Tab': () => this.editor.commands.outdent()
+    }
+  }
+})
 
-export default Indent;
+export default Indent

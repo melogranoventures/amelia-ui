@@ -213,7 +213,7 @@ defineExpose({
     background: var(--theme-ground-level-2-foreground);
   }
 
-  .el-select-dropdown.am-select-popper  {
+  .el-select-dropdown.am-select-popper {
     .el-select-dropdown__empty {
       padding: 0;
     }

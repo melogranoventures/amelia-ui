@@ -79,12 +79,12 @@ interface Props {
   iconEndType?: 'fill' | 'line' | 'outline'
   filled?: boolean
   inputSize?: 'd' | 'l' | 'xl'
-  passwordInput?: boolean,
+  passwordInput?: boolean
   moneyOptions?: {
-    thousands: string,
-    decimal: string,
-    precision: number,
-    suffix: string,
+    thousands: string
+    decimal: string
+    precision: number
+    suffix: string
     prefix: string
   }
 }
@@ -96,7 +96,7 @@ const props = withDefaults(defineProps<Props>(), {
   iconStartType: 'fill',
   iconEndType: 'fill',
   inputSize: 'd',
-  passwordInput: false,
+  passwordInput: false
 })
 
 const localInputType: Ref<'text' | 'textarea' | 'password' | 'money'> = ref(props.type)
@@ -116,9 +116,11 @@ const localModelValue = computed({
     return props.modelValue
   },
   set(value) {
-    emit('update:modelValue', props.type === 'money' ?
-      unformat(value as string, { ...props.moneyOptions, modelModifiers: { number: true } }) :
-      value
+    emit(
+      'update:modelValue',
+      props.type === 'money'
+        ? unformat(value as string, { ...props.moneyOptions, modelModifiers: { number: true } })
+        : value
     )
   }
 })

@@ -1,15 +1,11 @@
 <template>
-  <AmPopover
-    ref="popoverRef"
-    trigger="click"
-    width="auto"
-  >
+  <AmPopover ref="popoverRef" trigger="click" width="auto">
     <template #reference>
       <AmButtonOption
         size="s"
         type="ghost"
         icon-start-category="text-formatting"
-        :icon-start="`text-align-${ editor.getAttributes(editor.state.selection.$anchor.node().type.name).textAlign }`"
+        :icon-start="`text-align-${editor.getAttributes(editor.state.selection.$anchor.node().type.name).textAlign}`"
       />
     </template>
 
@@ -56,10 +52,10 @@ import { Editor } from '@tiptap/vue-3'
 import { type Ref, ref } from 'vue'
 
 const props = defineProps<{
-  editor: Editor,
+  editor: Editor
 }>()
 
-const popoverRef: Ref = ref(null);
+const popoverRef: Ref = ref(null)
 
 const setTextAlignment = (alignment: string) => {
   props.editor.chain().focus().setTextAlign(alignment).run()

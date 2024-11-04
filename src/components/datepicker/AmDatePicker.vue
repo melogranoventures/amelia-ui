@@ -11,7 +11,10 @@
           'is-clearable': props.clearable
         }"
         v-bind="{ ...$props, ...$attrs }"
-        :popper-class="['am-date-picker-popper', {'am-date-range-popper': props.type === 'daterange'}]"
+        :popper-class="[
+          'am-date-picker-popper',
+          { 'am-date-range-popper': props.type === 'daterange' }
+        ]"
         :popper-options="{ placement: 'bottom-start' }"
         :prefix-icon="prefixIconComponent"
         :clear-icon="clearIconComponent"
@@ -36,7 +39,19 @@ interface Props {
   prefixIconColor?: string
   prefixIconColorWhenActive?: string
   clearIconType?: 'fill' | 'outline'
-  type?: 'year' | 'years' |'month' | 'months' | 'date' | 'dates' | 'datetime' | 'week' | 'datetimerange' | 'daterange' | 'monthrange' | 'yearrange'
+  type?:
+    | 'year'
+    | 'years'
+    | 'month'
+    | 'months'
+    | 'date'
+    | 'dates'
+    | 'datetime'
+    | 'week'
+    | 'datetimerange'
+    | 'daterange'
+    | 'monthrange'
+    | 'yearrange'
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -623,7 +638,6 @@ const prefixIconColorWhenActiveComputed = computed(() => {
       }
     }
   }
-
 
   // Date Range Popper
   &.am-date-picker-popper {

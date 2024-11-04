@@ -3,7 +3,7 @@
     ref="dropdownRef"
     trigger="click"
     @command="setFontFamily"
-    @visible-change="(value: boolean) => isVisible = value"
+    @visible-change="(value: boolean) => (isVisible = value)"
   >
     <AmButtonAction
       type="ghost"
@@ -19,7 +19,7 @@
         <AmDropdownItem
           v-for="font in fonts"
           :command="font"
-          :class="{ active: editor.isActive('textStyle',{ fontFamily: font }) }"
+          :class="{ active: editor.isActive('textStyle', { fontFamily: font }) }"
         >
           <span :style="{ fontFamily: font }">{{ font }}</span>
         </AmDropdownItem>
@@ -33,11 +33,11 @@ import { Editor, getMarkAttributes } from '@tiptap/vue-3'
 import { type Ref, ref } from 'vue'
 
 const props = defineProps<{
-  editor: Editor,
+  editor: Editor
 }>()
 
-const fonts = ['Inter', 'Comic Sans MS', 'Sans Serif',  'serif', 'monospace', 'cursive']
-const dropdownRef: Ref = ref(null);
+const fonts = ['Inter', 'Comic Sans MS', 'Sans Serif', 'serif', 'monospace', 'cursive']
+const dropdownRef: Ref = ref(null)
 const isVisible: Ref = ref(false)
 
 const setFontFamily = (fontFamily: string) => {
