@@ -11,7 +11,7 @@
           'is-clearable': props.clearable
         }"
         v-bind="{ ...$props, ...$attrs }"
-        popper-class="am-date-picker-popper"
+        :popper-class="['am-date-picker-popper', {'am-date-range-popper': props.type === 'daterange'}]"
         :popper-options="{ placement: 'bottom-start' }"
         :prefix-icon="prefixIconComponent"
         :clear-icon="clearIconComponent"
@@ -36,12 +36,14 @@ interface Props {
   prefixIconColor?: string
   prefixIconColorWhenActive?: string
   clearIconType?: 'fill' | 'outline'
+  type?: 'year' | 'years' |'month' | 'months' | 'date' | 'dates' | 'datetime' | 'week' | 'datetimerange' | 'daterange' | 'monthrange' | 'yearrange'
 }
 
 const props = withDefaults(defineProps<Props>(), {
   prefixIcon: 'calendar-mark',
   prefixIconColor: 'var(--map-base-danube-symbol-2)',
-  clearIconType: 'outline'
+  clearIconType: 'outline',
+  type: 'date'
 })
 
 const emit = defineEmits(['update:modelValue', 'change'])
@@ -622,20 +624,50 @@ const prefixIconColorWhenActiveComputed = computed(() => {
     }
   }
 
+
+  // Date Range Popper
+  &.am-date-picker-popper {
+    @media only screen and (max-width: 640px) {
+      width: calc(100% - 12px);
+    }
+  }
+
   // Date Range
   .el-date-range-picker {
     width: 625px;
 
+    @media only screen and (max-width: 640px) {
+      max-width: 625px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
     // Panel Body
     .el-picker-panel__body {
+      @media only screen and (max-width: 640px) {
+        width: 100%;
+        min-width: unset;
+        display: flex;
+        flex-direction: column;
+      }
+
       // Content
       .el-picker-panel__content {
         width: 280px;
         box-sizing: content-box;
 
+        @media only screen and (max-width: 640px) {
+          width: 100%;
+          box-sizing: border-box;
+        }
+
         // Left
         &.is-left {
           border-right: 1px solid var(--theme-divider);
+          @media only screen and (max-width: 640px) {
+            border: none;
+          }
         }
 
         // Header
@@ -726,6 +758,16 @@ const prefixIconColorWhenActiveComputed = computed(() => {
               @include rtl {
                 content: '\e902';
               }
+            }
+          }
+        }
+
+        // Table cell
+        .el-date-table-cell {
+          &__text {
+            @media only screen and (max-width: 640px) {
+              width: 100%;
+              border-radius: 12px;
             }
           }
         }
