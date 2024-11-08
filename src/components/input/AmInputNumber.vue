@@ -77,14 +77,6 @@ defineExpose({
         ~ .el-input:not(.is-disabled) .el-input__wrapper {
           border-color: var(--map-brand-primary-stroke-0);
         }
-
-        // Not Disabled
-        &:not(.is-disabled) {
-          // Icon
-          svg path {
-            fill: var(--map-brand-primary-symbol-0);
-          }
-        }
       }
 
       // Disabled

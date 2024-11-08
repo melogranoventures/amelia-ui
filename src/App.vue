@@ -3,18 +3,39 @@
     Switch Theme
   </AmButtonOption>
 
-  <AmInputNumber v-model="num" :min="1" :max="10" @change="handleChange" />
-  <el-input-number v-model="num" :min="1" :max="10" @change="handleChange" />
   <br />
   <br />
   aaa
-  <AmInput v-model="vas" input-size="l" />
+  <AmForm ref="formRef" :model="vas" :rules="rules">
+    <AmFormItem label="Input" ref="formItemRef" prop="name" static-label>
+      <AmCheckboxGroup v-model="vas.name">
+        <AmCheckbox label="Option 1" value="1" />
+        <AmCheckbox label="Option 2" value="2" />
+      </AmCheckboxGroup>
+    </AmFormItem>
+    <AmFormItem label="Input" ref="formItemRef" prop="surname">
+      <AmInput v-model="vas.surname" />
+    </AmFormItem>
+  </AmForm>
+  <AmButtonAction @click="clearInput">Button</AmButtonAction>
   <br />
   <br />
   <AmInputNumber v-model="num" :min="1" :max="10" input-size="xl" @change="handleChange" />
   <br />
   <br />
-  <el-input-number v-model="num" :min="1" :max="10" @change="handleChange" />
+  <AmRadioGroup v-model="radio" direction="vertical">
+    <AmRadio :value="3" description="This is a support text with description">Option A</AmRadio>
+    <AmRadio :value="6">Option B</AmRadio>
+    <AmRadio :value="9">Option C</AmRadio>
+  </AmRadioGroup>
+
+  <AmCheckboxGroup v-model="checkList">
+    <AmCheckbox label="Option A" value="Value A" />
+    <AmCheckbox label="Option B" value="Value B" />
+    <AmCheckbox label="Option C" value="Value C" />
+    <AmCheckbox label="disabled" value="Value disabled" disabled />
+    <AmCheckbox label="selected and disabled" value="Value selected and disabled" disabled />
+  </AmCheckboxGroup>
 </template>
 
 <script setup lang="ts">
@@ -23,18 +44,24 @@ import AmInput from '@/components/input/AmInput.vue'
 import AmInputNumber from '@/components/input/AmInputNumber.vue'
 import AmForm from '@/components/form/AmForm.vue'
 import AmFormItem from '@/components/form/AmFormItem.vue'
+import AmButtonAction from './components/button/AmButtonAction.vue'
+import AmCheckboxGroup from './components/checkbox/AmCheckboxGroup.vue'
 
 const activeName = ref('first')
 
 const num = ref(1)
-const vas = ref('')
+const radio = ref(3)
+const checkList = ref(['Value selected and disabled', 'Value A'])
+
 const handleChange = (value: number) => {
   console.log('handleChange', value)
 }
 
 const value1 = ref('')
 const value = ref('')
+const inputRef = ref()
 
+const formItemRef = ref()
 const theme = ref<'light' | 'dark'>('light')
 
 const localSort = ref('')
@@ -50,6 +77,10 @@ const openMediaModal = () => {
 
 const deleteImage = () => {
   console.log('deleteImage')
+}
+
+const clearInput = () => {
+  formItemRef.value.updateHasValue()
 }
 
 const tableData = [
@@ -95,8 +126,14 @@ const editorState = ref('')
 
 const form = ref()
 
+const vas = ref({
+  name: [],
+  surname: ''
+})
+
 const rules = ref({
-  name: { required: true, message: 'Please input name', trigger: 'blur' }
+  name: { required: true, message: 'Please input name', trigger: 'blur' },
+  surname: { required: true, message: 'Please input surname', trigger: 'blur' }
   // input: [
   //   { required: true, message: 'Please input', trigger: 'submit' },
   //   { min: 3, max: 5, message: 'Length should be 3 to 5', trigger: 'submit' }

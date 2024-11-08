@@ -11,10 +11,7 @@
           'is-clearable': props.clearable
         }"
         v-bind="{ ...$props, ...$attrs }"
-        :popper-class="[
-          'am-date-picker-popper',
-          { 'am-date-range-popper': props.type === 'daterange' }
-        ]"
+        :popper-class="`am-date-picker-popper ${props.type === 'daterange' ? 'am-date-range-popper' : ''}`"
         :popper-options="{ placement: 'bottom-start' }"
         :prefix-icon="prefixIconComponent"
         :clear-icon="clearIconComponent"

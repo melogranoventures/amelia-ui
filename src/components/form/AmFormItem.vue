@@ -10,7 +10,8 @@
           'is-form-element-hovered': isContentHovered,
           'is-disabled': isFormItemDisabled,
           'is-message-borderless': props.messageType === 'borderless',
-          'is-with-tooltip': props.tooltip
+          'is-with-tooltip': props.tooltip,
+          'is-static-label': props.staticLabel
         },
         getFormItemTypeClass()
       ]"
@@ -86,13 +87,15 @@ interface Props {
   showInfo?: boolean
   infoType?: 'default' | 'success' | 'warning' | 'info' | 'error'
   infoText?: string
+  staticLabel?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
   messageType: 'filled',
   labelBackground: 'var(--theme-ground-level-1-foreground)',
   showInfo: false,
-  infoType: 'default'
+  infoType: 'default',
+  staticLabel: false
 })
 
 const emit = defineEmits(['translate'])
@@ -106,6 +109,81 @@ const isFormItemDisabled = ref(false)
 let resizeObserver: ResizeObserver | null = null
 let mutationDisabledClassObserver: MutationObserver | null = null
 let mutationVisibleChangeObserver: MutationObserver | null = null
+
+onMounted(() => {
+  const input = formItem.value?.querySelector('.el-input__inner') as HTMLInputElement | null
+
+  if (input) {
+    checkInputValue(input)
+  }
+
+  const textarea = formItem.value?.querySelector('.el-textarea__inner') as HTMLInputElement | null
+
+  if (textarea) {
+    checkInputValue(textarea)
+  }
+
+  const select = formItem.value?.querySelector('.el-select') as HTMLElement | null
+  const selectInput = select?.querySelector('.el-select__input') as HTMLElement | null
+
+  if (select) {
+    hasPrefix.value = select.classList.contains('is-icon-start')
+
+    if (selectInput) {
+      checkSelectValue(selectInput)
+    }
+
+    // If populated but disabled, set hasValue to true
+    if (!selectInput) {
+      const selected = select?.querySelector('.el-select__selected-item') as HTMLElement | null
+      hasValue.value = !!selected
+    }
+  }
+
+  const phoneInput = formItem.value?.querySelector(
+    '.m-phone-input .m-input-input'
+  ) as HTMLInputElement | null
+
+  if (phoneInput) {
+    checkPhoneValue(phoneInput)
+  }
+
+  if (getFormItemType() === 'editor') {
+    checkEditorValue()
+  }
+
+  // Watch for focus and blur events on the entire form item
+  formItem.value?.addEventListener('focusin', updateFormItemActiveState)
+  formItem.value?.addEventListener('focusout', updateFormItemActiveState)
+
+  // Adjust label position when item is resized
+  observeInputResize(formItem.value)
+
+  // Add hover listeners to the first child of el-form-item__content
+  addHoverListeners()
+
+  // Observe mutations to check for disabled class
+  observeDisabledClassMutations()
+
+  // Observe mutations for datepicker visible change
+  if (getFormItemType() === 'datepicker') {
+    observeVisibleChangeMutations()
+  }
+})
+
+onUnmounted(() => {
+  if (resizeObserver) {
+    resizeObserver.disconnect()
+  }
+
+  if (mutationDisabledClassObserver) {
+    mutationDisabledClassObserver.disconnect()
+  }
+
+  if (mutationVisibleChangeObserver) {
+    mutationVisibleChangeObserver.disconnect()
+  }
+})
 
 const checkInputValue = (input: HTMLInputElement) => {
   const checkValue = () => {
@@ -121,18 +199,18 @@ const checkInputValue = (input: HTMLInputElement) => {
 }
 
 const checkSelectValue = (select: HTMLElement) => {
-  const checkValue = () => {
-    const parent = select.closest('.am-select')
-    if (parent) {
-      hasValue.value = parent.classList.contains('has-value')
-    }
-  }
+  // Watch for select events
+  select.addEventListener('blur', checkSelectHasValue)
 
   // Check initial content
-  checkValue()
+  checkSelectHasValue()
+}
 
-  // Watch for select events
-  select.addEventListener('blur', checkValue)
+const checkSelectHasValue = () => {
+  const parent = formItem.value?.querySelector('.am-select')
+  if (parent) {
+    hasValue.value = parent.classList.contains('has-value')
+  }
 }
 
 const checkPhoneValue = (phoneInput: HTMLInputElement) => {
@@ -179,7 +257,12 @@ const adjustLabelPosition = async () => {
   ) as HTMLInputElement | null
   const label = formItem.value?.querySelector('.el-form-item__label') as HTMLElement | null
 
-  if (contentElement && label && !['textarea', 'editor'].includes(getFormItemType())) {
+  if (
+    contentElement &&
+    label &&
+    !props.staticLabel &&
+    !['textarea', 'editor'].includes(getFormItemType())
+  ) {
     const inputHeight = contentElement.clientHeight
     label.style.top = `${inputHeight / 2}px`
     label.style.transform = `translateY(-50%)`
@@ -277,80 +360,21 @@ const onClickTranslate = () => {
   emit('translate')
 }
 
-onMounted(() => {
-  const input = formItem.value?.querySelector('.el-input__inner') as HTMLInputElement | null
+const updateHasValue = () => {
+  nextTick(() => {
+    const input = formItem.value?.querySelector('.el-input__inner') as HTMLInputElement | null
+    const textarea = formItem.value?.querySelector('.el-textarea__inner') as HTMLInputElement | null
+    const select = formItem.value?.querySelector('.el-select') as HTMLElement | null
 
-  if (input) {
-    checkInputValue(input)
-  }
-
-  const textarea = formItem.value?.querySelector('.el-textarea__inner') as HTMLInputElement | null
-
-  if (textarea) {
-    checkInputValue(textarea)
-  }
-
-  const select = formItem.value?.querySelector('.el-select') as HTMLElement | null
-  const selectInput = select?.querySelector('.el-select__input') as HTMLElement | null
-
-  if (select) {
-    hasPrefix.value = select.classList.contains('is-icon-start')
-
-    if (selectInput) {
-      checkSelectValue(selectInput)
+    if (input) {
+      hasValue.value = input.value !== ''
+    } else if (textarea) {
+      hasValue.value = textarea.value !== ''
+    } else if (select) {
+      checkSelectHasValue()
     }
-
-    // If populated but disabled, set hasValue to true
-    if (!selectInput) {
-      const selected = select?.querySelector('.el-select__selected-item') as HTMLElement | null
-      hasValue.value = !!selected
-    }
-  }
-
-  const phoneInput = formItem.value?.querySelector(
-    '.m-phone-input .m-input-input'
-  ) as HTMLInputElement | null
-
-  if (phoneInput) {
-    checkPhoneValue(phoneInput)
-  }
-
-  if (getFormItemType() === 'editor') {
-    checkEditorValue()
-  }
-
-  // Watch for focus and blur events on the entire form item
-  formItem.value?.addEventListener('focusin', updateFormItemActiveState)
-  formItem.value?.addEventListener('focusout', updateFormItemActiveState)
-
-  // Adjust label position when item is resized
-  observeInputResize(formItem.value)
-
-  // Add hover listeners to the first child of el-form-item__content
-  addHoverListeners()
-
-  // Observe mutations to check for disabled class
-  observeDisabledClassMutations()
-
-  // Observe mutations for datepicker visible change
-  if (getFormItemType() === 'datepicker') {
-    observeVisibleChangeMutations()
-  }
-})
-
-onUnmounted(() => {
-  if (resizeObserver) {
-    resizeObserver.disconnect()
-  }
-
-  if (mutationDisabledClassObserver) {
-    mutationDisabledClassObserver.disconnect()
-  }
-
-  if (mutationVisibleChangeObserver) {
-    mutationVisibleChangeObserver.disconnect()
-  }
-})
+  })
+}
 
 const onLabelClick = () => {
   if (props.inputRef?.focus) {
@@ -383,6 +407,10 @@ const infoIconColor = () => {
       return 'var(--map-base-danube-symbol-2)'
   }
 }
+
+defineExpose({
+  updateHasValue
+})
 </script>
 
 <style lang="scss">
@@ -620,7 +648,7 @@ const infoIconColor = () => {
   }
 
   // Label Up
-  &:focus-within :not(.el-form-item.is-disabled),
+  &:focus-within :not(.el-form-item.is-disabled):not(.is-static-label),
   .is-active:not(.is-disabled),
   .has-value {
     // Label
@@ -730,7 +758,7 @@ const infoIconColor = () => {
   :not(.is-active),
   :not(.has-value) {
     // Asterisk
-    .is-required:not(.is-no-asterisk):not(.has-value):not(.is-active):before {
+    .is-required:not(.is-no-asterisk):not(.has-value):not(.is-active):not(.is-static-label):before {
       padding: 0 4px;
       width: 7px;
       position: absolute;
@@ -882,6 +910,47 @@ const infoIconColor = () => {
       --am-info-text-color: var(--map-brand-primary-symbol-1);
       --am-info-border-color: var(--theme-accent-sky-blue-o60);
       --am-info-bgr-color: var(--theme-accent-sky-blue-o10);
+    }
+  }
+
+  // Static Label
+  .is-static-label {
+    display: flex;
+    gap: 4px;
+    flex-direction: row;
+    flex-wrap: wrap;
+
+    // Asterisk
+    &.is-required:before {
+      position: static;
+      transform: none;
+      padding: 0;
+      order: 2;
+      width: 7px;
+      display: inline-table;
+      content: '*';
+      color: var(--map-status-error-symbol-1);
+      background-color: v-bind('labelBackground');
+      font-size: 14px;
+      font-style: normal;
+      font-weight: 700;
+    }
+
+    // Label
+    .el-form-item__label {
+      position: static;
+      transform: none;
+      font-size: 12px;
+      font-style: normal;
+      font-weight: 500;
+      color: var(--map-base-danube-symbol-1);
+      order: 1;
+    }
+
+    // Content
+    .el-form-item__content {
+      order: 3;
+      width: 100%;
     }
   }
 }
