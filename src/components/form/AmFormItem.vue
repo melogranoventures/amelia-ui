@@ -83,6 +83,7 @@ interface Props {
   labelBackground?:
     | 'var(--theme-ground-level-1-foreground)'
     | 'var(--theme-ground-level-2-foreground)'
+    | string
   inputRef?: { focus?: Function; editor?: Editor; hasContent?: Function }
   showInfo?: boolean
   infoType?: 'default' | 'success' | 'warning' | 'info' | 'error'
