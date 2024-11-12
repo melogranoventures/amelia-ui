@@ -19,7 +19,12 @@
     }"
   >
     <template #prefix>
-      <AmIcon v-if="iconStart && !useSlots()['prefix']" :name="iconStart" />
+      <AmIcon
+        v-if="props.iconStart && !useSlots()['prefix']"
+        :name="props.iconStart"
+        :category="props.iconStartCategory"
+        :type="props.iconStartType"
+      />
       <slot v-if="!!useSlots()['prefix']" name="prefix" />
     </template>
     <template v-if="!!useSlots()['header']" #header>
@@ -39,11 +44,14 @@
 
 <script setup lang="ts">
 import { computed, useSlots, ref, nextTick } from 'vue'
+import type { IconCategory } from '@/types/icon-types'
 
 interface Props {
   modelValue?: string | number | boolean | Record<string, any> | null
   popperClass?: string
   iconStart?: string
+  iconStartCategory?: IconCategory
+  iconStartType?: 'fill' | 'line' | 'outline'
   iconColor?: string
   clearable?: boolean
   fullWidth?: boolean
@@ -51,7 +59,9 @@ interface Props {
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  popperBackground: 'level-2-foreground'
+  popperBackground: 'level-2-foreground',
+  iconStartCategory: 'global',
+  iconStartType: 'fill',
 })
 
 const emit = defineEmits(['update:modelValue'])

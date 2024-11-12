@@ -136,8 +136,7 @@ onMounted(() => {
 
     // If populated but disabled, set hasValue to true
     if (!selectInput) {
-      const selected = select?.querySelector('.el-select__selected-item') as HTMLElement | null
-      hasValue.value = !!selected
+      hasValue.value = select.classList.contains('has-value')
     }
   }
 
@@ -209,6 +208,7 @@ const checkSelectValue = (select: HTMLElement) => {
 
 const checkSelectHasValue = () => {
   const parent = formItem.value?.querySelector('.am-select')
+
   if (parent) {
     hasValue.value = parent.classList.contains('has-value')
   }
@@ -644,6 +644,12 @@ defineExpose({
           left: 0;
           padding: 0 4px;
         }
+
+        &.has-prefix:not(.has-value) {
+          .am-form-item__tooltip {
+            left: -24px;
+          }
+        }
       }
     }
   }
@@ -664,7 +670,7 @@ defineExpose({
       margin: 0 4px;
       background-color: v-bind('labelBackground');
       max-width: 100%;
-      @include flipProperty('left', 'right', 16px);
+      @include flipProperty('left', 'right', 16px !important);
 
       // Hover
       &:hover {
