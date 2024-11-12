@@ -182,11 +182,11 @@ const calculateDialogHeight = () => {
 
       // Title Wrapper
       &__title-wrapper {
-        padding-bottom: 16px;
+        padding-bottom: 8px;
 
         // Tablet And Up
         @include tablet-and-up {
-          padding-bottom: 24px;
+          padding-bottom: 16px;
         }
       }
 
@@ -220,6 +220,7 @@ const calculateDialogHeight = () => {
       color: var(--map-base-yankees-text-0);
       background-color: var(--theme-ground-level-2-foreground);
       overflow: auto;
+      padding-top: 8px;
 
       // Tablet And Up
       @include tablet-and-up {
@@ -244,7 +245,7 @@ const calculateDialogHeight = () => {
       justify-content: flex-end;
       gap: 12px;
       width: 100%;
-      padding: 12px 16px 24px 16px;
+      padding: 12px 16px;
       border-top: 1px solid var(--map-base-danube-stroke--2);
       margin-top: auto;
       position: sticky;
@@ -255,6 +256,16 @@ const calculateDialogHeight = () => {
       // Tablet And Up
       @include tablet-and-up {
         padding: 12px 24px 24px;
+      }
+
+      // Button
+      button {
+        flex: 1;
+
+        // Tablet And Up
+        @include tablet-and-up {
+          flex: 0 1 auto;
+        }
       }
     }
   }
