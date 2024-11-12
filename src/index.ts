@@ -52,6 +52,7 @@ export { default as AmTabs } from '@/components/tabs/AmTabs.vue'
 export { default as AmThemeSwitch } from '@/components/theme-switch/AmThemeSwitch.vue'
 export { default as AmTooltip } from '@/components/tooltip/AmTooltip.vue'
 export { default as AmUpload } from '@/components/upload/AmUpload.vue'
+export { default as AmSwitch } from '@/components/switch/AmSwitch.vue'
 
 // Plugins
 export { default as AmMessage } from '@/plugins/amMessage.ts'
