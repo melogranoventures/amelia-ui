@@ -79,8 +79,8 @@ $el: '.el-checkbox';
         &:not(.is-checked) {
           // Inner
           #{$el}__inner {
-            border-color: var(--map-base-danube-stroke-1);
-            box-shadow: 0px 1px 1px 0px rgba(20, 35, 61, 0.11) inset;
+            border-color: var(--map-base-danube-stroke--1);
+            box-shadow: 0px 2px 2px 0px rgba(20, 35, 61, 0.11) inset;
           }
         }
 

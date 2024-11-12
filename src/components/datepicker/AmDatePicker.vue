@@ -11,7 +11,7 @@
           'is-clearable': props.clearable
         }"
         v-bind="{ ...$props, ...$attrs }"
-        :popper-class="`am-date-picker-popper ${props.type === 'daterange' ? 'am-date-range-popper' : ''}`"
+        :popper-class="`am-date-picker-popper ${props.type === 'daterange' ? 'am-date-range-popper' : ''} ${props.popperBackground}`"
         :popper-options="{ placement: 'bottom-start' }"
         :prefix-icon="prefixIconComponent"
         :clear-icon="clearIconComponent"
@@ -49,13 +49,15 @@ interface Props {
     | 'daterange'
     | 'monthrange'
     | 'yearrange'
+  popperBackground?: 'level-2-foreground' | 'level-1-foreground'
 }
 
 const props = withDefaults(defineProps<Props>(), {
   prefixIcon: 'calendar-mark',
   prefixIconColor: 'var(--map-base-danube-symbol-2)',
   clearIconType: 'outline',
-  type: 'date'
+  type: 'date',
+  popperBackground: 'level-2-foreground'
 })
 
 const emit = defineEmits(['update:modelValue', 'change'])
@@ -258,10 +260,29 @@ const prefixIconColorWhenActiveComputed = computed(() => {
   border-radius: 4px;
   background: var(--theme-ground-level-2-foreground);
 
+  // Level 1 Foreground
+  &.level-1-foreground {
+    background: var(--theme-ground-level-1-foreground);
+
+    // Date Picker Panel
+    .el-picker-panel {
+      background: var(--theme-ground-level-1-foreground);
+    }
+  }
+
+  // Level 2 Foreground
+  &.level-2-foreground {
+    background: var(--theme-ground-level-2-foreground);
+
+    // Date Picker Panel
+    .el-picker-panel {
+      background: var(--theme-ground-level-2-foreground);
+    }
+  }
+
   // Date Picker Panel
   .el-picker-panel {
     border-radius: 0;
-    background: var(--theme-ground-level-2-foreground);
 
     // Panel Body
     .el-picker-panel__body {
