@@ -294,7 +294,7 @@ const addHoverListeners = () => {
 
 const checkForDisabledClass = () => {
   const disabledElement = formItem.value?.querySelector(
-    '.el-input.is-disabled, .el-textarea.is-disabled, .el-select.is-disabled, .am-phone-input.is-disabled, .el-input-number.is-disabled'
+    '.el-input.is-disabled, .el-textarea.is-disabled, .el-select__wrapper.is-disabled, .am-phone-input.is-disabled, .el-input-number.is-disabled'
   )
   isFormItemDisabled.value = !!disabledElement
 }
@@ -515,7 +515,7 @@ defineExpose({
 
       // Label
       .el-form-item__label {
-        cursor: not-allowed;
+        cursor: not-allowed !important;
         color: var(--map-base-yankees-text--1) !important;
       }
 

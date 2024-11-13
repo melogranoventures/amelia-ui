@@ -3,8 +3,9 @@
     Switch Theme
   </AmButtonOption>
 
+  <AmSwitch v-model="tooltip" />
   <br />
-  <br />
+  <br />z
   aaa
   <AmForm ref="formRef" :model="vas" :rules="rules">
     <AmFormItem label="Input" ref="formItemRef" prop="name" static-label>
@@ -46,6 +47,7 @@ import AmForm from '@/components/form/AmForm.vue'
 import AmFormItem from '@/components/form/AmFormItem.vue'
 import AmButtonAction from './components/button/AmButtonAction.vue'
 import AmCheckboxGroup from './components/checkbox/AmCheckboxGroup.vue'
+import AmSwitch from '@/components/switch/AmSwitch.vue'
 
 const activeName = ref('first')
 

@@ -48,14 +48,16 @@ import { computed } from 'vue'
 import AmTooltip from '@/components/tooltip/AmTooltip.vue'
 import AmIcon from '@/components/icon/AmIcon.vue'
 
-const props = withDefaults(defineProps<{
-  modelValue?: string | number | boolean,
+interface Props {
+  modelValue?: boolean,
   title?: string,
   description?: string,
   tooltip?: string,
-  textPosition: 'left' | 'right',
-  disabled: boolean
-}>(), {
+  textPosition?: 'left' | 'right',
+  disabled?: boolean
+}
+
+const props = withDefaults(defineProps<Props>(), {
   textPosition: 'right',
   disabled: false
 })
