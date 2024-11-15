@@ -5,8 +5,27 @@
 
   <AmSwitch v-model="tooltip" />
   <br />
-  <br />z
-  aaa
+  <br />z aaa
+  <AmGroupButton>
+    <AmTooltip content="Option 1">
+      <AmButtonOption>Option 1</AmButtonOption>
+    </AmTooltip>
+    <AmTooltip content="Option 2">
+      <AmButtonOption>Option 2</AmButtonOption>
+    </AmTooltip>
+    <AmTooltip content="Option 3">
+      <AmButtonOption>Option 3</AmButtonOption>
+    </AmTooltip>
+  </AmGroupButton>
+  <br />
+  <br />
+  <AmGroupButton>
+    <AmButtonOption>Option 1</AmButtonOption>
+    <AmButtonOption>Option 2</AmButtonOption>
+    <AmButtonOption>Option 3</AmButtonOption>
+  </AmGroupButton>
+  <br />
+  <br />
   <AmForm ref="formRef" :model="vas" :rules="rules">
     <AmFormItem label="Input" ref="formItemRef" prop="name" static-label>
       <AmCheckboxGroup v-model="vas.name">

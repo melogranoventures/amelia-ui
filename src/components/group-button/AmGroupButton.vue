@@ -21,8 +21,8 @@ const props = withDefaults(defineProps<Props>(), {
   align-items: center;
 
   // Buttons
-  & > .am-button-action,
-  & > .am-button-option {
+  .am-button-action,
+  .am-button-option {
     border-radius: 0 !important;
     border-left-width: 0 !important;
     border-right-width: 0 !important;
@@ -31,7 +31,7 @@ const props = withDefaults(defineProps<Props>(), {
   // Divided
   &.am-group-button--divided {
     // Button
-    & > button:not(:last-child) {
+    button:not(:last-child) {
       @include flipProperty('border-right-style', 'border-left-style', solid !important);
       @include flipProperty('border-right-width', 'border-left-width', 1px !important);
 
@@ -64,7 +64,9 @@ const props = withDefaults(defineProps<Props>(), {
     }
   }
 
-  & > :first-child {
+  // First button
+  & :first-child button,
+  & > button:first-child {
     border-radius: 8px 0 0 8px !important;
     @include flipProperty('border-left-width', 'border-right-width', 1px !important);
 
@@ -76,7 +78,8 @@ const props = withDefaults(defineProps<Props>(), {
   }
 
   // Last Child
-  & > :last-child {
+  & :last-child button,
+  & > button:last-child {
     border-radius: 0 8px 8px 0 !important;
     @include flipProperty('border-right-width', 'border-left-width', 1px !important);
 

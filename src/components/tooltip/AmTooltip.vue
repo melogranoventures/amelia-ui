@@ -5,6 +5,7 @@
       popper-class="am-tooltip-popper"
       :effect="props.effect"
       v-bind="$attrs"
+      :hide-after="props.hideAfter"
       :popper-options="{
         modifiers: [
           {
@@ -31,11 +32,13 @@ interface Props {
   modelValue?: boolean
   effect?: 'dark' | 'light'
   maxWidth?: string
+  hideAfter?: number
 }
 
 const props = withDefaults(defineProps<Props>(), {
   effect: 'light',
-  maxWidth: '320px'
+  maxWidth: '320px',
+  hideAfter: 0
 })
 
 const emit = defineEmits(['update:modelValue'])
