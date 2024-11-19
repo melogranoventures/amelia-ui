@@ -12,6 +12,9 @@
 <style lang="scss">
 // Skeleton
 .am-skeleton {
+  display: flex;
+  flex-direction: column;
+
   // Element Skeleton Item
   &.el-skeleton__item {
     background: var(--theme-skeleton);
