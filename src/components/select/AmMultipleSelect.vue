@@ -11,19 +11,15 @@
   <template v-for="option in options">
     <div
       class="am-multi-select__parent am-multi-select__item"
-      @click="onParentClick(option)"
+      @click.stop="onParentClick(option)"
     >
-      <AmButtonOption
-        v-if="option.children"
-        type="ghost"
-        icon-start-type="outline"
-        icon-start="arrow-down"
-        icon-start-category="arrows"
-        size="xxs"
+      <div
         class="am-multi-select__parent__collapse-button"
         :class="{ collapsed: collapsedParents.includes(option.value) }"
         @click.stop="toggleParentCollapse(option.value)"
-      />
+      >
+        <AmIcon name="arrow-down" category="arrows" type="outline" />
+      </div>
 
       <div>{{ option.label }}</div>
 
@@ -34,29 +30,34 @@
       />
     </div>
 
+    <!-- Children -->
     <div
+      v-if="option.children"
       class="am-multi-select__children"
       :class="{ collapsed: collapsedParents.includes(option.value) }"
     >
-      <AmOption
-        v-for="child in option.children"
-        :key="child.value"
-        class="am-multi-select__children__child am-multi-select__item"
-        :value="child.value"
-        :label="child.label"
+      <div
+        class="am-multi-select__children__items"
       >
-        <span>{{ child.label }}</span>
-        <AmCheckbox :model-value="isOptionSelected(child)" />
-      </AmOption>
+        <AmOption
+          v-for="child in option.children"
+          :key="child.value"
+          class="am-multi-select__children__items__child am-multi-select__item"
+          :value="child.value"
+          :label="child.label"
+        >
+          <span>{{ child.label }}</span>
+          <AmCheckbox :model-value="isOptionSelected(child)" />
+        </AmOption>
+      </div>
     </div>
+    <!-- Children -->
   </template>
 </AmSelect>
 </template>
 
 <script setup lang="ts">
 import { computed, ref, type Ref } from 'vue'
-import AmCheckbox from '@/components/checkbox/AmCheckbox.vue'
-import AmButtonOption from '@/components/button/AmButtonOption.vue'
 
 interface Option {
   value: string | number
@@ -189,8 +190,12 @@ const toggleParentCollapse = (parentValue: number | string) => {
       grid-template-rows: 0fr;
     }
 
-    &__child {
-      justify-content: space-between;
+    &__items {
+      overflow: hidden;
+
+      &__child {
+        justify-content: space-between;
+      }
     }
   }
 }
