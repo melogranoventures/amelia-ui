@@ -40,7 +40,7 @@
     >
       <AmOption
         v-for="child in option.children"
-        :key="child.id"
+        :key="child.value"
         class="am-multi-select__children__child am-multi-select__item"
         :value="child.value"
         :label="child.label"
@@ -58,16 +58,16 @@ import { computed, ref, type Ref } from 'vue'
 import AmCheckbox from '@/components/checkbox/AmCheckbox.vue'
 import AmButtonOption from '@/components/button/AmButtonOption.vue'
 
+interface Option {
+  value: string | number
+  label: string
+  children?: Option[]
+}
+
 interface Props {
-  modelValue: []
-  options: {
-    label: string
-    value: string | number
-    children?: {
-      label: string
-      value: string | number
-    }[]
-  }[]
+  modelValue: (string | number)[]
+  options: Option[]
+  clearable: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -77,14 +77,13 @@ const props = withDefaults(defineProps<Props>(), {
 const emit = defineEmits(['update:modelValue'])
 
 const amSelectRef: Ref = ref()
-const collapsedParents = ref<number[]>([])
+const collapsedParents = ref<(number| string)[]>([])
 
 const localModelValue = computed({
   get() {
     return props.modelValue
   },
   set(value) {
-    console.log(value)
     emit('update:modelValue', value)
   }
 })

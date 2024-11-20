@@ -3,32 +3,6 @@
     Switch Theme
   </AmButtonOption>
 
-  <AmFormItem label="label2">
-    <AmMultipleSelect
-      v-model="value1"
-      clearable
-      :options="filteredCategories"
-    />
-  </AmFormItem>
-
-  <AmFormItem label="label">
-    <AmSelect v-model="value2" clearable>
-      <div
-        v-for="category in categories"
-        :key="category.id"
-      >
-        <div>{{ category.name }}</div>
-
-        <AmOption
-          v-for="service in category.serviceList"
-          :key="service.name"
-          :value="service.id"
-          :label="service.name"
-        />
-      </div>
-    </AmSelect>
-  </AmFormItem>
-
   <br />
   <br />z aaa
   <AmGroupButton>

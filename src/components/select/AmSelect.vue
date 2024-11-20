@@ -88,7 +88,9 @@ const hasValue = computed(() => {
     return localModelValue.value.length
   }
 
-  return ![undefined, null, ''].includes(localModelValue.value)
+  return localModelValue.value !== undefined
+    && localModelValue.value !== null
+    && localModelValue.value !== ''
 })
 
 const focus = () => {
