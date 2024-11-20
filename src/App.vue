@@ -3,7 +3,32 @@
     Switch Theme
   </AmButtonOption>
 
-  <AmSwitch v-model="tooltip" />
+  <AmFormItem label="label2">
+    <AmMultipleSelect
+      v-model="value1"
+      clearable
+      :options="filteredCategories"
+    />
+  </AmFormItem>
+
+  <AmFormItem label="label">
+    <AmSelect v-model="value2" clearable>
+      <div
+        v-for="category in categories"
+        :key="category.id"
+      >
+        <div>{{ category.name }}</div>
+
+        <AmOption
+          v-for="service in category.serviceList"
+          :key="service.name"
+          :value="service.id"
+          :label="service.name"
+        />
+      </div>
+    </AmSelect>
+  </AmFormItem>
+
   <br />
   <br />z aaa
   <AmGroupButton>
@@ -67,6 +92,9 @@ import AmFormItem from '@/components/form/AmFormItem.vue'
 import AmButtonAction from './components/button/AmButtonAction.vue'
 import AmCheckboxGroup from './components/checkbox/AmCheckboxGroup.vue'
 import AmSwitch from '@/components/switch/AmSwitch.vue'
+import AmSelect from '@/components/select/AmSelect.vue'
+import AmOption from '@/components/select/AmOption.vue'
+import AmMultipleSelect from '@/components/select/AmMultipleSelect.vue'
 
 const activeName = ref('first')
 
@@ -78,8 +106,11 @@ const handleChange = (value: number) => {
   console.log('handleChange', value)
 }
 
-const value1 = ref('')
-const value = ref('')
+const categories = [ { "id": 1, "name": "New Category", "serviceList": [ { "id": 1, "name": "Service 1", "minCapacity": 1, "maxCapacity": 1, "price": 1.11, "customPricing": "{\"enabled\":true,\"durations\":{\"1800\":{\"price\":10.11,\"rules\":[]},\"10800\":{\"price\":33.33,\"rules\":[]}}}", "status": "visible" }, { "id": 2, "name": "Service 234", "minCapacity": 1, "maxCapacity": 1, "price": 0, "customPricing": "{\"enabled\":false,\"durations\":{}}", "status": "visible" } ] }, { "id": 2, "name": "Empty Category", "serviceList": [ { "id": 3, "name": "Category 2 service", "minCapacity": 1, "maxCapacity": 1, "price": 0, "customPricing": "{\"enabled\":false,\"durations\":{}}", "status": "visible" } ] } ]
+const filteredCategories = [ { value: 1, label: "New Category", children: [ { value: 1, label: "Service 1" }, { value: 2, label: "Service 234" } ] }, { value: 2, label: "Empty Category", children: [ { value: 3, label: "Category 2 service" } ] } ]
+
+const value1 = ref([])
+const value2 = ref('')
 const inputRef = ref()
 
 const formItemRef = ref()

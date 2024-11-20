@@ -14,8 +14,7 @@
       'is-icon-start': props.iconStart || !!useSlots()['prefix'],
       'is-icon-colored': props.iconColor,
       'is-clearable': localModelValue && props.clearable,
-      'has-value':
-        localModelValue !== undefined && localModelValue !== null && localModelValue !== ''
+      'has-value': hasValue
     }"
   >
     <template #prefix>
@@ -47,13 +46,14 @@ import { computed, useSlots, ref, nextTick } from 'vue'
 import type { IconCategory } from '@/types/icon-types'
 
 interface Props {
-  modelValue?: string | number | boolean | Record<string, any> | null
+  modelValue?: string | number | boolean | null | Record<string, any>
   popperClass?: string
   iconStart?: string
   iconStartCategory?: IconCategory
   iconStartType?: 'fill' | 'line' | 'outline'
   iconColor?: string
   clearable?: boolean
+  multiple?: boolean
   fullWidth?: boolean
   popperBackground?: 'level-2-foreground' | 'level-1-foreground'
 }
@@ -74,10 +74,21 @@ const localModelValue = computed({
   },
   set(value) {
     emit('update:modelValue', value)
-    nextTick(() => {
-      selectRef.value.inputRef.blur()
-    })
+
+    if (!props.multiple) {
+      nextTick(() => {
+        selectRef.value.inputRef.blur()
+      })
+    }
   }
+})
+
+const hasValue = computed(() => {
+  if (Array.isArray(localModelValue.value)) {
+    return localModelValue.value.length
+  }
+
+  return ![undefined, null, ''].includes(localModelValue.value)
 })
 
 const focus = () => {

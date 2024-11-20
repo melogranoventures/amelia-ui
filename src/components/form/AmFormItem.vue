@@ -207,7 +207,7 @@ const checkSelectValue = (select: HTMLElement) => {
 }
 
 const checkSelectHasValue = () => {
-  const parent = formItem.value?.querySelector('.am-select')
+  const parent = formItem.value?.querySelector('.am-select, .am-time-select, .am-multi-select')
 
   if (parent) {
     hasValue.value = parent.classList.contains('has-value')
