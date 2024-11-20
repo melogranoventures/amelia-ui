@@ -51,7 +51,7 @@
       <!-- Tags -->
       <template v-if="isWithValue">
         <div class="am-filter__button__tag am-filter__button__tag--with-label">
-          <span class="text-cut">{{ getTags() }}</span>
+          <span class="am-text-cut">{{ getTags() }}</span>
         </div>
         <div
           v-if="Array.isArray(localModelValue) && localModelValue.length > 1"
