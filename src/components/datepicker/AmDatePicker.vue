@@ -115,6 +115,7 @@ const prefixIconColorWhenActiveComputed = computed(() => {
 // Date Picker
 .am-date-picker {
   width: 100%;
+  height: 40px;
 
   // Input
   .am-input {

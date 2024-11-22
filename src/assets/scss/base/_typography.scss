@@ -46,6 +46,11 @@ $font-weight-bold: 700;
   white-space: nowrap;
 }
 
+/* Word Break */
+.am-word-break {
+  word-break: break-word;
+}
+
 /* Regular */
 .regular-68 {
   @include text-style(68, 76, $font-weight-regular);

@@ -51,6 +51,7 @@ const localModelValue = computed({
     margin-right: 0;
     height: unset;
     min-height: 24px;
+    white-space: normal;
 
     // Input
     .el-radio__input {
