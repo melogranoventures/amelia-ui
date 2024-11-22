@@ -54,7 +54,7 @@ export { default as AmTooltip } from '@/components/tooltip/AmTooltip.vue'
 export { default as AmUpload } from '@/components/upload/AmUpload.vue'
 export { default as AmSwitch } from '@/components/switch/AmSwitch.vue'
 export { default as AmTimeSelect } from '@/components/select/AmTimeSelect.vue'
-export { default as AmOptionGroup } from '@/components/select/AmTimeSelect.vue'
+export { default as AmMultipleSelect } from '@/components/select/AmMultipleSelect.vue'
 
 // Plugins
 export { default as AmMessage } from '@/plugins/amMessage.ts'

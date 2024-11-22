@@ -1,4 +1,5 @@
 <template>
+
 <AmSelect
   class="am-multi-select"
   ref="amSelectRef"
@@ -10,6 +11,7 @@
 >
   <template v-for="option in options">
     <div
+      v-if="option.children"
       class="am-multi-select__parent am-multi-select__item"
       @click.stop="onParentClick(option)"
     >
@@ -29,6 +31,17 @@
         :model-value="isOptionSelected(option)"
       />
     </div>
+
+    <AmOption
+      v-else
+      :key="option.value"
+      class="am-multi-select__children__items__child am-multi-select__item"
+      :value="option.value"
+      :label="option.label"
+    >
+      <span>{{ option.label }}</span>
+      <AmCheckbox :model-value="isOptionSelected(option)" />
+    </AmOption>
 
     <!-- Children -->
     <div
@@ -68,7 +81,7 @@ interface Option {
 interface Props {
   modelValue: (string | number)[]
   options: Option[]
-  clearable: boolean
+  clearable?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -78,7 +91,7 @@ const props = withDefaults(defineProps<Props>(), {
 const emit = defineEmits(['update:modelValue'])
 
 const amSelectRef: Ref = ref()
-const collapsedParents = ref<(number| string)[]>([])
+const collapsedParents = ref<(number | string)[]>([])
 
 const localModelValue = computed({
   get() {

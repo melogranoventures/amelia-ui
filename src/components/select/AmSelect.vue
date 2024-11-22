@@ -77,7 +77,7 @@ const localModelValue = computed({
 
     if (!props.multiple) {
       nextTick(() => {
-        selectRef.value.inputRef.blur()
+        selectRef?.value?.inputRef?.blur()
       })
     }
   }

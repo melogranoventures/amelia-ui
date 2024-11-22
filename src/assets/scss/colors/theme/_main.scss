@@ -19,7 +19,7 @@
   --theme-main-brand-o30: #{hex-to-rgba($primitive-accent-blue-0, 0.3)};
   --theme-main-brand-o20: #{hex-to-rgba($primitive-accent-blue-0, 0.2)};
   --theme-main-brand-o10: #{hex-to-rgba($primitive-accent-blue-0, 0.1)};
-  --theme-main-brand-o5: #{hex-to-rgba($primitive-accent-blue-0, 0.05)};
+  --theme-main-brand-o5: #f4f7ff;
 
   // Danube
   --theme-main-danube-5: #{$primitive-base-danube-light-5};
@@ -91,7 +91,7 @@
   --theme-main-brand-o30: #{hex-to-rgba($primitive-accent-sky-blue-0, 0.3)};
   --theme-main-brand-o20: #{hex-to-rgba($primitive-accent-sky-blue-0, 0.2)};
   --theme-main-brand-o10: #{hex-to-rgba($primitive-accent-sky-blue-0, 0.1)};
-  --theme-main-brand-o5: #{hex-to-rgba($primitive-accent-sky-blue-0, 0.05)};
+  --theme-main-brand-o5: #152431;
 
   // Danube
   --theme-main-danube-5: #{$primitive-accent-dusk--5};
