@@ -1,6 +1,7 @@
 <template>
   <div class="am-dialog-wrapper">
     <ElDialog
+      ref="dialogRef"
       v-model="localModelValue"
       v-bind="{ ...$attrs, ...$props }"
       :show-close="false"
@@ -72,6 +73,7 @@ const emit = defineEmits(['update:modelValue'])
 const dialogHeader = ref<HTMLElement | null>(null)
 const dialogBottom = ref(0)
 const dialogHeight = ref(0)
+const dialogRef = ref(null)
 
 const localModelValue = computed({
   get() {
@@ -103,6 +105,8 @@ const onOpen = () => {
       }
     }
   })
+
+  dialogRef.value.$el.nextSibling.querySelector('.el-overlay-dialog').scrollTo(0, 0)
 }
 
 const calculateDialogHeight = () => {

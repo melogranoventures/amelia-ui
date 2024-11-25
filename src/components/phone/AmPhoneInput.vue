@@ -300,7 +300,7 @@ const countryMapper = {
   ZW: 'zwe'
 }
 
-function getThreeLetterCode(twoLetterCode: string) {
+const getThreeLetterCode = (twoLetterCode: string) => {
   return countryMapper[twoLetterCode.toUpperCase()] || null
 }
 </script>

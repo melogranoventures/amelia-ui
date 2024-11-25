@@ -3,20 +3,82 @@
     Switch Theme
   </AmButtonOption>
 
+  <AmButtonAction plain @click="resetDialogPosition()">
+    Click to reset Dialog position
+  </AmButtonAction>
+  <AmPhoneInput v-model="phone" />
+
+  <AmButtonAction plain @click="dialogVisible = true"> Click to open the Dialog </AmButtonAction>
+
+  <AmDialog ref="dialogRef" v-model="dialogVisible" title="Tips" width="500">
+    <span>This is a message</span>
+    <br />
+    <span>This is a message</span>
+    <br />
+    <span>This is a message</span>
+    <br />
+    <span>This is a message</span>
+    <br />
+    <span>This is a message</span>
+    <br />
+    <span>This is a message</span>
+    <br />
+    <span>This is a message</span>
+    <br />
+    <span>This is a message</span>
+    <br />
+    <span>This is a message</span>
+    <br />
+    <span>This is a message</span>
+    <br />
+    <span>This is a message</span>
+    <br />
+    <span>This is a message</span>
+    <br />
+    <span>This is a message</span>
+    <br />
+    <span>This is a message</span>
+    <br />
+    <span>This is a message</span>
+    <br />
+    <span>This is a message</span>
+    <br />
+    <span>This is a message</span>
+    <br />
+    <span>This is a message</span>
+    <br />
+    <span>This is a message</span>
+    <br />
+    <span>This is a message</span>
+    <br />
+    <span>This is a message</span>
+    <br />
+    <span>This is a message</span>
+    <br />
+    <span>This is a message</span>
+    <br />
+    <span>This is a message</span>
+    <br />
+    <span>This is a message</span>
+    <br />
+    <span>This is a message</span>
+    <br />
+    <AmButtonAction plain @click="resetDialogPosition"> Cancel </AmButtonAction>
+    <template #footer>
+      <div class="dialog-footer">
+        <el-button @click="dialogVisible = false">Cancel</el-button>
+        <el-button type="primary" @click="dialogVisible = false"> Confirm </el-button>
+      </div>
+    </template>
+  </AmDialog>
+
   <AmFormItem label="label2">
-    <AmMultipleSelect
-      v-model="value1"
-      clearable
-      :options="filteredCategories"
-    />
+    <AmMultipleSelect v-model="value1" clearable :options="filteredCategories" />
   </AmFormItem>
 
   <AmFormItem label="label">
     <AmSelect v-model="value2" clearable>
-      <div
-        v-for="category in categories"
-        :key="category.id"
-      >
+      <div v-for="category in categories" :key="category.id">
         <div>{{ category.name }}</div>
 
         <AmOption
@@ -101,13 +163,71 @@ const activeName = ref('first')
 const num = ref(1)
 const radio = ref(3)
 const checkList = ref(['Value selected and disabled', 'Value A'])
+const phone = ref('')
+const dialogVisible = ref(false)
+const dialogRef = ref()
+
+const resetDialogPosition = () => {
+  dialogRef.value?.resetPosition()
+}
 
 const handleChange = (value: number) => {
   console.log('handleChange', value)
 }
 
-const categories = [ { "id": 1, "name": "New Category", "serviceList": [ { "id": 1, "name": "Service 1", "minCapacity": 1, "maxCapacity": 1, "price": 1.11, "customPricing": "{\"enabled\":true,\"durations\":{\"1800\":{\"price\":10.11,\"rules\":[]},\"10800\":{\"price\":33.33,\"rules\":[]}}}", "status": "visible" }, { "id": 2, "name": "Service 234", "minCapacity": 1, "maxCapacity": 1, "price": 0, "customPricing": "{\"enabled\":false,\"durations\":{}}", "status": "visible" } ] }, { "id": 2, "name": "Empty Category", "serviceList": [ { "id": 3, "name": "Category 2 service", "minCapacity": 1, "maxCapacity": 1, "price": 0, "customPricing": "{\"enabled\":false,\"durations\":{}}", "status": "visible" } ] } ]
-const filteredCategories = [ { value: 1, label: "New Category", children: [ { value: 1, label: "Service 1" }, { value: 2, label: "Service 234" } ] }, { value: 2, label: "Empty Category", children: [ { value: 3, label: "Category 2 service" } ] } ]
+const categories = [
+  {
+    id: 1,
+    name: 'New Category',
+    serviceList: [
+      {
+        id: 1,
+        name: 'Service 1',
+        minCapacity: 1,
+        maxCapacity: 1,
+        price: 1.11,
+        customPricing:
+          '{"enabled":true,"durations":{"1800":{"price":10.11,"rules":[]},"10800":{"price":33.33,"rules":[]}}}',
+        status: 'visible'
+      },
+      {
+        id: 2,
+        name: 'Service 234',
+        minCapacity: 1,
+        maxCapacity: 1,
+        price: 0,
+        customPricing: '{"enabled":false,"durations":{}}',
+        status: 'visible'
+      }
+    ]
+  },
+  {
+    id: 2,
+    name: 'Empty Category',
+    serviceList: [
+      {
+        id: 3,
+        name: 'Category 2 service',
+        minCapacity: 1,
+        maxCapacity: 1,
+        price: 0,
+        customPricing: '{"enabled":false,"durations":{}}',
+        status: 'visible'
+      }
+    ]
+  }
+]
+const filteredCategories = [
+  {
+    value: 1,
+    label: 'New Category',
+    children: [
+      { value: 1, label: 'Service 1' },
+      { value: 2, label: 'Service 234' }
+    ]
+  },
+  { value: 2, label: 'Empty Category', children: [{ value: 3, label: 'Category 2 service' }] }
+]
 
 const value1 = ref([])
 const value2 = ref('')

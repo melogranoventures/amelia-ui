@@ -117,6 +117,15 @@ const prefixIconColorWhenActiveComputed = computed(() => {
   width: 100%;
   height: 40px;
 
+  // Date Editor
+  .el-date-editor {
+    // Input
+    &.el-input {
+      width: 100%;
+      height: 40px;
+    }
+  }
+
   // Input
   .am-input {
     width: 100%;
@@ -138,6 +147,11 @@ const prefixIconColorWhenActiveComputed = computed(() => {
       box-sizing: border-box;
       width: 100%;
       @include transition(border-color);
+
+      // Hover
+      &:hover {
+        box-shadow: none;
+      }
 
       // Input
       input {
