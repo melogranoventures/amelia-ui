@@ -12,16 +12,17 @@
     placeholder=""
     :class="{
       'is-icon-start': props.iconStart || !!useSlots()['prefix'],
-      'is-icon-colored': props.iconColor,
       'is-clearable': localModelValue && props.clearable,
       'has-value': hasValue
     }"
   >
+    {{ props.iconStartColor }}
     <template #prefix>
       <AmIcon
         v-if="props.iconStart && !useSlots()['prefix']"
         :name="props.iconStart"
         :category="props.iconStartCategory"
+        :color="props.iconStartColor"
         :type="props.iconStartType"
       />
       <slot v-if="!!useSlots()['prefix']" name="prefix" />
@@ -51,7 +52,7 @@ interface Props {
   iconStart?: string
   iconStartCategory?: IconCategory
   iconStartType?: 'fill' | 'line' | 'outline'
-  iconColor?: string
+  iconStartColor?: string
   clearable?: boolean
   multiple?: boolean
   fullWidth?: boolean
