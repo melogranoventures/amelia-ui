@@ -15,7 +15,7 @@
         :popper-options="{ placement: 'bottom-start' }"
         :prefix-icon="prefixIconComponent"
         :clear-icon="clearIconComponent"
-        range-separator="—"
+        :range-separator="props.rangeSeparator"
         @change="() => emit('change', localModelValue)"
       />
     </ElConfigProvider>
@@ -49,7 +49,8 @@ interface Props {
     | 'daterange'
     | 'monthrange'
     | 'yearrange'
-  popperBackground?: 'level-2-foreground' | 'level-1-foreground'
+  popperBackground?: 'level-2-foreground' | 'level-1-foreground',
+  rangeSeparator?: string
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -57,7 +58,8 @@ const props = withDefaults(defineProps<Props>(), {
   prefixIconColor: 'var(--map-base-danube-symbol-2)',
   clearIconType: 'outline',
   type: 'date',
-  popperBackground: 'level-2-foreground'
+  popperBackground: 'level-2-foreground',
+  rangeSeparator: '-'
 })
 
 const emit = defineEmits(['update:modelValue', 'change'])
@@ -167,7 +169,7 @@ const prefixIconColorWhenActiveComputed = computed(() => {
 
         // Placeholder
         &::placeholder {
-          color: var(--map-base-yankees-text--1);
+          color: var(--map-base-yankees-text--2);
         }
       }
 
