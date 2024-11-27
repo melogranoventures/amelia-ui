@@ -49,7 +49,7 @@ import AmTooltip from '@/components/tooltip/AmTooltip.vue'
 import AmIcon from '@/components/icon/AmIcon.vue'
 
 interface Props {
-  modelValue?: boolean,
+  modelValue?: boolean | string | number,
   title?: string,
   description?: string,
   tooltip?: string,
