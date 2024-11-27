@@ -37,6 +37,7 @@
         :name="props.icon"
         :category="props.iconCategory"
         :color="props.iconColor"
+        :type="props.iconType"
         :size="props.size"
         class="am-filter__icon"
       />
@@ -188,6 +189,7 @@ interface Props {
   icon?: string
   iconCategory?: IconCategory
   iconColor?: string
+  iconType?: string
   clearable?: boolean
   searchable?: boolean
   disabled?: boolean
@@ -197,6 +199,7 @@ interface Props {
     label: string
     icon?: string
     iconColor?: string
+    iconType?: string
     iconCategory?: IconCategory
     children?: Array<{
       value: string | number
