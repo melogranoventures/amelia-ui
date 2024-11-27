@@ -39,6 +39,7 @@
               :name="option.icon"
               :category="option.iconCategory || 'global'"
               :color="option.iconColor"
+              :type="option.iconType"
               outer-size="20px"
             />
             {{ option.label }}
@@ -110,6 +111,7 @@ interface Option {
   label: string
   icon?: string
   iconColor?: string
+  iconType?: string
   iconCategory?: IconCategory
   thumbPath?: string
   children?: Option[]
