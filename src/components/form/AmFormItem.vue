@@ -11,7 +11,9 @@
           'is-disabled': isFormItemDisabled,
           'is-message-borderless': props.messageType === 'borderless',
           'is-with-tooltip': props.tooltip,
-          'is-static-label': props.staticLabel
+          'is-static-label': props.staticLabel,
+          'without-label': !props.label
+
         },
         getFormItemTypeClass()
       ]"
@@ -658,6 +660,20 @@ defineExpose({
   &:focus-within :not(.el-form-item.is-disabled):not(.is-static-label),
   .is-active:not(.is-disabled),
   .has-value {
+    &.without-label {
+      .el-form-item__label {
+        transition: none;
+        top: 0 !important;
+        margin: 0;
+
+        > span {
+          &:after {
+            margin-left: 0 !important;
+          }
+        }
+      }
+    }
+
     // Label
     .el-form-item__label {
       z-index: 5;
