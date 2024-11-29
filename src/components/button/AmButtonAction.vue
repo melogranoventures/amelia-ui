@@ -8,9 +8,9 @@
       'am-button-action__size__' + props.size,
       {
         'is-loading': props.loading,
-        'is-icon-start': props.iconStart && $slots.default,
-        'is-icon-end': props.iconEnd && $slots.default,
-        'is-icon-only': (props.iconStart || props.iconEnd) && !$slots.default
+        'is-icon-start': props.iconStart && $slots.default && !props.iconOnly,
+        'is-icon-end': props.iconEnd && $slots.default && !props.iconOnly,
+        'is-icon-only': ((props.iconStart || props.iconEnd) && !$slots.default) || props.iconOnly
       }
     ]"
     :style="{ width: props.fullWidth ? '100%' : undefined }"
@@ -30,7 +30,7 @@
       :size="getIconSize()"
       class="am-button-action__icon-start"
     />
-    <span v-if="$slots.default">
+    <span v-if="$slots.default && !props.iconOnly">
       <slot />
     </span>
     <AmIcon
@@ -65,6 +65,7 @@ interface Props {
   iconStartType?: 'fill' | 'line' | 'outline'
   iconEndType?: 'fill' | 'line' | 'outline'
   fullWidth?: boolean
+  iconOnly?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -77,7 +78,8 @@ const props = withDefaults(defineProps<Props>(), {
   iconEndCategory: 'global',
   iconStartType: 'fill',
   iconEndType: 'fill',
-  fullWidth: false
+  fullWidth: false,
+  iconOnly: false
 })
 
 const emit = defineEmits<{
