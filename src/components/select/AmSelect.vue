@@ -210,7 +210,7 @@ defineExpose({
     }
 
     // Clearable
-    &.is-clearable :not(.is-disabled):hover {
+    &.is-clearable.has-value :not(.is-disabled):hover {
       // Suffix
       .el-select__suffix {
         // Arrow Icon

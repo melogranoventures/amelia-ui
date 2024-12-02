@@ -1,72 +1,71 @@
 <template>
-
-<AmSelect
-  class="am-multi-select"
-  ref="amSelectRef"
-  v-model="localModelValue"
-  v-bind="{ ...$props, ...$attrs }"
-  multiple
-  collapse-tags
-  collapse-tags-tooltip
->
-  <template v-for="option in options">
-    <div
-      v-if="option.children"
-      class="am-multi-select__parent am-multi-select__item"
-      @click.stop="onParentClick(option)"
-    >
+  <AmSelect
+    class="am-multi-select"
+    ref="amSelectRef"
+    v-model="localModelValue"
+    v-bind="{ ...$props, ...$attrs }"
+    multiple
+    collapse-tags
+    collapse-tags-tooltip
+  >
+    <template v-for="option in options">
       <div
-        class="am-multi-select__parent__collapse-button"
-        :class="{ collapsed: collapsedParents.includes(option.value) }"
-        @click.stop="toggleParentCollapse(option.value)"
+        v-if="option.children"
+        class="am-multi-select__parent am-multi-select__item"
+        @click.stop="onParentClick(option)"
       >
-        <AmIcon name="arrow-down" category="arrows" type="outline" />
-      </div>
-
-      <div>{{ option.label }}</div>
-
-      <AmCheckbox
-        class="am-ml-auto"
-        :indeterminate="isOptionIndeterminate(option)"
-        :model-value="isOptionSelected(option)"
-      />
-    </div>
-
-    <AmOption
-      v-else
-      :key="option.value"
-      class="am-multi-select__children__items__child am-multi-select__item"
-      :value="option.value"
-      :label="option.label"
-    >
-      <span>{{ option.label }}</span>
-      <AmCheckbox :model-value="isOptionSelected(option)" />
-    </AmOption>
-
-    <!-- Children -->
-    <div
-      v-if="option.children"
-      class="am-multi-select__children"
-      :class="{ collapsed: collapsedParents.includes(option.value) }"
-    >
-      <div
-        class="am-multi-select__children__items"
-      >
-        <AmOption
-          v-for="child in option.children"
-          :key="child.value"
-          class="am-multi-select__children__items__child am-multi-select__item"
-          :value="child.value"
-          :label="child.label"
+        <div
+          class="am-multi-select__parent__collapse-button"
+          :class="{ collapsed: collapsedParents.includes(option.value) }"
+          @click.stop="toggleParentCollapse(option.value)"
         >
-          <span>{{ child.label }}</span>
-          <AmCheckbox :model-value="isOptionSelected(child)" />
-        </AmOption>
+          <AmIcon name="arrow-down" category="arrows" type="outline" />
+        </div>
+
+        <div>{{ option.label }}</div>
+
+        <AmCheckbox
+          class="am-ml-auto"
+          :indeterminate="isOptionIndeterminate(option)"
+          :model-value="isOptionSelected(option)"
+        />
       </div>
-    </div>
-    <!-- Children -->
-  </template>
-</AmSelect>
+
+      <AmOption
+        v-else
+        :key="option.value"
+        class="am-multi-select__children__items__child am-multi-select__item"
+        :value="option.value"
+        :label="option.label"
+      >
+        <span>{{ option.label }}</span>
+        <AmCheckbox :model-value="isOptionSelected(option)" />
+      </AmOption>
+
+      <!-- Children -->
+      <div
+        v-if="option.children"
+        class="am-multi-select__children"
+        :class="{ collapsed: collapsedParents.includes(option.value) }"
+      >
+        <div
+          class="am-multi-select__children__items"
+        >
+          <AmOption
+            v-for="child in option.children"
+            :key="child.value"
+            class="am-multi-select__children__items__child am-multi-select__item"
+            :value="child.value"
+            :label="child.label"
+          >
+            <span>{{ child.label }}</span>
+            <AmCheckbox :model-value="isOptionSelected(child)" />
+          </AmOption>
+        </div>
+      </div>
+      <!-- Children -->
+    </template>
+  </AmSelect>
 </template>
 
 <script setup lang="ts">
