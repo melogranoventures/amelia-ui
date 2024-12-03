@@ -19,10 +19,15 @@
           :class="{ collapsed: collapsedParents.includes(option.value) }"
           @click.stop="toggleParentCollapse(option.value)"
         >
-          <AmIcon name="arrow-down" category="arrows" type="outline" />
+          <AmIcon
+            name="arrow-down"
+            category="arrows"
+            type="outline"
+            color="var(--map-base-danube-symbol-2)"
+          />
         </div>
 
-        <div>{{ option.label }}</div>
+        <div class="regular-14">{{ option.label }}</div>
 
         <AmCheckbox
           class="am-ml-auto"
@@ -38,7 +43,7 @@
         :value="option.value"
         :label="option.label"
       >
-        <span>{{ option.label }}</span>
+        <span class="am-text-cut">{{ option.label }}</span>
         <AmCheckbox :model-value="isOptionSelected(option)" />
       </AmOption>
 
@@ -58,7 +63,7 @@
             :value="child.value"
             :label="child.label"
           >
-            <span>{{ child.label }}</span>
+            <span class="am-text-cut">{{ child.label }}</span>
             <AmCheckbox :model-value="isOptionSelected(child)" />
           </AmOption>
         </div>
@@ -155,7 +160,7 @@ const toggleParentCollapse = (parentValue: number | string) => {
 }
 </script>
 
-<style scoped lang="scss">
+<style lang="scss">
 .am-multi-select {
   &__item {
     display: flex;
@@ -208,6 +213,19 @@ const toggleParentCollapse = (parentValue: number | string) => {
       &__child {
         justify-content: space-between;
       }
+    }
+  }
+
+  .el-tag.el-tag--info {
+    background-color: var(--theme-main-danube-o20);
+    color: var(--map-base-yankees-text-0);
+  }
+
+  .el-tag .el-icon {
+    color: var(--map-base-yankees-text-0);
+
+    &:hover {
+      background-color: transparent;
     }
   }
 }
