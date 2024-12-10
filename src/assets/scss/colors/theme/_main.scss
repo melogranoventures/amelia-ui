@@ -43,6 +43,7 @@
   --theme-main-danube-o20: #{hex-to-rgba($primitive-base-danube-light-1, 0.2)};
   --theme-main-danube-o10: #{hex-to-rgba($primitive-base-danube-light-1, 0.1)};
   --theme-main-danube-o5: #{hex-to-rgba($primitive-base-danube-light-1, 0.05)};
+  --theme-main-danube-o5-solid: #f7f9fc;
 
   // Yankees
   --theme-main-yankees-4: #{$primitive-base-yankees-4};
@@ -116,6 +117,7 @@
   --theme-main-danube-o20: #{hex-to-rgba($primitive-accent-dusk-1, 0.2)};
   --theme-main-danube-o10: #{hex-to-rgba($primitive-accent-dusk-1, 0.1)};
   --theme-main-danube-o5: #{hex-to-rgba($primitive-accent-dusk-1, 0.05)};
+  --theme-main-danube-o5-solid: #1b222c;
 
   // Yankees
   --theme-main-yankees-4: #{$primitive-base-yankees--4};
