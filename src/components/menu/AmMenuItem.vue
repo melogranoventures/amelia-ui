@@ -2,35 +2,56 @@
   <ElMenuItem
     class="am-menu-item"
     v-bind="{ ...$props, ...$attrs }"
-    :class="!isMobile ? 'regular-16' : 'regular-14'"
+    :class="[!isMobile ? 'regular-16' : 'medium-14', { 'is-invalid': props.isInvalid }]"
   >
-    <AmIcon
-      :color="isActive ? 'var(--map-brand-primary-symbol-0)' : 'var(--map-base-danube-fill-3)'"
-      :name="props.iconName"
-    />
-
+    <AmIcon :color="iconColor" :name="props.iconName" :category="props.iconCategory" />
     <span v-if="!props.iconOnly">
       {{ props.label }}
     </span>
-
     <template v-if="$slots.title && !props.iconOnly" #title>
       <slot name="title" />
     </template>
+    <AmIcon
+      v-if="props.isInvalid"
+      class="am-ml-auto"
+      color="var(--map-status-error-symbol-1)"
+      name="warning"
+    />
   </ElMenuItem>
 </template>
 
 <script setup lang="ts">
+import type { IconCategory } from '@/types/icon-types'
+import { computed } from 'vue'
 import utilResponsive from '@/utils/utilResponsive.ts'
 
 const { isMobile } = utilResponsive()
 
-const props = defineProps<{
+type Props = {
   iconName: string
   label: string
   index: string
   isActive: boolean
   iconOnly: boolean
-}>()
+  iconCategory?: IconCategory
+  isInvalid?: boolean
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  iconCategory: 'global'
+})
+
+const iconColor = computed(() => {
+  if (props.isInvalid) {
+    return 'var(--map-status-error-symbol-1)'
+  }
+
+  if (props.isActive) {
+    return 'var(--map-brand-primary-symbol-0)'
+  }
+
+  return 'var(--map-base-danube-fill-3)'
+})
 </script>
 
 <style lang="scss">
@@ -38,5 +59,6 @@ const props = defineProps<{
   display: flex;
   gap: 8px;
   height: 48px;
+  flex: 1;
 }
 </style>

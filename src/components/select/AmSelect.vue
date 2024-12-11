@@ -16,8 +16,7 @@
       'has-value': hasValue
     }"
   >
-    {{ props.iconStartColor }}
-    <template #prefix>
+    <template v-if="props.iconStart || !!useSlots()['prefix']" #prefix>
       <AmIcon
         v-if="props.iconStart && !useSlots()['prefix']"
         :name="props.iconStart"
@@ -62,7 +61,7 @@ interface Props {
 const props = withDefaults(defineProps<Props>(), {
   popperBackground: 'level-2-foreground',
   iconStartCategory: 'global',
-  iconStartType: 'fill',
+  iconStartType: 'fill'
 })
 
 const emit = defineEmits(['update:modelValue'])
@@ -89,9 +88,11 @@ const hasValue = computed(() => {
     return localModelValue.value.length
   }
 
-  return localModelValue.value !== undefined
-    && localModelValue.value !== null
-    && localModelValue.value !== ''
+  return (
+    localModelValue.value !== undefined &&
+    localModelValue.value !== null &&
+    localModelValue.value !== ''
+  )
 })
 
 const focus = () => {
@@ -143,7 +144,9 @@ defineExpose({
       &.is-focused {
         border: 1px solid var(--map-brand-primary-stroke-0);
 
+        // Selection
         .el-select__selection {
+          // Placeholder
           .el-select__placeholder {
             color: var(--map-base-yankees-text--2);
           }
@@ -167,6 +170,11 @@ defineExpose({
           padding: 0;
           background-color: transparent;
           color: var(--map-base-yankees-text--1);
+        }
+
+        // Near
+        &.is-near {
+          margin-left: 0;
         }
       }
 

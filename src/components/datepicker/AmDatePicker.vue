@@ -16,6 +16,14 @@
         :prefix-icon="prefixIconComponent"
         :clear-icon="clearIconComponent"
         :range-separator="props.rangeSeparator"
+        :cell-class-name="
+          (date: Date) => {
+            const baseClass = props.cellClassName?.(date) || ''
+            const loadingClass = props.loading ? 'is-loading' : ''
+
+            return [baseClass, loadingClass].filter(Boolean).join(' ')
+          }
+        "
         @change="() => emit('change', localModelValue)"
       />
     </ElConfigProvider>
@@ -49,8 +57,10 @@ interface Props {
     | 'daterange'
     | 'monthrange'
     | 'yearrange'
-  popperBackground?: 'level-2-foreground' | 'level-1-foreground',
+  popperBackground?: 'level-2-foreground' | 'level-1-foreground'
   rangeSeparator?: string
+  loading?: boolean
+  cellClassName?: (date: Date) => string
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -348,6 +358,32 @@ const prefixIconColorWhenActiveComputed = computed(() => {
                 &.next-month {
                   color: var(--theme-main-text-0);
                   opacity: 0.5;
+                }
+
+                // Loading
+                &.is-loading {
+                  opacity: 1 !important;
+
+                  // Date Table Cell
+                  .el-date-table-cell {
+                    background-color: unset !important;
+
+                    // Date Table Cell Text
+                    .el-date-table-cell__text {
+                      background: linear-gradient(
+                        90deg,
+                        var(--theme-skeleton) 25%,
+                        var(--theme-skeleton-to) 37%,
+                        var(--theme-skeleton) 63%
+                      );
+                      background-color: unset !important;
+                      background-size: 400% 100%;
+                      cursor: not-allowed;
+                      content-visibility: hidden;
+                      border-radius: 4px;
+                      animation: el-skeleton-loading 1.4s ease infinite;
+                    }
+                  }
                 }
               }
             }

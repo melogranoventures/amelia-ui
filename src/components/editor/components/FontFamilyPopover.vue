@@ -18,6 +18,7 @@
       <AmDropdownMenu>
         <AmDropdownItem
           v-for="font in fonts"
+          :key="font"
           :command="font"
           :class="{ active: editor.isActive('textStyle', { fontFamily: font }) }"
         >

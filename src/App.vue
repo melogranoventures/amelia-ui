@@ -3,146 +3,30 @@
     Switch Theme
   </AmButtonOption>
 
-  <AmButtonAction plain @click="resetDialogPosition()">
-    Click to reset Dialog position
-  </AmButtonAction>
-  <AmPhoneInput v-model="phone" />
-
-  <AmButtonAction plain @click="dialogVisible = true"> Click to open the Dialog </AmButtonAction>
-
-  <AmDialog ref="dialogRef" v-model="dialogVisible" title="Tips" width="500">
-    <span>This is a message</span>
-    <br />
-    <span>This is a message</span>
-    <br />
-    <span>This is a message</span>
-    <br />
-    <span>This is a message</span>
-    <br />
-    <span>This is a message</span>
-    <br />
-    <span>This is a message</span>
-    <br />
-    <span>This is a message</span>
-    <br />
-    <span>This is a message</span>
-    <br />
-    <span>This is a message</span>
-    <br />
-    <span>This is a message</span>
-    <br />
-    <span>This is a message</span>
-    <br />
-    <span>This is a message</span>
-    <br />
-    <span>This is a message</span>
-    <br />
-    <span>This is a message</span>
-    <br />
-    <span>This is a message</span>
-    <br />
-    <span>This is a message</span>
-    <br />
-    <span>This is a message</span>
-    <br />
-    <span>This is a message</span>
-    <br />
-    <span>This is a message</span>
-    <br />
-    <span>This is a message</span>
-    <br />
-    <span>This is a message</span>
-    <br />
-    <span>This is a message</span>
-    <br />
-    <span>This is a message</span>
-    <br />
-    <span>This is a message</span>
-    <br />
-    <span>This is a message</span>
-    <br />
-    <span>This is a message</span>
-    <br />
-    <AmButtonAction plain @click="resetDialogPosition"> Cancel </AmButtonAction>
-    <template #footer>
-      <div class="dialog-footer">
-        <el-button @click="dialogVisible = false">Cancel</el-button>
-        <el-button type="primary" @click="dialogVisible = false"> Confirm </el-button>
-      </div>
-    </template>
-  </AmDialog>
-
-  <AmFormItem label="label2">
-    <AmMultipleSelect v-model="value1" clearable :options="filteredCategories" />
-  </AmFormItem>
-
-  <AmFormItem label="label">
-    <AmSelect v-model="value2" clearable>
-      <div v-for="category in categories" :key="category.id">
-        <div>{{ category.name }}</div>
-
-        <AmOption
-          v-for="service in category.serviceList"
-          :key="service.name"
-          :value="service.id"
-          :label="service.name"
-        />
-      </div>
-    </AmSelect>
-  </AmFormItem>
-
-  <br />
-  <br />z aaa
-  <AmGroupButton>
-    <AmTooltip content="Option 1">
-      <AmButtonOption>Option 1</AmButtonOption>
-    </AmTooltip>
-    <AmTooltip content="Option 2">
-      <AmButtonOption>Option 2</AmButtonOption>
-    </AmTooltip>
-    <AmTooltip content="Option 3">
-      <AmButtonOption>Option 3</AmButtonOption>
-    </AmTooltip>
-  </AmGroupButton>
-  <br />
-  <br />
-  <AmGroupButton>
-    <AmButtonOption>Option 1</AmButtonOption>
-    <AmButtonOption>Option 2</AmButtonOption>
-    <AmButtonOption>Option 3</AmButtonOption>
-  </AmGroupButton>
-  <br />
-  <br />
-  <AmForm ref="formRef" :model="vas" :rules="rules">
-    <AmFormItem label="Input" ref="formItemRef" prop="name" static-label>
-      <AmCheckboxGroup v-model="vas.name">
-        <AmCheckbox label="Option 1" value="1" />
-        <AmCheckbox label="Option 2" value="2" />
-      </AmCheckboxGroup>
-    </AmFormItem>
-    <AmFormItem label="Input" ref="formItemRef" prop="surname">
-      <AmInput v-model="vas.surname" />
-    </AmFormItem>
-  </AmForm>
-  <AmButtonAction @click="clearInput">Button</AmButtonAction>
-  <br />
-  <br />
-  <AmInputNumber v-model="num" :min="1" :max="10" input-size="xl" @change="handleChange" />
-  <br />
-  <br />
-  <AmRadioGroup v-model="radio" direction="vertical">
-    <AmRadio :value="3" description="This is a support text with description">Option A</AmRadio>
-    <AmRadio :value="6">Option B</AmRadio>
-    <AmRadio :value="9">Option C</AmRadio>
-  </AmRadioGroup>
-
-  <AmCheckboxGroup v-model="checkList">
-    <AmCheckbox label="Option A" value="Value A" />
-    <AmCheckbox label="Option B" value="Value B" />
-    <AmCheckbox label="Option C" value="Value C" />
-    <AmCheckbox label="disabled" value="Value disabled" disabled />
-    <AmCheckbox label="selected and disabled" value="Value selected and disabled" disabled />
-  </AmCheckboxGroup>
+  <AmMultipleSelect v-model="value1" :options="options" />
+  <AmSelect v-model="value1" multiple>
+    <AmOption
+      v-for="option in options"
+      :key="option.value"
+      :value="option.value"
+      :label="option.label"
+    />
+  </AmSelect>
+  <el-select v-model="value1" multiple>
+    <el-option
+      v-for="option in options"
+      :key="option.value"
+      :value="option.value"
+      :label="option.label"
+    />
+  </el-select>
+  <AmButtonOption
+    priority="secondary"
+    type="ghost"
+    icon-start="arrow-up"
+    icon-start-category="arrows"
+    icon-start-type="outline"
+  />
 </template>
 
 <script setup lang="ts">
@@ -157,6 +41,15 @@ import AmSwitch from '@/components/switch/AmSwitch.vue'
 import AmSelect from '@/components/select/AmSelect.vue'
 import AmOption from '@/components/select/AmOption.vue'
 import AmMultipleSelect from '@/components/select/AmMultipleSelect.vue'
+
+const select = ref({
+  value1: '',
+  value2: 2
+})
+
+const input = ref({
+  value1: ''
+})
 
 const activeName = ref('first')
 

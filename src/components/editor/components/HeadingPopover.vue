@@ -22,7 +22,7 @@
         <AmDropdownItem :command="0">
           <p>Paragraph</p>
         </AmDropdownItem>
-        <AmDropdownItem v-for="level in 6" :command="level">
+        <AmDropdownItem v-for="level in 6" :key="level" :command="level">
           <component :is="'h' + level" data-item-type="heading"> Heading {{ level }} </component>
         </AmDropdownItem>
       </AmDropdownMenu>

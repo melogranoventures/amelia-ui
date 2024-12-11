@@ -13,7 +13,6 @@
           'is-with-tooltip': props.tooltip,
           'is-static-label': props.staticLabel,
           'without-label': !props.label
-
         },
         getFormItemTypeClass()
       ]"
@@ -69,7 +68,7 @@
 </template>
 
 <script setup lang="ts">
-import { onUnmounted, onMounted, ref, nextTick } from 'vue'
+import { onUnmounted, onMounted, ref, nextTick, watch } from 'vue'
 import AmIcon from '../icon/AmIcon.vue'
 import utilResponsive from '@/utils/utilResponsive'
 import type { Editor } from '@tiptap/core'
@@ -411,6 +410,19 @@ const infoIconColor = () => {
   }
 }
 
+watch(
+  () => isFormItemDisabled.value,
+  (newValue, oldValue) => {
+    if (newValue === false && oldValue === true) {
+      const selectInput = formItem.value?.querySelector('.el-select__input') as HTMLElement | null
+
+      if (selectInput) {
+        selectInput.addEventListener('blur', checkSelectHasValue)
+      }
+    }
+  }
+)
+
 defineExpose({
   updateHasValue
 })
@@ -699,6 +711,8 @@ defineExpose({
           font-size 0s ease-in,
           padding 200ms ease-in;
         opacity: 1;
+        line-height: 13px;
+        height: 17px;
       }
 
       // Tooltip
