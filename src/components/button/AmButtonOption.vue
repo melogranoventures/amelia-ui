@@ -8,9 +8,9 @@
       {
         'is-active': props.active,
         'is-loading': props.loading,
-        'is-icon-start': (props.iconStart || $slots['icon-start']) && $slots.default,
-        'is-icon-end': props.iconEnd && $slots.default,
-        'is-icon-only': (props.iconStart || props.iconEnd) && !$slots.default
+        'is-icon-start': (props.iconStart || $slots['icon-start']) && $slots.default && !props.iconOnly,
+        'is-icon-end': props.iconEnd && $slots.default && !props.iconOnly,
+        'is-icon-only': ((props.iconStart || props.iconEnd) && !$slots.default) || props.iconOnly
       }
     ]"
     :style="{ width: props.fullWidth ? '100%' : undefined }"
@@ -65,6 +65,7 @@ interface Props {
   iconStartType?: 'fill' | 'line' | 'outline'
   iconEndType?: 'fill' | 'line' | 'outline'
   fullWidth?: boolean
+  iconOnly?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -106,6 +107,7 @@ $transition: '.am-button-option__transition';
   border: none;
   cursor: pointer;
   font-weight: 500;
+  flex-shrink: 0;
   color: var(--map-base-danube-symbol-2);
   @include transition();
 
