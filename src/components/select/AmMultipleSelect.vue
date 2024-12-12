@@ -5,15 +5,15 @@
     v-model="localModelValue"
     v-bind="{ ...$props, ...$attrs }"
     multiple
-    collapse-tags
-    collapse-tags-tooltip
   >
-    <template v-for="option in options">
+    <template v-for="option in options" :key="option.value">
+      <!-- Parent -->
       <div
         v-if="option.children"
         class="am-multi-select__parent am-multi-select__item"
         @click.stop="onParentClick(option)"
       >
+        <!-- Collapse Button -->
         <div
           class="am-multi-select__parent__collapse-button"
           :class="{ collapsed: collapsedParents.includes(option.value) }"
@@ -26,26 +26,34 @@
             color="var(--map-base-danube-symbol-2)"
           />
         </div>
+        <!-- /Collapse Button -->
 
+        <!-- Label -->
         <div class="regular-14">{{ option.label }}</div>
+        <!-- /Label -->
 
+        <!-- Checkbox -->
         <AmCheckbox
           class="am-ml-auto"
           :indeterminate="isOptionIndeterminate(option)"
           :model-value="isOptionSelected(option)"
         />
+        <!-- /Checkbox -->
       </div>
+      <!-- /Parent -->
 
+      <!-- Option -->
       <AmOption
         v-else
         :key="option.value"
         class="am-multi-select__children__items__child am-multi-select__item"
-        :value="option.value"
+        :value="props.valueKey ? option : option.value"
         :label="option.label"
       >
         <span class="am-text-cut">{{ option.label }}</span>
         <AmCheckbox :model-value="isOptionSelected(option)" />
       </AmOption>
+      <!-- /Option -->
 
       <!-- Children -->
       <div
@@ -53,14 +61,12 @@
         class="am-multi-select__children"
         :class="{ collapsed: collapsedParents.includes(option.value) }"
       >
-        <div
-          class="am-multi-select__children__items"
-        >
+        <div class="am-multi-select__children__items">
           <AmOption
             v-for="child in option.children"
             :key="child.value"
             class="am-multi-select__children__items__child am-multi-select__item"
-            :value="child.value"
+            :value="props.valueKey ? child : child.value"
             :label="child.label"
           >
             <span class="am-text-cut">{{ child.label }}</span>
@@ -83,9 +89,10 @@ interface Option {
 }
 
 interface Props {
-  modelValue: (string | number)[]
+  modelValue: (string | number | object)[]
   options: Option[]
   clearable?: boolean
+  valueKey?: string
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -108,9 +115,7 @@ const localModelValue = computed({
 
 const isOptionSelected = (option: Option) => {
   if (option.children) {
-    return option.children.every((child) =>
-      (localModelValue.value).includes(child.value)
-    )
+    return option.children.every((child) => localModelValue.value.includes(child.value))
   }
 
   return localModelValue.value.includes(option.value)
@@ -119,12 +124,8 @@ const isOptionSelected = (option: Option) => {
 const isOptionIndeterminate = (option: Option) => {
   if (option.children) {
     return (
-      !option.children.every((child) =>
-        localModelValue.value.includes(child.value)
-      ) &&
-      option.children.some((child) =>
-        localModelValue.value.includes(child.value)
-      )
+      !option.children.every((child) => localModelValue.value.includes(child.value)) &&
+      option.children.some((child) => localModelValue.value.includes(child.value))
     )
   }
 
@@ -156,12 +157,14 @@ const toggleParentCollapse = (parentValue: number | string) => {
 
   valueIndex === -1
     ? collapsedParents.value.push(parentValue)
-    : collapsedParents.value.splice(valueIndex, 1);
+    : collapsedParents.value.splice(valueIndex, 1)
 }
 </script>
 
 <style lang="scss">
+// Multi Select
 .am-multi-select {
+  // Item
   &__item {
     display: flex;
     align-items: center;
@@ -194,6 +197,7 @@ const toggleParentCollapse = (parentValue: number | string) => {
     }
   }
 
+  // Children
   &__children {
     margin-left: 24px;
     border-left: 1px solid var(--theme-divider);
@@ -207,26 +211,71 @@ const toggleParentCollapse = (parentValue: number | string) => {
       grid-template-rows: 0fr;
     }
 
+    // Items
     &__items {
       overflow: hidden;
 
+      // Child
       &__child {
         justify-content: space-between;
       }
     }
   }
 
-  .el-tag.el-tag--info {
-    background-color: var(--theme-main-danube-o20);
-    color: var(--map-base-yankees-text-0);
+  // Tag
+  .el-tag {
+    // Tag Info
+    &.el-tag--info {
+      padding: 2px 4px 2px 8px;
+      background-color: var(--theme-main-danube-o20);
+      color: var(--map-base-yankees-text-0);
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 20px;
+    }
+
+    // Not Closable
+    &:not(.is-closable) {
+      padding: 2px 4px;
+    }
+
+    // Tag Close
+    .el-tag__close {
+      height: 16px;
+      width: 16px;
+      font-size: unset;
+      border-radius: 4px;
+      @include flipProperty('margin-left', 'margin-right', 4px);
+
+      // SVG
+      svg {
+        display: none;
+      }
+
+      // Before
+      &:before {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-style: normal;
+        font-family: 'icomoon', serif;
+        color: var(--map-base-danube-symbol-2);
+        content: '\e900';
+        font-weight: 400;
+        height: 16px;
+        width: 16px;
+      }
+
+      // Hover
+      &:hover {
+        background-color: var(--theme-main-danube-o20);
+      }
+    }
   }
 
+  // Tag Icon
   .el-tag .el-icon {
     color: var(--map-base-yankees-text-0);
-
-    &:hover {
-      background-color: transparent;
-    }
   }
 }
 </style>
