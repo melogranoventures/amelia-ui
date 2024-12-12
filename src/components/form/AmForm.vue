@@ -19,8 +19,8 @@ const clearValidate = (props = undefined) => {
   elForm.value?.clearValidate(props)
 }
 
-const validateField = (field: string) => {
-  elForm.value?.validateField(field)
+const validateField = async (field: string, callback?: FormValidateCallback | undefined) => {
+  return await elForm.value?.validateField(field, callback)
 }
 
 const validate = async (callback?: FormValidateCallback | undefined) => {

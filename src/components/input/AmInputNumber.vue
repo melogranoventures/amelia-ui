@@ -82,6 +82,11 @@ defineExpose({
       // Disabled
       &.is-disabled {
         opacity: 0.5;
+
+        // Button
+        button {
+          cursor: not-allowed;
+        }
       }
     }
 

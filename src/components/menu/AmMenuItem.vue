@@ -4,19 +4,14 @@
     v-bind="{ ...$props, ...$attrs }"
     :class="[!isMobile ? 'regular-16' : 'medium-14', { 'is-invalid': props.isInvalid }]"
   >
-    <AmIcon :color="iconColor" :name="props.iconName" :category="props.iconCategory" />
-    <span v-if="!props.iconOnly">
-      {{ props.label }}
-    </span>
-    <template v-if="$slots.title && !props.iconOnly" #title>
-      <slot name="title" />
-    </template>
-    <AmIcon
-      v-if="props.isInvalid"
-      class="am-ml-auto"
-      color="var(--map-status-error-symbol-1)"
-      name="warning"
-    />
+    <div class="am-flex am-align-items-center am-gap-8 am-flex-1">
+      <AmIcon :color="iconColor" :name="props.iconName" :category="props.iconCategory" />
+      <span v-if="!props.iconOnly && !$slots.default">
+        {{ props.label }}
+      </span>
+      <slot v-if="$slots.default" />
+    </div>
+    <AmIcon v-if="props.isInvalid" color="var(--map-status-error-symbol-1)" name="warning" />
   </ElMenuItem>
 </template>
 
@@ -29,7 +24,7 @@ const { isMobile } = utilResponsive()
 
 type Props = {
   iconName: string
-  label: string
+  label?: string
   index: string
   isActive: boolean
   iconOnly: boolean

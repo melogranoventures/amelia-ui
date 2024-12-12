@@ -16,6 +16,7 @@
       :name="props.icon"
       :category="props.iconCategory"
       :type="props.iconType"
+      size="l"
     />
     <span v-if="$slots.default && props.showLabel"><slot></slot></span>
     <AmIcon

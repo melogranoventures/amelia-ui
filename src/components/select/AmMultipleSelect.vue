@@ -115,18 +115,32 @@ const localModelValue = computed({
 
 const isOptionSelected = (option: Option) => {
   if (option.children) {
-    return option.children.every((child) => localModelValue.value.includes(child.value))
+    return option.children.every((child) =>
+      props.valueKey
+        ? localModelValue.value.some((val) => val[props.valueKey] === child.value)
+        : localModelValue.value.includes(child.value)
+    )
   }
 
-  return localModelValue.value.includes(option.value)
+  return props.valueKey
+    ? localModelValue.value.some((val) => val[props.valueKey] === option.value)
+    : localModelValue.value.includes(option.value)
 }
 
 const isOptionIndeterminate = (option: Option) => {
   if (option.children) {
-    return (
-      !option.children.every((child) => localModelValue.value.includes(child.value)) &&
-      option.children.some((child) => localModelValue.value.includes(child.value))
+    const hasSelected = option.children.some((child) =>
+      props.valueKey
+        ? localModelValue.value.some((val) => val[props.valueKey] === child.value)
+        : localModelValue.value.includes(child.value)
     )
+    const allSelected = option.children.every((child) =>
+      props.valueKey
+        ? localModelValue.value.some((val) => val[props.valueKey] === child.value)
+        : localModelValue.value.includes(child.value)
+    )
+
+    return hasSelected && !allSelected
   }
 
   return false
@@ -140,10 +154,12 @@ const onParentClick = (option: Option) => {
       continue
     }
 
-    const valueIndex = localModelValue.value.findIndex((modelValue) => modelValue === child.value)
+    const valueIndex = props.valueKey
+      ? localModelValue.value.findIndex((val) => val[props.valueKey] === child.value)
+      : localModelValue.value.findIndex((val) => val === child.value)
 
     if (valueIndex === -1) {
-      localModelValue.value.push(child.value)
+      localModelValue.value.push(props.valueKey ? child : child.value)
     } else {
       localModelValue.value.splice(valueIndex, 1)
     }

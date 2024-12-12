@@ -19,6 +19,11 @@ $font-weight-bold: 700;
   color: var(--theme-main-text--2) !important;
 }
 
+/* Danger */
+.text-danger {
+  color: var(--map-status-error-symbol-0) !important;
+}
+
 /* Link */
 .text-link {
   color: var(--map-brand-primary-symbol-0) !important;

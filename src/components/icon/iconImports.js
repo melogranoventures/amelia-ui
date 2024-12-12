@@ -20,6 +20,7 @@ import GlobalFillChatRoundDots from '@/assets/icons/global/fill/chat-round-dots.
 import GlobalFillCheck1 from '@/assets/icons/global/fill/check-1.svg?component'
 import GlobalFillCheck2 from '@/assets/icons/global/fill/check-2.svg?component'
 import GlobalFillCheckCircle from '@/assets/icons/global/fill/check-circle.svg?component'
+import GlobalFillCheckCircleStatus from '@/assets/icons/global/fill/check-circle-status.svg?component'
 import GlobalFillCheck from '@/assets/icons/global/fill/check.svg?component'
 import GlobalFillClockCircle from '@/assets/icons/global/fill/clock-circle.svg?component'
 import GlobalFillClockSquare from '@/assets/icons/global/fill/clock-square.svg?component'
@@ -869,6 +870,7 @@ export default {
       'check-1': GlobalFillCheck1,
       'check-2': GlobalFillCheck2,
       'check-circle': GlobalFillCheckCircle,
+      'check-circle-status': GlobalFillCheckCircleStatus,
       check: GlobalFillCheck,
       'clock-circle': GlobalFillClockCircle,
       'clock-square': GlobalFillClockSquare,
