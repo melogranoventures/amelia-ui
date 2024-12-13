@@ -62,3 +62,5 @@ export { default as AmMessage } from '@/plugins/amMessage.ts'
 // Types
 export type { UploadUserFile } from 'element-plus'
 export type { IconCategory } from '@/types/icon-types'
+export type { FormInstance, FormValidateCallback } from 'element-plus'
+export type { RuleItem, ValidateError, ValidateFieldsError } from 'async-validator'
