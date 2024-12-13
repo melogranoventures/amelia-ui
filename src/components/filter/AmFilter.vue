@@ -240,7 +240,9 @@ const localModelValue = computed({
     return props.modelValue
   },
   set(value) {
+    console.log('set', value)
     emit('update:modelValue', value)
+    emit('change', value)
   }
 })
 
@@ -311,11 +313,10 @@ const closeFilterOptions = () => {
 const selectOption = (value: number | string) => {
   if (Array.isArray(localModelValue.value)) {
     const valueIndex = localModelValue.value.findIndex((entity) => entity === value)
-
     if (valueIndex === -1) {
-      localModelValue.value.push(value)
+      localModelValue.value = [...localModelValue.value, value]
     } else {
-      localModelValue.value.splice(valueIndex, 1)
+      localModelValue.value = localModelValue.value.filter((entity) => entity !== value)
     }
   } else {
     localModelValue.value = value

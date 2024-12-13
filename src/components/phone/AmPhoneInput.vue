@@ -583,6 +583,7 @@ const getThreeLetterCode = (twoLetterCode: string) => {
 
       // Input Wrapper
       .m-input-wrapper {
+        width: 100%;
         @include flipProperty('border-top-right-radius', 'border-top-left-radius', 8px !important);
         @include flipProperty(
           'border-bottom-right-radius',
