@@ -15,6 +15,7 @@
       'is-clearable': localModelValue && props.clearable,
       'has-value': hasValue
     }"
+    :fit-input-width="props.fitInputWidth"
   >
     <template v-if="props.iconStart || !!useSlots()['prefix']" #prefix>
       <AmIcon
@@ -29,11 +30,9 @@
     <template v-if="!!useSlots()['header']" #header>
       <slot name="header" />
     </template>
-
     <template v-if="!!useSlots()['empty']" #empty>
       <slot name="empty" />
     </template>
-
     <template v-if="!!useSlots()['footer']" #footer>
       <slot name="footer" />
     </template>
@@ -56,12 +55,14 @@ interface Props {
   multiple?: boolean
   fullWidth?: boolean
   popperBackground?: 'level-2-foreground' | 'level-1-foreground'
+  fitInputWidth?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
   popperBackground: 'level-2-foreground',
   iconStartCategory: 'global',
-  iconStartType: 'fill'
+  iconStartType: 'fill',
+  fitInputWidth: true
 })
 
 const emit = defineEmits(['update:modelValue'])

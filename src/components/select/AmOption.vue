@@ -33,5 +33,12 @@ const props = defineProps<{
     fill: var(--map-base-danube-symbol-2);
     @include flipProperty('margin-left', 'margin-right', -4px);
   }
+
+  // Span
+  span {
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;  
+  }
 }
 </style>
