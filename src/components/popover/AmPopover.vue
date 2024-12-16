@@ -11,7 +11,11 @@
       <template #reference>
         <slot name="reference" />
       </template>
-      <slot v-if="$slots.default" />
+      <AmScrollbar v-if="$slots.default">
+        <div class="am-popover__content">
+          <slot />
+        </div>
+      </AmScrollbar>
     </ElPopover>
   </div>
 </template>
@@ -19,6 +23,7 @@
 <script setup lang="ts">
 import { ref, type Ref } from 'vue'
 import { ElPopover } from 'element-plus'
+import AmScrollbar from '../scrollbar/AmScrollbar.vue'
 
 interface Props {
   popperClass?: string
@@ -59,7 +64,23 @@ defineExpose({
     gap: 4px;
     flex-direction: column;
     color: var(--map-base-yankees-text--1);
-    max-width: 93%;
+    max-height: 280px;
+    // max-width: 93%;
+
+    // Desktop Large
+    @include desktop-large {
+      max-height: 320px;
+    }
+
+    // Content
+    .am-popover__content {
+      max-height: 280px;
+
+      // Desktop Large
+      @include desktop-large {
+        max-height: 320px;
+      }
+    }
 
     // Level 2 Background
     &.level-2-background {
