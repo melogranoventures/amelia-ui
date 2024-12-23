@@ -712,7 +712,7 @@ defineExpose({
           padding 200ms ease-in;
         opacity: 1;
         line-height: 13px;
-        height: 13px;
+        height: 14px;
       }
 
       // Tooltip
