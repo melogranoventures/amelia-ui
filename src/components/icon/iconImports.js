@@ -14,6 +14,7 @@ import GlobalFillCalendarSearch from '@/assets/icons/global/fill/calendar-search
 import GlobalFillCalendarSpecialDate from '@/assets/icons/global/fill/calendar-special-date.svg?component'
 import GlobalFillCart from '@/assets/icons/global/fill/cart.svg?component'
 import GlobalFillCartCheck from '@/assets/icons/global/fill/cart-check.svg?component'
+import GlobalFillCartPlus from '@/assets/icons/global/fill/cart-plus.svg?component'
 import GlobalFillCartCross from '@/assets/icons/global/fill/cart-cross.svg?component'
 import GlobalFillCc from '@/assets/icons/global/fill/cc.svg?component'
 import GlobalFillChatRoundDots from '@/assets/icons/global/fill/chat-round-dots.svg?component'
@@ -864,6 +865,7 @@ export default {
       'calendar-special-date': GlobalFillCalendarSpecialDate,
       cart: GlobalFillCart,
       'cart-check': GlobalFillCartCheck,
+      'cart-plus': GlobalFillCartPlus,
       'cart-cross': GlobalFillCartCross,
       cc: GlobalFillCc,
       'chat-round-dots': GlobalFillChatRoundDots,
