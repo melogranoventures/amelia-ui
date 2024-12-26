@@ -86,6 +86,11 @@ defineExpose({
         // Button
         button {
           cursor: not-allowed;
+
+          // Transition
+          .am-button-action__transition {
+            display: none;
+          }
         }
       }
     }

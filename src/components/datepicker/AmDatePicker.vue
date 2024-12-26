@@ -280,10 +280,10 @@ const prefixIconColorWhenActiveComputed = computed(() => {
   display: flex;
   flex-direction: column;
   align-items: center;
-  border: none;
+  border: none !important;
   box-shadow:
     0px 12px 32px 4px rgba(0, 0, 0, 0.04),
-    0px 8px 20px 0px rgba(0, 0, 0, 0.08);
+    0px 8px 20px 0px rgba(0, 0, 0, 0.08) !important;
   border-radius: 4px;
   background: var(--theme-ground-level-2-foreground);
 
@@ -309,7 +309,7 @@ const prefixIconColorWhenActiveComputed = computed(() => {
 
   // Date Picker Panel
   .el-picker-panel {
-    border-radius: 0;
+    border-radius: 4px;
 
     // Panel Body
     .el-picker-panel__body {
@@ -356,8 +356,7 @@ const prefixIconColorWhenActiveComputed = computed(() => {
                 // Prev & Next Month
                 &.prev-month,
                 &.next-month {
-                  color: var(--theme-main-text-0);
-                  opacity: 0.5;
+                  color: var(--theme-main-text--1);
                 }
 
                 // Loading
@@ -382,6 +381,19 @@ const prefixIconColorWhenActiveComputed = computed(() => {
                       content-visibility: hidden;
                       border-radius: 4px;
                       animation: el-skeleton-loading 1.4s ease infinite;
+                    }
+                  }
+                }
+
+                // Disabled
+                &.disabled {
+                  // Cell
+                  .el-date-table-cell {
+                    background: var(--theme-main-danube-o10);
+
+                    // Cell Text
+                    .el-date-table-cell__text {
+                      color: var(--theme-main-text--1);
                     }
                   }
                 }
@@ -446,7 +458,7 @@ const prefixIconColorWhenActiveComputed = computed(() => {
                 &.in-range {
                   // Cell
                   .el-date-table-cell {
-                    background-color: var(--theme-main-danube-o10);
+                    background-color: var(--theme-main-brand-o10);
                   }
                 }
 
