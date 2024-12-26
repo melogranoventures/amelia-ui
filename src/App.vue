@@ -20,6 +20,24 @@
       :label="option.label"
     />
   </el-select>
+  <AmStatusDropdownButton
+    v-model="status"
+    type="success"
+    icon="check-circle"
+    :loading="loadingStatus"
+  >
+    Approved
+  </AmStatusDropdownButton>
+  <AmButtonAction
+    priority="secondary"
+    type="ghost"
+    icon-start="arrow-up"
+    icon-start-category="arrows"
+    icon-start-type="outline"
+    @click="loadingStatus = !loadingStatus"
+  >
+    Approved
+  </AmButtonAction>
   <AmButtonOption
     priority="secondary"
     type="ghost"
@@ -41,6 +59,7 @@ import AmSwitch from '@/components/switch/AmSwitch.vue'
 import AmSelect from '@/components/select/AmSelect.vue'
 import AmOption from '@/components/select/AmOption.vue'
 import AmMultipleSelect from '@/components/select/AmMultipleSelect.vue'
+import AmStatusDropdownButton from './components/status-dropdown/AmStatusDropdownButton.vue'
 
 const select = ref({
   value1: '',
@@ -50,6 +69,8 @@ const select = ref({
 const input = ref({
   value1: ''
 })
+
+const loadingStatus = ref(false)
 
 const activeName = ref('first')
 

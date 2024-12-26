@@ -421,7 +421,7 @@ watch(
 )
 
 watch(
-  () => (slots.default ? slots.default() : []),
+  () => (slots.default ? slots.default({}) : []),
   (newSlotContent) => {
     const newColumns: TableColumn[] = []
     const fixedLeftColumns: TableColumn[] = []
