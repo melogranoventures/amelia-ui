@@ -142,6 +142,7 @@
       virtual-triggering
       popper-class="am-filter-popover"
       popper-background="level-2-foreground"
+      :is-with-scrollbar="false"
       @before-enter="isOpen = true"
       @after-leave="closeFilterOptions()"
     >
