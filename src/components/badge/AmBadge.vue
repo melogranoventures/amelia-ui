@@ -45,6 +45,9 @@ const props = withDefaults(defineProps<Props>(), {
 </script>
 
 <style lang="scss">
+@use 'sass:map';
+@use 'sass:list';
+
 // Define variables for common values
 $badge-heights: (
   'l': 32px,
@@ -58,7 +61,7 @@ $badge-radius: 16px;
 
 // Mixin for badge sizes
 @mixin badge-size($size) {
-  height: map-get($badge-heights, $size);
+  height: map.get($badge-heights, $size);
   padding: if($size == 's' or $size == 'd', $badge-padding-default, 0 $badge-padding-large);
 }
 
@@ -98,54 +101,54 @@ $badge-radius: 16px;
     $values
       in (
         'white': (
-          var(--theme-ground-level-2-background),
-          var(--map-accent-purple-symbol-1)
-        ),
+            var(--theme-ground-level-2-background),
+            var(--map-accent-purple-symbol-1)
+          ),
         'dusk': (
-          var(--theme-main-danube-o10),
-          var(--map-accent-blossom-symbol-2)
-        ),
+            var(--theme-main-danube-o10),
+            var(--map-accent-blossom-symbol-2)
+          ),
         'red': (
-          var(--theme-accent-error-o10),
-          var(--map-status-error-symbol-1)
-        ),
+            var(--theme-accent-error-o10),
+            var(--map-status-error-symbol-1)
+          ),
         'orange': (
-          var(--theme-accent-warning-o10),
-          var(--map-status-warning-symbol-1)
-        ),
+            var(--theme-accent-warning-o10),
+            var(--map-status-warning-symbol-1)
+          ),
         'yellow': (
-          var(--theme-accent-yellow-o10),
-          var(--map-accent-yellow-symbol-2)
-        ),
+            var(--theme-accent-yellow-o10),
+            var(--map-accent-yellow-symbol-2)
+          ),
         'magenta': (
-          var(--theme-accent-magenta-o10),
-          var(--map-accent-magenta-symbol-0)
-        ),
+            var(--theme-accent-magenta-o10),
+            var(--map-accent-magenta-symbol-0)
+          ),
         'purple': (
-          var(--theme-accent-purple-o10),
-          var(--map-accent-purple-symbol-1)
-        ),
+            var(--theme-accent-purple-o10),
+            var(--map-accent-purple-symbol-1)
+          ),
         'leaf': (
-          var(--theme-accent-success-o10),
-          var(--map-status-success-symbol-1)
-        ),
+            var(--theme-accent-success-o10),
+            var(--map-status-success-symbol-1)
+          ),
         'ocean': (
-          var(--theme-accent-ocean-o10),
-          var(--map-accent-ocean-symbol-1)
-        ),
+            var(--theme-accent-ocean-o10),
+            var(--map-accent-ocean-symbol-1)
+          ),
         'skyBlue': (
-          var(--theme-accent-sky-blue-o10),
-          var(--map-accent-sky-blue-symbol-1)
-        ),
+            var(--theme-accent-sky-blue-o10),
+            var(--map-accent-sky-blue-symbol-1)
+          ),
         'primary': (
-          var(--theme-main-brand-o10),
-          var(--map-brand-primary-symbol-1)
-        )
+            var(--theme-main-brand-o10),
+            var(--map-brand-primary-symbol-1)
+          )
       )
   {
     &.color-#{$color} {
-      background-color: nth($values, 1);
-      color: nth($values, 2);
+      background-color: list.nth($values, 1);
+      color: list.nth($values, 2);
     }
   }
 }

@@ -114,6 +114,8 @@ const getIconSize = () => {
 </script>
 
 <style lang="scss">
+@use 'sass:list';
+
 $icon-start: '.am-button-action__icon-start';
 $icon-end: '.am-button-action__icon-end';
 $transition: '.am-button-action__transition';
@@ -248,12 +250,12 @@ $type-ghost: '.am-button-action__type__ghost';
 
   // Priority Styles
   @mixin priorityStyles($priority, $colors: ()) {
-    $fill-color: nth($colors, 1);
-    $text-color: nth($colors, 2);
-    $border-focus-color: nth($colors, 3);
-    $hover-fill-fill: nth($colors, 4);
-    $hover-fill-border-ghost: if(length($colors) >= 5, nth($colors, 5), nth($colors, 4));
-    $text-color-border-ghost: if(length($colors) >= 6, nth($colors, 6), nth($colors, 2));
+    $fill-color: list.nth($colors, 1);
+    $text-color: list.nth($colors, 2);
+    $border-focus-color: list.nth($colors, 3);
+    $hover-fill-fill: list.nth($colors, 4);
+    $hover-fill-border-ghost: if(list.length($colors) >= 5, list.nth($colors, 5), list.nth($colors, 4));
+    $text-color-border-ghost: if(list.length($colors) >= 6, list.nth($colors, 6), list.nth($colors, 2));
 
     // Priority
     &__priority__#{$priority} {
@@ -400,15 +402,15 @@ $type-ghost: '.am-button-action__type__ghost';
   // Iterate over each size to apply styles
   @each $size, $values in $sizes {
     &__size__#{$size} {
-      height: nth($values, 1);
-      font-size: nth($values, 2);
-      line-height: nth($values, 3);
-      padding: 0 nth($values, 4);
-      gap: nth($values, 5);
+      height: list.nth($values, 1);
+      font-size: list.nth($values, 2);
+      line-height: list.nth($values, 3);
+      padding: 0 list.nth($values, 4);
+      gap: list.nth($values, 5);
 
       // For icon only buttons
       &.is-icon-only {
-        width: nth($values, 1);
+        width: list.nth($values, 1);
         padding: 0;
 
         // Adjust spinner container for icon only buttons
@@ -419,7 +421,7 @@ $type-ghost: '.am-button-action__type__ghost';
 
       // Spinner
       .am-button-action__spinner {
-        padding: nth($values, 6);
+        padding: list.nth($values, 6);
       }
     }
   }

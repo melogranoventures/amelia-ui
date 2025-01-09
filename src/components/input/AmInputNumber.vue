@@ -55,6 +55,8 @@ defineExpose({
 </script>
 
 <style lang="scss">
+@use '@/assets/scss/abstracts/mixins' as *;
+
 // Input Number
 .am-input-number {
   // Element Input Number

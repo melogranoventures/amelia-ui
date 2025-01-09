@@ -1,3 +1,6 @@
+@use 'sass:selector';
+@use 'variables' as *;
+
 // Transitions
 @mixin transition($property: all, $duration: 0.2s, $timing-function: ease, $delay: 0s) {
   & {
@@ -27,7 +30,7 @@
 
 // Theme Dark
 @mixin dark() {
-  @at-root #{selector-nest(':root .am-theme-dark ', &)} {
+  @at-root #{selector.nest(':root .am-theme-dark ', &)} {
     @content;
   }
 }

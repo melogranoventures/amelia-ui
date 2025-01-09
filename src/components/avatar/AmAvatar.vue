@@ -63,6 +63,8 @@ const getRemainingFontSize = () => {
 </script>
 
 <style lang="scss">
+@use 'sass:map';
+
 $sizes: (
   'xxs': (
     'wrapper': 18px,
@@ -132,13 +134,13 @@ $sizes: (
 
   @each $key, $blocks in $sizes {
     &.size-#{$key} {
-      height: map-get($blocks, 'wrapper');
-      width: map-get($blocks, 'wrapper');
+      height: map.get($blocks, 'wrapper');
+      width: map.get($blocks, 'wrapper');
 
       // Circle
       .am-avatar__circle {
-        width: map-get($blocks, 'circle');
-        height: map-get($blocks, 'circle');
+        width: map.get($blocks, 'circle');
+        height: map.get($blocks, 'circle');
       }
     }
   }

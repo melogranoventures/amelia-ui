@@ -1,3 +1,3 @@
-@import 'primitives/all';
-@import 'theme/all';
-@import 'map/all';
+@forward 'primitives/all';
+@forward 'theme/all';
+@forward 'map/all';

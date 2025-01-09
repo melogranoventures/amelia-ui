@@ -1,3 +1,7 @@
+@use '../primitives/ground' as *;
+@use '../primitives/base' as *;
+@use '../../abstracts/functions' as *;
+
 /** Light **/
 :root {
   --theme-divider: #{$primitive-divider-light};

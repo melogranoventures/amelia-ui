@@ -1,4 +1,4 @@
-@import 'brand';
-@import 'accent';
-@import 'base';
-@import 'status';
+@forward 'brand';
+@forward 'accent';
+@forward 'base';
+@forward 'status';

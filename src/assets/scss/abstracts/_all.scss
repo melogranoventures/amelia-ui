@@ -1,4 +1,4 @@
-@import 'variables';
-@import 'mixins';
-@import 'functions';
-@import 'spacing';
+@forward 'variables';
+@forward 'mixins';
+@forward 'functions';
+@forward 'spacing';

@@ -83,6 +83,8 @@ const computedMaxWidth = computed(() => {
 </script>
 
 <style lang="scss">
+@use 'sass:list';
+
 // Status Dropdown Button
 .am-status-dropdown-button {
   display: flex;
@@ -225,31 +227,31 @@ const computedMaxWidth = computed(() => {
   // Type Styles
   @each $type, $colors in $types {
     &__type__#{$type} {
-      background-color: nth($colors, 2);
-      --spinner-line-color: #{nth($colors, 1)};
+      background-color: list.nth($colors, 2);
+      --spinner-line-color: #{list.nth($colors, 1)};
 
       // Text
       span {
-        color: nth($colors, 1);
+        color: list.nth($colors, 1);
       }
 
       // Icon
       .am-icon.am-status-dropdown-button__icon .am-icon__svg {
-        fill: nth($colors, 1) !important;
-        stroke: nth($colors, 1) !important;
+        fill: list.nth($colors, 1) !important;
+        stroke: list.nth($colors, 1) !important;
         @include transition();
       }
 
       // Arrow
       .am-icon.am-status-dropdown-button__arrow .am-icon__svg {
-        fill: nth($colors, 1) !important;
-        stroke: nth($colors, 1) !important;
+        fill: list.nth($colors, 1) !important;
+        stroke: list.nth($colors, 1) !important;
         @include transition();
       }
 
       // Hover
       &.is-editable:hover:not(:active):not(.is-loading) {
-        background-color: nth($colors, 3);
+        background-color: list.nth($colors, 3);
       }
     }
   }
@@ -296,10 +298,10 @@ const computedMaxWidth = computed(() => {
   // Iterate over each size to apply styles
   @each $size, $values in $sizes {
     &__size__#{$size} {
-      height: nth($values, 1);
-      gap: nth($values, 2);
-      padding: 0 nth($values, 3);
-      font-size: nth($values, 4);
+      height: list.nth($values, 1);
+      gap: list.nth($values, 2);
+      padding: 0 list.nth($values, 3);
+      font-size: list.nth($values, 4);
       font-weight: 500;
 
       // Icon Only
@@ -307,12 +309,12 @@ const computedMaxWidth = computed(() => {
         display: flex;
         justify-content: center;
         padding: 0;
-        width: nth($values, 1);
+        width: list.nth($values, 1);
       }
 
       // Spinner
       .am-status-dropdown-button__spinner {
-        padding: nth($values, 5);
+        padding: list.nth($values, 5);
       }
     }
   }

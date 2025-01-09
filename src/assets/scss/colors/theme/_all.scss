@@ -1,5 +1,5 @@
-@import 'ground';
-@import 'black-and-white';
-@import 'main';
-@import 'accent';
-@import 'logo';
+@forward 'ground';
+@forward 'black-and-white';
+@forward 'main';
+@forward 'accent';
+@forward 'logo';

@@ -74,6 +74,8 @@ const getIconSize = () => {
 </script>
 
 <style lang="scss">
+@use 'sass:list';
+
 $icon-start: '.am-button-expanding__icon-start';
 $icon-end: '.am-button-expanding__icon-end';
 $transition: '.am-button-expanding__transition';
@@ -275,15 +277,15 @@ $transition: '.am-button-expanding__transition';
   // Iterate over each size to apply styles
   @each $size, $values in $sizes {
     &__size__#{$size} {
-      height: nth($values, 1);
-      font-size: nth($values, 2);
-      line-height: nth($values, 3);
-      padding: 0 nth($values, 4);
-      gap: nth($values, 5);
+      height: list.nth($values, 1);
+      font-size: list.nth($values, 2);
+      line-height: list.nth($values, 3);
+      padding: 0 list.nth($values, 4);
+      gap: list.nth($values, 5);
 
       // For icon only buttons
       &.is-icon-only {
-        width: nth($values, 1);
+        width: list.nth($values, 1);
         padding: 0;
       }
     }

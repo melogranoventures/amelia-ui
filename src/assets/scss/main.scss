@@ -1,4 +1,4 @@
-@import 'abstracts/all';
-@import 'colors/all';
-@import 'base/all';
-@import 'overrides/all';
+@forward 'abstracts/all';
+@forward 'colors/all';
+@forward 'base/all';
+@forward 'overrides/all';
