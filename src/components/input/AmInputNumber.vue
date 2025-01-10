@@ -135,11 +135,15 @@ defineExpose({
     &.am-input-number__size {
       // Default
       &__d {
-        // Element Input Wrapper
-        .el-input__wrapper {
-          // Native Input
-          input {
-            height: 38px;
+        // Element Input
+        .el-input {
+          height: 40px;
+          // Element Input Wrapper
+          .el-input__wrapper {
+            // Native Input
+            input {
+              height: 38px;
+            }
           }
         }
       }
@@ -165,17 +169,25 @@ defineExpose({
 
       // Large
       &__l {
-        // Native Input
-        input {
-          height: 42px;
+        // Element Input
+        .el-input {
+          height: 44px;
+          // Native Input
+          input {
+            height: 42px;
+          }
         }
       }
 
       // Extra Large
       &__xl {
-        // Native Input
-        input {
-          height: 46px;
+        // Element Input
+        .el-input {
+          height: 48px;
+          // Native Input
+          input {
+            height: 46px;
+          }
         }
       }
     }
