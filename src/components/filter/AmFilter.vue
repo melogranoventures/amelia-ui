@@ -393,6 +393,7 @@ const executeRemoteMethod = async (value: string) => {
     cursor: pointer;
     color: var(--map-base-yankees-text-0);
     height: var(--button-height);
+    box-sizing: border-box;
     @include transition(all, 0.3s);
 
     // Placeholder
