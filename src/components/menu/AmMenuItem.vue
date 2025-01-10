@@ -6,10 +6,10 @@
   >
     <div class="am-flex am-align-items-center am-gap-8 am-flex-1">
       <AmIcon :color="iconColor" :name="props.iconName" :category="props.iconCategory" />
-      <span v-if="!props.iconOnly && !$slots.default">
+      <span v-if="!$slots.default && !props.iconOnly">
         {{ props.label }}
       </span>
-      <slot v-if="$slots.default" />
+      <slot v-if="$slots.default && !props.iconOnly" />
     </div>
     <AmIcon v-if="props.isInvalid" color="var(--map-status-error-symbol-1)" name="warning" />
   </ElMenuItem>
