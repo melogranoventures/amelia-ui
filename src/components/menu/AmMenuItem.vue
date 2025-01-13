@@ -4,14 +4,21 @@
     v-bind="{ ...$props, ...$attrs }"
     :class="[!isMobile ? 'regular-16' : 'medium-14', { 'is-invalid': props.isInvalid }]"
   >
-    <div class="am-flex am-align-items-center am-gap-8 am-flex-1">
+    <div class="am-menu-item__content">
       <AmIcon :color="iconColor" :name="props.iconName" :category="props.iconCategory" />
-      <span v-if="!$slots.default && !props.iconOnly">
-        {{ props.label }}
-      </span>
-      <slot v-if="$slots.default && !props.iconOnly" />
+      <div class="am-menu-item__content__label">
+        <span v-if="!$slots.default">
+          {{ props.label }}
+        </span>
+        <slot v-if="$slots.default" />
+      </div>
     </div>
-    <AmIcon v-if="props.isInvalid" color="var(--map-status-error-symbol-1)" name="warning" />
+    <AmIcon
+      v-if="props.isInvalid"
+      class="am-menu-item__error-icon"
+      color="var(--map-status-error-symbol-1)"
+      name="warning"
+    />
   </ElMenuItem>
 </template>
 
@@ -27,7 +34,6 @@ type Props = {
   label?: string
   index: string
   isActive: boolean
-  iconOnly: boolean
   iconCategory?: IconCategory
   isInvalid?: boolean
 }
@@ -55,5 +61,63 @@ const iconColor = computed(() => {
   gap: 8px;
   height: 48px;
   flex: 1;
+  position: relative;
+
+  // Content
+  &__content {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    flex-direction: column;
+    padding: 10px 0 8px;
+
+    // Tablet & Up
+    @include tablet-and-up {
+      flex-direction: row;
+      gap: 8px;
+      padding: 0;
+    }
+
+    // Label
+    &__label {
+      flex: 1;
+
+      // Tablet Only
+      @include tablet-only {
+        display: none;
+      }
+    }
+  }
+
+  // Error Icon
+  &__error-icon {
+    display: none;
+
+    // Tablet & Up
+    @include tablet-and-up {
+      display: block;
+      position: absolute;
+      right: -12px;
+      top: -12px;
+    }
+
+    // Desktop Small & Up
+    @include desktop-small-and-up {
+      display: block;
+      position: initial;
+    }
+  }
+
+  // Invalid
+  &.is-invalid {
+    // Content
+    .am-menu-item__content {
+      // Label
+      &__label {
+        color: var(--map-status-error-symbol-0);
+      }
+    }
+  }
 }
 </style>

@@ -12,6 +12,11 @@
   display: flex;
   overflow-y: auto;
 
+  // Tablet Only
+  @include tablet-only {
+    overflow: visible;
+  }
+
   // Menu
   .am-menu {
     // Element Menu
@@ -20,8 +25,12 @@
       background-color: transparent;
       display: flex;
       flex-direction: column;
-      gap: 4px;
       flex-grow: 1;
+
+      // Tablet & Up
+      @include tablet-and-up {
+        gap: 4px;
+      }
 
       // Menu Item
       .am-menu-item {
@@ -85,14 +94,22 @@
 
           // Active
           &.is-active {
+            // After
             &:after {
               content: '';
-              height: 2px;
+              height: 3px;
               width: 50%;
               position: absolute;
               border-radius: 42px 42px 0 0;
-              bottom: 0;
+              bottom: -1px;
               background-color: var(--map-brand-primary-fill-0);
+            }
+
+            // Invalid
+            &.is-invalid {
+              &:after {
+                background-color: var(--map-status-error-symbol-0);
+              }
             }
           }
         }

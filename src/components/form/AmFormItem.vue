@@ -672,12 +672,15 @@ defineExpose({
   &:focus-within :not(.el-form-item.is-disabled):not(.is-static-label),
   .is-active:not(.is-disabled),
   .has-value {
+    // Without Label
     &.without-label {
+      // Label
       .el-form-item__label {
         transition: none;
         top: 0 !important;
         margin: 0;
 
+        // Span
         > span {
           &:after {
             margin-left: 0 !important;

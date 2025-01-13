@@ -1,50 +1,47 @@
 <template>
-  <AmButtonOption class="theme-switch" active input-size="l" type="border" @click="toggleTheme">
-    Switch Theme
-  </AmButtonOption>
+  <div @click="logClickedElement">
+    <AmButtonOption class="theme-switch" active input-size="l" type="border" @click="toggleTheme">
+      Switch Theme
+    </AmButtonOption>
 
-  <AmMultipleSelect v-model="value1" :options="options" />
-  <AmSelect v-model="value1" multiple>
-    <AmOption
-      v-for="option in options"
-      :key="option.value"
-      :value="option.value"
-      :label="option.label"
+    <br />
+    <br />
+    <br />
+    <AmFormItem label="Select">
+      <AmSelect v-model="value1" clearable :automatic-dropdown="true" filterable>
+        <AmOption
+          v-for="option in options"
+          :key="option.value"
+          :value="option.value"
+          :label="option.label"
+        />
+      </AmSelect>
+    </AmFormItem>
+    <br />
+    <br />
+    <AmFormItem label="Select">
+      <AmDatePicker v-model="value3" clearable />
+    </AmFormItem>
+    <br />
+    <br />
+    <AmButtonAction
+      priority="secondary"
+      type="ghost"
+      icon-start="arrow-up"
+      icon-start-category="arrows"
+      icon-start-type="outline"
+      @click="loadingStatus = !loadingStatus"
+    >
+      Approved
+    </AmButtonAction>
+    <AmButtonOption
+      priority="secondary"
+      type="ghost"
+      icon-start="arrow-up"
+      icon-start-category="arrows"
+      icon-start-type="outline"
     />
-  </AmSelect>
-  <el-select v-model="value1" multiple>
-    <el-option
-      v-for="option in options"
-      :key="option.value"
-      :value="option.value"
-      :label="option.label"
-    />
-  </el-select>
-  <AmStatusDropdownButton
-    v-model="status"
-    type="success"
-    icon="check-circle"
-    :loading="loadingStatus"
-  >
-    Approved
-  </AmStatusDropdownButton>
-  <AmButtonAction
-    priority="secondary"
-    type="ghost"
-    icon-start="arrow-up"
-    icon-start-category="arrows"
-    icon-start-type="outline"
-    @click="loadingStatus = !loadingStatus"
-  >
-    Approved
-  </AmButtonAction>
-  <AmButtonOption
-    priority="secondary"
-    type="ghost"
-    icon-start="arrow-up"
-    icon-start-category="arrows"
-    icon-start-type="outline"
-  />
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -70,6 +67,7 @@ const input = ref({
   value1: ''
 })
 
+const value3 = ref('')
 const loadingStatus = ref(false)
 
 const activeName = ref('first')
@@ -320,6 +318,16 @@ function toggleTheme() {
     } else {
       document.body.classList.remove('am-theme-dark')
     }
+  })
+}
+
+const logClickedElement = (event: Event) => {
+  const target = event.target as HTMLElement
+  console.log('Clicked element:', {
+    element: target,
+    tagName: target.tagName,
+    className: target.className,
+    id: target.id
   })
 }
 </script>

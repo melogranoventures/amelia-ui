@@ -5,6 +5,7 @@
     v-model="localModelValue"
     v-bind="{ ...$props, ...$attrs }"
     multiple
+    :automatic-dropdown="props.automaticDropdown"
   >
     <template v-for="option in options" :key="option.value">
       <!-- Parent -->
@@ -86,6 +87,7 @@ interface Option {
   value: string | number
   label: string
   children?: Option[]
+  automaticDropdown?: boolean
 }
 
 interface Props {
@@ -93,6 +95,7 @@ interface Props {
   options: Option[]
   clearable?: boolean
   valueKey?: string
+  automaticDropdown?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {

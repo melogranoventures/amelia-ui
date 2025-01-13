@@ -495,7 +495,7 @@ const executeRemoteMethod = async (value: string) => {
     // Initially display the clear icon and hide the arrow
     @include displayIcons(block, none);
 
-    // Desktop Small And Up
+    // Desktop Small & Up
     @include desktop-small-and-up {
       // Reverse the display properties on larger screens
       @include displayIcons(none, block);

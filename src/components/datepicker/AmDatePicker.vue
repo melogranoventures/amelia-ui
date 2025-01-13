@@ -723,7 +723,7 @@ const prefixIconColorWhenActiveComputed = computed(() => {
   }
 
   // Date Range Popper
-  &.am-date-picker-popper {
+  &.am-date-range-popper {
     @media only screen and (max-width: 640px) {
       width: calc(100% - 12px);
     }

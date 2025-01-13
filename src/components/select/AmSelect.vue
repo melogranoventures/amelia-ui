@@ -15,6 +15,7 @@
       'is-clearable': localModelValue && props.clearable,
       'has-value': hasValue
     }"
+    :automatic-dropdown="props.automaticDropdown"
     :fit-input-width="props.fitInputWidth"
   >
     <template v-if="props.iconStart || !!useSlots()['prefix']" #prefix>
@@ -56,13 +57,15 @@ interface Props {
   fullWidth?: boolean
   popperBackground?: 'level-2-foreground' | 'level-1-foreground'
   fitInputWidth?: boolean
+  automaticDropdown?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
   popperBackground: 'level-2-foreground',
   iconStartCategory: 'global',
   iconStartType: 'fill',
-  fitInputWidth: true
+  fitInputWidth: true,
+  automaticDropdown: true
 })
 
 const emit = defineEmits(['update:modelValue'])
