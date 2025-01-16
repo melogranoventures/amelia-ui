@@ -83,9 +83,14 @@ const iconColor = computed(() => {
     &__label {
       flex: 1;
 
-      // Tablet Only
-      @include tablet-only {
+      // Tablet & Up
+      @include tablet-and-up {
         display: none;
+      }
+
+      // Desktop Large
+      @include desktop-large {
+        display: block;
       }
     }
   }
