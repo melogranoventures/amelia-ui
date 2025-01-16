@@ -12,11 +12,6 @@
   display: flex;
   overflow-y: auto;
 
-  // Tablet Only
-  @include tablet-only {
-    overflow: visible;
-  }
-
   // Menu
   .am-menu {
     // Element Menu

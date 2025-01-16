@@ -17,6 +17,7 @@
         />
       </AmSelect>
     </AmFormItem>
+    <AmPhoneInput v-model="phone" popper-background="level-1-foreground" />
     <br />
     <br />
     <AmFormItem label="Select">

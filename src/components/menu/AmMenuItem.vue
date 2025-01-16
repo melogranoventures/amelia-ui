@@ -18,6 +18,7 @@
       class="am-menu-item__error-icon"
       color="var(--map-status-error-symbol-1)"
       name="warning"
+      size="xs"
     />
   </ElMenuItem>
 </template>
@@ -99,18 +100,9 @@ const iconColor = computed(() => {
   &__error-icon {
     display: none;
 
-    // Tablet & Up
-    @include tablet-and-up {
-      display: block;
-      position: absolute;
-      right: -12px;
-      top: -12px;
-    }
-
-    // Desktop Small & Up
-    @include desktop-small-and-up {
-      display: block;
-      position: initial;
+    // Desktop Large
+    @include desktop-large {
+      display: flex;
     }
   }
 

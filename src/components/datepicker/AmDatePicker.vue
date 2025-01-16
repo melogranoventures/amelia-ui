@@ -179,7 +179,7 @@ const prefixIconColorWhenActiveComputed = computed(() => {
 
         // Placeholder
         &::placeholder {
-          color: var(--map-base-yankees-text--2);
+          color: var(--map-base-yankees-text--1);
         }
       }
 

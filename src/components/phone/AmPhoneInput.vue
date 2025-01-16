@@ -39,10 +39,12 @@ import AmIcon from '../icon/AmIcon.vue'
 interface Props {
   modelValue?: string | undefined
   fetchCountry?: boolean
+  popperBackground?: 'level-2-foreground' | 'level-1-foreground'
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  fetchCountry: true
+  fetchCountry: true,
+  popperBackground: 'level-2-foreground'
 })
 
 const emit = defineEmits(['update:modelValue', 'blur'])
@@ -303,6 +305,12 @@ const countryMapper = {
 const getThreeLetterCode = (twoLetterCode: string) => {
   return countryMapper[twoLetterCode.toUpperCase()] || null
 }
+
+const popperBackgroundColor = computed(() => {
+  return props.popperBackground === 'level-2-foreground'
+    ? 'var(--theme-ground-level-2-foreground)'
+    : 'var(--theme-ground-level-1-foreground)'
+})
 </script>
 
 <style lang="scss">
@@ -337,6 +345,8 @@ const getThreeLetterCode = (twoLetterCode: string) => {
 
         // Input Wrapper Input
         .m-input-wrapper-input {
+          height: 38px;
+
           // Native Input
           input {
             font-size: 16px;
@@ -367,13 +377,13 @@ const getThreeLetterCode = (twoLetterCode: string) => {
 
       // Select
       .m-country-selector__select {
-        width: 68px !important;
+        width: 64px !important;
 
         // Input
         .m-input {
           // Select Input
           &.m-select-input {
-            width: 68px;
+            width: 64px;
 
             // Input Wrapper
             .m-input-wrapper {
@@ -453,6 +463,8 @@ const getThreeLetterCode = (twoLetterCode: string) => {
 
               // Input Wrapper Input
               .m-input-wrapper-input {
+                height: 30px;
+
                 // Native Input
                 input {
                   cursor: text;
@@ -487,8 +499,8 @@ const getThreeLetterCode = (twoLetterCode: string) => {
           box-shadow: var(--shadow-100);
           border-radius: 4px;
           border: none;
-          background: var(--theme-ground-level-2-foreground);
-          min-width: 250px;
+          background: v-bind(popperBackgroundColor);
+          min-width: 250px !important;
           padding: 8px 0px;
 
           // Scroll Wrapper
@@ -565,7 +577,7 @@ const getThreeLetterCode = (twoLetterCode: string) => {
         height: 100%;
         @include flipProperty('left', 'right', 0);
         @include flipProperty('padding-left', 'padding-right', 12px);
-        @include flipProperty('padding-right', 'padding-left', 8px);
+        @include flipProperty('padding-right', 'padding-left', 0);
 
         // Icon
         .am-icon {
