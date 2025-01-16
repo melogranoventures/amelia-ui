@@ -637,7 +637,7 @@ defineExpose({
         height: 16px;
         width: 16px;
         position: absolute;
-        top: -20px;
+        top: -21px;
         transition: none;
         box-sizing: content-box;
         -webkit-tap-highlight-color: transparent;
@@ -721,7 +721,7 @@ defineExpose({
       // Tooltip
       .am-form-item__tooltip {
         position: relative;
-        top: 1px;
+        top: -2px;
         @include flipProperty('padding-right', 'padding-left', 0);
         @include flipProperty('left', 'right', 0);
       }

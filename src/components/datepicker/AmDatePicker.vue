@@ -350,7 +350,7 @@ const prefixIconColorWhenActiveComputed = computed(() => {
 
                 // Hover
                 &:hover {
-                  color: var(--map-brand-primary-symbol-0);
+                  color: var(--map-brand-primary-symbol-0) !important;
                 }
 
                 // Prev & Next Month
