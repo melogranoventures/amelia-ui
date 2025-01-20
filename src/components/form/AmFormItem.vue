@@ -12,7 +12,8 @@
           'is-message-borderless': props.messageType === 'borderless',
           'is-with-tooltip': props.tooltip,
           'is-static-label': props.staticLabel,
-          'without-label': !props.label
+          'is-without-label': !props.label,
+          'is-warning': props.warning
         },
         getFormItemTypeClass()
       ]"
@@ -90,6 +91,7 @@ interface Props {
   infoType?: 'default' | 'success' | 'warning' | 'info' | 'error'
   infoText?: string
   staticLabel?: boolean
+  warning?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -97,7 +99,8 @@ const props = withDefaults(defineProps<Props>(), {
   labelBackground: 'var(--theme-ground-level-1-foreground)',
   showInfo: false,
   infoType: 'default',
-  staticLabel: false
+  staticLabel: false,
+  warning: false
 })
 
 const emit = defineEmits(['translate'])
@@ -673,9 +676,10 @@ defineExpose({
   .is-active:not(.is-disabled),
   .has-value {
     // Without Label
-    &.without-label {
+    &.is-without-label {
       // Label
       .el-form-item__label {
+        display: none;
         transition: none;
         top: 0 !important;
         margin: 0;
@@ -766,8 +770,9 @@ defineExpose({
       color: var(--map-brand-primary-symbol-0);
     }
 
-    // With Error
-    .is-error {
+    // With Error & Warning
+    .is-error,
+    .is-warning {
       // Label
       &.has-value .el-form-item__label {
         color: var(--map-brand-primary-symbol-0);
@@ -857,6 +862,46 @@ defineExpose({
       // Icon
       .am-icon svg path {
         fill: var(--map-status-error-symbol-2);
+      }
+    }
+  }
+
+  // With Warning
+  .is-warning {
+    // Label
+    &.has-value .el-form-item__label {
+      color: var(--map-status-warning-symbol-2);
+
+      // Hover
+      &:hover {
+        color: var(--map-brand-primary-symbol-0);
+      }
+    }
+
+    // Element Wrapper
+    .el-input .el-input__wrapper,
+    .el-select .el-select__wrapper {
+      border-color: var(--map-status-warning-stroke-2);
+    }
+
+    // Form Element Hovered
+    &.is-form-element-hovered.has-value {
+      // Label
+      .el-form-item__label {
+        color: var(--map-brand-primary-symbol-0);
+      }
+    }
+
+    // Translate
+    .am-form-item__translate {
+      // Text
+      span {
+        color: var(--map-status-warning-symbol-2);
+      }
+
+      // Icon
+      .am-icon svg path {
+        fill: var(--map-status-warning-symbol-2);
       }
     }
   }
