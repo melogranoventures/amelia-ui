@@ -4,44 +4,10 @@
       Switch Theme
     </AmButtonOption>
 
+    <AmSwitch v-model="switchValue" title="Repeat This Appointment" />
     <br />
     <br />
     <br />
-    <AmFormItem label="Select">
-      <AmSelect v-model="value1" clearable :automatic-dropdown="true" filterable>
-        <AmOption
-          v-for="option in options"
-          :key="option.value"
-          :value="option.value"
-          :label="option.label"
-        />
-      </AmSelect>
-    </AmFormItem>
-    <AmPhoneInput v-model="phone" popper-background="level-1-foreground" />
-    <br />
-    <br />
-    <AmFormItem label="Select">
-      <AmDatePicker v-model="value3" clearable />
-    </AmFormItem>
-    <br />
-    <br />
-    <AmButtonAction
-      priority="secondary"
-      type="ghost"
-      icon-start="arrow-up"
-      icon-start-category="arrows"
-      icon-start-type="outline"
-      @click="loadingStatus = !loadingStatus"
-    >
-      Approved
-    </AmButtonAction>
-    <AmButtonOption
-      priority="secondary"
-      type="ghost"
-      icon-start="arrow-up"
-      icon-start-category="arrows"
-      icon-start-type="outline"
-    />
   </div>
 </template>
 
@@ -67,6 +33,8 @@ const select = ref({
 const input = ref({
   value1: ''
 })
+
+const switchValue = ref(false)
 
 const value3 = ref('')
 const loadingStatus = ref(false)

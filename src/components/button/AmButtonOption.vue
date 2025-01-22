@@ -150,14 +150,6 @@ $transition: '.am-button-option__transition';
         fill: var(--map-brand-primary-fill-0);
       }
 
-      // Ghost and Border types
-      &.am-button-option__type__ghost,
-      &.am-button-option__type__border {
-        & #{$transition} {
-          opacity: 0.1;
-        }
-      }
-
       // Icon
       #{$icon-start},
       #{$icon-end} {
