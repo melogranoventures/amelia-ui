@@ -46,7 +46,7 @@ import { computed, useSlots, ref, nextTick } from 'vue'
 import type { IconCategory } from '@/types/icon-types'
 
 interface Props {
-  modelValue?: string | number | boolean | null | Record<string, any>
+  modelValue?: string | number | boolean | null | object
   popperClass?: string
   iconStart?: string
   iconStartCategory?: IconCategory

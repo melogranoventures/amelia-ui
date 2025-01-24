@@ -112,7 +112,7 @@ const localModelValue = computed({
       if (datePickerInput) {
         datePickerInput.blur()
       } else if (dateRangePickerInputs.length) {
-        dateRangePickerInputs.forEach((input: { blur: () => any }) => input.blur())
+        dateRangePickerInputs.forEach((input: { blur: () => void }) => input.blur())
       }
     })
   }

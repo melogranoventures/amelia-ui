@@ -9,7 +9,7 @@ interface TableColumn {
   width?: number
   fixed?: boolean | ('left' | 'right')
   type?: 'default' | 'selection' | 'scroll'
-  slot?: any
+  slot?: string
   sortable?: boolean
   sortOrder?: 'asc' | 'desc' | null
   'show-label'?: boolean

@@ -27,28 +27,26 @@
         />
       </slot>
     </template>
-
-    <template v-if="props.passwordInput" #suffix>
-      <AmIcon
-        v-if="localInputType === 'password'"
-        color="var(--map-base-danube-symbol-2)"
-        name="eye-opened"
-        type="fill"
-        class="am-input__password-toggle"
-        @click="togglePasswordVisibility"
-      />
-      <AmIcon
-        v-else
-        color="var(--map-base-danube-symbol-2)"
-        name="eye-closed"
-        type="fill"
-        class="am-input__password-toggle"
-        @click="togglePasswordVisibility"
-      />
-    </template>
-
-    <template v-if="!!slots['suffix'] || props.iconEnd" #suffix>
+    <template v-if="!!slots['suffix'] || props.iconEnd || props.passwordInput" #suffix>
       <slot name="suffix">
+        <template v-if="props.passwordInput">
+          <AmIcon
+            v-if="localInputType === 'password'"
+            color="var(--map-base-danube-symbol-2)"
+            name="eye-opened"
+            type="fill"
+            class="am-input__password-toggle"
+            @click="togglePasswordVisibility"
+          />
+          <AmIcon
+            v-else
+            color="var(--map-base-danube-symbol-2)"
+            name="eye-closed"
+            type="fill"
+            class="am-input__password-toggle"
+            @click="togglePasswordVisibility"
+          />
+        </template>
         <AmIcon
           v-if="props.iconEnd"
           :name="props.iconEnd"

@@ -86,7 +86,7 @@ interface Props {
     | 'var(--theme-ground-level-1-foreground)'
     | 'var(--theme-ground-level-2-foreground)'
     | string
-  inputRef?: { focus?: Function; editor?: Editor; hasContent?: Function }
+  inputRef?: { focus?: () => void; editor?: Editor; hasContent?: () => boolean }
   showInfo?: boolean
   infoType?: 'default' | 'success' | 'warning' | 'info' | 'error'
   infoText?: string

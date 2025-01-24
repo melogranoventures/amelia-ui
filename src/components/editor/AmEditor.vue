@@ -237,7 +237,7 @@ const hasContent = () => {
   return !(
     Array.isArray(nodesArray) &&
     nodesArray.length === 1 &&
-    !nodesArray[0].hasOwnProperty('content')
+    !Object.hasOwn(nodesArray[0], 'content')
   )
 }
 

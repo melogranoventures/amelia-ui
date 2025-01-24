@@ -16,7 +16,7 @@
 import type { IconCategory } from '@/types/icon-types'
 
 const props = defineProps<{
-  value: string | number | boolean | Record<string, any>
+  value: string | number | boolean | object
   label?: string | number
   disabled?: boolean
   icon?: string
@@ -38,7 +38,7 @@ const props = defineProps<{
   span {
     text-overflow: ellipsis;
     overflow: hidden;
-    white-space: nowrap;  
+    white-space: nowrap;
   }
 }
 </style>

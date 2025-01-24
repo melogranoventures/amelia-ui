@@ -174,9 +174,11 @@ const toggleParentCollapse = (parentValue: number | string) => {
     (collapsedParent) => collapsedParent === parentValue
   )
 
-  valueIndex === -1
-    ? collapsedParents.value.push(parentValue)
-    : collapsedParents.value.splice(valueIndex, 1)
+  if (valueIndex === -1) {
+    collapsedParents.value.push(parentValue)
+  } else {
+    collapsedParents.value.splice(valueIndex, 1)
+  }
 }
 </script>
 

@@ -10,8 +10,6 @@ export const enum IndentProps {
   less = -1
 }
 
-const NUMBER_VALUE_PATTERN = /^\d+(.\d+)?$/
-
 function updateIndentLevel(
   tr: Transaction,
   delta: number,
@@ -70,9 +68,8 @@ export function createIndentCommand({ delta, types }: { delta: number; types: st
     let { tr } = state
     tr = tr.setSelection(selection)
     tr = updateIndentLevel(tr, delta, types, editor)
-
     if (tr.docChanged) {
-      dispatch && dispatch(tr)
+      dispatch?.(tr)
       return true
     }
 
