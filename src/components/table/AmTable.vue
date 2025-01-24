@@ -246,10 +246,10 @@ import AmCheckbox from '../checkbox/AmCheckbox.vue'
 import AmButtonAction from '../button/AmButtonAction.vue'
 import AmSkeletonItem from '../skeleton/AmSkeletonItem.vue'
 
-type TableCellValue = string | number | boolean
+type TableCellValue = string | number | boolean | null | undefined | object
 
 interface TableRowData {
-  [key: string]: TableCellValue
+  [key: string]: unknown
 }
 
 interface TableRow extends TableRowData {
