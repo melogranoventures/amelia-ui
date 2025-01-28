@@ -110,6 +110,11 @@ $el: '.el-switch';
       height: 14px;
     }
 
+    // Input
+    &__input {
+      opacity: 0;
+    }
+
     // Focus
     #{$el}__input:focus-visible ~ #{$el}__core {
       border-color: var(--map-brand-primary-stroke-0);
