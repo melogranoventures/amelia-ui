@@ -275,7 +275,7 @@ interface TableColumn {
 }
 
 interface Props {
-  data: TableRowData[] | null
+  data: TableRowData[] | unknown | null
   isLoading?: boolean
   isBulkDeleteLoading?: boolean
   groupBy?: string
@@ -846,7 +846,7 @@ const getNestedProperty = (obj: TableRowData, path: string): string => {
 const updateGroupedData = () => {
   if (!props.groupBy) {
     groupedData.value =
-      props.data?.map((row) => ({
+      (props.data as TableRowData[])?.map((row) => ({
         isParent: false,
         parent: undefined,
         rows: [
@@ -859,7 +859,7 @@ const updateGroupedData = () => {
   } else {
     const groups: Record<string, TableGroup> = {}
 
-    props.data?.forEach((row) => {
+    ;(props.data as TableRowData[])?.forEach((row) => {
       const groupKey = props.groupByFormatter(getNestedProperty(row, props.groupBy))
 
       if (!groups[groupKey]) {
