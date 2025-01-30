@@ -27,10 +27,32 @@
     icon-start-category="arrows"
     icon-start-type="outline"
   />
+
+  <AmForm ref="form" :rules="rules" :model="event" @submit.prevent>
+    <AmFormItem
+      ref="dateFormItemRef"
+      style="flex: 1"
+      prop="dateRange"
+      label-background="var(--theme-main-danube-o5-solid)"
+    >
+      <AmDatePicker
+          v-model="event.dateRange"
+        type="daterange"
+        value-format="YYYY-MM-DD"
+        clearable
+        start-placeholder="Start Date"
+        end-placeholder="End Date"
+      />
+    </AmFormItem>
+    <AmButtonOption @click="submitForm">
+      Submit
+    </AmButtonOption>
+  </AmForm>
+
 </template>
 
 <script setup lang="ts">
-import { nextTick, ref, watch } from 'vue'
+import {nextTick, type Ref, ref, watch} from 'vue'
 import AmInput from '@/components/input/AmInput.vue'
 import AmInputNumber from '@/components/input/AmInputNumber.vue'
 import AmForm from '@/components/form/AmForm.vue'
@@ -41,6 +63,7 @@ import AmSwitch from '@/components/switch/AmSwitch.vue'
 import AmSelect from '@/components/select/AmSelect.vue'
 import AmOption from '@/components/select/AmOption.vue'
 import AmMultipleSelect from '@/components/select/AmMultipleSelect.vue'
+import AmDatePicker from '@/components/datepicker/AmDatePicker.vue'
 
 const select = ref({
   value1: '',
@@ -63,6 +86,8 @@ const dialogRef = ref()
 const resetDialogPosition = () => {
   dialogRef.value?.resetPosition()
 }
+
+const event: Ref<{ dateRange: [string, string] | null, name: string | null  }> = ref({dateRange: null, name: null})
 
 const handleChange = (value: number) => {
   console.log('handleChange', value)
@@ -189,7 +214,7 @@ const status = ref(null)
 const tooltip = ref(true)
 const editorState = ref('')
 
-const form = ref()
+const form = ref<FormInstance>()
 
 const vas = ref({
   name: [],
@@ -198,7 +223,8 @@ const vas = ref({
 
 const rules = ref({
   name: { required: true, message: 'Please input name', trigger: 'blur' },
-  surname: { required: true, message: 'Please input surname', trigger: 'blur' }
+  surname: { required: true, message: 'Please input surname', trigger: 'blur' },
+  dateRange: [{ required: true, message: 'Please enter date range.', trigger: 'submit' }]
   // input: [
   //   { required: true, message: 'Please input', trigger: 'submit' },
   //   { min: 3, max: 5, message: 'Length should be 3 to 5', trigger: 'submit' }
