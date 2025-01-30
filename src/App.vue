@@ -4,6 +4,9 @@
       Switch Theme
     </AmButtonOption>
 
+    <AmIcon name="plug" color="var(--map-base-danube-symbol-2)" />
+    <AmIcon name="plug" color="var(--map-base-danube-symbol-2)" type="line" />
+    <AmIcon name="plug" color="var(--map-base-danube-symbol-2)" type="outline"  />
     <AmTable :data="tableData" style="width: 100%" group-by="city">
       <AmTableColumn prop="date" label="Date" width="180" />
       <AmTableColumn prop="name" label="Name" width="180" />
