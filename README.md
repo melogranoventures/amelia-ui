@@ -34,14 +34,14 @@ To set up your development environment and start contributing to the design syst
 1. Clone the project repository and navigate to the project directory:
 
    ```bash
-   git clone git@bitbucket.org:tmsplugins/amelia-design-system.git
-   cd amelia-design-system
+   git clone git@bitbucket.org:tmsplugins/amelia-ui.git
+   cd amelia-ui
    ```
 
 2. Install the project dependencies using pnpm:
 
    ```bash
-   pnpm install
+   npm install
    ```
 
 ## Linting and Formatting with ESLint and Prettier
@@ -55,7 +55,7 @@ To identify and report on patterns found in ECMAScript/JavaScript code, we use E
 To run ESLint, use the following command:
 
 ```sh
-pnpm lint
+npm run lint
 ```
 
 This command will check your code for any linting errors based on the project's ESLint configuration.
@@ -67,7 +67,7 @@ Prettier is an opinionated code formatter that supports many languages and integ
 To format your code using Prettier, use the following command:
 
 ```sh
-pnpm format
+npm run format
 ```
 
 This command will automatically format your code files according to the project's Prettier configuration, ensuring consistency across your codebase.
@@ -79,7 +79,7 @@ This command will automatically format your code files according to the project'
 When working on the project, you might want to see your changes reflected immediately. For this purpose, you can use the following command to compile your project and set up hot-reloading:
 
 ```sh
-pnpm dev
+npm run dev
 ```
 
 ### Compile and Minify for Production
@@ -87,7 +87,7 @@ pnpm dev
 To compile and minify your project for production use, execute the following command:
 
 ```sh
-pnpm build
+npm run build
 ```
 
 This will generate a `dist` directory with the compiled assets, ready for production deployment.
@@ -164,7 +164,7 @@ pnpm run build
 Before publishing, you need to be logged in to npm. Use the following command to log in. If you're already logged in, you can skip this step.
 
 ```bash
-pnpm login
+npm login
 ```
 
 Follow the prompts to enter your npm account credentials.
@@ -174,5 +174,47 @@ Follow the prompts to enter your npm account credentials.
 Once you're logged in and have your package ready, use the following command to publish it to npm:
 
 ```bash
-pnpm publish
+npm publish
 ```
+
+## Adding a New Icon
+
+Follow these instructions to add a new icon to the project. The new icon should be placed in the `src/icons/{type}` directory.
+
+### Step 1: Placing the Icon
+
+Depending on the style of the icon, place it in the appropriate subdirectory:
+
+- **Fill Icons** → `src/icons/{type}/fill`
+- **Line Icons** → `src/icons/{type}/line`
+- **Outline Icons** → `src/icons/{type}/outline`
+
+### Step 2: Modify the SVG File
+
+Before adding the icon, ensure the SVG file follows these formatting rules:
+
+#### ✅ For Fill Icons (`src/icons/{type}/fill`)
+- If any element has `fill="color"`, remove the color value and set it to an empty string (`fill=""`).
+- **Do not** add any additional class.
+
+#### ✅ For Line and Outline Icons (`src/icons/{type}/line` and `src/icons/{type}/outline`)
+- If any element has `fill="color"`, remove the color value and set it to an empty string (`fill=""`).
+- Add the class `fill-path` to the element.
+- If the `<svg>` file has `stroke="color"`, remove the color value and set it to an empty string (`stroke=""`).
+- Add the class `stroke-path` to the corresponding element.
+
+### Step 3: Importing the Icon in iconImports.js
+
+After adding the new icon, update the iconImports.js file to include it.
+- Ensure that the correct path is used (fill, line, or outline).
+
+### Step 4: Testing the New Icon
+
+After following all the above steps, make sure everything works as expected by adding the following code in App.vue:
+
+```bash
+<AmIcon name="plug" color="blue" />
+<AmIcon name="plug" color="blue" type="line" />
+<AmIcon name="plug" color="blue" type="outline" />
+```
+- If the icons appear correctly with the assigned styles, then the process was successful.

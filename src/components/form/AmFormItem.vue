@@ -841,6 +841,7 @@ defineExpose({
 
     // Element Wrapper
     .el-input .el-input__wrapper,
+    .el-date-editor.el-input__wrapper,
     .el-select .el-select__wrapper {
       border-color: var(--map-status-error-stroke-2);
     }
