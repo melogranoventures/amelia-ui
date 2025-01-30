@@ -4,70 +4,19 @@
       Switch Theme
     </AmButtonOption>
 
-    <AmTable :data="tableData" style="width: 100%" group-by="city">
-      <AmTableColumn prop="date" label="Date" width="180" />
-      <AmTableColumn prop="name" label="Name" width="180" />
-      <AmTableColumn prop="address" label="Address" width="200" />
-      <AmTableColumn prop="city" label="City" width="200" />
-    </AmTable>
+    <AmFormItem label="Date">
+      <AmDatePicker v-model="date" />
+    </AmFormItem>
   </div>
 </template>
 
 <script setup lang="ts">
 import { nextTick, ref } from 'vue'
+import AmDatePicker from './components/datepicker/AmDatePicker.vue'
 
 const isDark = ref(false)
 
-const tableData = [
-  {
-    date: '2016-05-03',
-    name: 'Tom',
-    address: 'No. 189, Grove St, Los Angeles',
-    city: 'Los Angeles'
-  },
-  {
-    date: '2016-05-02',
-    name: 'Sarah',
-    address: '742 Evergreen Terrace, Springfield',
-    city: 'Springfield'
-  },
-  {
-    date: '2016-05-04',
-    name: 'John',
-    address: '221B Baker Street, London',
-    city: 'London'
-  },
-  {
-    date: '2016-05-01',
-    name: 'Emma',
-    address: '1234 Elm Street, Springfield',
-    city: 'Springfield'
-  },
-  {
-    date: '2016-05-06',
-    name: 'Michael',
-    address: '555 Palm Avenue, Los Angeles',
-    city: 'Los Angeles'
-  },
-  {
-    date: '2016-05-07',
-    name: 'Lisa',
-    address: '888 Oak Road, London',
-    city: 'London'
-  },
-  {
-    date: '2016-05-08',
-    name: 'David',
-    address: '999 Pine Street, Springfield',
-    city: 'Springfield'
-  },
-  {
-    date: '2016-05-09',
-    name: 'Anna',
-    address: '777 Hollywood Blvd, Los Angeles',
-    city: 'Los Angeles'
-  }
-]
+const date = ref('2025-01-28')
 
 const toggleTheme = () => {
   isDark.value = !isDark.value

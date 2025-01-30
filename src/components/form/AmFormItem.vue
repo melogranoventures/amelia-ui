@@ -172,6 +172,12 @@ onMounted(() => {
   // Observe mutations for datepicker visible change
   if (getFormItemType() === 'datepicker') {
     observeVisibleChangeMutations()
+
+    if (getFormItemType() === 'datepicker') {
+      nextTick(() => {
+        updateHasValue()
+      })
+    }
   }
 })
 
