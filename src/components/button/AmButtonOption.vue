@@ -8,7 +8,8 @@
       {
         'is-active': props.active,
         'is-loading': props.loading,
-        'is-icon-start': (props.iconStart || $slots['icon-start']) && $slots.default && !props.iconOnly,
+        'is-icon-start':
+          (props.iconStart || $slots['icon-start']) && $slots.default && !props.iconOnly,
         'is-icon-end': props.iconEnd && $slots.default && !props.iconOnly,
         'is-icon-only': ((props.iconStart || props.iconEnd) && !$slots.default) || props.iconOnly
       }
@@ -89,6 +90,9 @@ const handleMouseDown = (event: Event) => {
 </script>
 
 <style lang="scss">
+@use 'sass:list';
+@use '@/assets/scss/abstracts/mixins' as *;
+
 $icon-start: '.am-button-option__icon-start';
 $icon-end: '.am-button-option__icon-end';
 $transition: '.am-button-option__transition';
@@ -143,15 +147,7 @@ $transition: '.am-button-option__transition';
       // Transition
       & #{$transition} {
         opacity: 0.05;
-        fill: var(--map-brand-primary-fill-4);
-      }
-
-      // Ghost and Border types
-      &.am-button-option__type__ghost,
-      &.am-button-option__type__border {
-        & #{$transition} {
-          opacity: 0.1;
-        }
+        fill: var(--map-brand-primary-fill-0);
       }
 
       // Icon
@@ -194,16 +190,8 @@ $transition: '.am-button-option__transition';
     &:hover.is-active:not(:disabled):not(:focus) {
       // Transition
       & #{$transition} {
-        opacity: 0.05;
-        fill: var(--theme-bw-o90);
-      }
-
-      // Ghost and Border types
-      &.am-button-option__type__ghost,
-      &.am-button-option__type__border {
-        & #{$transition} {
-          opacity: 0.1;
-        }
+        opacity: 0.1;
+        fill: var(--map-brand-primary-fill-0);
       }
     }
   }
@@ -299,15 +287,15 @@ $transition: '.am-button-option__transition';
   // Iterate over each size to apply styles
   @each $size, $values in $sizes {
     &__size__#{$size} {
-      height: nth($values, 1);
-      font-size: nth($values, 2);
-      line-height: nth($values, 3);
-      padding: 0 nth($values, 4);
-      gap: nth($values, 5);
+      height: list.nth($values, 1);
+      font-size: list.nth($values, 2);
+      line-height: list.nth($values, 3);
+      padding: 0 list.nth($values, 4);
+      gap: list.nth($values, 5);
 
       // For icon only buttons
       &.is-icon-only {
-        width: nth($values, 1);
+        width: list.nth($values, 1);
         padding: 0;
 
         // Adjust spinner container for icon only buttons

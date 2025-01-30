@@ -239,37 +239,57 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, nextTick, computed, watch, useSlots } from 'vue'
+import { ref, onMounted, nextTick, computed, watch, useSlots, type VNode, type Slot } from 'vue'
 import AmTableCellRenderer from './AmTableCellRenderer.vue'
-import type { TableColumn } from './AmTableColumn.vue'
 import AmTableColumn from './AmTableColumn.vue'
 import AmCheckbox from '../checkbox/AmCheckbox.vue'
 import AmButtonAction from '../button/AmButtonAction.vue'
 import AmSkeletonItem from '../skeleton/AmSkeletonItem.vue'
 
-interface GroupedRow {
-  isParent: boolean
-  parent?: string
-  rows: Array<any>
+type TableCellValue = string | number | boolean | null | undefined | object
+
+interface TableRowData {
+  [key: string]: unknown
 }
 
-interface RowData {
-  [key: string]: any
-  checked?: boolean
+interface TableRow extends TableRowData {
+  checked: boolean
+}
+
+interface TableGroup {
+  isParent: boolean
+  parent: string
+  rows: TableRow[]
+}
+
+interface TableColumn {
+  prop: string
+  label: string
+  width?: number
+  sortable?: boolean
+  fixed?: boolean | 'left' | 'right'
+  type?: 'selection' | 'scroll'
+  'show-label'?: boolean
+  sortOrder?: 'asc' | 'desc' | null
+  slot?: Slot | undefined
 }
 
 interface Props {
-  data: RowData[] | null
+  data: TableRowData[] | unknown | null
   isLoading?: boolean
   isBulkDeleteLoading?: boolean
   groupBy?: string
-  groupByFormatter?: (value: any) => string
+  groupByFormatter?: (value: string) => string
+}
+
+interface ScrollbarRef {
+  getWrapRef: () => HTMLElement
 }
 
 const props = withDefaults(defineProps<Props>(), {
   isLoading: false,
   isBulkDeleteLoading: false,
-  groupByFormatter: (value: any) => value
+  groupByFormatter: (value: string) => value
 })
 
 const slots = useSlots()
@@ -278,14 +298,14 @@ const emit = defineEmits(['rowClick', 'deleteCheckedRows', 'sort'])
 
 const columns = ref<TableColumn[]>([])
 const hiddenColumns = ref<HTMLElement | null>(null)
-const scrollBarRef = ref<any | null>(null)
+const scrollBarRef = ref<ScrollbarRef | null>(null)
 const leftColumnOffsets = ref<number[]>([])
 const rightColumnOffsets = ref<number[]>([])
 const deleteConfirmationVisible = ref<boolean>(false)
 const hasHorizontalScroll = ref<boolean>(false)
 const expandedGroups = ref(new Set())
 const groupCheckedState = ref<Record<string, boolean>>({})
-const groupedData = ref<GroupedRow[]>([])
+const groupedData = ref<TableGroup[]>([])
 const allGroupsExpanded = ref(true)
 
 const checkAll = computed({
@@ -421,36 +441,39 @@ watch(
 )
 
 watch(
-  () => (slots.default ? slots.default() : []),
+  () => (slots.default ? slots.default({}) : []),
   (newSlotContent) => {
     const newColumns: TableColumn[] = []
     const fixedLeftColumns: TableColumn[] = []
     const fixedRightColumns: TableColumn[] = []
     const nonFixedColumns: TableColumn[] = []
 
-    const extractColumns = (vNodes: any, depth = 0) => {
+    const extractColumns = (vNodes: VNode[], depth = 0) => {
       for (const node of vNodes) {
         // Check if the node is an AmTableColumn
         if (node.type === AmTableColumn && node.props) {
           const columnProps = node.props as TableColumn
 
           // Extract the slot if it exists
-          const slot = node.children ? node.children.default : null
+          const slot =
+            typeof node.children === 'object' && node.children && 'default' in node.children
+              ? node.children.default
+              : null
 
           // Add the slot to the columnProps
           const columnPropsWithSlot = { ...columnProps, slot }
 
           // Check the fixed property and push into the respective array
           if (columnProps.fixed === 'left' || columnProps.fixed === true) {
-            fixedLeftColumns.push(columnPropsWithSlot)
+            fixedLeftColumns.push(columnPropsWithSlot as TableColumn)
           } else if (columnProps.fixed === 'right') {
-            fixedRightColumns.push(columnPropsWithSlot)
+            fixedRightColumns.push(columnPropsWithSlot as TableColumn)
           } else {
-            nonFixedColumns.push(columnPropsWithSlot)
+            nonFixedColumns.push(columnPropsWithSlot as TableColumn)
           }
         } else if (node.children && Array.isArray(node.children)) {
           // Recursively extract columns from children
-          extractColumns(node.children, depth + 1)
+          extractColumns(node.children as VNode[], depth + 1)
         }
       }
     }
@@ -726,7 +749,7 @@ const scrollToPreviousColumn = () => {
   }
 }
 
-const handleRowClick = (row: any) => {
+const handleRowClick = (row: TableRow) => {
   emit('rowClick', row)
 }
 
@@ -738,11 +761,11 @@ const confirmDelete = () => {
   emit('deleteCheckedRows', checkedRows)
 }
 
-const isExpanded = (group: GroupedRow) => {
+const isExpanded = (group: TableGroup) => {
   return expandedGroups.value.has(group.parent)
 }
 
-const toggleExpand = (group: GroupedRow) => {
+const toggleExpand = (group: TableGroup) => {
   if (expandedGroups.value.has(group.parent)) {
     expandedGroups.value.delete(group.parent)
   } else {
@@ -787,13 +810,13 @@ const getColumnSortClass = (column: TableColumn) => {
   return ''
 }
 
-const isGroupIndeterminate = (group: GroupedRow) => {
+const isGroupIndeterminate = (group: TableGroup) => {
   const groupRows = group.rows
   const checkedCount = groupRows.filter((row) => row.checked).length
   return checkedCount > 0 && checkedCount < groupRows.length
 }
 
-const toggleRowCheck = (group: GroupedRow) => {
+const toggleRowCheck = (group: TableGroup) => {
   // Check if all rows in the group are checked
   const allChecked = group.rows.every((row) => row.checked)
 
@@ -801,7 +824,7 @@ const toggleRowCheck = (group: GroupedRow) => {
   groupCheckedState.value[group.parent] = allChecked
 }
 
-const toggleGroupCheck = (group: GroupedRow) => {
+const toggleGroupCheck = (group: TableGroup) => {
   const allChecked = group.rows.every((row) => row.checked)
   group.rows.forEach((row) => {
     row.checked = !allChecked
@@ -810,26 +833,33 @@ const toggleGroupCheck = (group: GroupedRow) => {
   groupCheckedState.value[group.parent] = !allChecked
 }
 
-const getNestedProperty = (obj: any, path: string) => {
-  return path.split('.').reduce((acc, part) => acc && acc[part], obj)
+const getNestedProperty = (obj: TableRowData, path: string): string => {
+  return path
+    .split('.')
+    .reduce(
+      (acc: TableRowData | TableCellValue, part) =>
+        acc && typeof acc === 'object' ? acc[part] : null,
+      obj
+    ) as string
 }
 
 const updateGroupedData = () => {
   if (!props.groupBy) {
     groupedData.value =
-      props.data?.map((row) => ({
+      (props.data as TableRowData[])?.map((row) => ({
         isParent: false,
+        parent: undefined,
         rows: [
           {
             ...row,
-            checked: row.checked !== undefined ? row.checked : false
+            checked: row.checked === true
           }
         ]
       })) || []
   } else {
-    const groups: Record<string, GroupedRow> = {}
+    const groups: Record<string, TableGroup> = {}
 
-    props.data?.forEach((row) => {
+    ;(props.data as TableRowData[])?.forEach((row) => {
       const groupKey = props.groupByFormatter(getNestedProperty(row, props.groupBy))
 
       if (!groups[groupKey]) {
@@ -843,7 +873,7 @@ const updateGroupedData = () => {
 
       groups[groupKey].rows.push({
         ...row,
-        checked: row.checked !== undefined ? row.checked : false
+        checked: row.checked === true
       })
     })
 
@@ -985,7 +1015,7 @@ defineExpose({
         .am-icon {
           // Icon
           svg {
-            transform: rotate(180deg);
+            transform: rotate(-180deg);
           }
         }
       }
@@ -1118,7 +1148,7 @@ defineExpose({
           .am-icon {
             // Icon
             svg {
-              transform: rotate(180deg);
+              transform: rotate(-180deg);
             }
           }
         }

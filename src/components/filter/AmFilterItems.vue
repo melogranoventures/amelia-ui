@@ -80,7 +80,7 @@
     <AmSkeleton v-if="loading">
       <template #template>
         <div v-for="n in 10" :key="n" class="am-filter-options--parent am-py-8">
-          <AmSkeletonItem style="height: 36px" />
+          <AmSkeletonItem style="height: 20px" />
         </div>
       </template>
     </AmSkeleton>

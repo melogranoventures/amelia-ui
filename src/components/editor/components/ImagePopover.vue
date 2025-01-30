@@ -71,11 +71,17 @@ const applyImageUrl = () => {
   unref(popoverRef).hide()
 }
 
-const readFileDataUrl = (file: File): Promise<any> => {
+const readFileDataUrl = (file: File): Promise<string> => {
   const reader = new FileReader()
 
   return new Promise((resolve, reject) => {
-    reader.onload = (readerEvent) => resolve(readerEvent.target.result)
+    reader.onload = (readerEvent: ProgressEvent<FileReader>) => {
+      if (readerEvent.target?.result) {
+        resolve(readerEvent.target.result as string)
+      } else {
+        reject(new Error('Failed to read file'))
+      }
+    }
     reader.onerror = reject
 
     reader.readAsDataURL(file)

@@ -1,4 +1,11 @@
+@use 'sass:color';
+
 // HEX to RGBA
 @function hex-to-rgba($color, $alpha) {
-  @return rgba(red($color), green($color), blue($color), $alpha);
+  @return rgba(
+    color.channel($color, 'red', $space: rgb),
+    color.channel($color, 'green', $space: rgb),
+    color.channel($color, 'blue', $space: rgb),
+    $alpha
+  );
 }

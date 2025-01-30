@@ -1,7 +1,7 @@
-@import 'fonts';
-@import 'typography';
-@import 'shadows';
-@import 'flex';
-@import 'overflow';
-@import 'cursor';
-@import 'border';
+@forward 'fonts';
+@forward 'typography';
+@forward 'shadows';
+@forward 'flex';
+@forward 'overflow';
+@forward 'cursor';
+@forward 'border';

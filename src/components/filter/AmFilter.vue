@@ -142,6 +142,7 @@
       virtual-triggering
       popper-class="am-filter-popover"
       popper-background="level-2-foreground"
+      :is-with-scrollbar="false"
       @before-enter="isOpen = true"
       @after-leave="closeFilterOptions()"
     >
@@ -392,6 +393,7 @@ const executeRemoteMethod = async (value: string) => {
     cursor: pointer;
     color: var(--map-base-yankees-text-0);
     height: var(--button-height);
+    box-sizing: border-box;
     @include transition(all, 0.3s);
 
     // Placeholder
@@ -493,7 +495,7 @@ const executeRemoteMethod = async (value: string) => {
     // Initially display the clear icon and hide the arrow
     @include displayIcons(block, none);
 
-    // Desktop Small And Up
+    // Desktop Small & Up
     @include desktop-small-and-up {
       // Reverse the display properties on larger screens
       @include displayIcons(none, block);

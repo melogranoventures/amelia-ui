@@ -12,7 +12,8 @@
           'is-message-borderless': props.messageType === 'borderless',
           'is-with-tooltip': props.tooltip,
           'is-static-label': props.staticLabel,
-          'without-label': !props.label
+          'is-without-label': !props.label,
+          'is-warning': props.warning
         },
         getFormItemTypeClass()
       ]"
@@ -85,11 +86,12 @@ interface Props {
     | 'var(--theme-ground-level-1-foreground)'
     | 'var(--theme-ground-level-2-foreground)'
     | string
-  inputRef?: { focus?: Function; editor?: Editor; hasContent?: Function }
+  inputRef?: { focus?: () => void; editor?: Editor; hasContent?: () => boolean }
   showInfo?: boolean
   infoType?: 'default' | 'success' | 'warning' | 'info' | 'error'
   infoText?: string
   staticLabel?: boolean
+  warning?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -97,7 +99,8 @@ const props = withDefaults(defineProps<Props>(), {
   labelBackground: 'var(--theme-ground-level-1-foreground)',
   showInfo: false,
   infoType: 'default',
-  staticLabel: false
+  staticLabel: false,
+  warning: false
 })
 
 const emit = defineEmits(['translate'])
@@ -469,7 +472,7 @@ defineExpose({
       gap: 2px;
       background-color: transparent;
       max-width: calc(100% - 52px);
-      color: var(--map-base-yankees-text--2);
+      color: var(--map-base-yankees-text--1);
       transition:
         font-size 200ms ease,
         color 200ms ease;
@@ -637,7 +640,7 @@ defineExpose({
         height: 16px;
         width: 16px;
         position: absolute;
-        top: -20px;
+        top: -21px;
         transition: none;
         box-sizing: content-box;
         -webkit-tap-highlight-color: transparent;
@@ -672,12 +675,16 @@ defineExpose({
   &:focus-within :not(.el-form-item.is-disabled):not(.is-static-label),
   .is-active:not(.is-disabled),
   .has-value {
-    &.without-label {
+    // Without Label
+    &.is-without-label {
+      // Label
       .el-form-item__label {
+        display: none;
         transition: none;
         top: 0 !important;
         margin: 0;
 
+        // Span
         > span {
           &:after {
             margin-left: 0 !important;
@@ -718,7 +725,7 @@ defineExpose({
       // Tooltip
       .am-form-item__tooltip {
         position: relative;
-        top: 1px;
+        top: -2px;
         @include flipProperty('padding-right', 'padding-left', 0);
         @include flipProperty('left', 'right', 0);
       }
@@ -763,8 +770,9 @@ defineExpose({
       color: var(--map-brand-primary-symbol-0);
     }
 
-    // With Error
-    .is-error {
+    // With Error & Warning
+    .is-error,
+    .is-warning {
       // Label
       &.has-value .el-form-item__label {
         color: var(--map-brand-primary-symbol-0);
@@ -855,6 +863,46 @@ defineExpose({
       // Icon
       .am-icon svg path {
         fill: var(--map-status-error-symbol-2);
+      }
+    }
+  }
+
+  // With Warning
+  .is-warning {
+    // Label
+    &.has-value .el-form-item__label {
+      color: var(--map-status-warning-symbol-2);
+
+      // Hover
+      &:hover {
+        color: var(--map-brand-primary-symbol-0);
+      }
+    }
+
+    // Element Wrapper
+    .el-input .el-input__wrapper,
+    .el-select .el-select__wrapper {
+      border-color: var(--map-status-warning-stroke-2);
+    }
+
+    // Form Element Hovered
+    &.is-form-element-hovered.has-value {
+      // Label
+      .el-form-item__label {
+        color: var(--map-brand-primary-symbol-0);
+      }
+    }
+
+    // Translate
+    .am-form-item__translate {
+      // Text
+      span {
+        color: var(--map-status-warning-symbol-2);
+      }
+
+      // Icon
+      .am-icon svg path {
+        fill: var(--map-status-warning-symbol-2);
       }
     }
   }

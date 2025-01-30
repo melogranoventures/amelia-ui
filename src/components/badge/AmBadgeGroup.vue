@@ -36,6 +36,8 @@ const props = withDefaults(defineProps<Props>(), {
 </script>
 
 <style lang="scss">
+@use 'sass:list';
+
 // Badge group base styles
 .am-badge-group {
   height: 28px;
@@ -116,8 +118,8 @@ const props = withDefaults(defineProps<Props>(), {
       )
   {
     &.color-#{$color} {
-      background-color: nth($values, 1);
-      color: nth($values, 2);
+      background-color: list.nth($values, 1);
+      color: list.nth($values, 2);
     }
   }
 }

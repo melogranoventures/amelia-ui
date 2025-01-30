@@ -1,3 +1,5 @@
+@use '../abstracts/mixins';
+
 // Select Multiselect Tag
 .am-filter {
   // Selection
@@ -103,6 +105,74 @@
     font-style: normal;
     font-weight: 500;
     line-height: 20px;
+  }
+}
+
+// Default Popper
+.el-popper {
+  box-shadow: var(--shadow-300);
+  border-radius: 8px;
+  border: none;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 16px;
+  padding: 12px;
+  background: var(--theme-bw);
+  display: flex;
+  gap: 4px;
+  flex-direction: column;
+  color: var(--map-base-yankees-text--1);
+}
+
+// Select Collapse Tags
+.el-select__selection {
+  // Tag
+  .el-tag {
+    padding: 2px 4px 2px 8px;
+    background-color: var(--theme-main-danube-o20);
+    color: var(--map-base-yankees-text-0);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+
+    // Content Text
+    .el-select__tags-text {
+      line-height: 18px;
+    }
+
+    // Tag Close
+    .el-tag__close {
+      height: 16px;
+      width: 16px;
+      font-size: unset;
+      border-radius: 4px;
+      @include mixins.flipProperty('margin-left', 'margin-right', 4px);
+
+      // SVG
+      svg {
+        display: none;
+      }
+
+      // Before
+      &:before {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-style: normal;
+        font-family: 'icomoon', serif;
+        color: var(--map-base-danube-symbol-2);
+        content: '\e900';
+        font-weight: 400;
+        height: 16px;
+        width: 16px;
+      }
+
+      // Hover
+      &:hover {
+        background-color: var(--theme-main-danube-o20);
+      }
+    }
   }
 }
 

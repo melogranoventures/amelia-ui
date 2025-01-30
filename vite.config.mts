@@ -55,10 +55,8 @@ export default defineConfig({
   css: {
     preprocessorOptions: {
       scss: {
-        additionalData (source, fp){
-          if (fp.endsWith('module.scss')) return source;
-          return `@import "./src/assets/scss/main.scss"; ${source}`
-        },
+        api: 'modern-compiler',
+        additionalData: `@use "@/assets/scss/main" as *;`
       }
     }
   }

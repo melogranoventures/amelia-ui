@@ -1,6 +1,6 @@
 <template>
   <div
-    :class='[`am-switch text-position-${ props.textPosition }`, { "is-disabled": props.disabled }]'
+    :class="[`am-switch text-position-${props.textPosition}`, { 'is-disabled': props.disabled }]"
   >
     <ElSwitch
       v-model="localModelValue"
@@ -8,21 +8,13 @@
       @change="(eventValue: string | number | boolean) => $emit('change', eventValue)"
     />
 
-    <div
-      v-if="props.title || props.tooltip || props.description"
-      class="am-switch__text-block"
-    >
+    <div v-if="props.title || props.tooltip || props.description" class="am-switch__text-block">
       <div
         v-if="props.title || props.tooltip"
         class="am-switch__text-block__title am-flex am-align-items-center am-gap-4"
       >
         <div v-if="props.title" class="medium-16">{{ props.title }}</div>
-        <AmTooltip
-          v-if="props.tooltip"
-          :content="props.tooltip"
-          raw-content
-          placement="top"
-        >
+        <AmTooltip v-if="props.tooltip" :content="props.tooltip" raw-content placement="top">
           <AmIcon
             name="question-circle"
             type="outline"
@@ -33,10 +25,7 @@
         </AmTooltip>
       </div>
 
-      <div
-        v-if="props.description"
-        class="am-switch__text-block__description regular-14"
-      >
+      <div v-if="props.description" class="am-switch__text-block__description regular-14">
         {{ props.description }}
       </div>
     </div>
@@ -49,11 +38,11 @@ import AmTooltip from '@/components/tooltip/AmTooltip.vue'
 import AmIcon from '@/components/icon/AmIcon.vue'
 
 interface Props {
-  modelValue?: boolean | string | number,
-  title?: string,
-  description?: string,
-  tooltip?: string,
-  textPosition?: 'left' | 'right',
+  modelValue?: boolean | string | number
+  title?: string
+  description?: string
+  tooltip?: string
+  textPosition?: 'left' | 'right'
   disabled?: boolean
 }
 
@@ -84,11 +73,14 @@ $el: '.el-switch';
   gap: 12px;
   width: max-content;
 
+  // Text Position
   &.text-position-left {
     flex-direction: row-reverse;
   }
 
+  // Text Block
   &__text-block {
+    // Title
     &__title {
       height: 24px;
     }
@@ -103,70 +95,131 @@ $el: '.el-switch';
   #{$el} {
     height: 24px;
 
+    // Core
     &__core {
       background-color: var(--theme-wb);
       border-color: var(--map-base-danube-stroke--2);
       height: 18px;
+      min-width: 36px;
     }
 
+    // Action
     &__action {
       background-color: var(--map-base-danube-fill--1);
       width: 14px;
       height: 14px;
     }
 
+    // Input
+    &__input {
+      opacity: 0;
+    }
+
+    // Focus
     #{$el}__input:focus-visible ~ #{$el}__core {
       border-color: var(--map-brand-primary-stroke-0);
       box-shadow: 0 0 0 4px var(--theme-main-brand-o40);
       outline: none;
+
+      // Action
+      #{$el}__action {
+        background-color: var(--map-base-danube-fill-0);
+      }
     }
 
-    &:hover {
+    // Hover
+    &:hover:not(.is-disabled):not(:has(#{$el}__input:focus-visible)) {
+      // Core
       #{$el}__core {
         border-color: var(--map-base-danube-stroke--1);
       }
 
+      // Action
       #{$el}__action {
         background-color: var(--map-base-danube-fill-0);
       }
     }
   }
 
-  #{$el}.is-checked {
-    #{$el}__core {
-      background-color: var(--theme-main-brand-o20);
-      border-color: var(--theme-main-brand-o20);
+  // Disabled
+  &.is-disabled {
+    #{$el} {
+      opacity: 0.7;
+
+      // Core
+      #{$el}__core {
+        background-color: var(--map-base-danube-fill--4);
+        border-color: var(--map-base-danube-stroke--1);
+      }
+
+      #{$el}__action {
+        background-color: var(--map-base-danube-fill--1);
+        opacity: 0.5;
+      }
     }
 
+    // Text Block
+    .am-switch__text-block {
+      opacity: 0.5;
+    }
+  }
+
+  // Checked
+  #{$el}.is-checked {
+    // Core
+    #{$el}__core {
+      background-color: var(--theme-main-brand-o20);
+      border-color: transparent;
+    }
+
+    // Action
     #{$el}__action {
       background-color: var(--map-brand-primary-symbol-0);
       left: calc(100% - 15px);
     }
 
+    // Focus
     #{$el}__input:focus-visible ~ #{$el}__core {
       border-color: var(--map-brand-primary-stroke-0);
       box-shadow: 0 0 0 4px var(--theme-main-brand-o40);
       outline: none;
+
+      // Core
+      #{$el}__core {
+        border-color: var(--map-brand-primary-stroke-0);
+      }
+
+      // Action
+      #{$el}__action {
+        background-color: var(--map-brand-primary-symbol-0);
+      }
     }
 
-    &:hover {
+    // Hover
+    &:hover:not(.is-disabled):not(:has(#{$el}__input:focus-visible)) {
+      // Core
       #{$el}__core {
         border-color: var(--map-brand-primary-symbol-0);
       }
 
+      // Action
       #{$el}__action {
         background-color: var(--map-brand-primary-symbol-1);
       }
     }
-  }
 
-  &.is-disabled {
-    #{$el} {
-      opacity: 0.7;
-    }
+    // Disabled
+    &.is-disabled {
+      // Core
+      #{$el}__core {
+        background-color: var(--map-base-danube-fill--2);
+        border-color: transparent;
+      }
 
-    .am-switch__text-block {
-      opacity: 0.5;
+      #{$el}__action {
+        background-color: var(--map-base-danube-fill-0);
+        opacity: 1;
+      }
     }
   }
 }

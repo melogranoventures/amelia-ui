@@ -5,17 +5,21 @@
       v-bind="{ ...$props, ...$attrs }"
       :popper-class="
         `am-popover-popper ${props.popperBackground}` +
+        (props.isWithScrollbar ? ' is-with-scrollbar' : '') +
         (props.popperClass ? ' ' + props.popperClass : '')
       "
     >
       <template #reference>
         <slot name="reference" />
       </template>
-      <AmScrollbar v-if="$slots.default">
-        <div class="am-popover__content">
-          <slot />
-        </div>
-      </AmScrollbar>
+      <template v-if="$slots.default && props.isWithScrollbar">
+        <AmScrollbar>
+          <div class="am-popover__content">
+            <slot />
+          </div>
+        </AmScrollbar>
+      </template>
+      <slot v-else />
     </ElPopover>
   </div>
 </template>
@@ -28,11 +32,13 @@ import AmScrollbar from '../scrollbar/AmScrollbar.vue'
 interface Props {
   popperClass?: string
   popperBackground?: 'level-2-foreground' | 'level-1-foreground'
+  isWithScrollbar?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
   popperClass: undefined,
-  popperBackground: 'level-2-foreground'
+  popperBackground: 'level-2-foreground',
+  isWithScrollbar: true
 })
 
 const elPopoverRef: Ref<typeof ElPopover> = ref()
@@ -64,21 +70,24 @@ defineExpose({
     gap: 4px;
     flex-direction: column;
     color: var(--map-base-yankees-text--1);
-    max-height: 280px;
-    // max-width: 93%;
 
-    // Desktop Large
-    @include desktop-large {
-      max-height: 320px;
-    }
-
-    // Content
-    .am-popover__content {
+    // With Scrollbar
+    &.is-with-scrollbar {
       max-height: 280px;
 
       // Desktop Large
       @include desktop-large {
         max-height: 320px;
+      }
+
+      // Content
+      .am-popover__content {
+        max-height: 280px;
+
+        // Desktop Large
+        @include desktop-large {
+          max-height: 320px;
+        }
       }
     }
 

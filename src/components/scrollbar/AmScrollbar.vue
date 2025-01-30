@@ -10,6 +10,17 @@ import type { ElScrollbar } from 'element-plus'
 
 const scrollbar = ref<typeof ElScrollbar>(null)
 
+type ScrollBehavior = 'auto' | 'instant' | 'smooth'
+
+interface ScrollOptions {
+  behavior?: ScrollBehavior
+}
+
+interface ScrollToOptions extends ScrollOptions {
+  left?: number
+  top?: number
+}
+
 const handleScroll = () => {
   scrollbar.value?.handleScroll()
 }

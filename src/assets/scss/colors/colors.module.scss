@@ -1,4 +1,4 @@
-@import 'primitives/all';
+@use 'primitives/all' as *;
 
 :export {
   primitiveBaseYankees3: $primitive-base-yankees-3;

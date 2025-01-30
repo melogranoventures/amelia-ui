@@ -5,6 +5,7 @@
     v-model="localModelValue"
     v-bind="{ ...$props, ...$attrs }"
     multiple
+    :automatic-dropdown="props.automaticDropdown"
   >
     <template v-for="option in options" :key="option.value">
       <!-- Parent -->
@@ -86,6 +87,7 @@ interface Option {
   value: string | number
   label: string
   children?: Option[]
+  automaticDropdown?: boolean
 }
 
 interface Props {
@@ -93,6 +95,7 @@ interface Props {
   options: Option[]
   clearable?: boolean
   valueKey?: string
+  automaticDropdown?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -171,9 +174,11 @@ const toggleParentCollapse = (parentValue: number | string) => {
     (collapsedParent) => collapsedParent === parentValue
   )
 
-  valueIndex === -1
-    ? collapsedParents.value.push(parentValue)
-    : collapsedParents.value.splice(valueIndex, 1)
+  if (valueIndex === -1) {
+    collapsedParents.value.push(parentValue)
+  } else {
+    collapsedParents.value.splice(valueIndex, 1)
+  }
 }
 </script>
 
@@ -215,12 +220,12 @@ const toggleParentCollapse = (parentValue: number | string) => {
 
   // Children
   &__children {
-    margin-left: 24px;
-    border-left: 1px solid var(--theme-divider);
-    padding-left: 8px;
     display: grid;
     grid-template-rows: 1fr;
     transition: grid-template-rows 200ms;
+    @include flipProperty('padding-left', 'padding-right', 8px);
+    @include flipProperty('border-left', 'border-right', 1px solid var(--theme-divider));
+    @include flipProperty('margin-left', 'margin-right', 24px);
 
     // Collapsed
     &.collapsed {
@@ -234,57 +239,6 @@ const toggleParentCollapse = (parentValue: number | string) => {
       // Child
       &__child {
         justify-content: space-between;
-      }
-    }
-  }
-
-  // Tag
-  .el-tag {
-    // Tag Info
-    &.el-tag--info {
-      padding: 2px 4px 2px 8px;
-      background-color: var(--theme-main-danube-o20);
-      color: var(--map-base-yankees-text-0);
-      font-size: 14px;
-      font-weight: 400;
-      line-height: 20px;
-    }
-
-    // Not Closable
-    &:not(.is-closable) {
-      padding: 2px 4px;
-    }
-
-    // Tag Close
-    .el-tag__close {
-      height: 16px;
-      width: 16px;
-      font-size: unset;
-      border-radius: 4px;
-      @include flipProperty('margin-left', 'margin-right', 4px);
-
-      // SVG
-      svg {
-        display: none;
-      }
-
-      // Before
-      &:before {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        font-style: normal;
-        font-family: 'icomoon', serif;
-        color: var(--map-base-danube-symbol-2);
-        content: '\e900';
-        font-weight: 400;
-        height: 16px;
-        width: 16px;
-      }
-
-      // Hover
-      &:hover {
-        background-color: var(--theme-main-danube-o20);
       }
     }
   }

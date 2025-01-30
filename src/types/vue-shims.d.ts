@@ -1,5 +1,5 @@
 declare module '*.svg?component' {
-  const content: any
+  const content: never
 
   export default content
 }
