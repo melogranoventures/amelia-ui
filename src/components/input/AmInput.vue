@@ -256,6 +256,7 @@ defineExpose({
         // Native Input
         input {
           height: 38px;
+          min-height: 38px;
         }
       }
     }
@@ -267,6 +268,7 @@ defineExpose({
         // Native Input
         input {
           height: 42px;
+          min-height: 42px;
         }
       }
     }
@@ -278,6 +280,7 @@ defineExpose({
         // Native Input
         input {
           height: 46px;
+          min-height: 46px;
         }
       }
     }
