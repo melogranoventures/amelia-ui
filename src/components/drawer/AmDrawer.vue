@@ -5,6 +5,7 @@
     :size="computedSize"
     :show-close="false"
     v-bind="{ ...$props, ...$attrs }"
+    @open="onOpen"
   >
     <template #header>
       <div v-if="isMobile || props.showBackButtonAlways" class="am-drawer__back">
@@ -34,15 +35,16 @@
         @click="localModelValue = false"
       />
     </template>
-    <AmScrollbar>
+    <AmScrollbar ref="scrollbar">
       <slot />
     </AmScrollbar>
   </ElDrawer>
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import utilResponsive from '@/utils/utilResponsive'
+import type { AmScrollbar } from '@/index'
 
 const { isMobile } = utilResponsive()
 
@@ -59,6 +61,8 @@ const props = withDefaults(defineProps<Props>(), {
 
 const emit = defineEmits(['update:modelValue'])
 
+const scrollbar = ref<typeof AmScrollbar>(null)
+
 const localModelValue = computed({
   get() {
     return props.modelValue
@@ -71,6 +75,10 @@ const localModelValue = computed({
 const computedSize = computed(() => {
   return isMobile.value ? '100%' : 600
 })
+
+const onOpen = () => {
+  scrollbar.value?.setScrollTop(0)
+}
 </script>
 
 <style lang="scss">
