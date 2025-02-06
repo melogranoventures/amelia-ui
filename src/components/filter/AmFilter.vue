@@ -241,7 +241,6 @@ const localModelValue = computed({
     return props.modelValue
   },
   set(value) {
-    console.log('set', value)
     emit('update:modelValue', value)
     emit('change', value)
   }

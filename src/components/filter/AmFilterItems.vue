@@ -236,6 +236,7 @@ const toggleCategory = (categoryValue: number | string) => {
   font-size: 16px;
   line-height: 22px;
   font-weight: 400;
+  gap: 8px;
 
   // Tablet & Up
   @include tablet-and-up {
