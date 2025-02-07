@@ -24,7 +24,10 @@
                 />
               </div>
               <div class="am-flex am-align-items-center am-gap-16">
-                <div class="am-pl-8">
+                <div
+                  class="am-table__header__row__checkbox am-pl-8"
+                  :class="{ 'is-with-color-border': props.withRowBorder }"
+                >
                   <AmCheckbox v-model="checkAll" :indeterminate="isIndeterminate" />
                 </div>
                 <div class="am-table__actions__content">
@@ -81,7 +84,9 @@
                     column.fixed === 'left' || column.fixed === true,
                   'am-table__header__cell--fixed-right': column.fixed === 'right',
                   'is-last-column': isLastLeftFixedColumn(index),
-                  'is-first-column': isFirstRightFixedColumn(index)
+                  'is-first-column': isFirstRightFixedColumn(index),
+                  'is-with-color-border':
+                    (props.withRowBorder && column.fixed === 'left') || column.fixed === true
                 }"
               >
                 <div
@@ -211,7 +216,13 @@
                           'is-first-column': isFirstRightFixedColumn(colIndex)
                         }"
                       >
-                        <div class="am-table__body__cell__content">
+                        <div
+                          class="am-table__body__cell__content"
+                          :class="{ 'is-with-color-border': props.withRowBorder }"
+                          :style="{
+                            borderLeftColor: props.withRowBorder ? (row.color as string) : ''
+                          }"
+                        >
                           <AmCheckbox
                             v-model="row.checked"
                             v-if="column.type === 'selection'"
@@ -279,6 +290,7 @@ interface Props {
   isLoading?: boolean
   isBulkDeleteLoading?: boolean
   groupBy?: string
+  withRowBorder?: boolean
   groupByFormatter?: (value: string) => string
 }
 
@@ -289,6 +301,7 @@ interface ScrollbarRef {
 const props = withDefaults(defineProps<Props>(), {
   isLoading: false,
   isBulkDeleteLoading: false,
+  withRowBorder: false,
   groupByFormatter: (value: string) => value
 })
 
@@ -1001,6 +1014,14 @@ defineExpose({
         border-bottom: 1px solid var(--theme-divider);
       }
 
+      // Checkbox
+      &__checkbox {
+        // With Row Border
+        &.is-with-color-border {
+          @include flipProperty('padding-left', 'padding-right', 11px);
+        }
+      }
+
       // Icon
       .am-icon {
         // Icon
@@ -1036,6 +1057,11 @@ defineExpose({
       // First Of Type
       &:first-of-type {
         @include flipProperty('padding-left', 'padding-right', 16px);
+
+        // With Row Border
+        &.is-with-color-border {
+          @include flipProperty('padding-left', 'padding-right', 19px);
+        }
       }
 
       // Scroll
@@ -1106,6 +1132,11 @@ defineExpose({
                 'border-right',
                 1px solid var(--map-brand-primary-stroke--2)
               );
+
+              // With Row Border
+              &.is-with-color-border {
+                @include flipProperty('border-left', 'border-right', 4px solid);
+              }
             }
           }
 
@@ -1171,6 +1202,11 @@ defineExpose({
           @include flipProperty('border-left', 'border-right', 1px solid transparent);
           @include flipProperty('padding-left', 'padding-right', 15px);
           @include flipProperty('padding-right', 'padding-left', 16px);
+
+          // With Row Border
+          &.is-with-color-border {
+            @include flipProperty('border-left', 'border-right', 4px solid);
+          }
         }
       }
 
