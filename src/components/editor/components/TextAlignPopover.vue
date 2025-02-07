@@ -5,7 +5,7 @@
         size="s"
         type="ghost"
         icon-start-category="text-formatting"
-        :icon-start="`text-align-${editor.getAttributes(editor.state.selection.$anchor.node().type.name).textAlign}`"
+        :icon-start="`text-align-${editor.getAttributes(editor.state.selection.$anchor.node().type.name).textAlign || 'left'}`"
       />
     </template>
 
