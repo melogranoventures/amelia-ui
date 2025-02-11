@@ -1,8 +1,8 @@
 <template>
-  <AmPopover trigger="click" ref="popoverRef" :width="255">
+  <AmPopover trigger="click" ref="popoverRef" :width="232">
     <div class="am-color-set">
       <div
-        v-for="color in COLOR_SET"
+        v-for="color in colorSet"
         :key="color"
         :style="{
           'background-color': color
@@ -41,7 +41,6 @@ import { computed, ref, unref } from 'vue'
 import { Editor, getMarkAttributes } from '@tiptap/vue-3'
 import AmForm from '@/components/form/AmForm.vue'
 import AmFormItem from '@/components/form/AmFormItem.vue'
-import { COLOR_SET } from '@/components/editor/utils/colorUtil.ts'
 
 const props = defineProps<{
   editor: Editor
@@ -55,6 +54,7 @@ const selectedColor = computed<string>(() => {
 const hexInputRef = ref(null)
 const popoverRef = ref(null)
 const hexColor = ref(null)
+const colorSet = [ "#0f1b2a", "#0938b9", "#014d5d", "#ca8a04", "#c2410c", "#da1414", "#2a218a", "#33465f", "#316bff", "#06a192", "#facc15", "#fb923c", "#fe7a7a", "#7a69ee", "#eff0f2", "#cbe3ff", "#d4feeb", "#fef9c3", "#ffedd5", "#fed1d1", "#cec4fd"]
 
 const apply = (color?: string) => {
   hexInputRef.value.focus()
