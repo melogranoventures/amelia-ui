@@ -166,7 +166,7 @@ import Indent from './extensions/indent.ts'
 import { FontFamily } from '@tiptap/extension-font-family'
 import { Link } from '@tiptap/extension-link'
 import { Image } from '@tiptap/extension-image'
-import { TextBackgroundColor } from './extensions/textBackgroundColor.ts'
+import { AmEditorColorExtension } from './extensions/amEditorColorExtension.ts'
 
 const props = defineProps<{ modelValue?: string }>()
 
@@ -209,7 +209,7 @@ const editor = useEditor({
       defaultProtocol: 'https'
     }),
     Image,
-    TextBackgroundColor
+    AmEditorColorExtension
   ],
   content: localModelValue.value,
   onUpdate: () => {

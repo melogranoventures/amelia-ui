@@ -10,6 +10,23 @@ const getBrightness = (color: string) => {
   return (r * 299 + g * 587 + b * 114) / 1000
 }
 
+function rgbStyleToHex(color: string | null): string | null {
+  if (!color || color.indexOf("rgb") < 0) {
+    return color
+  }
+
+  if (color.charAt(0) == "#") {
+    return color
+  }
+
+  const nums = /(.*?)rgb\((\d+),\s*(\d+),\s*(\d+)\)/i.exec(color),
+    r = parseInt(nums![2], 10).toString(16),
+    g = parseInt(nums![3], 10).toString(16),
+    b = parseInt(nums![4], 10).toString(16)
+
+  return ("#"+ ((r.length == 1 ? "0"+ r : r) + (g.length == 1 ? "0"+ g : g) + (b.length == 1 ? "0"+ b : b))).toLowerCase()
+}
+
 const rgbaToHex = (color: string) => {
   return `#${color
     .match(/^rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*(\d+\.{0,1}\d*))?\)$/)
@@ -35,4 +52,4 @@ const isLight = (color: string) => {
   return getBrightness(color) > 128
 }
 
-export { isLight, isDark }
+export { isLight, isDark, rgbStyleToHex }
