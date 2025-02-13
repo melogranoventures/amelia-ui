@@ -1,5 +1,10 @@
 <template>
-  <AmPopover trigger="click" ref="popoverRef" :width="232">
+  <AmPopover
+    trigger="click"
+    ref="popoverRef"
+    :width="232"
+    @show="onShow()"
+  >
     <div class="am-color-set">
       <div
         v-for="color in colorSet"
@@ -8,23 +13,23 @@
           'background-color': color
         }"
         class="am-color-set__item"
-        :class="{ 'color--selected': selectedColor === color }"
+        :class="{ 'color--selected': hexColor === color }"
         @mousedown.prevent
         @click.stop="apply(color)"
       />
     </div>
 
     <AmForm>
-      <AmFormItem label="Hex">
+      <AmFormItem label="Hex" ref="hexFormItemRef">
         <AmInput ref="hexInputRef" v-model="hexColor" autofocus maxlength="7" />
       </AmFormItem>
 
       <div class="am-flex am-gap-16 am-mt-24">
-        <AmButtonAction class="am-flex-1" type="border" size="s" @click.prevent="apply()">
+        <AmButtonAction class="am-flex-1" type="border" size="s" @click.prevent="reset">
           Reset
         </AmButtonAction>
 
-        <AmButtonAction class="am-flex-1" size="s" @click.prevent="apply(hexColor)">
+        <AmButtonAction class="am-flex-1" size="s" @click.prevent="save">
           Save
         </AmButtonAction>
       </div>
@@ -37,7 +42,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, unref } from 'vue'
+import { ref, unref } from 'vue'
 import { Editor, getMarkAttributes } from '@tiptap/vue-3'
 import AmForm from '@/components/form/AmForm.vue'
 import AmFormItem from '@/components/form/AmFormItem.vue'
@@ -47,39 +52,46 @@ const props = defineProps<{
   textStyleProperty: 'color' | 'backgroundColor'
 }>()
 
-const selectedColor = computed<string>(() => {
-  return getMarkAttributes(props.editor.state, 'textStyle')[props.textStyleProperty] || null
-})
-
+const hexFormItemRef = ref(null)
 const hexInputRef = ref(null)
 const popoverRef = ref(null)
 const hexColor = ref(null)
 const colorSet = [ "#0f1b2a", "#0938b9", "#014d5d", "#ca8a04", "#c2410c", "#da1414", "#2a218a", "#33465f", "#316bff", "#06a192", "#facc15", "#fb923c", "#fe7a7a", "#7a69ee", "#eff0f2", "#cbe3ff", "#d4feeb", "#fef9c3", "#ffedd5", "#fed1d1", "#cec4fd"]
 
-const apply = (color?: string) => {
-  hexInputRef.value.focus()
+const onShow = () => {
+  hexColor.value = getMarkAttributes(props.editor.state, 'textStyle')[props.textStyleProperty] || null
+  hexFormItemRef.value.updateHasValue()
+}
+
+const apply = (color: string) => {
   hexColor.value = color
+  hexFormItemRef.value.updateHasValue()
 
   if (props.textStyleProperty === 'color') {
-    applyTextColor(color)
+    props.editor.commands.setColor(color)
   } else {
-    applyTextHighlight(color)
+    props.editor.chain().focus().setTextBackgroundColor(color).run()
+  }
+}
+
+const save = () => {
+  hexInputRef.value.focus()
+
+  if (props.textStyleProperty === 'color') {
+    props.editor.commands.setColor(hexColor.value)
+  } else {
+    props.editor.chain().focus().setTextBackgroundColor(hexColor.value).run()
   }
 
   unref(popoverRef).hide()
 }
 
-const applyTextColor = (color?: string) => {
-  if (color) {
-    props.editor.commands.setColor(color)
-  } else {
-    props.editor.commands.unsetColor()
-  }
-}
+const reset = () => {
+  hexColor.value = null
+  hexFormItemRef.value.updateHasValue()
 
-const applyTextHighlight = (color?: string) => {
-  if (color) {
-    props.editor.chain().focus().setTextBackgroundColor(color).run()
+  if (props.textStyleProperty === 'color') {
+    props.editor.commands.unsetColor()
   } else {
     props.editor.chain().focus().unsetTextBackgroundColor().run()
   }

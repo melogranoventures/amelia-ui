@@ -1,4 +1,5 @@
 import '@tiptap/extension-text-style'
+import { rgbStyleToHex } from '@/utils/utilColor'
 
 import { Extension } from '@tiptap/core'
 
@@ -29,8 +30,8 @@ declare module '@tiptap/core' {
  * This extension allows you to color your text.
  * @see https://tiptap.dev/api/extensions/color
  */
-export const TextBackgroundColor = Extension.create<ColorOptions>({
-  name: 'textBackgroundColor',
+export const AmEditorColorExtension = Extension.create<ColorOptions>({
+  name: 'amEditorColorExtension',
 
   addOptions() {
     return {
@@ -43,16 +44,32 @@ export const TextBackgroundColor = Extension.create<ColorOptions>({
       {
         types: this.options.types,
         attributes: {
+          color: {
+            default: null,
+            parseHTML: element => rgbStyleToHex(element.style.color?.replace(/['"]+/g, '')),
+            renderHTML: attributes => {
+              if (!attributes.color) {
+                return {}
+              }
+
+              return {
+                style: `color: ${rgbStyleToHex(attributes.color)}`,
+              }
+            },
+          },
+
           backgroundColor: {
             default: null,
-            parseHTML: (element) => element.style.backgroundColor?.replace(/['"]+/g, ''),
+            parseHTML: (element) => {
+              return rgbStyleToHex(element.style.backgroundColor?.replace(/['"]+/g, ''))
+            },
             renderHTML: (attributes) => {
               if (!attributes.backgroundColor) {
                 return {}
               }
 
               return {
-                style: `background-color: ${attributes.backgroundColor}`
+                style: `background-color: ${rgbStyleToHex(attributes.backgroundColor)}`
               }
             }
           }

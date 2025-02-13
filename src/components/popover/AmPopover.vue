@@ -8,6 +8,7 @@
         (props.isWithScrollbar ? ' is-with-scrollbar' : '') +
         (props.popperClass ? ' ' + props.popperClass : '')
       "
+      @show="$emit('show')"
     >
       <template #reference>
         <slot name="reference" />
@@ -40,6 +41,12 @@ const props = withDefaults(defineProps<Props>(), {
   popperBackground: 'level-2-foreground',
   isWithScrollbar: true
 })
+
+const emit = defineEmits(['show'])
+
+const open = () => {
+
+}
 
 const elPopoverRef: Ref<typeof ElPopover> = ref()
 
