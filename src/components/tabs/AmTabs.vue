@@ -7,6 +7,8 @@
 <style lang="scss">
 // Tabs
 .am-tabs {
+  flex: 1;
+
   // Tabs Card
   &.el-tabs {
     // Header
@@ -163,6 +165,12 @@
     // Content
     .el-tabs__content {
       overflow: initial;
+      display: flex;
+
+      // Tablet & Up
+      @include tablet-and-up {
+        display: block;
+      }
     }
 
     // Top Tabs

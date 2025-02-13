@@ -208,7 +208,14 @@ $el: '.el-checkbox';
 
       // Original
       #{$el}__original {
+        height: 16px;
+        width: 16px;
         margin: 0;
+
+        // Before
+        &:before {
+          display: none;
+        }
       }
     }
   }
