@@ -1,11 +1,11 @@
 <template>
-  <div class="am-upload__container">
+  <div class="am-upload-item__container">
     <!-- Upload Image -->
-    <UploadImage class="am-upload__container__image" />
+    <UploadImage class="am-upload-item__container__image" />
     <!-- /Upload Image -->
 
     <!-- Upload Text & Upload Requirements -->
-    <div class="am-upload__container__text">
+    <div class="am-upload-item__container__text">
       <!-- Upload Text -->
       <div class="text-secondary regular-14">Drop files here or click to upload</div>
       <!-- Upload Text -->
@@ -30,7 +30,7 @@ const props = defineProps<{
 
 <style lang="scss">
 // Upload
-.am-upload {
+.am-upload-item {
   // Container
   &__container {
     display: flex;
@@ -75,24 +75,6 @@ const props = defineProps<{
     // Hover
     &:hover {
       border: 1px solid var(--map-brand-primary-stroke-0);
-    }
-  }
-
-  // Active
-  &.active {
-    // Container
-    .am-upload__container {
-      flex-direction: row;
-
-      // Text
-      &__text {
-        align-items: flex-start;
-      }
-    }
-
-    // Button
-    button {
-      @include flipProperty('margin-left', 'margin-right', auto);
     }
   }
 }

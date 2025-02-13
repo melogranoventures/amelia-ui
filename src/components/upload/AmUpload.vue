@@ -14,13 +14,13 @@
       <!-- /File Not Uploaded -->
 
       <!-- File Uploaded -->
-      <div v-if="localModelValue" class="am-upload__container">
+      <div v-if="localModelValue" class="am-upload-item__container">
         <!-- File Image -->
         <FileImage />
         <!-- /File Image -->
 
         <!-- Upload Text -->
-        <div class="am-upload__container__text">
+        <div class="am-upload-item__container__text">
           <span class="regular-14">
             {{
               typeof localModelValue === 'string'
@@ -108,6 +108,24 @@ function formatFileSize(bytes: number) {
     .el-upload-dragger {
       border: none;
       padding: 0;
+    }
+  }
+
+  // Active
+  &.active {
+    // Container
+    .am-upload-item__container {
+      flex-direction: row;
+
+      // Text
+      &__text {
+        align-items: flex-start;
+      }
+    }
+
+    // Button
+    button {
+      @include flipProperty('margin-left', 'margin-right', auto);
     }
   }
 }
