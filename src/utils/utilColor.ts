@@ -11,11 +11,11 @@ const getBrightness = (color: string) => {
 }
 
 function rgbStyleToHex(color: string | null): string | null {
-  if (!color || color.indexOf("rgb") < 0) {
+  if (!color || color.indexOf('rgb') < 0) {
     return color
   }
 
-  if (color.charAt(0) == "#") {
+  if (color.charAt(0) == '#') {
     return color
   }
 
@@ -24,7 +24,10 @@ function rgbStyleToHex(color: string | null): string | null {
     g = parseInt(nums![3], 10).toString(16),
     b = parseInt(nums![4], 10).toString(16)
 
-  return ("#"+ ((r.length == 1 ? "0"+ r : r) + (g.length == 1 ? "0"+ g : g) + (b.length == 1 ? "0"+ b : b))).toLowerCase()
+  return (
+    '#' +
+    ((r.length == 1 ? '0' + r : r) + (g.length == 1 ? '0' + g : g) + (b.length == 1 ? '0' + b : b))
+  ).toLowerCase()
 }
 
 const rgbaToHex = (color: string) => {

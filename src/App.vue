@@ -9,22 +9,25 @@
     </AmFormItem>
   </div>
 
-  <br>
+  <br />
   <AmUpload
-      v-model="uploadCustomersFile"
-      drag
-      action=""
-      :multiple="false"
-      :auto-upload="false"
-      :show-file-list="false"
-      upload-requirements="Text require subtitle"
+    v-model="uploadCustomersFile"
+    drag
+    action=""
+    :multiple="false"
+    :auto-upload="false"
+    :show-file-list="false"
+    upload-requirements="Text require subtitle"
   />
+
+  <AmUploadItem :upload-requirements="'svg, jpg, png'" />
 </template>
 
 <script setup lang="ts">
 import { nextTick, ref } from 'vue'
 import AmDatePicker from './components/datepicker/AmDatePicker.vue'
-import AmUpload from "@/components/upload/AmUpload.vue";
+import AmUpload from '@/components/upload/AmUpload.vue'
+import AmUploadItem from '@/components/upload/AmUploadItem.vue'
 
 const isDark = ref(false)
 

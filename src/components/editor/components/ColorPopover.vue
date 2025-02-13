@@ -1,10 +1,5 @@
 <template>
-  <AmPopover
-    trigger="click"
-    ref="popoverRef"
-    :width="232"
-    @show="onShow()"
-  >
+  <AmPopover trigger="click" ref="popoverRef" :width="232" @show="onShow()">
     <div class="am-color-set">
       <div
         v-for="color in colorSet"
@@ -29,9 +24,7 @@
           Reset
         </AmButtonAction>
 
-        <AmButtonAction class="am-flex-1" size="s" @click.prevent="save">
-          Save
-        </AmButtonAction>
+        <AmButtonAction class="am-flex-1" size="s" @click.prevent="save"> Save </AmButtonAction>
       </div>
     </AmForm>
 
@@ -56,10 +49,33 @@ const hexFormItemRef = ref(null)
 const hexInputRef = ref(null)
 const popoverRef = ref(null)
 const hexColor = ref(null)
-const colorSet = [ "#0f1b2a", "#0938b9", "#014d5d", "#ca8a04", "#c2410c", "#da1414", "#2a218a", "#33465f", "#316bff", "#06a192", "#facc15", "#fb923c", "#fe7a7a", "#7a69ee", "#eff0f2", "#cbe3ff", "#d4feeb", "#fef9c3", "#ffedd5", "#fed1d1", "#cec4fd"]
+const colorSet = [
+  '#0f1b2a',
+  '#0938b9',
+  '#014d5d',
+  '#ca8a04',
+  '#c2410c',
+  '#da1414',
+  '#2a218a',
+  '#33465f',
+  '#316bff',
+  '#06a192',
+  '#facc15',
+  '#fb923c',
+  '#fe7a7a',
+  '#7a69ee',
+  '#eff0f2',
+  '#cbe3ff',
+  '#d4feeb',
+  '#fef9c3',
+  '#ffedd5',
+  '#fed1d1',
+  '#cec4fd'
+]
 
 const onShow = () => {
-  hexColor.value = getMarkAttributes(props.editor.state, 'textStyle')[props.textStyleProperty] || null
+  hexColor.value =
+    getMarkAttributes(props.editor.state, 'textStyle')[props.textStyleProperty] || null
   hexFormItemRef.value.updateHasValue()
 }
 

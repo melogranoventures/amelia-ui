@@ -9,7 +9,7 @@
     >
       <!-- File Not Uploaded -->
       <div v-if="!localModelValue">
-        <AmUploadItem :upload-requirements="props.uploadRequirements"/>
+        <AmUploadItem :upload-requirements="props.uploadRequirements" />
       </div>
       <!-- /File Not Uploaded -->
 
@@ -58,7 +58,7 @@ import { ref, computed, defineEmits } from 'vue'
 import type { UploadUserFile } from 'element-plus'
 import FileImage from '@/assets/images/upload/file.svg?component'
 import AmButtonAction from '../button/AmButtonAction.vue'
-import AmUploadItem from "@/components/upload/AmUploadItem.vue";
+import AmUploadItem from '@/components/upload/AmUploadItem.vue'
 
 const props = defineProps<{
   modelValue?: UploadUserFile | string | null
@@ -106,41 +106,8 @@ function formatFileSize(bytes: number) {
   .el-upload {
     // Upload Dragger
     .el-upload-dragger {
-      padding: 16px;
-      border-radius: 8px;
-      border: 1px solid var(--map-base-danube-stroke--2);
-      background: unset;
-      @include transition(0.2s);
-
-      // Hover
-      &:hover {
-        border: 1px solid var(--map-brand-primary-stroke-0);
-      }
-    }
-  }
-
-  // Container
-  &__container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 16px;
-
-    // Text
-    &__text {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-    }
-  }
-
-  // Active
-  &.active {
-    // Button
-    button {
-      @include flipProperty('margin-left', 'margin-right', auto);
+      border: none;
+      padding: 0;
     }
   }
 }

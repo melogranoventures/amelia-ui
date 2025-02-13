@@ -1,24 +1,22 @@
 <template>
-  <div class="am-upload-item">
-    <div class="am-upload-item__container">
-      <!-- Upload Image -->
-      <UploadImage class="am-upload-item_image" />
-      <!-- /Upload Image -->
+  <div class="am-upload__container">
+    <!-- Upload Image -->
+    <UploadImage class="am-upload__container__image" />
+    <!-- /Upload Image -->
 
-      <!-- Upload Text & Upload Requirements -->
-      <div class="am-upload-item__container__text">
-        <!-- Upload Text -->
-        <div class="text-secondary regular-14">Drop files here or click to upload</div>
-        <!-- Upload Text -->
+    <!-- Upload Text & Upload Requirements -->
+    <div class="am-upload__container__text">
+      <!-- Upload Text -->
+      <div class="text-secondary regular-14">Drop files here or click to upload</div>
+      <!-- Upload Text -->
 
-        <!-- Upload Requirements -->
-        <div v-if="props.uploadRequirements" class="regular-12 text-muted">
-          {{ props.uploadRequirements }}
-        </div>
-        <!-- /Upload Requirements -->
+      <!-- Upload Requirements -->
+      <div v-if="props.uploadRequirements" class="regular-12 text-muted">
+        {{ props.uploadRequirements }}
       </div>
-      <!-- /Upload Text & Upload Requirements -->
+      <!-- /Upload Requirements -->
     </div>
+    <!-- /Upload Text & Upload Requirements -->
   </div>
 </template>
 
@@ -28,12 +26,11 @@ import UploadImage from '@/assets/images/upload/upload.svg?component'
 const props = defineProps<{
   uploadRequirements?: string
 }>()
-
 </script>
 
 <style lang="scss">
 // Upload
-.am-upload-item {
+.am-upload {
   // Container
   &__container {
     display: flex;
@@ -65,6 +62,19 @@ const props = defineProps<{
           fill: var(--map-base-danube-symbol-0);
         }
       }
+    }
+
+    cursor: pointer;
+
+    padding: 16px;
+    border-radius: 8px;
+    border: 1px solid var(--map-base-danube-stroke--2);
+    background: unset;
+    @include transition(0.2s);
+
+    // Hover
+    &:hover {
+      border: 1px solid var(--map-brand-primary-stroke-0);
     }
   }
 
