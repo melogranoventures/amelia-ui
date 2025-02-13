@@ -26,7 +26,7 @@
               <div class="am-flex am-align-items-center am-gap-16">
                 <div
                   class="am-table__header__row__checkbox am-pl-8"
-                  :class="{ 'is-with-color-border': props.withRowBorder }"
+                  :class="{ 'is-with-color-border': props.isWithRowBorder }"
                 >
                   <AmCheckbox v-model="checkAll" :indeterminate="isIndeterminate" />
                 </div>
@@ -85,8 +85,7 @@
                   'am-table__header__cell--fixed-right': column.fixed === 'right',
                   'is-last-column': isLastLeftFixedColumn(index),
                   'is-first-column': isFirstRightFixedColumn(index),
-                  'is-with-color-border':
-                    (props.withRowBorder && column.fixed === 'left') || column.fixed === true
+                  'is-with-color-border': props.isWithRowBorder
                 }"
               >
                 <div
@@ -218,9 +217,9 @@
                       >
                         <div
                           class="am-table__body__cell__content"
-                          :class="{ 'is-with-color-border': props.withRowBorder }"
+                          :class="{ 'is-with-color-border': props.isWithRowBorder }"
                           :style="{
-                            borderLeftColor: props.withRowBorder ? (row.color as string) : ''
+                            borderLeftColor: props.isWithRowBorder ? (row.color as string) : ''
                           }"
                         >
                           <AmCheckbox
@@ -290,7 +289,7 @@ interface Props {
   isLoading?: boolean
   isBulkDeleteLoading?: boolean
   groupBy?: string
-  withRowBorder?: boolean
+  isWithRowBorder?: boolean
   groupByFormatter?: (value: string) => string
 }
 
@@ -301,7 +300,7 @@ interface ScrollbarRef {
 const props = withDefaults(defineProps<Props>(), {
   isLoading: false,
   isBulkDeleteLoading: false,
-  withRowBorder: false,
+  isWithRowBorder: false,
   groupByFormatter: (value: string) => value
 })
 
