@@ -46,16 +46,16 @@ export const AmEditorColorExtension = Extension.create<ColorOptions>({
         attributes: {
           color: {
             default: null,
-            parseHTML: element => rgbStyleToHex(element.style.color?.replace(/['"]+/g, '')),
-            renderHTML: attributes => {
+            parseHTML: (element) => rgbStyleToHex(element.style.color?.replace(/['"]+/g, '')),
+            renderHTML: (attributes) => {
               if (!attributes.color) {
                 return {}
               }
 
               return {
-                style: `color: ${rgbStyleToHex(attributes.color)}`,
+                style: `color: ${rgbStyleToHex(attributes.color)}`
               }
-            },
+            }
           },
 
           backgroundColor: {

@@ -44,9 +44,7 @@ const props = withDefaults(defineProps<Props>(), {
 
 const emit = defineEmits(['show'])
 
-const open = () => {
-
-}
+const open = () => {}
 
 const elPopoverRef: Ref<typeof ElPopover> = ref()
 
