@@ -8,15 +8,29 @@
       <AmDatePicker v-model="date" />
     </AmFormItem>
   </div>
+
+  <br>
+  <AmUpload
+      v-model="uploadCustomersFile"
+      drag
+      action=""
+      :multiple="false"
+      :auto-upload="false"
+      :show-file-list="false"
+      upload-requirements="Text require subtitle"
+  />
 </template>
 
 <script setup lang="ts">
 import { nextTick, ref } from 'vue'
 import AmDatePicker from './components/datepicker/AmDatePicker.vue'
+import AmUpload from "@/components/upload/AmUpload.vue";
 
 const isDark = ref(false)
 
 const date = ref('2025-01-28')
+
+const uploadCustomersFile = ref(null)
 
 const toggleTheme = () => {
   isDark.value = !isDark.value

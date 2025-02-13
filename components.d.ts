@@ -63,6 +63,7 @@ declare module 'vue' {
     AmTimeSelect: typeof import('./src/components/select/AmTimeSelect.vue')['default']
     AmTooltip: typeof import('./src/components/tooltip/AmTooltip.vue')['default']
     AmUpload: typeof import('./src/components/upload/AmUpload.vue')['default']
+    AmUploadItem: typeof import('./src/components/upload/AmUploadItem.vue')['default']
     ColorPopover: typeof import('./src/components/editor/components/ColorPopover.vue')['default']
     ElBreadcrumb: typeof import('element-plus/es')['ElBreadcrumb']
     ElBreadcrumbItem: typeof import('element-plus/es')['ElBreadcrumbItem']
