@@ -108,6 +108,7 @@ function formatFileSize(bytes: number) {
     .el-upload-dragger {
       border: none;
       padding: 0;
+      background: unset;
     }
   }
 
