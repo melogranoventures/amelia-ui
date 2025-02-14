@@ -125,16 +125,25 @@ const calculateDialogHeight = () => {
   padding: 0;
   flex-direction: column;
   align-items: flex-start;
-  border-radius: 0;
   background-color: var(--theme-ground-level-2-foreground);
   margin: 0 auto;
   max-height: calc(100% - 78px);
   box-shadow: var(--shadow-500);
   position: absolute;
   bottom: 0;
-  border-radius: 28px 28px 0px 0px;
+  border-radius: 28px 28px 0 0;
   overflow: hidden;
   min-width: 100%;
+
+  @media only screen and (min-width: 783px) and (max-width: 961px) {
+    max-width: calc(100% - 58px);
+    left: 17px;
+  }
+
+  @media only screen and (min-width: 961px) {
+    max-width: calc(100% - 208px);
+    left: 80px;
+  }
 
   // Tablet And Up
   @include tablet-and-up {
@@ -144,6 +153,7 @@ const calculateDialogHeight = () => {
     position: relative;
     min-width: unset;
     padding: 24px 0 0 0;
+
   }
 
   // Element Dialog
