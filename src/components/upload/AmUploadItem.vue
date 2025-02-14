@@ -38,6 +38,11 @@ const props = defineProps<{
     align-items: center;
     justify-content: center;
     gap: 16px;
+    cursor: pointer;
+    padding: 16px;
+    border-radius: 8px;
+    border: 1px solid var(--map-base-danube-stroke--2);
+    @include transition(0.2s);
 
     // Text
     &__text {
@@ -63,13 +68,6 @@ const props = defineProps<{
         }
       }
     }
-
-    cursor: pointer;
-
-    padding: 16px;
-    border-radius: 8px;
-    border: 1px solid var(--map-base-danube-stroke--2);
-    @include transition(0.2s);
 
     // Hover
     &:hover {
