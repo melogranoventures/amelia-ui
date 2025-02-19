@@ -18,9 +18,10 @@
     :auto-upload="false"
     :show-file-list="false"
     upload-requirements="Text require subtitle"
+    title="Drop files here or click to upload"
   />
 
-  <AmUploadItem :upload-requirements="'svg, jpg, png'" />
+  <AmUploadItem :upload-requirements="'svg, jpg, png'" title="Upload files" />
 </template>
 
 <script setup lang="ts">

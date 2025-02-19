@@ -9,7 +9,7 @@
     >
       <!-- File Not Uploaded -->
       <div v-if="!localModelValue">
-        <AmUploadItem :upload-requirements="props.uploadRequirements" />
+        <AmUploadItem :upload-requirements="props.uploadRequirements" :title="props.title" />
       </div>
       <!-- /File Not Uploaded -->
 
@@ -63,6 +63,7 @@ import AmUploadItem from '@/components/upload/AmUploadItem.vue'
 const props = defineProps<{
   modelValue?: UploadUserFile | string | null
   uploadRequirements?: string
+  title?: string
 }>()
 
 const emit = defineEmits(['update:modelValue'])

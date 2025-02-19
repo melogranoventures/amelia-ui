@@ -7,7 +7,7 @@
     <!-- Upload Text & Upload Requirements -->
     <div class="am-upload-item__container__text">
       <!-- Upload Text -->
-      <div class="text-secondary regular-14">Drop files here or click to upload</div>
+      <div class="text-secondary regular-14">{{ props.title }}</div>
       <!-- Upload Text -->
 
       <!-- Upload Requirements -->
@@ -24,6 +24,7 @@
 import UploadImage from '@/assets/images/upload/upload.svg?component'
 
 const props = defineProps<{
+  title?: string
   uploadRequirements?: string
 }>()
 </script>
