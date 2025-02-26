@@ -42,7 +42,12 @@
               :type="option.iconType"
               outer-size="20px"
             />
-            {{ option.label }}
+            <div>
+              {{ option.label }}
+              <div v-if="option.subtitle" class="am-filter-item-subtitle">
+                {{ option.subtitle }}
+              </div>
+            </div>
           </div>
           <AmCheckbox
             v-if="Array.isArray(props.selectedItems)"
@@ -115,6 +120,7 @@ interface Option {
   iconCategory?: IconCategory
   thumbPath?: string
   children?: Option[]
+  subtitle?: string
 }
 
 interface Props {
@@ -313,6 +319,14 @@ const toggleCategory = (categoryValue: number | string) => {
   .el-checkbox {
     height: 20px;
     min-height: 20px;
+  }
+
+  &-subtitle {
+    color: var(--map-base-yankees-text--1);
+    font-size: 14px;
+    @include tablet-and-up {
+     font-size: 12px;
+    }
   }
 }
 </style>

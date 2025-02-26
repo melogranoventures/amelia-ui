@@ -202,6 +202,7 @@ interface Props {
     iconColor?: string
     iconType?: string
     iconCategory?: IconCategory
+    subtitle?: string
     children?: Array<{
       value: string | number
       label: string

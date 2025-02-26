@@ -22,6 +22,16 @@
   />
 
   <AmUploadItem :upload-requirements="'svg, jpg, png'" title="Upload files" />
+
+  <br><br>
+  <AmFilter
+    v-model="eventsParams"
+    size="xs"
+    icon="ticket"
+    placeholder="Event"
+    clearable
+    :options="events"
+  />
 </template>
 
 <script setup lang="ts">
@@ -35,6 +45,10 @@ const isDark = ref(false)
 const date = ref('2025-01-28')
 
 const uploadCustomersFile = ref(null)
+
+const events = ref([{value: 1, label: 'event123', children: [{value: 1, label: 'event5'}], subtitle: '2024-02-02'}, {value: 2, label: 'event456'}])
+let eventsParams: number[] = []
+
 
 const toggleTheme = () => {
   isDark.value = !isDark.value
