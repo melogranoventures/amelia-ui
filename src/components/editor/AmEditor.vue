@@ -5,6 +5,7 @@
       'is-focused': editor?.isFocused
     }"
   >
+    {{ 123445 }}
     <editor-content class="am-editor__content am-p-12" :editor="editor" @mousedown="focus" />
 
     <div v-if="editor" class="am-editor__control">
@@ -167,6 +168,7 @@ import { FontFamily } from '@tiptap/extension-font-family'
 import { Link } from '@tiptap/extension-link'
 import { Image } from '@tiptap/extension-image'
 import { AmEditorColorExtension } from './extensions/amEditorColorExtension.ts'
+import AmEditorClassExtension from '@/components/editor/extensions/amEditorClassExtension.ts'
 
 const props = defineProps<{ modelValue?: string }>()
 
@@ -209,7 +211,8 @@ const editor = useEditor({
       defaultProtocol: 'https'
     }),
     Image,
-    AmEditorColorExtension
+    AmEditorColorExtension,
+    AmEditorClassExtension
   ],
   content: localModelValue.value,
   onUpdate: () => {

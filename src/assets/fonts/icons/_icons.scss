@@ -11,8 +11,7 @@
   font-display: block;
 }
 
-[class^='am-icon-'],
-[class*=' am-icon-'] {
+[class^="am-icon-"], [class*=" am-icon-"] {
   /* use !important to prevent issues with browser extensions that change fonts */
   font-family: 'icomoon' !important;
   speak: never;
@@ -27,36 +26,39 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-.am-icon-close:before {
-  content: '\e900';
-}
-.am-icon-dots:before {
-  content: '\e901';
-}
-.am-icon-arrow-left-outline:before {
-  content: '\e902';
-}
-.am-icon-arrow-right-outline:before {
-  content: '\e903';
-}
-.am-icon-double-arrow-left:before {
-  content: '\e904';
-}
-.am-icon-double-arrow-right:before {
-  content: '\e905';
-}
-.am-icon-arrow-down-outline:before {
-  content: '\e906';
-}
-.am-icon-arrow-down-fill:before {
-  content: '\e907';
-}
-.am-icon-close-circle-outline:before {
-  content: '\e908';
-}
-.am-icon-search:before {
-  content: '\e909';
+.am-icon-plus:before {
+  content: "\e90a";
 }
 .am-icon-check:before {
-  content: '\e910';
+  content: "\e910";
+}
+.am-icon-close:before {
+  content: "\e900";
+}
+.am-icon-dots:before {
+  content: "\e901";
+}
+.am-icon-arrow-left-outline:before {
+  content: "\e902";
+}
+.am-icon-arrow-right-outline:before {
+  content: "\e903";
+}
+.am-icon-double-arrow-left:before {
+  content: "\e904";
+}
+.am-icon-double-arrow-right:before {
+  content: "\e905";
+}
+.am-icon-arrow-down-outline:before {
+  content: "\e906";
+}
+.am-icon-arrow-down-fill:before {
+  content: "\e907";
+}
+.am-icon-close-circle-outline:before {
+  content: "\e908";
+}
+.am-icon-search:before {
+  content: "\e909";
 }
