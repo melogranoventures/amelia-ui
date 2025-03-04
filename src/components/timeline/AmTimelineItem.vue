@@ -9,6 +9,7 @@
 .am-timeline {
   .el-timeline-item {
     min-height: 42px;
+    margin-bottom: 0;
 
     &__node {
       background-color: var(--theme-main-danube-o50-solid);
