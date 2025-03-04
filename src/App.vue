@@ -1,5 +1,16 @@
 <template>
   <div>
+    <AmTimeline>
+      <AmTimelineItem timestamp="From" placement="top">
+        <div class="medium-16">Wednesday, 26 April, 2024</div>
+        <div class="regular-16">9:00am - 10:00am</div>
+      </AmTimelineItem>
+      <AmTimelineItem timestamp="To" placement="top" color="var(--map-brand-primary-fill-0)">
+        <div class="medium-16">Friday, 30 April, 2024</div>
+        <AmTimeSelect label="Time" class="am-mt-16" v-model="time" />
+      </AmTimelineItem>
+    </AmTimeline>
+
     <AmButtonOption class="theme-switch" active input-size="l" type="border" @click="toggleTheme">
       Switch Theme
     </AmButtonOption>
@@ -39,6 +50,10 @@ import { nextTick, ref } from 'vue'
 import AmDatePicker from './components/datepicker/AmDatePicker.vue'
 import AmUpload from '@/components/upload/AmUpload.vue'
 import AmUploadItem from '@/components/upload/AmUploadItem.vue'
+import AmTimeline from '@/components/timeline/AmTimeline.vue'
+import AmTimeSelect from '@/components/select/AmTimeSelect.vue'
+
+const time = ref('09:00')
 
 const isDark = ref(false)
 

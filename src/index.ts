@@ -56,6 +56,8 @@ export { default as AmUploadItem } from '@/components/upload/AmUploadItem.vue'
 export { default as AmSwitch } from '@/components/switch/AmSwitch.vue'
 export { default as AmTimeSelect } from '@/components/select/AmTimeSelect.vue'
 export { default as AmMultipleSelect } from '@/components/select/AmMultipleSelect.vue'
+export { default as AmTimeline } from '@/components/timeline/AmTimeline.vue'
+export { default as AmTimelineItem } from '@/components/timeline/AmTimelineItem.vue'
 
 // Plugins
 export { default as AmMessage } from '@/plugins/amMessage.ts'
