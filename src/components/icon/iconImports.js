@@ -559,9 +559,10 @@ import ArrowsOutlineArrowLinkRightUp from '@/assets/icons/arrows/outline/arrow-l
 // Online Channels Icons
 import OnlineChannelsGoogleMeet from '@/assets/icons/online-channels/google-meet.svg?component'
 import OnlineChannelsInstagram from '@/assets/icons/online-channels/instagram.svg?component'
+import OnlineChannelsLessonSpace from '@/assets/icons/online-channels/lesson-space.svg?component'
 import OnlineChannelsMsTeams from '@/assets/icons/online-channels/ms-teams.svg?component'
-import OnlineChannelsZoom from '@/assets/icons/online-channels/zoom.svg?component'
 import OnlineChannelsWordpress from '@/assets/icons/online-channels/wordpress.svg?component'
+import OnlineChannelsZoom from '@/assets/icons/online-channels/zoom.svg?component'
 
 // Calendars Icons
 import CalendarsGoogleCalendar from '@/assets/icons/calendars/google-calendar.svg?component'
@@ -1418,10 +1419,11 @@ export default {
   },
   'online-channels': {
     'google-meet': OnlineChannelsGoogleMeet,
-    instagram: OnlineChannelsInstagram,
+    'lesson-space': OnlineChannelsLessonSpace,
     'ms-teams': OnlineChannelsMsTeams,
+    instagram: OnlineChannelsInstagram,
+    wordpress: OnlineChannelsWordpress,
     zoom: OnlineChannelsZoom,
-    wordpress: OnlineChannelsWordpress
   },
   calendars: {
     'google-calendar': CalendarsGoogleCalendar,
