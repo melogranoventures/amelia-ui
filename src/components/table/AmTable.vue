@@ -199,7 +199,7 @@
                       v-for="(row, rowIndex) in group.rows"
                       :key="rowIndex"
                       class="am-table__body__row"
-                      :class="{ selected: row.checked }"
+                      :class="[getRowClassName(row, rowIndex), { selected: row.checked }]"
                       @click="handleRowClick(row)"
                     >
                       <div
@@ -290,6 +290,7 @@ interface Props {
   isBulkDeleteLoading?: boolean
   groupBy?: string
   isWithRowBorder?: boolean
+  rowClassName?: string | ((row: TableRowData, rowIndex: number) => string)
   groupByFormatter?: (value: string) => string
 }
 
@@ -301,6 +302,7 @@ const props = withDefaults(defineProps<Props>(), {
   isLoading: false,
   isBulkDeleteLoading: false,
   isWithRowBorder: false,
+  rowClassName: '',
   groupByFormatter: (value: string) => value
 })
 
@@ -891,6 +893,14 @@ const updateGroupedData = () => {
 
     groupedData.value = Object.values(groups)
   }
+}
+
+const getRowClassName = (row: TableRowData, rowIndex: number): string => {
+  if (typeof props.rowClassName === 'function') {
+    return props.rowClassName(row, rowIndex)
+  }
+
+  return props.rowClassName as string
 }
 
 defineExpose({
