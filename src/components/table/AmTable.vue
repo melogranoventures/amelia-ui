@@ -1,7 +1,11 @@
 <template>
   <div
     class="am-table"
-    :class="{ 'has-horizontal-scroll': hasHorizontalScroll, 'is-grouped': props.groupBy }"
+    :class="{
+      'has-horizontal-scroll': hasHorizontalScroll,
+      'is-grouped': props.groupBy,
+      'has-row-shadow': props.enableRowShadow
+    }"
   >
     <div ref="hiddenColumns" style="display: none">
       <slot />
@@ -151,12 +155,24 @@
         </div>
         <AmSkeleton :loading="props.isLoading">
           <template #template>
-            <div class="am-table__body am-gap-4">
+            <div
+              class="am-table__body"
+              :class="[props.gapBetweenRows ? `am-gap-${props.gapBetweenRows}` : 'am-gap-4']"
+            >
               <AmSkeletonItem v-for="n in 10" :key="n" style="height: 64px" />
             </div>
           </template>
           <template #default>
-            <div class="am-table__body" :class="[props.groupBy ? 'am-gap-24' : 'am-gap-4']">
+            <div
+              class="am-table__body"
+              :class="[
+                props.groupBy
+                  ? 'am-gap-24'
+                  : props.gapBetweenRows
+                    ? `am-gap-${props.gapBetweenRows}`
+                    : 'am-gap-4'
+              ]"
+            >
               <div
                 v-for="(group, groupIndex) in groupedData"
                 :key="groupIndex"
@@ -206,22 +222,17 @@
                         class="am-table__body__cell regular-14"
                         v-for="(column, colIndex) in displayedColumns"
                         :key="colIndex"
-                        :style="getColumnStyle(column, colIndex)"
+                        :style="getColumnStyle(column, colIndex, row)"
                         :class="{
                           'am-table__body__cell--fixed-left':
                             column.fixed === 'left' || column.fixed === true,
                           'am-table__body__cell--fixed-right': column.fixed === 'right',
                           'is-last-column': isLastLeftFixedColumn(colIndex),
-                          'is-first-column': isFirstRightFixedColumn(colIndex)
+                          'is-first-column': isFirstRightFixedColumn(colIndex),
+                          'is-with-color-border': props.isWithRowBorder
                         }"
                       >
-                        <div
-                          class="am-table__body__cell__content"
-                          :class="{ 'is-with-color-border': props.isWithRowBorder }"
-                          :style="{
-                            borderLeftColor: props.isWithRowBorder ? (row.color as string) : ''
-                          }"
-                        >
+                        <div class="am-table__body__cell__content">
                           <AmCheckbox
                             v-model="row.checked"
                             v-if="column.type === 'selection'"
@@ -291,6 +302,8 @@ interface Props {
   groupBy?: string
   isWithRowBorder?: boolean
   rowClassName?: string | ((row: TableRowData, rowIndex: number) => string)
+  enableRowShadow?: boolean
+  gapBetweenRows?: number
   groupByFormatter?: (value: string) => string
 }
 
@@ -303,6 +316,8 @@ const props = withDefaults(defineProps<Props>(), {
   isBulkDeleteLoading: false,
   isWithRowBorder: false,
   rowClassName: '',
+  enableRowShadow: false,
+  gapBetweenRows: 4,
   groupByFormatter: (value: string) => value
 })
 
@@ -394,7 +409,7 @@ const hasSelectionColumn = computed(() => {
 const calculatedBeforeHeight = computed(() => {
   const headerHeight = 52
   const rowHeight = 64
-  const gapBetweenRows = 4
+  const gapBetweenRows = props.gapBetweenRows || 4
   const gapBetweenGroups = 24
   const groupHeaderHeight = 48
   const paddingBottom = 12
@@ -630,14 +645,14 @@ const getFlexGrow = (columnWidth: number) => {
 }
 
 // Adjust column style
-const getColumnStyle = (column: TableColumn, index: number) => {
+const getColumnStyle = (column: TableColumn, index: number, row?: TableRow) => {
   // Define specific widths for selection and scroll columns
   const fixedWidths = {
     selection: props.groupBy ? '80px' : '48px',
     scroll: '86px'
   }
 
-  let baseStyle = {}
+  let baseStyle: Record<string, string | number> = {}
 
   // Apply specific widths for selection and scroll columns
   if (column.type === 'selection') {
@@ -664,19 +679,24 @@ const getColumnStyle = (column: TableColumn, index: number) => {
 
   // Adjust styles if the column is fixed
   if (column.fixed === 'left' || column.fixed === true) {
-    return {
+    baseStyle = {
       ...baseStyle,
       left: `${leftColumnOffsets.value[index]}px`,
       position: 'sticky',
       zIndex: 1
     }
   } else if (column.fixed === 'right') {
-    return {
+    baseStyle = {
       ...baseStyle,
       right: `${rightColumnOffsets.value[index]}px`,
       position: 'sticky',
       zIndex: 1
     }
+  }
+
+  // Add row border color if applicable
+  if (props.isWithRowBorder && row?.color) {
+    baseStyle['--row-border-color'] = row.color as string
   }
 
   return baseStyle
@@ -1027,7 +1047,7 @@ defineExpose({
       &__checkbox {
         // With Row Border
         &.is-with-color-border {
-          @include flipProperty('padding-left', 'padding-right', 11px);
+          @include flipProperty('padding-left', 'padding-right', 8px);
         }
       }
 
@@ -1069,7 +1089,7 @@ defineExpose({
 
         // With Row Border
         &.is-with-color-border {
-          @include flipProperty('padding-left', 'padding-right', 19px);
+          @include flipProperty('padding-left', 'padding-right', 16px);
         }
       }
 
@@ -1115,8 +1135,8 @@ defineExpose({
 
       // Hover
       &:hover {
-        // Cell Content
-        .am-table__body__cell__content {
+        // Cell
+        .am-table__body__cell {
           background-color: var(--theme-ground-level-2-background);
         }
       }
@@ -1125,11 +1145,12 @@ defineExpose({
       &.selected {
         // Cell
         .am-table__body__cell {
+          background-color: var(--theme-ground-level-2-background);
+
           // Content
           .am-table__body__cell__content {
             border-top: 1px solid var(--map-brand-primary-stroke--2);
             border-bottom: 1px solid var(--map-brand-primary-stroke--2);
-            background-color: var(--theme-ground-level-2-background);
           }
 
           // First Of Type
@@ -1141,11 +1162,6 @@ defineExpose({
                 'border-right',
                 1px solid var(--map-brand-primary-stroke--2)
               );
-
-              // With Row Border
-              &.is-with-color-border {
-                @include flipProperty('border-left', 'border-right', 4px solid);
-              }
             }
           }
 
@@ -1205,22 +1221,26 @@ defineExpose({
 
       // First Of Type
       &:first-of-type {
+        border-radius: 8px 0 0 8px;
+
+        // With Row Border
+        &.is-with-color-border {
+          box-shadow: inset 4px 0 0 0 var(--row-border-color, var(--map-brand-primary-stroke--2));
+        }
+
         // Cell Content
         .am-table__body__cell__content {
           border-radius: 8px 0 0 8px;
           @include flipProperty('border-left', 'border-right', 1px solid transparent);
           @include flipProperty('padding-left', 'padding-right', 15px);
           @include flipProperty('padding-right', 'padding-left', 16px);
-
-          // With Row Border
-          &.is-with-color-border {
-            @include flipProperty('border-left', 'border-right', 4px solid);
-          }
         }
       }
 
       // Last Of Type
       &:last-of-type {
+        border-radius: 0 8px 8px 0;
+
         // Cell Content
         .am-table__body__cell__content {
           border-radius: 0 8px 8px 0;
@@ -1339,6 +1359,42 @@ defineExpose({
     // Body First Cell Content
     .am-table__body__cell:first-of-type .am-table__body__cell__content {
       @include flipProperty('padding-left', 'padding-right', 47px);
+    }
+  }
+
+  // Has Row Shadow
+  &.has-row-shadow {
+    // Body Row
+    .am-table__body__row {
+      position: relative;
+
+      // Hover
+      &:hover {
+        // Cell
+        .am-table__body__cell {
+          background:
+            linear-gradient(0deg, var(--theme-hover) 0%, var(--theme-hover) 100%),
+            var(--theme-ground-level-2-foreground);
+        }
+      }
+
+      // Cell
+      .am-table__body__cell {
+        background-color: var(--theme-ground-level-2-foreground);
+      }
+
+      // Shadow
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: 8px;
+        pointer-events: none;
+        box-shadow:
+          0px 1px 2px 0px rgba(18, 26, 38, 0.3),
+          0px 1px 3px 1px rgba(18, 26, 38, 0.15);
+        z-index: 1;
+      }
     }
   }
 }

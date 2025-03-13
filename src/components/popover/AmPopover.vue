@@ -42,10 +42,6 @@ const props = withDefaults(defineProps<Props>(), {
   isWithScrollbar: true
 })
 
-const emit = defineEmits(['show'])
-
-const open = () => {}
-
 const elPopoverRef: Ref<typeof ElPopover> = ref()
 
 const hide = () => {

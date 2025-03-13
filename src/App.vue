@@ -62,7 +62,7 @@ const date = ref('2025-01-28')
 const uploadCustomersFile = ref(null)
 
 const events = ref([{value: 1, label: 'event123', children: [{value: 1, label: 'event5'}], subtitle: '2024-02-02'}, {value: 2, label: 'event456'}])
-let eventsParams: number[] = []
+const eventsParams: number[] = []
 
 
 const toggleTheme = () => {
