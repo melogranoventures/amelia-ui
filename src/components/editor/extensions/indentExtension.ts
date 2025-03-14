@@ -16,7 +16,7 @@ declare module '@tiptap/core' {
   }
 }
 
-const Indent = Extension.create<IndentOptions>({
+const IndentExtension = Extension.create<IndentOptions>({
   name: 'indent',
 
   addOptions() {
@@ -78,4 +78,4 @@ const Indent = Extension.create<IndentOptions>({
   }
 })
 
-export default Indent
+export default IndentExtension

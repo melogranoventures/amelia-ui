@@ -5,6 +5,7 @@
       'is-focused': editor?.isFocused
     }"
   >
+    3
     <editor-content class="am-editor__content am-p-12" :editor="editor" @mousedown="focus" />
 
     <div v-if="editor" class="am-editor__control">
@@ -162,12 +163,17 @@ import { ListItem } from '@tiptap/extension-list-item'
 import { OrderedList } from '@tiptap/extension-ordered-list'
 import { Superscript } from '@tiptap/extension-superscript'
 import { Subscript } from '@tiptap/extension-subscript'
-import Indent from './extensions/indent.ts'
 import { FontFamily } from '@tiptap/extension-font-family'
 import { Link } from '@tiptap/extension-link'
 import { Image } from '@tiptap/extension-image'
+import Table from '@tiptap/extension-table'
+import TableCell from '@tiptap/extension-table-cell'
+import TableHeader from '@tiptap/extension-table-header'
+import TableRow from '@tiptap/extension-table-row'
 import { AmEditorColorExtension } from './extensions/amEditorColorExtension.ts'
-import AmEditorClassExtension from '@/components/editor/extensions/amEditorClassExtension.ts'
+import AmEditorClassExtension from './extensions/amEditorClassExtension.ts'
+import IndentExtension from './extensions/indentExtension.ts'
+import { Span, Div } from './extensions/htmElementsExtension.ts'
 
 const props = defineProps<{ modelValue?: string }>()
 
@@ -203,13 +209,19 @@ const editor = useEditor({
     ListItem,
     Superscript,
     Subscript,
-    Indent,
     FontFamily,
     Link.configure({
       openOnClick: false,
       defaultProtocol: 'https'
     }),
+    Span,
+    Div,
     Image,
+    Table,
+    TableRow,
+    TableHeader,
+    TableCell,
+    IndentExtension,
     AmEditorColorExtension,
     AmEditorClassExtension
   ],
