@@ -110,7 +110,7 @@
 
       <TextAlignPopover :editor="editor" />
 
-      <ColorPopover :editor="editor" text-style-property="color">
+      <EditorColorPopover :editor="editor" text-style-property="color">
         <template #reference>
           <AmButtonOption
             size="s"
@@ -119,9 +119,9 @@
             icon-start="color"
           />
         </template>
-      </ColorPopover>
+      </EditorColorPopover>
 
-      <ColorPopover :editor="editor" text-style-property="backgroundColor">
+      <EditorColorPopover :editor="editor" text-style-property="backgroundColor">
         <template #reference>
           <AmButtonOption
             size="s"
@@ -130,7 +130,7 @@
             icon-start="bg-color"
           />
         </template>
-      </ColorPopover>
+      </EditorColorPopover>
 
       <HeadingPopover :editor="editor" />
 
@@ -174,6 +174,7 @@ import { AmEditorColorExtension } from './extensions/amEditorColorExtension.ts'
 import AmEditorClassExtension from './extensions/amEditorClassExtension.ts'
 import IndentExtension from './extensions/indentExtension.ts'
 import { Span, Div } from './extensions/htmElementsExtension.ts'
+import EditorColorPopover from '@/components/editor/components/EditorColorPopover.vue'
 
 const props = defineProps<{ modelValue?: string }>()
 

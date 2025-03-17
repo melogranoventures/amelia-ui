@@ -42,6 +42,19 @@
         </div>
         <!-- /Replace -->
 
+        <!-- Color -->
+        <ColorPopover v-if="props.color" :color="props.color" :has-reset="false" @save="saveColor">
+          <template #reference>
+            <AmButtonAction
+              class="am-avatar-upload__inner__color"
+              :style="{'background': props.color}"
+              icon-only
+              :size="isLargeSize ? 'd' : 'xxs'"
+            />
+          </template>
+        </ColorPopover>
+        <!-- /Color -->
+
         <!-- Delete -->
         <AmButtonAction
           class="am-avatar-upload__inner__delete"
@@ -62,20 +75,23 @@
 import { computed, defineEmits } from 'vue'
 import AmIcon from '@/components/icon/AmIcon.vue'
 import AmButtonAction from '@/components/button/AmButtonAction.vue'
+import ColorPopover from '@/components/popover/ColorPopover.vue'
 
 const props = withDefaults(
   defineProps<{
     imageSrc?: string | null
     size?: 'l' | 'd'
-    multiple?: boolean
+    multiple?: boolean,
+    color?: string
   }>(),
   {
     size: 'l',
-    multiple: false
+    multiple: false,
+    color: null
   }
 )
 
-const emit = defineEmits(['delete', 'replace'])
+const emit = defineEmits(['delete', 'replace', 'saveColor'])
 
 const isLargeSize = computed(() => {
   return props.size === 'l'
@@ -87,6 +103,10 @@ const deleteFile = () => {
 
 const replaceFile = () => {
   emit('replace')
+}
+
+const saveColor = (color: string) => {
+  emit('saveColor', color)
 }
 </script>
 
@@ -147,6 +167,20 @@ const replaceFile = () => {
       position: absolute;
       bottom: 0;
       right: 0;
+
+      // Transition
+      .am-button-action__transition {
+        border-radius: 50%;
+      }
+    }
+
+    // Color
+    &__color {
+      border-radius: 50%;
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      border: 3px solid var(--theme-wb);
 
       // Transition
       .am-button-action__transition {
