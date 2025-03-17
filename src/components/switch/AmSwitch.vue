@@ -112,7 +112,7 @@ $el: '.el-switch';
 
     // Input
     &__input {
-      opacity: 0;
+      opacity: 0 !important;
     }
 
     // Focus

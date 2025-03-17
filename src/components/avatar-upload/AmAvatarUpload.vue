@@ -54,7 +54,6 @@
             />
           </template>
         </ColorPopover>
-
         <!-- /Color -->
 
         <!-- Delete -->

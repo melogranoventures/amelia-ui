@@ -127,6 +127,7 @@ import GlobalFillUpdate from '@/assets/icons/global/fill/update.svg?component'
 import GlobalFillUpload from '@/assets/icons/global/fill/upload.svg?component'
 import GlobalFillUploadCloud from '@/assets/icons/global/fill/upload-cloud.svg?component'
 import GlobalFillUserAdd from '@/assets/icons/global/fill/user-add.svg?component'
+import GlobalFillUserBlocked from '@/assets/icons/global/fill/user-blocked.svg?component'
 import GlobalFillUserCircle from '@/assets/icons/global/fill/user-circle.svg?component'
 import GlobalFillUserNoShow1 from '@/assets/icons/global/fill/user-no-show-1.svg?component'
 import GlobalFillUserNoShow2 from '@/assets/icons/global/fill/user-no-show-2.svg?component'
@@ -265,6 +266,7 @@ import GlobalLineUpdate from '@/assets/icons/global/line/update.svg?component'
 import GlobalLineUploadCloud from '@/assets/icons/global/line/upload-cloud.svg?component'
 import GlobalLineUpload from '@/assets/icons/global/line/upload.svg?component'
 import GlobalLineUserAdd from '@/assets/icons/global/line/user-add.svg?component'
+import GlobalLineUserBlocked from '@/assets/icons/global/line/user-blocked.svg?component'
 import GlobalLineUserCircle from '@/assets/icons/global/line/user-circle.svg?component'
 import GlobalLineUserNoShow1 from '@/assets/icons/global/line/user-no-show-1.svg?component'
 import GlobalLineUserNoShow2 from '@/assets/icons/global/line/user-no-show-2.svg?component'
@@ -401,6 +403,7 @@ import GlobalOutlineUpdate from '@/assets/icons/global/outline/update.svg?compon
 import GlobalOutlineUploadCloud from '@/assets/icons/global/outline/upload-cloud.svg?component'
 import GlobalOutlineUpload from '@/assets/icons/global/outline/upload.svg?component'
 import GlobalOutlineUserAdd from '@/assets/icons/global/outline/user-add.svg?component'
+import GlobalOutlineUserBlocked from '@/assets/icons/global/outline/user-blocked.svg?component'
 import GlobalOutlineUserCircle from '@/assets/icons/global/outline/user-circle.svg?component'
 import GlobalOutlineUserNoShow1 from '@/assets/icons/global/outline/user-no-show-1.svg?component'
 import GlobalOutlineUserNoShow2 from '@/assets/icons/global/outline/user-no-show-2.svg?component'
@@ -556,9 +559,10 @@ import ArrowsOutlineArrowLinkRightUp from '@/assets/icons/arrows/outline/arrow-l
 // Online Channels Icons
 import OnlineChannelsGoogleMeet from '@/assets/icons/online-channels/google-meet.svg?component'
 import OnlineChannelsInstagram from '@/assets/icons/online-channels/instagram.svg?component'
+import OnlineChannelsLessonSpace from '@/assets/icons/online-channels/lesson-space.svg?component'
 import OnlineChannelsMsTeams from '@/assets/icons/online-channels/ms-teams.svg?component'
-import OnlineChannelsZoom from '@/assets/icons/online-channels/zoom.svg?component'
 import OnlineChannelsWordpress from '@/assets/icons/online-channels/wordpress.svg?component'
+import OnlineChannelsZoom from '@/assets/icons/online-channels/zoom.svg?component'
 
 // Calendars Icons
 import CalendarsGoogleCalendar from '@/assets/icons/calendars/google-calendar.svg?component'
@@ -981,6 +985,7 @@ export default {
       'upload-cloud': GlobalFillUploadCloud,
       upload: GlobalFillUpload,
       'user-add': GlobalFillUserAdd,
+      'user-blocked': GlobalFillUserBlocked,
       'user-circle': GlobalFillUserCircle,
       'user-no-show-1': GlobalFillUserNoShow1,
       'user-no-show-2': GlobalFillUserNoShow2,
@@ -1119,6 +1124,7 @@ export default {
       'upload-cloud': GlobalLineUploadCloud,
       upload: GlobalLineUpload,
       'user-add': GlobalLineUserAdd,
+      'user-blocked': GlobalLineUserBlocked,
       'user-circle': GlobalLineUserCircle,
       'user-no-show-1': GlobalLineUserNoShow1,
       'user-no-show-2': GlobalLineUserNoShow2,
@@ -1255,6 +1261,7 @@ export default {
       'upload-cloud': GlobalOutlineUploadCloud,
       upload: GlobalOutlineUpload,
       'user-add': GlobalOutlineUserAdd,
+      'user-blocked': GlobalOutlineUserBlocked,
       'user-circle': GlobalOutlineUserCircle,
       'user-no-show-1': GlobalOutlineUserNoShow1,
       'user-no-show-2': GlobalOutlineUserNoShow2,
@@ -1412,10 +1419,11 @@ export default {
   },
   'online-channels': {
     'google-meet': OnlineChannelsGoogleMeet,
-    instagram: OnlineChannelsInstagram,
+    'lesson-space': OnlineChannelsLessonSpace,
     'ms-teams': OnlineChannelsMsTeams,
+    instagram: OnlineChannelsInstagram,
+    wordpress: OnlineChannelsWordpress,
     zoom: OnlineChannelsZoom,
-    wordpress: OnlineChannelsWordpress
   },
   calendars: {
     'google-calendar': CalendarsGoogleCalendar,
