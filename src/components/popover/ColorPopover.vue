@@ -19,12 +19,9 @@
         <AmInput ref="hexInputRef" v-model="hexColor" autofocus maxlength="7" />
       </AmFormItem>
 
-      <div class="am-flex am-gap-16 am-mt-24">
-        <AmButtonAction class="am-flex-1" type="border" size="s" @click.prevent="reset">
-          Reset
-        </AmButtonAction>
-
-        <AmButtonAction class="am-flex-1" size="s" @click.prevent="save"> Save </AmButtonAction>
+      <div class="am-flex am-gap-16 am-mt-24 am-justify-content-end">
+        <AmButtonAction v-if="props.hasReset" type="border" class="am-flex-1" size="s" @click.prevent="reset"> Reset </AmButtonAction>
+        <AmButtonAction :class="{'am-flex-1': props.hasReset}" size="s" @click.prevent="save"> Save </AmButtonAction>
       </div>
     </AmForm>
 
@@ -36,14 +33,15 @@
 
 <script setup lang="ts">
 import { ref, unref } from 'vue'
-import { Editor, getMarkAttributes } from '@tiptap/vue-3'
 import AmForm from '@/components/form/AmForm.vue'
 import AmFormItem from '@/components/form/AmFormItem.vue'
 
 const props = defineProps<{
-  editor: Editor
-  textStyleProperty: 'color' | 'backgroundColor'
+  color: string
+  hasReset: boolean
 }>()
+
+const emit = defineEmits(['apply', 'save', 'reset'])
 
 const hexFormItemRef = ref(null)
 const hexInputRef = ref(null)
@@ -74,43 +72,26 @@ const colorSet = [
 ]
 
 const onShow = () => {
-  hexColor.value =
-    getMarkAttributes(props.editor.state, 'textStyle')[props.textStyleProperty] || null
+  hexColor.value = props.color
   hexFormItemRef.value.updateHasValue()
 }
 
 const apply = (color: string) => {
   hexColor.value = color
   hexFormItemRef.value.updateHasValue()
-
-  if (props.textStyleProperty === 'color') {
-    props.editor.commands.setColor(color)
-  } else {
-    props.editor.chain().focus().setTextBackgroundColor(color).run()
-  }
+  emit('apply', color)
 }
 
 const save = () => {
   hexInputRef.value.focus()
-
-  if (props.textStyleProperty === 'color') {
-    props.editor.commands.setColor(hexColor.value)
-  } else {
-    props.editor.chain().focus().setTextBackgroundColor(hexColor.value).run()
-  }
-
+  emit('save', hexColor.value)
   unref(popoverRef).hide()
 }
 
 const reset = () => {
   hexColor.value = null
   hexFormItemRef.value.updateHasValue()
-
-  if (props.textStyleProperty === 'color') {
-    props.editor.commands.unsetColor()
-  } else {
-    props.editor.chain().focus().unsetTextBackgroundColor().run()
-  }
+  emit('reset')
 }
 </script>
 

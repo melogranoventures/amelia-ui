@@ -32,6 +32,22 @@
     clearable
     :options="events"
   />
+
+
+  <br><br>
+
+  <p :style="{'color' : color}"> test color </p>
+  <AmAvatarUpload
+    image-src="https://www.google.com/url?sa=i&url=https%3A%2F%2Fpixabay.com%2Fimages%2Fsearch%2Ftest%2F&psig=AOvVaw1waFnxuSNHrmB0h7QJCZX2&ust=1742296064689000&source=images&cd=vfe&opi=89978449&ved=0CBcQjhxqFwoTCID5gOL8kIwDFQAAAAAdAAAAABAE"
+    style="margin-left: 20px"
+    :color="color"
+    @save-color="save"
+  />
+
+  <br><br><br>
+
+  <AmEditor ref="editorRef" v-model="description" />
+
 </template>
 
 <script setup lang="ts">
@@ -50,6 +66,9 @@ const events = ref([{value: 1, label: 'event123', children: [{value: 1, label: '
 let eventsParams: number[] = []
 
 
+let color = ref('#7a69ee')
+let description = ref()
+
 const toggleTheme = () => {
   isDark.value = !isDark.value
   nextTick(() => {
@@ -59,6 +78,11 @@ const toggleTheme = () => {
       document.body.classList.remove('am-theme-dark')
     }
   })
+}
+
+const save = (c) => {
+  console.log(c)
+  color.value = c
 }
 </script>
 
