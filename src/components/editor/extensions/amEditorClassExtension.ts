@@ -31,6 +31,16 @@ const PreserveClassExtension = Extension.create({
               }
             },
           },
+          style: {
+            default: null,
+            parseHTML: element => element.getAttribute('style'),
+            renderHTML: attributes => {
+              const existingStyle = attributes.style || undefined
+              return {
+                style: existingStyle,
+              }
+            },
+          }
         },
       },
     ]

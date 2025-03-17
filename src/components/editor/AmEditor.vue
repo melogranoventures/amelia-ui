@@ -5,7 +5,6 @@
       'is-focused': editor?.isFocused
     }"
   >
-    3
     <editor-content class="am-editor__content am-p-12" :editor="editor" @mousedown="focus" />
 
     <div v-if="editor" class="am-editor__control">
