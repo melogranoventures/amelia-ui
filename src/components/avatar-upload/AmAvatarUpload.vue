@@ -50,7 +50,6 @@
               :style="{'background': props.color}"
               icon-only
               :size="isLargeSize ? 'd' : 'xxs'"
-              @click.stop="deleteFile"
             />
           </template>
         </ColorPopover>
