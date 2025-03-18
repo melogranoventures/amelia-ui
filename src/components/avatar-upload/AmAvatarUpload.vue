@@ -54,20 +54,20 @@
         <!-- /Delete -->
       </template>
       <!-- /Filled State -->
-
-      <!-- Color -->
-      <ColorPopover v-if="props.color" :color="props.color" :has-reset="false" @save="saveColor">
-        <template #reference>
-          <AmButtonAction
-            class="am-avatar-upload__inner__color"
-            :style="{'background': props.color}"
-            icon-only
-            :size="isLargeSize ? 'd' : 'xxs'"
-          />
-        </template>
-      </ColorPopover>
-      <!-- /Color -->
     </div>
+
+    <!-- Color -->
+    <ColorPopover v-if="props.color" :color="props.color" :has-reset="false" @save="saveColor">
+      <template #reference>
+        <AmButtonAction
+          class="am-avatar-upload__inner__color"
+          :style="{'background': props.color}"
+          icon-only
+          :size="isLargeSize ? 'd' : 'xxs'"
+        />
+      </template>
+    </ColorPopover>
+    <!-- /Color -->
   </div>
 </template>
 
@@ -119,6 +119,7 @@ const saveColor = (color: string) => {
   width: 168px;
   flex-shrink: 0;
   padding: 4px;
+  position: relative;
   @include transition(border-color);
 
   // Hover

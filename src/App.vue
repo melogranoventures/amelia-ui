@@ -52,6 +52,7 @@
     style="margin-left: 20px"
     :color="color"
     @save-color="save"
+    @replace="console.log('clicked')"
   />
 
   <br><br><br>
