@@ -82,6 +82,7 @@
 
 <script setup lang="ts">
 import { computed, ref, type Ref } from 'vue'
+import AmOption from '@/components/select/AmOption.vue'
 
 interface Option {
   value: string | number
@@ -185,7 +186,18 @@ const toggleParentCollapse = (parentValue: number | string) => {
 <style lang="scss">
 // Multi Select
 .am-multi-select {
-  // Item
+  &.el-select.am-select {
+    // Selected items
+    .el-select__wrapper {
+      gap: 24px;
+
+      .el-select__selection {
+        flex-wrap: nowrap;
+      }
+    }
+  }
+
+  // Dropdown Item
   &__item {
     display: flex;
     align-items: center;
@@ -206,6 +218,7 @@ const toggleParentCollapse = (parentValue: number | string) => {
 
   &__parent {
     cursor: pointer;
+    padding: 8px 8px 8px 16px;
 
     // Collapse Button
     &__collapse-button {
