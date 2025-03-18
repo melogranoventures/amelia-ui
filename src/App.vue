@@ -49,7 +49,6 @@
 
   <p :style="{'color' : color}"> test color </p>
   <AmAvatarUpload
-    image-src="https://www.google.com/url?sa=i&url=https%3A%2F%2Fpixabay.com%2Fimages%2Fsearch%2Ftest%2F&psig=AOvVaw1waFnxuSNHrmB0h7QJCZX2&ust=1742296064689000&source=images&cd=vfe&opi=89978449&ved=0CBcQjhxqFwoTCID5gOL8kIwDFQAAAAAdAAAAABAE"
     style="margin-left: 20px"
     :color="color"
     @save-color="save"

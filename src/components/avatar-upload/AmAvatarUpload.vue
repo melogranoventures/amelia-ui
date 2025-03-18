@@ -42,19 +42,6 @@
         </div>
         <!-- /Replace -->
 
-        <!-- Color -->
-        <ColorPopover v-if="props.color" :color="props.color" :has-reset="false" @save="saveColor">
-          <template #reference>
-            <AmButtonAction
-              class="am-avatar-upload__inner__color"
-              :style="{'background': props.color}"
-              icon-only
-              :size="isLargeSize ? 'd' : 'xxs'"
-            />
-          </template>
-        </ColorPopover>
-        <!-- /Color -->
-
         <!-- Delete -->
         <AmButtonAction
           class="am-avatar-upload__inner__delete"
@@ -67,6 +54,19 @@
         <!-- /Delete -->
       </template>
       <!-- /Filled State -->
+
+      <!-- Color -->
+      <ColorPopover v-if="props.color" :color="props.color" :has-reset="false" @save="saveColor">
+        <template #reference>
+          <AmButtonAction
+            class="am-avatar-upload__inner__color"
+            :style="{'background': props.color}"
+            icon-only
+            :size="isLargeSize ? 'd' : 'xxs'"
+          />
+        </template>
+      </ColorPopover>
+      <!-- /Color -->
     </div>
   </div>
 </template>
