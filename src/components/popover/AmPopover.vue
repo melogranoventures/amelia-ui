@@ -71,6 +71,7 @@ defineExpose({
     gap: 4px;
     flex-direction: column;
     color: var(--map-base-yankees-text--1);
+    border: none !important;
 
     // With Scrollbar
     &.is-with-scrollbar {
