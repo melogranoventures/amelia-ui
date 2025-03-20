@@ -77,7 +77,8 @@ import AmTooltip from '@/components/tooltip/AmTooltip.vue'
 
 const { isMobile } = utilResponsive()
 
-interface Props {
+// Export the Props interface so it can be imported by other components
+export interface FormItemProps {
   messageType?: 'filled' | 'borderless'
   showTranslate?: boolean
   tooltip?: string
@@ -94,7 +95,7 @@ interface Props {
   warning?: boolean
 }
 
-const props = withDefaults(defineProps<Props>(), {
+const props = withDefaults(defineProps<FormItemProps>(), {
   messageType: 'filled',
   labelBackground: 'var(--theme-ground-level-1-foreground)',
   showInfo: false,

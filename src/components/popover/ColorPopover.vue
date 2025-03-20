@@ -20,8 +20,18 @@
       </AmFormItem>
 
       <div class="am-flex am-gap-16 am-mt-24 am-justify-content-end">
-        <AmButtonAction v-if="props.hasReset" type="border" class="am-flex-1" size="s" @click.prevent="reset"> Reset </AmButtonAction>
-        <AmButtonAction :class="{'am-flex-1': props.hasReset}" size="s" @click.prevent="save"> Save </AmButtonAction>
+        <AmButtonAction
+          v-if="props.hasReset"
+          type="border"
+          class="am-flex-1"
+          size="s"
+          @click.prevent="reset"
+        >
+          Reset
+        </AmButtonAction>
+        <AmButtonAction :class="{ 'am-flex-1': props.hasReset }" size="s" @click.prevent="save">
+          Save
+        </AmButtonAction>
       </div>
     </AmForm>
 
