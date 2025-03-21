@@ -41,6 +41,7 @@ declare module 'vue' {
     AmMenu: typeof import('./src/components/menu/AmMenu.vue')['default']
     AmMenuItem: typeof import('./src/components/menu/AmMenuItem.vue')['default']
     AmMultipleSelect: typeof import('./src/components/select/AmMultipleSelect.vue')['default']
+    AmMultipleSelectOption: typeof import('./src/components/select/AmMultipleSelectOption.vue')['default']
     AmOption: typeof import('./src/components/select/AmOption.vue')['default']
     AmPagination: typeof import('./src/components/pagination/AmPagination.vue')['default']
     AmPhoneInput: typeof import('./src/components/phone/AmPhoneInput.vue')['default']
