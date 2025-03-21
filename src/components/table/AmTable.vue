@@ -1225,7 +1225,7 @@ defineExpose({
 
         // With Row Border
         &.is-with-color-border {
-          box-shadow: inset 4px 0 0 0 var(--row-border-color, var(--map-brand-primary-stroke--2));
+          box-shadow: inset 5px 0 0 -1px var(--row-border-color, var(--map-brand-primary-stroke--2));
         }
 
         // Cell Content

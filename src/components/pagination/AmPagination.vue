@@ -31,11 +31,6 @@ const pageSize = ref(10)
   row-gap: 16px;
   justify-content: center;
 
-  // Tablet & Up
-  @include tablet-and-up {
-    flex-wrap: nowrap;
-  }
-
   // Element Pagination
   &.el-pagination {
     // Total & Go To
