@@ -70,7 +70,7 @@
                         :loading="props.isBulkDeleteLoading"
                         @click="confirmDelete"
                       >
-                        {{ deleteLabel }}
+                        {{ props.deleteLabel }}
                       </AmButtonAction>
                     </div>
                   </AmPopover>
