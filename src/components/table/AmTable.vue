@@ -52,7 +52,7 @@
                         size="xxs"
                         @click="deleteConfirmationVisible = true"
                       >
-                        Delete
+                        {{ deleteLabel }}
                       </AmButtonAction>
                     </template>
                     <div class="am-table__actions__content__delete am-ml-auto">
@@ -62,7 +62,7 @@
                         size="xs"
                         @click="deleteConfirmationVisible = false"
                       >
-                        Cancel
+                        Close
                       </AmButtonAction>
                       <AmButtonAction
                         priority="danger"
@@ -299,6 +299,7 @@ interface Props {
   data: TableRowData[] | unknown | null
   isLoading?: boolean
   isBulkDeleteLoading?: boolean
+  deleteLabel?: string
   groupBy?: string
   isWithRowBorder?: boolean
   rowClassName?: string | ((row: TableRowData, rowIndex: number) => string)
@@ -314,6 +315,8 @@ interface ScrollbarRef {
 const props = withDefaults(defineProps<Props>(), {
   isLoading: false,
   isBulkDeleteLoading: false,
+  // TODO: Redesign - Internationalization
+  deleteLabel: 'Delete',
   isWithRowBorder: false,
   rowClassName: '',
   enableRowShadow: false,
