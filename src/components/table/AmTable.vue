@@ -52,7 +52,7 @@
                         size="xxs"
                         @click="deleteConfirmationVisible = true"
                       >
-                        {{ deleteLabel }}
+                        Delete
                       </AmButtonAction>
                     </template>
                     <div class="am-table__actions__content__delete am-ml-auto">
@@ -70,7 +70,7 @@
                         :loading="props.isBulkDeleteLoading"
                         @click="confirmDelete"
                       >
-                        Delete
+                        {{ deleteLabel }}
                       </AmButtonAction>
                     </div>
                   </AmPopover>
