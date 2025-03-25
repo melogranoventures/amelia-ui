@@ -8,7 +8,8 @@
         'is-open': isOpen,
         'has-value': Array.isArray(localModelValue) ? localModelValue.length > 0 : localModelValue,
         'is-disabled': props.disabled,
-        'is-icon-only': props.showOnlyIconOnMobile
+        'is-icon-only': props.showOnlyIconOnMobile,
+        'is-full-width': props.isFullWidth
       }
     ]"
   >
@@ -141,7 +142,7 @@
       :width="popoverWidth"
       virtual-triggering
       popper-class="am-filter-popover"
-      popper-background="level-2-foreground"
+      :popper-background="props.popperBackground"
       :is-with-scrollbar="false"
       @before-enter="isOpen = true"
       @after-leave="closeFilterOptions()"
@@ -214,6 +215,8 @@ interface Props {
   popoverWidth?: string
   showOnlyIconOnMobile?: boolean
   type?: 'fill' | 'border'
+  popperBackground?: 'level-2-foreground' | 'level-1-foreground'
+  isFullWidth?: boolean
   remoteMethod?: (search: string) => Promise<void>
 }
 
@@ -222,7 +225,9 @@ const props = withDefaults(defineProps<Props>(), {
   placeholder: '',
   popoverWidth: '325px',
   searchable: true,
-  type: 'fill'
+  type: 'fill',
+  isFullWidth: false,
+  popperBackground: 'level-2-foreground'
 })
 
 const emit = defineEmits(['update:modelValue', 'visibleChange', 'change'])
@@ -625,6 +630,11 @@ const executeRemoteMethod = async (value: string) => {
       --button-height: 40px;
       --icon-top: calc((40px - 24px) / 2);
     }
+  }
+
+  // Full Width
+  &.is-full-width {
+    width: 100%;
   }
 }
 
