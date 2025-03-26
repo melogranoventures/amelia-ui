@@ -13,6 +13,7 @@
       v-else
       v-for="option in props.options"
       :model-value="localModelValue"
+      :value-key="props.valueKey"
       :key="option.value"
       :option="option"
     />
