@@ -55,19 +55,6 @@
       </template>
       <!-- /Filled State -->
     </div>
-
-    <!-- Color -->
-    <ColorPopover v-if="props.color" :color="props.color" :has-reset="false" @save="saveColor">
-      <template #reference>
-        <AmButtonAction
-          class="am-avatar-upload__inner__color"
-          :style="{'background': props.color}"
-          icon-only
-          :size="isLargeSize ? 'l' : 'xs'"
-        />
-      </template>
-    </ColorPopover>
-    <!-- /Color -->
   </div>
 </template>
 
@@ -162,20 +149,6 @@ const replaceFile = () => {
       position: absolute;
       bottom: 0;
       right: 0;
-
-      // Transition
-      .am-button-action__transition {
-        border-radius: 50%;
-      }
-    }
-
-    // Color
-    &__color {
-      border-radius: 50%;
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      border: 4px solid var(--theme-wb);
 
       // Transition
       .am-button-action__transition {
