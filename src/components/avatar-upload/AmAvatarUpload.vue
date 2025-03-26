@@ -63,7 +63,7 @@
           class="am-avatar-upload__inner__color"
           :style="{'background': props.color}"
           icon-only
-          :size="isLargeSize ? 'd' : 'xxs'"
+          :size="isLargeSize ? 'l' : 'xs'"
         />
       </template>
     </ColorPopover>
@@ -82,16 +82,14 @@ const props = withDefaults(
     imageSrc?: string | null
     size?: 'l' | 'd'
     multiple?: boolean,
-    color?: string
   }>(),
   {
     size: 'l',
     multiple: false,
-    color: null
   }
 )
 
-const emit = defineEmits(['delete', 'replace', 'saveColor'])
+const emit = defineEmits(['delete', 'replace'])
 
 const isLargeSize = computed(() => {
   return props.size === 'l'
@@ -103,10 +101,6 @@ const deleteFile = () => {
 
 const replaceFile = () => {
   emit('replace')
-}
-
-const saveColor = (color: string) => {
-  emit('saveColor', color)
 }
 </script>
 
@@ -181,7 +175,7 @@ const saveColor = (color: string) => {
       position: absolute;
       bottom: 0;
       left: 0;
-      border: 3px solid var(--theme-wb);
+      border: 4px solid var(--theme-wb);
 
       // Transition
       .am-button-action__transition {

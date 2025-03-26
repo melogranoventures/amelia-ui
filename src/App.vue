@@ -44,21 +44,6 @@
     :options="events"
   />
 
-
-  <br><br>
-
-  <p :style="{'color' : color}"> test color </p>
-  <AmAvatarUpload
-    style="margin-left: 20px"
-    :color="color"
-    @save-color="save"
-    @replace="console.log('clicked')"
-  />
-
-  <br><br><br>
-
-  <AmEditor ref="editorRef" v-model="description" />
-
 </template>
 
 <script setup lang="ts">
