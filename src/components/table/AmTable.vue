@@ -42,7 +42,7 @@
                     :visible="deleteConfirmationVisible"
                     placement="bottom"
                     title="Are you sure you want to delete these items?"
-                    :width="200"
+                    :width="240"
                     trigger="click"
                   >
                     <template #reference>
