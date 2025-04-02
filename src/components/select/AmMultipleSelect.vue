@@ -8,7 +8,6 @@
     :automatic-dropdown="props.automaticDropdown"
   >
     <slot v-if="$slots.default" />
-
     <AmMultipleSelectOption
       v-else
       v-for="option in props.options"
@@ -16,6 +15,7 @@
       :value-key="props.valueKey"
       :key="option.value"
       :option="option"
+      @update:model-value="handleOptionUpdate"
     />
   </AmSelect>
 </template>
@@ -48,6 +48,10 @@ const localModelValue = computed({
     emit('update:modelValue', value)
   }
 })
+
+const handleOptionUpdate = (value: (string | number | object)[]) => {
+  emit('update:modelValue', value)
+}
 </script>
 
 <style lang="scss">

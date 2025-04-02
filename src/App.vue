@@ -9,24 +9,10 @@
       <AmFormItem label="Services">
         <AmMultipleSelect
           v-model="selectedServices"
-          filterable
-          collapse-tags
-          collapse-tags-tooltip
-          remote
-          remote-show-suffix
-          value-key="value"
-          :remote-method="handleSearch"
+          :options="filteredCategories"
           @update:model-value="(ids) => updateEntities('service', ids)"
-        >
-          <AmMultipleSelectOption
-            v-for="option in filteredCategories"
-            :key="option.value"
-            :model-value="selectedServices"
-            :option="option"
-          />
-        </AmMultipleSelect>
+        />
       </AmFormItem>
-
       <div style="margin-top: 20px">
         <p>Selected Services: {{ selectedServices }}</p>
         <p>Entities: {{ entities }}</p>
@@ -39,7 +25,6 @@
 <script setup lang="ts">
 import { nextTick, ref } from 'vue'
 import AmMultipleSelect from '@/components/select/AmMultipleSelect.vue'
-import AmMultipleSelectOption from '@/components/select/AmMultipleSelectOption.vue'
 import AmButtonOption from '@/components/button/AmButtonOption.vue'
 import AmFormItem from '@/components/form/AmFormItem.vue'
 
@@ -97,21 +82,6 @@ const updateEntities = (entityType: 'service' | 'location' | 'employee', ids: nu
   ]
   if (entityType === 'service') {
     selectedServices.value = ids
-  }
-}
-
-const handleSearch = (query: string) => {
-  if (query) {
-    filteredCategories.value = allCategories.value
-      .map((category) => ({
-        ...category,
-        children: category.children.filter((service) =>
-          service.label.toLowerCase().includes(query.toLowerCase().trim())
-        )
-      }))
-      .filter((category) => category.children.length > 0)
-  } else {
-    filteredCategories.value = allCategories.value
   }
 }
 

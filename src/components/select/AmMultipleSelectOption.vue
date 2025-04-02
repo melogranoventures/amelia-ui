@@ -49,11 +49,7 @@
   <!-- /Option -->
 
   <!-- Children -->
-  <div
-    v-if="option.children"
-    class="am-multi-select__children"
-    :class="{ collapsed }"
-  >
+  <div v-if="option.children" class="am-multi-select__children" :class="{ collapsed }">
     <div class="am-multi-select__children__items">
       <AmOption
         v-for="child in option.children"
@@ -74,9 +70,9 @@
 import { computed, ref } from 'vue'
 
 const props = defineProps<{
-  option: MultiSelectOption,
-  modelValue: (string | number | object)[],
-  valueKey?: string,
+  option: MultiSelectOption
+  modelValue: (string | number | object)[]
+  valueKey?: string
   disabled?: boolean
 }>()
 
@@ -128,6 +124,7 @@ const isOptionIndeterminate = (option: MultiSelectOption) => {
 
 const onParentClick = (option: MultiSelectOption) => {
   const indeterminateOption = isOptionIndeterminate(option)
+  const newValue = [...localModelValue.value]
 
   for (const child of option.children) {
     if (indeterminateOption && isOptionSelected(child)) {
@@ -135,17 +132,16 @@ const onParentClick = (option: MultiSelectOption) => {
     }
 
     const valueIndex = props.valueKey
-      ? localModelValue.value.findIndex((val) => val[props.valueKey] === child.value)
-      : localModelValue.value.findIndex((val) => val === child.value)
+      ? newValue.findIndex((val) => val[props.valueKey] === child.value)
+      : newValue.findIndex((val) => val === child.value)
 
     if (valueIndex === -1) {
-      localModelValue.value.push(props.valueKey ? child : child.value)
+      newValue.push(props.valueKey ? child : child.value)
     } else {
-      localModelValue.value.splice(valueIndex, 1)
+      newValue.splice(valueIndex, 1)
     }
   }
+
+  emit('update:modelValue', newValue)
 }
 </script>
-
-<style lang="scss">
-</style>
