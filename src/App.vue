@@ -1,73 +1,121 @@
 <template>
   <div>
-    <AmTimeline>
-      <AmTimelineItem timestamp="From" placement="top">
-        <div class="medium-16">Wednesday, 26 April, 2024</div>
-        <div class="regular-16">9:00am - 10:00am</div>
-      </AmTimelineItem>
-      <AmTimelineItem timestamp="To" placement="top" color="var(--map-brand-primary-fill-0)">
-        <div class="medium-16">Friday, 30 April, 2024</div>
-        <AmTimeSelect label="Time" class="am-mt-16" v-model="time" />
-      </AmTimelineItem>
-    </AmTimeline>
-
     <AmButtonOption class="theme-switch" active input-size="l" type="border" @click="toggleTheme">
       Switch Theme
     </AmButtonOption>
 
-    <AmFormItem label="Date">
-      <AmDatePicker v-model="date" />
-    </AmFormItem>
+    <!-- Resource Services Example -->
+    <div style="max-width: 600px; margin: 20px">
+      <AmFormItem label="Services">
+        <AmMultipleSelect
+          v-model="selectedServices"
+          filterable
+          collapse-tags
+          collapse-tags-tooltip
+          remote
+          remote-show-suffix
+          value-key="value"
+          :remote-method="handleSearch"
+          @update:model-value="(ids) => updateEntities('service', ids)"
+        >
+          <AmMultipleSelectOption
+            v-for="option in filteredCategories"
+            :key="option.value"
+            :model-value="selectedServices"
+            :option="option"
+          />
+        </AmMultipleSelect>
+      </AmFormItem>
+
+      <div style="margin-top: 20px">
+        <p>Selected Services: {{ selectedServices }}</p>
+        <p>Entities: {{ entities }}</p>
+        <p>Filtered Categories: {{ filteredCategories }}</p>
+      </div>
+    </div>
   </div>
-
-  <br />
-  <AmUpload
-    v-model="uploadCustomersFile"
-    drag
-    action=""
-    :multiple="false"
-    :auto-upload="false"
-    :show-file-list="false"
-    upload-requirements="Text require subtitle"
-    title="Drop files here or click to upload"
-  />
-
-  <AmUploadItem :upload-requirements="'svg, jpg, png'" title="Upload files" />
-
-  <br><br>
-  <AmFilter
-    v-model="eventsParams"
-    size="xs"
-    icon="ticket"
-    placeholder="Event"
-    clearable
-    :options="events"
-  />
-
 </template>
 
 <script setup lang="ts">
 import { nextTick, ref } from 'vue'
-import AmDatePicker from './components/datepicker/AmDatePicker.vue'
-import AmUpload from '@/components/upload/AmUpload.vue'
-import AmUploadItem from '@/components/upload/AmUploadItem.vue'
-import AmTimeline from '@/components/timeline/AmTimeline.vue'
-import AmTimeSelect from '@/components/select/AmTimeSelect.vue'
+import AmMultipleSelect from '@/components/select/AmMultipleSelect.vue'
+import AmMultipleSelectOption from '@/components/select/AmMultipleSelectOption.vue'
+import AmButtonOption from '@/components/button/AmButtonOption.vue'
+import AmFormItem from '@/components/form/AmFormItem.vue'
 
-const time = ref('09:00')
+// Dummy categories and services data
+const allCategories = ref([
+  {
+    id: 1,
+    value: 1,
+    label: 'Hair Care',
+    children: [
+      { label: 'Signature Haircut', value: 1 },
+      { label: 'Luxe Hair Coloring', value: 2 },
+      { label: 'Deep Conditioning Treatment', value: 3 }
+    ]
+  },
+  {
+    id: 2,
+    value: 2,
+    label: 'Skin Care',
+    children: [
+      { label: 'Radiant Glow Facial', value: 4 },
+      { label: 'Anti-Aging Rejuvenation', value: 5 },
+      { label: 'Acne Solution Therapy', value: 6 }
+    ]
+  },
+  {
+    id: 3,
+    value: 3,
+    label: 'Group Beauty Workshops',
+    children: [{ label: 'Beauty and Makeup Masterclass', value: 7 }]
+  },
+  {
+    id: 4,
+    value: 4,
+    label: 'Recurring Beauty Treatments',
+    children: [{ label: 'Monthly Skin Vitality Program', value: 8 }]
+  }
+])
+
+const entities = ref<Array<{ entityId: number; entityType: 'service' | 'location' | 'employee' }>>(
+  []
+)
+const filteredCategories = ref(allCategories.value)
+const selectedServices = ref<number[]>([])
+
+const getEntityIds = (entityType: 'service' | 'location' | 'employee') => {
+  return entities.value.filter((e) => e.entityType === entityType).map((e) => e.entityId)
+}
+
+const updateEntities = (entityType: 'service' | 'location' | 'employee', ids: number[]) => {
+  console.log('updateEntities', entityType, ids)
+  entities.value = [
+    ...entities.value.filter((e) => e.entityType !== entityType),
+    ...ids.map((id) => ({ entityId: id, entityType: entityType }))
+  ]
+  if (entityType === 'service') {
+    selectedServices.value = ids
+  }
+}
+
+const handleSearch = (query: string) => {
+  if (query) {
+    filteredCategories.value = allCategories.value
+      .map((category) => ({
+        ...category,
+        children: category.children.filter((service) =>
+          service.label.toLowerCase().includes(query.toLowerCase().trim())
+        )
+      }))
+      .filter((category) => category.children.length > 0)
+  } else {
+    filteredCategories.value = allCategories.value
+  }
+}
 
 const isDark = ref(false)
-
-const date = ref('2025-01-28')
-
-const uploadCustomersFile = ref(null)
-
-const events = ref([{value: 1, label: 'event123', children: [{value: 1, label: 'event5'}], subtitle: '2024-02-02'}, {value: 2, label: 'event456'}])
-const eventsParams: number[] = []
-
-
-let color = ref('#7a69ee')
-let description = ref()
 
 const toggleTheme = () => {
   isDark.value = !isDark.value
@@ -78,11 +126,6 @@ const toggleTheme = () => {
       document.body.classList.remove('am-theme-dark')
     }
   })
-}
-
-const save = (c) => {
-  console.log(c)
-  color.value = c
 }
 </script>
 

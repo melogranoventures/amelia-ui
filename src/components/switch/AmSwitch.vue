@@ -71,7 +71,7 @@ $el: '.el-switch';
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  width: max-content;
+  width: 100%;
 
   // Text Position
   &.text-position-left {

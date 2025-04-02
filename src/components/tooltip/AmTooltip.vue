@@ -66,26 +66,26 @@ const localModelValue = computed({
     font-weight: 500;
     line-height: 16px;
     padding: 8px 12px;
-    background: var(--theme-bw);
-    color: var(--theme-wb);
+    background: var(--theme-ground-level-2-background);
+    color: var(--map-base-yankees-text-0);
 
     // Arrow
     .el-popper__arrow {
       // Before
       &::before {
         border: none;
-        background: var(--theme-bw);
+        background: var(--theme-ground-level-2-background);
       }
     }
 
     // Light
     &.is-light {
-      background: var(--theme-ground-level-2-background);
-      color: var(--map-base-yankees-text-0);
+      background: var(--theme-bw);
+      color: var(--theme-wb);
 
       // Arrow
       .el-popper__arrow::before {
-        background: var(--theme-ground-level-2-background);
+        background: var(--theme-bw);
       }
     }
   }
