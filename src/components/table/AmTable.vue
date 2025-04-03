@@ -10,7 +10,7 @@
     <div ref="hiddenColumns" style="display: none">
       <slot />
     </div>
-    <AmScrollbar ref="scrollBarRef" @scroll="syncPosition()">
+    <AmScrollbar ref="scrollBarRef" :always="props.alwaysShowScrollbar" @scroll="syncPosition()">
       <div class="am-table__holder" :class="{ isLoading: props.isLoading }">
         <div class="am-table__header">
           <div class="am-table__header__row" :class="{ 'is-checked': checkedCount > 0 }">
@@ -305,6 +305,7 @@ interface Props {
   rowClassName?: string | ((row: TableRowData, rowIndex: number) => string)
   enableRowShadow?: boolean
   gapBetweenRows?: number
+  alwaysShowScrollbar?: boolean
   groupByFormatter?: (value: string) => string
 }
 
@@ -321,6 +322,7 @@ const props = withDefaults(defineProps<Props>(), {
   rowClassName: '',
   enableRowShadow: false,
   gapBetweenRows: 4,
+  alwaysShowScrollbar: false,
   groupByFormatter: (value: string) => value
 })
 
