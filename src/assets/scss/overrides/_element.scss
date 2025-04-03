@@ -118,11 +118,29 @@
   font-weight: 400;
   line-height: 16px;
   padding: 12px;
-  background: var(--theme-bw);
+  background: var(--theme-ground-level-2-background);
+  border: none !important;
   display: flex;
   gap: 4px;
   flex-direction: column;
   color: var(--map-base-yankees-text--1);
+
+  // Arrow
+  .el-popper__arrow:before {
+    background: var(--theme-ground-level-2-background);
+    border-color: var(--theme-ground-level-2-background);
+  }
+
+  // Light
+  &.is-light {
+    background: var(--theme-ground-level-2-background);
+
+    // Arrow
+    .el-popper__arrow:before {
+      background: var(--theme-ground-level-2-background);
+      border-color: var(--theme-ground-level-2-background);
+    }
+  }
 }
 
 // Select Collapse Tags
