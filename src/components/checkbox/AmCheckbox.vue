@@ -16,6 +16,15 @@
       @input="(eventValue: string | number | boolean) => $emit('input', eventValue)"
       @change="(eventValue: string | number | boolean) => $emit('change', eventValue)"
     />
+    <AmTooltip v-if="props.tooltip" :content="props.tooltip" raw-content placement="top">
+      <AmIcon
+        name="question-circle"
+        type="outline"
+        size="xs"
+        color="var(--map-base-danube-symbol-2)"
+        @click.prevent
+      />
+    </AmTooltip>
   </div>
 </template>
 
@@ -25,6 +34,7 @@ import { computed } from 'vue'
 interface Props {
   modelValue?: string | number | boolean
   labelPosition?: 'right' | 'left'
+  tooltip?: string
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -49,6 +59,8 @@ $el: '.el-checkbox';
 // Checkbox
 .am-checkbox {
   -webkit-tap-highlight-color: transparent;
+  display: flex;
+  gap: 4px;
 
   // Element Checkbox
   #{$el} {

@@ -10,8 +10,19 @@
     v-bind="{ ...$props, ...$attrs }"
     @change="(eventValue: string | number | boolean) => $emit('change', eventValue)"
   >
-    <slot />
-    <span v-if="props.description" class="am-radio__description">{{ props.description }}</span>
+    <div class="am-flex am-align-items-center am-gap-4">
+      <slot />
+      <span v-if="props.description" class="am-radio__description">{{ props.description }}</span>
+      <AmTooltip v-if="props.tooltip" :content="props.tooltip" raw-content placement="top">
+        <AmIcon
+          name="question-circle"
+          type="outline"
+          size="xs"
+          color="var(--map-base-danube-symbol-2)"
+          @click.prevent
+        />
+      </AmTooltip>
+    </div>
   </ElRadio>
 </template>
 
@@ -22,6 +33,7 @@ interface Props {
   modelValue?: string | number | boolean
   labelPosition?: 'right' | 'left'
   description?: string
+  tooltip?: string
 }
 
 const props = withDefaults(defineProps<Props>(), {

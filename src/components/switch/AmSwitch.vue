@@ -69,9 +69,9 @@ $el: '.el-switch';
 // Switch
 .am-switch {
   display: flex;
-  align-items: flex-start;
   gap: 12px;
   width: 100%;
+  align-self: center;
 
   // Text Position
   &.text-position-left {
@@ -82,7 +82,7 @@ $el: '.el-switch';
   &__text-block {
     // Title
     &__title {
-      height: 24px;
+      min-height: 24px;
     }
 
     // Switch Description
@@ -93,7 +93,7 @@ $el: '.el-switch';
 
   // Element Switch
   #{$el} {
-    height: 24px;
+    height: unset;
 
     // Core
     &__core {

@@ -4,89 +4,41 @@
       Switch Theme
     </AmButtonOption>
 
-    <!-- Resource Services Example -->
-    <div style="max-width: 600px; margin: 20px">
-      <AmFormItem label="Services">
-        <AmMultipleSelect
-          v-model="selectedServices"
-          :options="filteredCategories"
-          @update:model-value="(ids) => updateEntities('service', ids)"
-        />
-      </AmFormItem>
-      <div style="margin-top: 20px">
-        <p>Selected Services: {{ selectedServices }}</p>
-        <p>Entities: {{ entities }}</p>
-        <p>Filtered Categories: {{ filteredCategories }}</p>
-      </div>
+    <div class="am-flex am-flex-direction-column am-gap-24">
+      <AmRadio
+        :value="false"
+        title="Shared Pool"
+        tooltip="The resource quantity is shared across all selected services, employees, and locations."
+        class="amd-manage-resource__form__radio-none"
+      >
+        Shared Pool: Resource Quantity Is Shared Across All Selections
+      </AmRadio>
+      <AmSwitch
+        v-model="switch1"
+        title="Group Booking: Count Resource Per Additional Person"
+        tooltip="Enable this option if you want to count resource quantity usage for each additional person added during the booking."
+      />
+      <AmCheckbox
+        v-model="switch3"
+        label="Group Booking: Count Resource Per Additional Person"
+        tooltip="Enable this option if you want to count resource quantity usage for each additional person added during the booking."
+      />
+      <ElSwitch
+        v-model="switch2"
+        title="Group Booking: Count Resource Per Additional Person"
+        tooltip="Enable this option if you want to count resource quantity usage for each additional person added during the booking."
+      />
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
 import { nextTick, ref } from 'vue'
-import AmMultipleSelect from '@/components/select/AmMultipleSelect.vue'
-import AmButtonOption from '@/components/button/AmButtonOption.vue'
-import AmFormItem from '@/components/form/AmFormItem.vue'
-
-// Dummy categories and services data
-const allCategories = ref([
-  {
-    id: 1,
-    value: 1,
-    label: 'Hair Care',
-    children: [
-      { label: 'Signature Haircut', value: 1 },
-      { label: 'Luxe Hair Coloring', value: 2 },
-      { label: 'Deep Conditioning Treatment', value: 3 }
-    ]
-  },
-  {
-    id: 2,
-    value: 2,
-    label: 'Skin Care',
-    children: [
-      { label: 'Radiant Glow Facial', value: 4 },
-      { label: 'Anti-Aging Rejuvenation', value: 5 },
-      { label: 'Acne Solution Therapy', value: 6 }
-    ]
-  },
-  {
-    id: 3,
-    value: 3,
-    label: 'Group Beauty Workshops',
-    children: [{ label: 'Beauty and Makeup Masterclass', value: 7 }]
-  },
-  {
-    id: 4,
-    value: 4,
-    label: 'Recurring Beauty Treatments',
-    children: [{ label: 'Monthly Skin Vitality Program', value: 8 }]
-  }
-])
-
-const entities = ref<Array<{ entityId: number; entityType: 'service' | 'location' | 'employee' }>>(
-  []
-)
-const filteredCategories = ref(allCategories.value)
-const selectedServices = ref<number[]>([])
-
-const getEntityIds = (entityType: 'service' | 'location' | 'employee') => {
-  return entities.value.filter((e) => e.entityType === entityType).map((e) => e.entityId)
-}
-
-const updateEntities = (entityType: 'service' | 'location' | 'employee', ids: number[]) => {
-  console.log('updateEntities', entityType, ids)
-  entities.value = [
-    ...entities.value.filter((e) => e.entityType !== entityType),
-    ...ids.map((id) => ({ entityId: id, entityType: entityType }))
-  ]
-  if (entityType === 'service') {
-    selectedServices.value = ids
-  }
-}
 
 const isDark = ref(false)
-
+const switch1 = ref(false)
+const switch2 = ref(false)
+const switch3 = ref(false)
 const toggleTheme = () => {
   isDark.value = !isDark.value
   nextTick(() => {

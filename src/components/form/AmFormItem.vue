@@ -651,7 +651,7 @@ defineExpose({
         transition: none;
         box-sizing: content-box;
         -webkit-tap-highlight-color: transparent;
-        @include flipProperty('padding-right', 'padding-left', 4px);
+        padding: 0 4px;
         @include flipProperty('left', 'right', 12px);
 
         // Icon
@@ -666,7 +666,6 @@ defineExpose({
         // Tooltip
         .am-form-item__tooltip {
           left: 0;
-          padding: 0 4px;
         }
 
         &.has-prefix:not(.has-value) {
