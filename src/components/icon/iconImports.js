@@ -466,6 +466,7 @@ import ArrowsFillArrowTailRight from '@/assets/icons/arrows/fill/arrow-tail-righ
 import ArrowsFillArrowTailUp from '@/assets/icons/arrows/fill/arrow-tail-up.svg?component'
 import ArrowsFillArrowUp from '@/assets/icons/arrows/fill/arrow-up.svg?component'
 import ArrowsFillArrowLinkRightUp from '@/assets/icons/arrows/fill/arrow-link-right-up.svg?component'
+import ArrowsExpand from '@/assets/icons/arrows/fill/arrow-expand.svg?component'
 
 // Arrow Line Icons
 import ArrowsLineArrowAltRoundDown from '@/assets/icons/arrows/line/arrow-alt-round-down.svg?component'
@@ -1325,7 +1326,8 @@ export default {
       'arrow-tail-right': ArrowsFillArrowTailRight,
       'arrow-tail-up': ArrowsFillArrowTailUp,
       'arrow-up': ArrowsFillArrowUp,
-      'arrow-link-right-up': ArrowsFillArrowLinkRightUp
+      'arrow-link-right-up': ArrowsFillArrowLinkRightUp,
+      'arrow-expand': ArrowsExpand
     },
     line: {
       'arrow-alt-round-down': ArrowsLineArrowAltRoundDown,
