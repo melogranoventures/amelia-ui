@@ -143,6 +143,7 @@ import GlobalFillWarning from '@/assets/icons/global/fill/warning.svg?component'
 import GlobalFillWhatsapp from '@/assets/icons/global/fill/whatsapp.svg?component'
 import GlobalFillWidgets2 from '@/assets/icons/global/fill/widgets-2.svg?component'
 import GlobalFillWidgets from '@/assets/icons/global/fill/widgets.svg?component'
+import GlobalFillRadioCircle from '@/assets/icons/global/fill/radio-circle.svg?component'
 
 // Global Linear Icons
 import GlobalLinearStar from '@/assets/icons/global/linear/star.svg?component'
@@ -1001,7 +1002,8 @@ export default {
       warning: GlobalFillWarning,
       whatsapp: GlobalFillWhatsapp,
       'widgets-2': GlobalFillWidgets2,
-      widgets: GlobalFillWidgets
+      widgets: GlobalFillWidgets,
+      'radio-circle': GlobalFillRadioCircle,
     },
     linear: {
       star: GlobalLinearStar
