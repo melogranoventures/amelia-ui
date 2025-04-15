@@ -43,7 +43,6 @@ const props = defineProps<{
     padding: 16px;
     border-radius: 8px;
     border: 1px solid var(--map-base-danube-stroke--2);
-    @include transition(0.2s);
 
     // Text
     &__text {
