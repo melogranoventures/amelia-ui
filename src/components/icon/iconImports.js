@@ -467,7 +467,8 @@ import ArrowsFillArrowTailRight from '@/assets/icons/arrows/fill/arrow-tail-righ
 import ArrowsFillArrowTailUp from '@/assets/icons/arrows/fill/arrow-tail-up.svg?component'
 import ArrowsFillArrowUp from '@/assets/icons/arrows/fill/arrow-up.svg?component'
 import ArrowsFillArrowLinkRightUp from '@/assets/icons/arrows/fill/arrow-link-right-up.svg?component'
-import ArrowsExpand from '@/assets/icons/arrows/fill/arrow-expand.svg?component'
+import ArrowsFillExpand from '@/assets/icons/arrows/fill/arrow-expand.svg?component'
+import ArrowsFillCollapse from '@/assets/icons/arrows/fill/arrow-collapse.svg?component'
 
 // Arrow Line Icons
 import ArrowsLineArrowAltRoundDown from '@/assets/icons/arrows/line/arrow-alt-round-down.svg?component'
@@ -510,6 +511,8 @@ import ArrowsLineArrowTailRightUp from '@/assets/icons/arrows/line/arrow-tail-ri
 import ArrowsLineArrowTailRight from '@/assets/icons/arrows/line/arrow-tail-right.svg?component'
 import ArrowsLineArrowTailUp from '@/assets/icons/arrows/line/arrow-tail-up.svg?component'
 import ArrowsLineArrowLinkRightUp from '@/assets/icons/arrows/line/arrow-link-right-up.svg?component'
+import ArrowsLineExpand from '@/assets/icons/arrows/line/arrow-expand.svg?component'
+import ArrowsLineCollapse from '@/assets/icons/arrows/line/arrow-collapse.svg?component'
 
 // Arrow Outline Icons
 import ArrowsOutlineArrowAltRoundDown from '@/assets/icons/arrows/outline/arrow-alt-round-down.svg?component'
@@ -557,6 +560,8 @@ import ArrowsOutlineArrowTailRight from '@/assets/icons/arrows/outline/arrow-tai
 import ArrowsOutlineArrowTailUp from '@/assets/icons/arrows/outline/arrow-tail-up.svg?component'
 import ArrowsOutlineArrowUp from '@/assets/icons/arrows/outline/arrow-up.svg?component'
 import ArrowsOutlineArrowLinkRightUp from '@/assets/icons/arrows/outline/arrow-link-right-up.svg?component'
+import ArrowsOutlineExpand from '@/assets/icons/arrows/outline/arrow-expand.svg?component'
+import ArrowsOutlineCollapse from '@/assets/icons/arrows/outline/arrow-collapse.svg?component'
 
 // Online Channels Icons
 import OnlineChannelsGoogleMeet from '@/assets/icons/online-channels/google-meet.svg?component'
@@ -1329,7 +1334,8 @@ export default {
       'arrow-tail-up': ArrowsFillArrowTailUp,
       'arrow-up': ArrowsFillArrowUp,
       'arrow-link-right-up': ArrowsFillArrowLinkRightUp,
-      'arrow-expand': ArrowsExpand
+      'arrow-expand': ArrowsFillExpand,
+      'arrow-collapse': ArrowsFillCollapse
     },
     line: {
       'arrow-alt-round-down': ArrowsLineArrowAltRoundDown,
@@ -1371,7 +1377,9 @@ export default {
       'arrow-tail-right-up': ArrowsLineArrowTailRightUp,
       'arrow-tail-right': ArrowsLineArrowTailRight,
       'arrow-tail-up': ArrowsLineArrowTailUp,
-      'arrow-link-right-up': ArrowsLineArrowLinkRightUp
+      'arrow-link-right-up': ArrowsLineArrowLinkRightUp,
+      'arrow-expand': ArrowsLineExpand,
+      'arrow-collapse': ArrowsLineCollapse
     },
     outline: {
       'arrow-alt-round-down': ArrowsOutlineArrowAltRoundDown,
@@ -1418,7 +1426,9 @@ export default {
       'arrow-tail-right': ArrowsOutlineArrowTailRight,
       'arrow-tail-up': ArrowsOutlineArrowTailUp,
       'arrow-up': ArrowsOutlineArrowUp,
-      'arrow-link-right-up': ArrowsOutlineArrowLinkRightUp
+      'arrow-link-right-up': ArrowsOutlineArrowLinkRightUp,
+      'arrow-expand': ArrowsOutlineExpand,
+      'arrow-collapse': ArrowsOutlineCollapse
     }
   },
   'online-channels': {
