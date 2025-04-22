@@ -8,6 +8,7 @@
     <ColorPopover
       ref="popoverRef"
       :virtual-ref="inputRef"
+      virtual-triggering
       :color="localModelValue"
       :has-reset="false"
       @save="onColorSave"
@@ -58,7 +59,7 @@ const onClickOutside = () => {
     height: 19px;
     border-radius: 50%;
     box-shadow:
-      0 0 0 1.5px var(--primitive-white),
+      0 0 0 1.5px var(--theme-ground-level-1-foreground),
       0 0 0 2.5px var(--map-base-danube-stroke--2);
     cursor: pointer;
   }

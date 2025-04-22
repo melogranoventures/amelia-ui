@@ -10,7 +10,7 @@
       "
       @show="$emit('show')"
     >
-      <template #reference>
+      <template v-if="$slots.reference" #reference>
         <slot name="reference" />
       </template>
       <template v-if="$slots.default && props.isWithScrollbar">

@@ -1,5 +1,6 @@
 <template>
   <AmPopover trigger="click" ref="popoverRef" :width="196" @show="onShow()">
+    <!-- Color Set -->
     <div class="am-color-set">
       <div
         v-for="color in colorSet"
@@ -11,21 +12,32 @@
         <div
           class="am-color-set__item__circle"
           :style="{ 'background-color': color }"
-          :class="{ 'color--selected': hexColor === color }"
+          :class="{ 'color--selected': formModel.hexColor === color }"
         />
       </div>
     </div>
+    <!-- /Color Set -->
 
-    <AmForm>
-      <AmFormItem label="Hex" ref="hexFormItemRef">
-        <AmInput ref="hexInputRef" v-model="hexColor" autofocus maxlength="7">
+    <!-- Hex Input & Buttons -->
+    <AmForm ref="formRef" :model="formModel" :rules="rules">
+      <!-- Hex Input -->
+      <AmFormItem
+        label="Hex"
+        ref="hexFormItemRef"
+        prop="hexColor"
+        label-background="var(--theme-ground-level-2-foreground)"
+      >
+        <AmInput ref="hexInputRef" v-model="formModel.hexColor" autofocus maxlength="7">
           <template #suffix>
-            <div class="am-color-set__circle" :style="{ 'background-color': hexColor }" />
+            <div class="am-color-set__circle" :style="{ 'background-color': formModel.hexColor }" />
           </template>
         </AmInput>
       </AmFormItem>
+      <!-- /Hex Input -->
 
+      <!-- Buttons -->
       <div class="am-flex am-gap-16 am-mt-24 am-justify-content-end">
+        <!-- TODO: Redesign - Internationalization -->
         <AmButtonAction
           v-if="props.hasReset"
           type="border"
@@ -35,20 +47,26 @@
         >
           Reset
         </AmButtonAction>
+        <!-- TODO: Redesign - Internationalization -->
         <AmButtonAction :class="{ 'am-flex-1': props.hasReset }" size="s" @click.prevent="save">
           Save
         </AmButtonAction>
       </div>
+      <!-- /Buttons -->
     </AmForm>
+    <!-- /Hex Input & Buttons -->
 
+    <!-- Reference -->
     <template v-if="$slots.reference" #reference>
       <slot name="reference" />
     </template>
+    <!-- /Reference -->
   </AmPopover>
 </template>
 
 <script setup lang="ts">
-import { ref, unref } from 'vue'
+import { ref, unref, reactive } from 'vue'
+import type { FormInstance, FormRules } from 'element-plus'
 import AmForm from '@/components/form/AmForm.vue'
 import AmFormItem from '@/components/form/AmFormItem.vue'
 
@@ -59,10 +77,30 @@ const props = defineProps<{
 
 const emit = defineEmits(['apply', 'save', 'reset'])
 
+const formRef = ref<FormInstance>()
 const hexFormItemRef = ref(null)
 const hexInputRef = ref(null)
 const popoverRef = ref(null)
-const hexColor = ref(null)
+
+const formModel = reactive({
+  hexColor: ''
+})
+
+// TODO: Redesign - Internationalization
+const validateHexColor = (rule: unknown, value: string, callback: (error?: Error) => void) => {
+  const hexRegex = /^#[0-9A-Fa-f]{6}$|^#[0-9A-Fa-f]{3}$/
+
+  if (!hexRegex.test(value)) {
+    callback(new Error('Invalid hex color format.'))
+  } else {
+    callback()
+  }
+}
+
+const rules = reactive<FormRules>({
+  hexColor: [{ validator: validateHexColor, trigger: 'change' }]
+})
+
 const colorSet = [
   '#0f1b2a',
   '#0938b9',
@@ -88,24 +126,33 @@ const colorSet = [
 ]
 
 const onShow = () => {
-  hexColor.value = props.color
+  formModel.hexColor = props.color
   hexFormItemRef.value.updateHasValue()
 }
 
 const apply = (color: string) => {
-  hexColor.value = color
+  formModel.hexColor = color
   hexFormItemRef.value.updateHasValue()
   emit('apply', color)
 }
 
-const save = () => {
-  hexInputRef.value.focus()
-  emit('save', hexColor.value)
-  unref(popoverRef).hide()
+const save = async () => {
+  if (!formRef.value) return
+
+  try {
+    await formRef.value.validate()
+    // Validation passed
+    emit('save', formModel.hexColor)
+    unref(popoverRef).hide()
+  } catch (error) {
+    // Validation failed
+    console.log('Validation failed', error)
+    hexInputRef.value?.focus() // Keep focus on the input if invalid
+  }
 }
 
 const reset = () => {
-  hexColor.value = null
+  formModel.hexColor = null
   hexFormItemRef.value.updateHasValue()
   emit('reset')
 }
