@@ -1,22 +1,28 @@
 <template>
-  <AmPopover trigger="click" ref="popoverRef" :width="232" @show="onShow()">
+  <AmPopover trigger="click" ref="popoverRef" :width="196" @show="onShow()">
     <div class="am-color-set">
       <div
         v-for="color in colorSet"
         :key="color"
-        :style="{
-          'background-color': color
-        }"
         class="am-color-set__item"
-        :class="{ 'color--selected': hexColor === color }"
         @mousedown.prevent
         @click.stop="apply(color)"
-      />
+      >
+        <div
+          class="am-color-set__item__circle"
+          :style="{ 'background-color': color }"
+          :class="{ 'color--selected': hexColor === color }"
+        />
+      </div>
     </div>
 
     <AmForm>
       <AmFormItem label="Hex" ref="hexFormItemRef">
-        <AmInput ref="hexInputRef" v-model="hexColor" autofocus maxlength="7" />
+        <AmInput ref="hexInputRef" v-model="hexColor" autofocus maxlength="7">
+          <template #suffix>
+            <div class="am-color-set__circle" :style="{ 'background-color': hexColor }" />
+          </template>
+        </AmInput>
       </AmFormItem>
 
       <div class="am-flex am-gap-16 am-mt-24 am-justify-content-end">
@@ -35,7 +41,7 @@
       </div>
     </AmForm>
 
-    <template #reference>
+    <template v-if="$slots.reference" #reference>
       <slot name="reference" />
     </template>
   </AmPopover>
@@ -106,15 +112,16 @@ const reset = () => {
 </script>
 
 <style lang="scss">
+// Color Set
 .am-color-set {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
   margin-bottom: 16px;
 
+  // Item
   &__item {
-    height: 26px;
-    width: 26px;
+    height: 28px;
+    width: 28px;
     border-radius: 50%;
     cursor: pointer;
     opacity: 1;
@@ -124,16 +131,37 @@ const reset = () => {
     align-items: center;
     justify-content: center;
 
-    &:hover {
-      opacity: 0.7;
-    }
+    // Circle
+    &__circle {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
 
-    &.color--selected:after {
-      font-family: 'icomoon';
-      content: '\e910';
-      font-size: 20px;
-      color: var(--primitive-white);
+      // Hover
+      &:hover {
+        opacity: 0.7;
+      }
+
+      // Selected
+      &.color--selected:after {
+        font-family: 'icomoon';
+        content: '\e910';
+        font-size: 16px;
+        color: var(--primitive-white);
+        height: 19px;
+        width: 19px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
     }
+  }
+
+  // Input Circle
+  &__circle {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
   }
 }
 </style>
