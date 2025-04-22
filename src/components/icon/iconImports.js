@@ -283,6 +283,7 @@ import GlobalLineWarning from '@/assets/icons/global/line/warning.svg?component'
 import GlobalLineWhatsapp from '@/assets/icons/global/line/whatsapp.svg?component'
 import GlobalLineWidgets2 from '@/assets/icons/global/line/widgets-2.svg?component'
 import GlobalLineWidgets from '@/assets/icons/global/line/widgets.svg?component'
+import GlobalLineRadioCircle from '@/assets/icons/global/line/radio-circle.svg?component'
 
 // Global Outline Icons
 import GlobalOutlineAudioVideo from '@/assets/icons/global/outline/audio-video.svg?component'
@@ -420,6 +421,7 @@ import GlobalOutlineWarning from '@/assets/icons/global/outline/warning.svg?comp
 import GlobalOutlineWhatsapp from '@/assets/icons/global/outline/whatsapp.svg?component'
 import GlobalOutlineWidgets2 from '@/assets/icons/global/outline/widgets-2.svg?component'
 import GlobalOutlineWidgets from '@/assets/icons/global/outline/widgets.svg?component'
+import GlobalOutlineRadioCircle from '@/assets/icons/global/outline/radio-circle.svg?component'
 
 // Arrow Fill Icons
 import ArrowsFillArrowAltRoundDown from '@/assets/icons/arrows/fill/arrow-alt-round-down.svg?component'
@@ -1147,7 +1149,8 @@ export default {
       warning: GlobalLineWarning,
       whatsapp: GlobalLineWhatsapp,
       'widgets-2': GlobalLineWidgets2,
-      widgets: GlobalLineWidgets
+      widgets: GlobalLineWidgets,
+      'radio-circle': GlobalLineRadioCircle
     },
     outline: {
       'audio-video': GlobalOutlineAudioVideo,
@@ -1284,7 +1287,8 @@ export default {
       warning: GlobalOutlineWarning,
       whatsapp: GlobalOutlineWhatsapp,
       'widgets-2': GlobalOutlineWidgets2,
-      widgets: GlobalOutlineWidgets
+      widgets: GlobalOutlineWidgets,
+      'radio-circle': GlobalOutlineRadioCircle
     }
   },
   arrows: {
