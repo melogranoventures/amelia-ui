@@ -1,6 +1,13 @@
 <template>
-  <ColorPopover :has-reset="true" :editor="props.editor" :text-style-property="props.textStyleProperty"
-                :color="getMarkAttributes(props.editor.state, 'textStyle')[props.textStyleProperty] || null" @apply="apply" @save="save" @reset="reset">
+  <ColorPopover
+    :has-reset="true"
+    :editor="props.editor"
+    :text-style-property="props.textStyleProperty"
+    :color="getMarkAttributes(props.editor.state, 'textStyle')[props.textStyleProperty] || null"
+    @apply="apply"
+    @save="save"
+    @reset="reset"
+  >
     <template #reference>
       <slot name="reference" />
     </template>
