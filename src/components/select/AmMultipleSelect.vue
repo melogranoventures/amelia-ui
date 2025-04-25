@@ -67,16 +67,19 @@ const handleOptionUpdate = (value: (string | number | object)[]) => {
       }
     }
   }
+}
 
+.el-select-dropdown {
   // Dropdown Item
-  &__item {
+  .am-multi-select__item {
     display: flex;
     align-items: center;
     font-size: 16px;
     line-height: 22px;
     font-weight: 400;
-    padding: 8px 16px;
+    padding: 6px 16px;
     gap: 8px;
+    height: auto;
 
     // Tablet & Up
     @include tablet-and-up {
@@ -85,9 +88,17 @@ const handleOptionUpdate = (value: (string | number | object)[]) => {
       line-height: 20px;
       gap: 4px;
     }
+
+    &__subtitle {
+      color: var(--map-base-yankees-text--1);
+      font-size: 14px;
+      @include tablet-and-up {
+        font-size: 12px;
+      }
+    }
   }
 
-  &__parent {
+  .am-multi-select__parent {
     cursor: pointer;
     padding: 8px 8px 8px 16px;
 
@@ -103,7 +114,7 @@ const handleOptionUpdate = (value: (string | number | object)[]) => {
   }
 
   // Children
-  &__children {
+  .am-multi-select__children {
     display: grid;
     grid-template-rows: 1fr;
     transition: grid-template-rows 200ms;

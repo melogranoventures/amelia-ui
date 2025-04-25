@@ -43,7 +43,13 @@
     :label="option.label"
     :disabled="disabled"
   >
-    <span class="am-text-cut">{{ option.label }}</span>
+    <div>
+      {{ option.label }}
+      <div v-if="option.subtitle" class="am-multi-select__item__subtitle">
+        {{ option.subtitle }}
+      </div>
+    </div>
+
     <AmCheckbox :model-value="isOptionSelected(option)" />
   </AmOption>
   <!-- /Option -->
