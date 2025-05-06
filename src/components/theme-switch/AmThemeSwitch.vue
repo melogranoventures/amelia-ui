@@ -90,9 +90,9 @@ function toggleTheme() {
 
     // Item
     &__item {
+      display: block;
       height: 32px;
       width: 32px;
-      display: flex;
       align-items: center;
       justify-content: center;
     }
