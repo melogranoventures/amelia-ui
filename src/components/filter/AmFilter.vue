@@ -405,6 +405,7 @@ const executeRemoteMethod = async (value: string) => {
     &__placeholder {
       font-size: var(--placeholder-font-size);
       line-height: var(--placeholder-line-height);
+      white-space: nowrap;
     }
 
     // Tag
