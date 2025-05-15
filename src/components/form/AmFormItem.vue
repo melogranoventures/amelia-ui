@@ -710,7 +710,6 @@ defineExpose({
       padding: 0 4px;
       margin: 0 4px;
       background-color: v-bind('labelBackground');
-      max-width: 100%;
       @include flipProperty('left', 'right', 16px !important);
 
       // Hover
