@@ -16,7 +16,6 @@
 
 <script setup lang="ts">
 import { Editor, getMarkAttributes } from '@tiptap/vue-3'
-import ColorPopover from '@/components/popover/ColorPopover.vue'
 
 const props = defineProps<{
   editor: Editor

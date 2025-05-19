@@ -8,6 +8,7 @@
       <AmColorPicker v-model="color" mode="picker" />
       <AmColorPicker v-model="color" mode="popover" />
       <ElColorPicker v-model="color" mode="popover" />
+      <AmEditor v-model="color" />
     </div>
   </div>
 </template>
