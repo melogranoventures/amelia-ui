@@ -60,19 +60,16 @@
 
 <script setup lang="ts">
 import { computed, defineEmits } from 'vue'
-import AmIcon from '@/components/icon/AmIcon.vue'
-import AmButtonAction from '@/components/button/AmButtonAction.vue'
-import ColorPopover from '@/components/popover/ColorPopover.vue'
 
 const props = withDefaults(
   defineProps<{
     imageSrc?: string | null
     size?: 'l' | 'd'
-    multiple?: boolean,
+    multiple?: boolean
   }>(),
   {
     size: 'l',
-    multiple: false,
+    multiple: false
   }
 )
 

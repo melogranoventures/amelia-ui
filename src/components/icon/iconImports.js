@@ -61,6 +61,8 @@ import GlobalFillImageUpload from '@/assets/icons/global/fill/image-upload.svg?c
 import GlobalFillImport from '@/assets/icons/global/fill/import.svg?component'
 import GlobalFillInfo from '@/assets/icons/global/fill/info.svg?component'
 import GlobalFillKey from '@/assets/icons/global/fill/key.svg?component'
+import GlobalFillLinkBroken from '@/assets/icons/global/fill/link-broken.svg?component'
+import GlobalFillLinkClosed from '@/assets/icons/global/fill/link-closed.svg?component'
 import GlobalFillLinkRelated from '@/assets/icons/global/fill/link-related.svg?component'
 import GlobalFillListView from '@/assets/icons/global/fill/list-view.svg?component'
 import GlobalFillListView2 from '@/assets/icons/global/fill/list-view-2.svg?component'
@@ -206,6 +208,8 @@ import GlobalLineImageUpload from '@/assets/icons/global/line/image-upload.svg?c
 import GlobalLineImport from '@/assets/icons/global/line/import.svg?component'
 import GlobalLineInfo from '@/assets/icons/global/line/info.svg?component'
 import GlobalLineKey from '@/assets/icons/global/line/key.svg?component'
+import GlobalLineLinkBroken from '@/assets/icons/global/line/link-broken.svg?component'
+import GlobalLineLinkClosed from '@/assets/icons/global/line/link-closed.svg?component'
 import GlobalLineLinkRelated from '@/assets/icons/global/line/link-related.svg?component'
 import GlobalLineListView2 from '@/assets/icons/global/line/list-view-2.svg?component'
 import GlobalLineListView from '@/assets/icons/global/line/list-view.svg?component'
@@ -343,6 +347,8 @@ import GlobalOutlineImageUpload from '@/assets/icons/global/outline/image-upload
 import GlobalOutlineImport from '@/assets/icons/global/outline/import.svg?component'
 import GlobalOutlineInfo from '@/assets/icons/global/outline/info.svg?component'
 import GlobalOutlineKey from '@/assets/icons/global/outline/key.svg?component'
+import GlobalOutlineLinkBroken from '@/assets/icons/global/outline/link-broken.svg?component'
+import GlobalOutlineLinkClosed from '@/assets/icons/global/outline/link-closed.svg?component'
 import GlobalOutlineLinkRelated from '@/assets/icons/global/outline/link-related.svg?component'
 import GlobalOutlineListView2 from '@/assets/icons/global/outline/list-view-2.svg?component'
 import GlobalOutlineListView from '@/assets/icons/global/outline/list-view.svg?component'
@@ -928,6 +934,8 @@ export default {
       import: GlobalFillImport,
       info: GlobalFillInfo,
       key: GlobalFillKey,
+      'link-broken': GlobalFillLinkBroken,
+      'link-closed': GlobalFillLinkClosed,
       'link-related': GlobalFillLinkRelated,
       'list-view-2': GlobalFillListView2,
       'list-view': GlobalFillListView,
@@ -1073,6 +1081,8 @@ export default {
       import: GlobalLineImport,
       info: GlobalLineInfo,
       key: GlobalLineKey,
+      'link-broken': GlobalLineLinkBroken,
+      'link-closed': GlobalLineLinkClosed,
       'link-related': GlobalLineLinkRelated,
       'list-view-2': GlobalLineListView2,
       'list-view': GlobalLineListView,
@@ -1210,6 +1220,8 @@ export default {
       import: GlobalOutlineImport,
       info: GlobalOutlineInfo,
       key: GlobalOutlineKey,
+      'link-broken': GlobalOutlineLinkBroken,
+      'link-closed': GlobalOutlineLinkClosed,
       'link-related': GlobalOutlineLinkRelated,
       'list-view-2': GlobalOutlineListView2,
       'list-view': GlobalOutlineListView,
