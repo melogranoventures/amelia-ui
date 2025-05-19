@@ -135,9 +135,20 @@ const onColorPickerFocus = () => {
   // Color Picker Popper
   &__color-picker-popper {
     padding: 16px !important;
-    margin-top: 11px;
     background: var(--theme-ground-level-2-foreground) !important;
     width: 308px;
+
+    // Left & Right
+    &[data-popper-placement^='left'],
+    &[data-popper-placement^='right'] {
+      margin: 0 11px;
+    }
+
+    // Top & Bottom
+    &[data-popper-placement^='top'],
+    &[data-popper-placement^='bottom'] {
+      margin: 11px 0;
+    }
 
     // Dropdown
     .el-color-dropdown__main-wrapper {

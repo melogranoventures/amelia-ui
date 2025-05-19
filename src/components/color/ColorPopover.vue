@@ -88,6 +88,10 @@ const formModel = reactive({
 
 // TODO: Redesign - Internationalization
 const validateHexColor = (rule: unknown, value: string, callback: (error?: Error) => void) => {
+  if (!value) {
+    callback()
+    return
+  }
   const hexRegex = /^#[0-9A-Fa-f]{6}$|^#[0-9A-Fa-f]{3}$/
 
   if (!hexRegex.test(value)) {
