@@ -5,7 +5,11 @@
     </AmButtonOption>
 
     <div class="am-flex am-flex-direction-column am-gap-24">
-      <AmInputColor v-model="color" />
+      <AmInputColor v-model="color" mode="picker" />
+      <AmInputColor v-model="color" mode="popover" />
+      <AmButtonAction priority="primary">Ok</AmButtonAction>
+      <AmButtonAction priority="secondary">Cancel</AmButtonAction>
+      <AmInput v-model="color" />
     </div>
   </div>
 </template>
