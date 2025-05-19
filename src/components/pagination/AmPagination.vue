@@ -5,6 +5,7 @@
     :pager-count="5"
     layout="total, sizes, prev, pager, next, jumper"
     v-bind="{ ...$props, ...$attrs }"
+    @current-change="handleCurrentChange"
   />
 </template>
 
@@ -22,6 +23,10 @@ withDefaults(defineProps<Props>(), {
 })
 
 const pageSize = ref(10)
+
+const handleCurrentChange = () => {
+  window.scrollTo(0, 0)
+}
 </script>
 
 <style lang="scss">
