@@ -5,10 +5,7 @@
     </AmButtonOption>
 
     <div class="am-flex am-flex-direction-column am-gap-24">
-      <AmColorPicker v-model="color" mode="picker" />
-      <AmColorPicker v-model="color" mode="popover" />
-      <ElColorPicker v-model="color" mode="popover" />
-      <AmEditor v-model="color" />
+      <AmInput v-model="color" type="money" />
     </div>
   </div>
 </template>

@@ -94,7 +94,14 @@ const props = withDefaults(defineProps<Props>(), {
   iconStartType: 'fill',
   iconEndType: 'fill',
   inputSize: 'd',
-  passwordInput: false
+  passwordInput: false,
+  moneyOptions: () => ({
+    thousands: '.',
+    decimal: ',',
+    precision: 2,
+    suffix: '',
+    prefix: ''
+  })
 })
 
 const localInputType: Ref<'text' | 'textarea' | 'password' | 'money'> = ref(props.type)
@@ -110,16 +117,19 @@ const localModelValue = computed({
     if (props.type === 'money') {
       return format(props.modelValue, props.moneyOptions)
     }
-
     return props.modelValue
   },
   set(value) {
-    emit(
-      'update:modelValue',
-      props.type === 'money'
-        ? unformat(value as string, { ...props.moneyOptions, modelModifiers: { number: true } })
-        : value
-    )
+    if (props.type === 'money') {
+      let unformatted = unformat(value as string, {
+        ...props.moneyOptions,
+        modelModifiers: { number: true }
+      })
+      if (Number(unformatted) < 0) unformatted = 0
+      emit('update:modelValue', Number(unformatted))
+    } else {
+      emit('update:modelValue', value)
+    }
   }
 })
 
