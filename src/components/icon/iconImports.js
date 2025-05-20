@@ -95,6 +95,7 @@ import GlobalFillPlusCircle from '@/assets/icons/global/fill/plus-circle.svg?com
 import GlobalFillPlusSquare from '@/assets/icons/global/fill/plus-square.svg?component'
 import GlobalFillPrepaid from '@/assets/icons/global/fill/prepaid.svg?component'
 import GlobalFillPlug from '@/assets/icons/global/fill/plug.svg?component'
+import GlobalFillPreview from '@/assets/icons/global/fill/preview.svg?component'
 import GlobalFillQuestion from '@/assets/icons/global/fill/question.svg?component'
 import GlobalFillQuestionCircle from '@/assets/icons/global/fill/question-circle.svg?component'
 import GlobalFillRefund from '@/assets/icons/global/fill/refund.svg?component'
@@ -238,6 +239,7 @@ import GlobalLinePin from '@/assets/icons/global/line/pin.svg?component'
 import GlobalLinePlug from '@/assets/icons/global/line/plug.svg?component'
 import GlobalLinePlusCircle from '@/assets/icons/global/line/plus-circle.svg?component'
 import GlobalLinePlusSquare from '@/assets/icons/global/line/plus-square.svg?component'
+import GlobalLinePreview from '@/assets/icons/global/line/preview.svg?component'
 import GlobalLineQuestionCircle from '@/assets/icons/global/line/question-circle.svg?component'
 import GlobalLineQuestion from '@/assets/icons/global/line/question.svg?component'
 import GlobalLineRejected from '@/assets/icons/global/line/rejected.svg?component'
@@ -378,6 +380,7 @@ import GlobalOutlinePin from '@/assets/icons/global/outline/pin.svg?component'
 import GlobalOutlinePlug from '@/assets/icons/global/outline/plug.svg?component'
 import GlobalOutlinePlusCircle from '@/assets/icons/global/outline/plus-circle.svg?component'
 import GlobalOutlinePlusSquare from '@/assets/icons/global/outline/plus-square.svg?component'
+import GlobalOutlinePreview from '@/assets/icons/global/outline/preview.svg?component'
 import GlobalOutlineQuestionCircle from '@/assets/icons/global/outline/question-circle.svg?component'
 import GlobalOutlineQuestion from '@/assets/icons/global/outline/question.svg?component'
 import GlobalOutlineRejected from '@/assets/icons/global/outline/rejected.svg?component'
@@ -968,6 +971,7 @@ export default {
       'plus-square': GlobalFillPlusSquare,
       prepaid: GlobalFillPrepaid,
       plus: GlobalFillPlus,
+      preview: GlobalFillPreview,
       'question-circle': GlobalFillQuestionCircle,
       question: GlobalFillQuestion,
       refund: GlobalFillRefund,
@@ -1111,6 +1115,7 @@ export default {
       plug: GlobalLinePlug,
       'plus-circle': GlobalLinePlusCircle,
       'plus-square': GlobalLinePlusSquare,
+      preview: GlobalLinePreview,
       'question-circle': GlobalLineQuestionCircle,
       question: GlobalLineQuestion,
       rejected: GlobalLineRejected,
@@ -1252,6 +1257,7 @@ export default {
       'plus-circle': GlobalOutlinePlusCircle,
       'plus-square': GlobalOutlinePlusSquare,
       'question-circle': GlobalOutlineQuestionCircle,
+      preview: GlobalOutlinePreview,
       question: GlobalOutlineQuestion,
       rejected: GlobalOutlineRejected,
       rename: GlobalOutlineRename,
