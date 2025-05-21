@@ -4,8 +4,18 @@
       Switch Theme
     </AmButtonOption>
 
+    <br>
     <div class="am-flex am-flex-direction-column am-gap-24">
-      <AmInput v-model="color" type="money" />
+      <AmFormItem label="Services" prop="services">
+        <AmMultipleSelect
+          v-model="multiSelectValue"
+          :options="multiSelectOptions"
+          filterable
+          collapse-tags
+          collapse-tags-tooltip
+          default-tag="All Services"
+        />
+      </AmFormItem>
     </div>
   </div>
 </template>
@@ -25,7 +35,21 @@ const toggleTheme = () => {
   })
 }
 
-const color = ref('#000000')
+const multiSelectValue = ref([])
+const multiSelectOptions = ref([
+  {
+    label: 'Option 1',
+    value: 1
+  },
+  {
+    label: 'Option 2',
+    value: 2
+  },
+  {
+    label: 'Option 3',
+    value: 3
+  }
+])
 </script>
 
 <style lang="scss">

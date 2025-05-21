@@ -293,6 +293,14 @@ const addHoverListeners = () => {
   const contentElement = formItem.value?.querySelector('.el-form-item__content > div')
 
   if (contentElement) {
+    // Skip adding hover listeners if the element has has-default-tag class
+    if (
+      contentElement.classList.contains('has-default-tag') ||
+      contentElement.classList.contains('am-multi-select')
+    ) {
+      return
+    }
+
     contentElement.addEventListener('mouseenter', () => {
       isContentHovered.value = !isMobile.value
     })

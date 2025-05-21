@@ -1,4 +1,4 @@
-interface MultiSelectOption {
+export interface MultiSelectOption {
   value: string | number
   label: string
   subtitle?: string

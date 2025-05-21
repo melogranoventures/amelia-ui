@@ -6,6 +6,9 @@
     v-bind="{ ...$props, ...$attrs }"
     multiple
     :automatic-dropdown="props.automaticDropdown"
+    :class="{
+      'has-default-tag': props.defaultTag && (!localModelValue || localModelValue.length === 0)
+    }"
   >
     <slot v-if="$slots.default" />
     <AmMultipleSelectOption
@@ -21,8 +24,9 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, type Ref } from 'vue'
+import { computed, ref, type Ref, watch, onMounted, nextTick } from 'vue'
 import AmMultipleSelectOption from '@/components/select/AmMultipleSelectOption.vue'
+import type { MultiSelectOption } from '@/types/multi-select-option'
 
 interface Props {
   modelValue?: (string | number | object)[]
@@ -30,6 +34,7 @@ interface Props {
   clearable?: boolean
   valueKey?: string
   automaticDropdown?: boolean
+  defaultTag?: string
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -52,6 +57,124 @@ const localModelValue = computed({
 const handleOptionUpdate = (value: (string | number | object)[]) => {
   emit('update:modelValue', value)
 }
+
+const updateFormItemState = () => {
+  if (!amSelectRef.value?.$el) return
+
+  const formItemEl = amSelectRef.value.$el.closest('.el-form-item')
+  if (!formItemEl) return
+
+  // Directly add has-value class to the form item element
+  if (props.defaultTag && (!localModelValue.value || localModelValue.value.length === 0)) {
+    formItemEl.classList.add('has-value')
+  }
+
+  // Also try using the instance's method if available
+  const formItem = amSelectRef.value.$el.closest('.am-form-item')
+  if (!formItem) return
+
+  const formItemInstance = formItem.__vueParentComponent?.ctx
+  if (formItemInstance && formItemInstance.updateHasValue) {
+    formItemInstance.updateHasValue()
+  }
+}
+
+const setDefaultTag = () => {
+  if (!props.defaultTag) return
+
+  nextTick(() => {
+    // Wait for the component to be fully rendered
+    if (!amSelectRef.value || !amSelectRef.value.$el) return
+
+    // Target the selection element
+    const selectionElement = amSelectRef.value.$el.querySelector('.el-select__selection')
+    if (!selectionElement) return
+
+    // Target the input wrapper to position the tag before it
+    const inputWrapperElement = selectionElement.querySelector('.el-select__input-wrapper')
+    if (!inputWrapperElement) return
+
+    // Get the select element
+    const selectElement = amSelectRef.value.$el
+
+    if (
+      (!localModelValue.value || localModelValue.value.length === 0) &&
+      selectionElement.querySelector('.am-multi-select-default-tag') === null
+    ) {
+      // Create container for the default tag that will be a selected item
+      const tagContainer = document.createElement('div')
+      tagContainer.className = 'el-select__selected-item am-multi-select-default-tag'
+
+      // Create a tag similar to the ones used in the component
+      const tag = document.createElement('span')
+      tag.className = 'el-tag el-tag--info el-tag--default el-tag--light'
+
+      const tagContent = document.createElement('span')
+      tagContent.className = 'el-tag__content'
+
+      const tagText = document.createElement('span')
+      tagText.className = 'el-select__tags-text'
+      tagText.innerText = props.defaultTag
+
+      tagContent.appendChild(tagText)
+      tag.appendChild(tagContent)
+      tagContainer.appendChild(tag)
+
+      // Insert the tag container before the input wrapper
+      selectionElement.insertBefore(tagContainer, inputWrapperElement)
+
+      // Add has-value class to the select element
+      selectElement.classList.add('has-value')
+
+      // Fix the input wrapper width so it doesn't take space
+      if (inputWrapperElement) {
+        inputWrapperElement.style.width = '0'
+        inputWrapperElement.style.minWidth = '0'
+        inputWrapperElement.style.flex = '0 0 auto'
+      }
+
+      // Update the form item state
+      updateFormItemState()
+    }
+
+    if (
+      localModelValue.value &&
+      localModelValue.value.length > 0 &&
+      selectionElement.querySelector('.am-multi-select-default-tag') !== null
+    ) {
+      selectionElement.querySelector('.am-multi-select-default-tag').remove()
+
+      // Reset input wrapper styles
+      if (inputWrapperElement) {
+        inputWrapperElement.style.width = ''
+        inputWrapperElement.style.minWidth = ''
+        inputWrapperElement.style.flex = ''
+      }
+    }
+  })
+}
+
+watch(
+  () => localModelValue.value,
+  () => {
+    setDefaultTag()
+  },
+  { immediate: true }
+)
+
+watch(
+  () => props.defaultTag,
+  () => {
+    setDefaultTag()
+  }
+)
+
+onMounted(() => {
+  nextTick(() => {
+    setDefaultTag()
+    updateFormItemState()
+  })
+})
 </script>
 
 <style lang="scss">
@@ -66,6 +189,11 @@ const handleOptionUpdate = (value: (string | number | object)[]) => {
         flex-wrap: nowrap;
       }
     }
+  }
+
+  // Default Tag
+  .am-multi-select-default-tag {
+    margin-right: auto;
   }
 }
 
