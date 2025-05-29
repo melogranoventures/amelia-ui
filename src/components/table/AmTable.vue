@@ -378,7 +378,7 @@ const checkedCount = computed(() => {
 
 const totalNonFixedColumnWidth = computed(() => {
   return displayedColumns.value.reduce((total, column) => {
-    return total + (column.width || 0)
+    return total + (Number(column.width) || 0)
   }, 0)
 })
 
@@ -386,7 +386,7 @@ const totalColumnWidth = computed(() => {
   return displayedColumns.value.reduce((total, column) => {
     if (column.type === 'selection') return total + (props.groupBy ? 80 : 48)
     if (column.type === 'scroll') return total + 86
-    return total + (column.width || 0)
+    return total + (Number(column.width) || 0)
   }, 0)
 })
 

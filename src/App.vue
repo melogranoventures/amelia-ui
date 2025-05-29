@@ -4,18 +4,30 @@
       Switch Theme
     </AmButtonOption>
 
-    <br>
+    <br />
     <div class="am-flex am-flex-direction-column am-gap-24">
-      <AmFormItem label="Services" prop="services">
-        <AmMultipleSelect
-          v-model="multiSelectValue"
-          :options="multiSelectOptions"
-          filterable
-          collapse-tags
-          collapse-tags-tooltip
-          default-tag="All Services"
-        />
-      </AmFormItem>
+      <AmTable :data="tableData" style="width: 100%">
+        <AmTableColumn :fixed="true" type="selection" />
+        <AmTableColumn prop="date" label="Date" width="180" />
+        <AmTableColumn prop="name" label="Name" width="180" />
+        <AmTableColumn prop="address" label="Address" width="180" />
+        <AmTableColumn prop="date" label="Date" width="180" />
+        <AmTableColumn prop="name" label="Name" width="180" />
+        <AmTableColumn prop="address" label="Address" width="180" />
+        <AmTableColumn prop="date" label="Date" width="180" />
+        <AmTableColumn prop="name" label="Name" width="180" />
+        <AmTableColumn prop="address" label="Address" width="180" />
+        <AmTableColumn fixed="right" type="scroll">
+          <template #default="scope">
+            <AmButtonAction
+              icon-start="dots"
+              type="ghost"
+              priority="secondary"
+              size="xs"
+            />
+          </template>
+        </AmTableColumn>
+      </AmTable>
     </div>
   </div>
 </template>
@@ -35,21 +47,28 @@ const toggleTheme = () => {
   })
 }
 
-const multiSelectValue = ref([])
-const multiSelectOptions = ref([
+const tableData = [
   {
-    label: 'Option 1',
-    value: 1
+    date: '2016-05-03',
+    name: 'Tom',
+    address: 'No. 189, Grove St, Los Angeles'
   },
   {
-    label: 'Option 2',
-    value: 2
+    date: '2016-05-02',
+    name: 'Tom',
+    address: 'No. 189, Grove St, Los Angeles'
   },
   {
-    label: 'Option 3',
-    value: 3
+    date: '2016-05-04',
+    name: 'Tom',
+    address: 'No. 189, Grove St, Los Angeles'
+  },
+  {
+    date: '2016-05-01',
+    name: 'Tom',
+    address: 'No. 189, Grove St, Los Angeles'
   }
-])
+]
 </script>
 
 <style lang="scss">
