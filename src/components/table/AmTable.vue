@@ -420,7 +420,9 @@ const calculatedBeforeHeight = computed(() => {
   const paddingBottom = 12
 
   if (!props.groupBy) {
-    const numberOfRows = groupedData.value.reduce((total, group) => total + group.rows.length, 0)
+    const numberOfRows = props.isLoading
+      ? 10
+      : groupedData.value.reduce((total, group) => total + group.rows.length, 0)
     const height =
       headerHeight + numberOfRows * rowHeight + (numberOfRows - 1) * gapBetweenRows + paddingBottom
     return `${height}px`

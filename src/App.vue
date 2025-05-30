@@ -17,6 +17,9 @@
         <AmTableColumn prop="date" label="Date" width="180" />
         <AmTableColumn prop="name" label="Name" width="180" />
         <AmTableColumn prop="address" label="Address" width="180" />
+        <AmTableColumn prop="date" label="Date" width="180" />
+        <AmTableColumn prop="name" label="Name" width="180" />
+        <AmTableColumn prop="address" label="Address" width="180" />
         <AmTableColumn fixed="right" type="scroll">
           <template #default="scope">
             <AmButtonAction
