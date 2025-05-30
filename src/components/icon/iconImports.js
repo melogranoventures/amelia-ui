@@ -581,6 +581,8 @@ import OnlineChannelsLessonSpace from '@/assets/icons/online-channels/lesson-spa
 import OnlineChannelsMsTeams from '@/assets/icons/online-channels/ms-teams.svg?component'
 import OnlineChannelsWordpress from '@/assets/icons/online-channels/wordpress.svg?component'
 import OnlineChannelsZoom from '@/assets/icons/online-channels/zoom.svg?component'
+import OnlineChannelsWebhooks from '@/assets/icons/online-channels/webhooks.svg?component'
+import OnlineChannelsBuddyBoss from '@/assets/icons/online-channels/buddyboss.svg?component'
 
 // Calendars Icons
 import CalendarsGoogleCalendar from '@/assets/icons/calendars/google-calendar.svg?component'
@@ -628,6 +630,10 @@ import PaymentMethodsPaypal from '@/assets/icons/payment-methods/paypal.svg?comp
 import PaymentMethodsRazorpay from '@/assets/icons/payment-methods/razorpay.svg?component'
 import PaymentMethodsStripe from '@/assets/icons/payment-methods/stripe.svg?component'
 import PaymentMethodsWoocommerce from '@/assets/icons/payment-methods/woocommerce.svg?component'
+import PaymentMethodsMyCred from '@/assets/icons/payment-methods/mycred.svg?component'
+import PaymentMethodsSquare from '@/assets/icons/payment-methods/square.svg?component'
+import PaymentMethodsWoocommerceNew from '@/assets/icons/payment-methods/woocommerce-new.svg?component'
+
 
 // Flags Icons
 import FlagsAbk from '@/assets/icons/flags/abk.svg?component'
@@ -872,7 +878,37 @@ import FlagsZaf from '@/assets/icons/flags/zaf.svg?component'
 import FlagsZmb from '@/assets/icons/flags/zmb.svg?component'
 import FlagsZwe from '@/assets/icons/flags/zwe.svg?component'
 
+// Integrations
+import IntegrationsResources from '@/assets/icons/integrations/resources.svg?component'
+import IntegrationsTaxes from '@/assets/icons/integrations/taxes.svg?component'
+import IntegrationsRecurring from '@/assets/icons/integrations/recurring.svg?component'
+import IntegrationsCustomPricing from '@/assets/icons/integrations/custom-pricing.svg?component'
+import IntegrationsCustomDuration from '@/assets/icons/integrations/custom-duration.svg?component'
+import IntegrationsTimezone from '@/assets/icons/integrations/timezone.svg?component'
+import IntegrationsDeposit from '@/assets/icons/integrations/deposit.svg?component'
+import IntegrationsSmtp from '@/assets/icons/integrations/smtp.svg?component'
+import IntegrationsApi from '@/assets/icons/integrations/api.svg?component'
+import IntegrationsFacebookPixel from '@/assets/icons/integrations/facebook-pixel.svg?component'
+import IntegrationsGoogleAnalytics from '@/assets/icons/integrations/google-analytics.svg?component'
+import IntegrationsWhatsapp from '@/assets/icons/integrations/whatsapp.svg?component'
+import IntegrationsRecaptcha from '@/assets/icons/integrations/recaptcha.svg?component'
+
 export default {
+  integrations: {
+    recurring: IntegrationsRecurring,
+    resources: IntegrationsResources,
+    taxes: IntegrationsTaxes,
+    'custom-pricing': IntegrationsCustomPricing,
+    'custom-duration': IntegrationsCustomDuration,
+    timezone: IntegrationsTimezone,
+    deposit: IntegrationsDeposit,
+    smtp: IntegrationsSmtp,
+    api: IntegrationsApi,
+    'facebook-pixel': IntegrationsFacebookPixel,
+    'google-analytics': IntegrationsGoogleAnalytics,
+    whatsapp: IntegrationsWhatsapp,
+    recaptcha: IntegrationsRecaptcha,
+  },
   global: {
     fill: {
       'audio-video': GlobalFillAudioVideo,
@@ -1460,6 +1496,8 @@ export default {
     instagram: OnlineChannelsInstagram,
     wordpress: OnlineChannelsWordpress,
     zoom: OnlineChannelsZoom,
+    webhooks: OnlineChannelsWebhooks,
+    'buddy-boss': OnlineChannelsBuddyBoss,
   },
   calendars: {
     'google-calendar': CalendarsGoogleCalendar,
@@ -1506,7 +1544,10 @@ export default {
     paypal: PaymentMethodsPaypal,
     razorpay: PaymentMethodsRazorpay,
     stripe: PaymentMethodsStripe,
-    woocommerce: PaymentMethodsWoocommerce
+    woocommerce: PaymentMethodsWoocommerce,
+    myCred: PaymentMethodsMyCred,
+    square: PaymentMethodsSquare,
+    'woocommerce-new': PaymentMethodsWoocommerceNew,
   },
   flags: {
     abk: FlagsAbk,

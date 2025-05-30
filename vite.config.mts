@@ -16,7 +16,20 @@ export default defineConfig({
   },
   plugins: [
     vue(),
-    svgLoader(),
+    svgLoader({
+      svgoConfig: {
+        plugins: [
+          {
+            name: 'preset-default',
+            params: {
+              overrides: {
+                cleanupIds: false
+              }
+            }
+          },
+        ]
+      }
+    }),
     AutoImport({
       resolvers: [ElementPlusResolver()]
     }),
