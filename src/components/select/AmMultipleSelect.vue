@@ -18,6 +18,7 @@
       :value-key="props.valueKey"
       :key="option.value"
       :option="option"
+      :disabledValues="props.disabledValues"
       @update:model-value="handleOptionUpdate"
     />
   </AmSelect>
@@ -35,6 +36,7 @@ interface Props {
   valueKey?: string
   automaticDropdown?: boolean
   defaultTag?: string
+  disabledValues?: (string | number | object)[]
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -228,7 +230,14 @@ onMounted(() => {
 
   .am-multi-select__parent {
     cursor: pointer;
-    padding: 8px 8px 8px 16px;
+    padding: 8px 16px 8px 16px;
+
+    &.is-disabled {
+      opacity: .5;
+      color: var(--map-base-yankees-text-0);
+      background-color: transparent;
+      cursor: not-allowed;
+    }
 
     // Collapse Button
     &__collapse-button {
