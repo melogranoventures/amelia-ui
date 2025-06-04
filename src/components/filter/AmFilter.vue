@@ -320,9 +320,9 @@ const selectOption = (value: number | string) => {
   if (Array.isArray(localModelValue.value)) {
     const valueIndex = localModelValue.value.findIndex((entity) => entity === value)
     if (valueIndex === -1) {
-      localModelValue.value = [...localModelValue.value, value]
+      localModelValue.value.push(value)
     } else {
-      localModelValue.value = localModelValue.value.filter((entity) => entity !== value)
+      localModelValue.value.splice(valueIndex, 1)
     }
   } else {
     localModelValue.value = value
