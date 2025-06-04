@@ -186,10 +186,6 @@ onMounted(() => {
     // Selected items
     .el-select__wrapper {
       gap: 24px;
-
-      .el-select__selection {
-        flex-wrap: nowrap;
-      }
     }
   }
 
