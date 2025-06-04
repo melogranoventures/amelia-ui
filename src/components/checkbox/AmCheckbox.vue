@@ -61,6 +61,7 @@ $el: '.el-checkbox';
   -webkit-tap-highlight-color: transparent;
   display: flex;
   gap: 4px;
+  align-items: center;
 
   // Element Checkbox
   #{$el} {
