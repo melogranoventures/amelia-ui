@@ -1,11 +1,22 @@
 <template>
   <div>
-    <AmButtonOption class="theme-switch" active input-size="l" type="border" @click="toggleTheme">
+    <AmButtonOption
+      class="theme-switch"
+      active
+      input-size="l"
+      type="border"
+      @click="toggleTheme"
+    >
       Switch Theme
     </AmButtonOption>
 
     <br />
     <div class="am-flex am-flex-direction-column am-gap-24">
+      <AmFormItem label="Name" prop="name" show-translate @translate="test()">
+        <AmInput v-model="inputValue" icon-start="srb" icon-start-category="flags" />
+      </AmFormItem>
+      <AmIcon name="alb" category="flags" />
+      <AmIcon name="srb" category="flags" />
       <AmTable :data="tableData" style="width: 100%">
         <AmTableColumn :fixed="true" type="selection" />
         <AmTableColumn prop="date" label="Date" width="180" />
@@ -22,12 +33,7 @@
         <AmTableColumn prop="address" label="Address" width="180" />
         <AmTableColumn fixed="right" type="scroll">
           <template #default="scope">
-            <AmButtonAction
-              icon-start="dots"
-              type="ghost"
-              priority="secondary"
-              size="xs"
-            />
+            <AmButtonAction icon-start="dots" type="ghost" priority="secondary" size="xs" />
           </template>
         </AmTableColumn>
       </AmTable>
@@ -37,6 +43,8 @@
 
 <script setup lang="ts">
 import { nextTick, ref } from 'vue'
+
+const inputValue = ref('')
 
 const isDark = ref(false)
 const toggleTheme = () => {
@@ -72,6 +80,10 @@ const tableData = [
     address: 'No. 189, Grove St, Los Angeles'
   }
 ]
+
+const test = () => {
+  console.log('test')
+}
 </script>
 
 <style lang="scss">

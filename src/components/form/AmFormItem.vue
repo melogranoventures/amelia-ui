@@ -121,6 +121,11 @@ onMounted(() => {
 
   if (input) {
     checkInputValue(input)
+
+    const inputWrapper = formItem.value?.querySelector('.el-input') as HTMLElement | null
+    if (inputWrapper) {
+      hasPrefix.value = inputWrapper.classList.contains('is-icon-start')
+    }
   }
 
   const textarea = formItem.value?.querySelector('.el-textarea__inner') as HTMLInputElement | null
@@ -516,7 +521,7 @@ defineExpose({
 
     &.has-prefix {
       .el-form-item__label {
-        @include flipProperty('left', 'right', 40px);
+        @include flipProperty('left', 'right', 44px);
       }
     }
 
@@ -678,7 +683,7 @@ defineExpose({
 
         &.has-prefix:not(.has-value) {
           .am-form-item__tooltip {
-            left: -24px;
+            left: -28px;
           }
         }
       }

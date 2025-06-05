@@ -14,6 +14,7 @@
     ]"
     :placeholder="''"
     :type="localInputType"
+    @input="(value: string) => emit('input', value)"
   >
     <template v-if="!!slots['prefix'] || props.iconStart" #prefix>
       <slot name="prefix">
