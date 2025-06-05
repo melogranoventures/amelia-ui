@@ -216,7 +216,9 @@ const editor = useEditor({
     }),
     Span,
     Div,
-    Image,
+    Image.configure({
+      inline: true,
+    }),
     Table,
     TableRow,
     TableHeader,
@@ -282,10 +284,12 @@ defineExpose({
     }
 
     img {
-      display: block;
       height: auto;
-      margin: 1.5rem 0;
       max-width: 100%;
+
+      &.ProseMirror-selectednode {
+        outline: 3px solid var(--theme-accent-purple-0);
+      }
     }
 
     a {
