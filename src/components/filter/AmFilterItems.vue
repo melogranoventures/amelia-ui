@@ -243,6 +243,7 @@ const toggleCategory = (categoryValue: number | string) => {
   line-height: 22px;
   font-weight: 400;
   gap: 8px;
+  word-break: break-word;
 
   // Tablet & Up
   @include tablet-and-up {
@@ -290,6 +291,7 @@ const toggleCategory = (categoryValue: number | string) => {
         padding: 9px 8px;
         border-radius: 4px;
         line-height: 22px;
+        word-break: break-word;
 
         // Tablet & Up
         @include tablet-and-up {
