@@ -218,6 +218,7 @@ const editor = useEditor({
     Div,
     Image.configure({
       inline: true,
+      allowBase64: true,
     }),
     Table,
     TableRow,
