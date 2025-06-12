@@ -1,6 +1,6 @@
 <template>
   <!-- Parent -->
-  <div
+  <AmOption
     v-if="option.children"
     class="am-multi-select__parent am-multi-select__item"
     :class="{ 'is-disabled': isOptionDisabled(option) }"
@@ -33,7 +33,7 @@
       :disabled="isOptionDisabled(option)"
     />
     <!-- /Checkbox -->
-  </div>
+  </AmOption>
   <!-- /Parent -->
 
   <!-- Regular Option without children -->
