@@ -885,6 +885,8 @@ const getNestedProperty = (obj: TableRowData, path: string): string => {
 }
 
 const updateGroupedData = () => {
+  groupCheckedState.value = {}
+
   if (!props.groupBy) {
     groupedData.value =
       (props.data as TableRowData[])?.map((row) => ({
