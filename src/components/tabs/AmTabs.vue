@@ -1,189 +1,242 @@
 <template>
-  <ElTabs class="am-tabs" v-bind="{ ...$props, ...$attrs }">
+  <ElTabs
+    class="am-tabs"
+    :class="{ 'am-card-mode': props.type === 'card', 'am-standard-mode': props.type === 'standard' }"
+    v-bind="{ ...$props, ...$attrs }"
+  >
     <slot />
   </ElTabs>
 </template>
+
+<script setup lang="ts">
+
+const props = withDefaults(defineProps<{
+  type?: 'card' | 'standard'
+}>(), {
+  type: 'card'
+})
+</script>
 
 <style lang="scss">
 // Tabs
 .am-tabs {
   flex: 1;
 
-  // Tabs Card
-  &.el-tabs {
-    // Header
+  &.am-standard-mode {
     .el-tabs__header {
-      border-bottom: none;
-      margin-left: -2px;
-      margin-bottom: 0;
+      margin-bottom: 16px;
+      flex: 0 1 auto;
+      width: fit-content;
 
-      // Tabs Nav
-      .el-tabs__nav {
-        display: flex;
-        gap: 8px;
-        border: none;
-        margin-left: 2px;
+      .el-tabs__nav-wrap::after {
+        background: var(--map-base-danube-stroke--2);
+        height: 1px;
+      }
 
-        // Wrap
-        &-wrap {
-          margin-bottom: 0px;
+      .el-tabs__item {
+        height: 48px;
+        padding: 0 16px;
+        font-size: 14px;
+        line-height: 20px;
+        font-weight: 500;
+        color: var(--map-base-danube-symbol-2);
 
+        &:hover {
+          color: var(--map-brand-primary-symbol-0);
+        }
+
+        &.is-active {
           // After
-          &::after {
-            content: none;
-          }
-
-          // Scrollable
-          &.is-scrollable {
-            padding: 0;
+          &:after {
+            content: '';
+            height: 3px;
+            width: 100%;
+            position: absolute;
+            bottom: 0;
+            background-color: var(--map-brand-primary-fill-0);
           }
         }
+      }
+    }
+  }
 
-        // Active Bar
-        .el-tabs__active-bar {
-          height: 0;
-          display: none;
-        }
+  &.am-card-mode {
+    // Tabs Card
+    &.el-tabs {
+      // Header
+      .el-tabs__header {
+        border-bottom: none;
+        margin-left: -2px;
+        margin-bottom: 0;
 
-        // Item
-        .el-tabs__item {
-          border: none;
-          font-size: 16px;
-          font-style: normal;
-          font-weight: 500;
-          color: var(--map-base-yankees-text--1);
+        // Tabs Nav
+        .el-tabs__nav {
           display: flex;
-          line-height: 22px;
-          height: 40px;
-          padding: 8px 16px;
-          justify-content: center;
-          align-items: center;
-          border-radius: 8px 8px 0 0;
-          background: var(--theme-main-danube-o5);
+          gap: 8px;
+          border: none;
+          margin-left: 2px;
 
-          // Hover
-          &:hover {
-            background: linear-gradient(0deg, var(--theme-hover) 0%, var(--theme-hover) 100%),
-              var(--theme-main-danube-o5);
-          }
-
-          // Active
-          &.is-active {
-            background: var(--theme-ground-level-1-foreground);
-            color: var(--map-base-yankees-text-0);
-            box-shadow: var(--shadow-sheet);
-
-            // Curved Lines
-            &::before,
-            &::after {
-              content: '';
-              position: absolute;
-              bottom: 0px;
-              width: 16px;
-              height: 16px;
-              background-color: transparent;
-              border-radius: 50%;
-            }
-
-            // Before
-            &::before {
-              left: -16px;
-              box-shadow: 8px 8px 0 var(--theme-ground-level-1-foreground);
-            }
+          // Wrap
+          &-wrap {
+            margin-bottom: 0px;
 
             // After
             &::after {
-              right: -16px;
-              box-shadow: -8px 8px 0 var(--theme-ground-level-1-foreground);
+              content: none;
+            }
+
+            // Scrollable
+            &.is-scrollable {
+              padding: 0;
+            }
+          }
+
+          // Active Bar
+          .el-tabs__active-bar {
+            height: 0;
+            display: none;
+          }
+
+          // Item
+          .el-tabs__item {
+            border: none;
+            font-size: 16px;
+            font-style: normal;
+            font-weight: 500;
+            color: var(--map-base-yankees-text--1);
+            display: flex;
+            line-height: 22px;
+            height: 40px;
+            padding: 8px 16px;
+            justify-content: center;
+            align-items: center;
+            border-radius: 8px 8px 0 0;
+            background: var(--theme-main-danube-o5);
+
+            // Hover
+            &:hover {
+              background: linear-gradient(0deg, var(--theme-hover) 0%, var(--theme-hover) 100%),
+              var(--theme-main-danube-o5);
+            }
+
+            // Active
+            &.is-active {
+              background: var(--theme-ground-level-1-foreground);
+              color: var(--map-base-yankees-text-0);
+              box-shadow: var(--shadow-sheet);
+
+              // Curved Lines
+              &::before,
+              &::after {
+                content: '';
+                position: absolute;
+                bottom: 0px;
+                width: 16px;
+                height: 16px;
+                background-color: transparent;
+                border-radius: 50%;
+              }
+
+              // Before
+              &::before {
+                left: -16px;
+                box-shadow: 8px 8px 0 var(--theme-ground-level-1-foreground);
+              }
+
+              // After
+              &::after {
+                right: -16px;
+                box-shadow: -8px 8px 0 var(--theme-ground-level-1-foreground);
+              }
             }
           }
         }
-      }
 
-      // Next And Prev
-      .el-tabs__nav-next,
-      .el-tabs__nav-prev {
-        width: 48px;
-        line-height: 42px;
-        display: flex;
-        z-index: 3;
-
-        // Icon
-        i {
-          display: none;
-        }
-
-        // Before
-        &:before {
+        // Next And Prev
+        .el-tabs__nav-next,
+        .el-tabs__nav-prev {
+          width: 48px;
+          line-height: 42px;
           display: flex;
-          justify-content: center;
-          font-family: 'icomoon', serif;
-          color: var(--map-base-danube-symbol-2);
-          padding: 0 8px;
-          font-weight: 400;
-          font-size: 24px;
-        }
+          z-index: 3;
 
-        // Disabled
-        &.is-disabled {
+          // Icon
+          i {
+            display: none;
+          }
+
           // Before
           &:before {
-            display: none;
+            display: flex;
+            justify-content: center;
+            font-family: 'icomoon', serif;
+            color: var(--map-base-danube-symbol-2);
+            padding: 0 8px;
+            font-weight: 400;
+            font-size: 24px;
+          }
+
+          // Disabled
+          &.is-disabled {
+            // Before
+            &:before {
+              display: none;
+            }
+          }
+        }
+
+        // Next
+        .el-tabs__nav-next {
+          background: linear-gradient(
+              to left,
+              var(--theme-ground-level-1-foreground) 40px,
+              transparent
+          );
+
+          // Before
+          &:before {
+            content: '\e903';
+          }
+        }
+
+        // Prev
+        .el-tabs__nav-prev {
+          background: linear-gradient(
+              to right,
+              var(--theme-ground-level-1-foreground) 40px,
+              transparent
+          );
+
+          // Before
+          &:before {
+            content: '\e902';
           }
         }
       }
 
-      // Next
-      .el-tabs__nav-next {
-        background: linear-gradient(
-          to left,
-          var(--theme-ground-level-1-foreground) 40px,
-          transparent
-        );
+      // Content
+      .el-tabs__content {
+        overflow: initial;
+        display: flex;
 
-        // Before
-        &:before {
-          content: '\e903';
+        // Tablet & Up
+        @include tablet-and-up {
+          display: block;
         }
       }
 
-      // Prev
-      .el-tabs__nav-prev {
-        background: linear-gradient(
-          to right,
-          var(--theme-ground-level-1-foreground) 40px,
-          transparent
-        );
-
-        // Before
-        &:before {
-          content: '\e902';
-        }
-      }
-    }
-
-    // Content
-    .el-tabs__content {
-      overflow: initial;
-      display: flex;
-
-      // Tablet & Up
-      @include tablet-and-up {
-        display: block;
-      }
-    }
-
-    // Top Tabs
-    &.el-tabs--top {
-      // Header
-      .el-tabs__header {
-        // Item
-        .el-tabs__item {
-          // Child 2
-          &:nth-child(2) {
-            // Before
-            &::before {
-              display: none;
+      // Top Tabs
+      &.el-tabs--top {
+        // Header
+        .el-tabs__header {
+          // Item
+          .el-tabs__item {
+            // Child 2
+            &:nth-child(2) {
+              // Before
+              &::before {
+                display: none;
+              }
             }
           }
         }

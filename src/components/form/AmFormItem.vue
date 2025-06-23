@@ -64,6 +64,8 @@
           {{ props.infoText }}
         </div>
       </div>
+
+      <slot name="info" />
     </ElFormItem>
   </div>
 </template>

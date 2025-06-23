@@ -4,6 +4,8 @@ import GlobalFillAutoReply from '@/assets/icons/global/fill/auto-reply.svg?compo
 import GlobalFillBillCheck from '@/assets/icons/global/fill/bill-check.svg?component'
 import GlobalFillBillCross from '@/assets/icons/global/fill/bill-cross.svg?component'
 import GlobalFillBreak from '@/assets/icons/global/fill/break.svg?component'
+import GlobalFillBulb from '@/assets/icons/global/fill/bulb.svg?component'
+import GlobalFillBusiness from '@/assets/icons/global/fill/business.svg?component'
 import GlobalFillCalendarAdd from '@/assets/icons/global/fill/calendar-add.svg?component'
 import GlobalFillCalendarDots from '@/assets/icons/global/fill/calendar-dots.svg?component'
 import GlobalFillCalendarMark from '@/assets/icons/global/fill/calendar-mark.svg?component'
@@ -158,6 +160,8 @@ import GlobalLineAutoReply from '@/assets/icons/global/line/auto-reply.svg?compo
 import GlobalLineBillCheck from '@/assets/icons/global/line/bill-check.svg?component'
 import GlobalLineBillCross from '@/assets/icons/global/line/bill-cross.svg?component'
 import GlobalLineBreak from '@/assets/icons/global/line/break.svg?component'
+import GlobalLineBulb from '@/assets/icons/global/line/bulb.svg?component'
+import GlobalLineBusiness from '@/assets/icons/global/line/business.svg?component'
 import GlobalLineCalendarAdd from '@/assets/icons/global/line/calendar-add.svg?component'
 import GlobalLineCalendarDots from '@/assets/icons/global/line/calendar-dots.svg?component'
 import GlobalLineCalendarMark from '@/assets/icons/global/line/calendar-mark.svg?component'
@@ -299,6 +303,8 @@ import GlobalOutlineAutoReply from '@/assets/icons/global/outline/auto-reply.svg
 import GlobalOutlineBillCheck from '@/assets/icons/global/outline/bill-check.svg?component'
 import GlobalOutlineBillCross from '@/assets/icons/global/outline/bill-cross.svg?component'
 import GlobalOutlineBreak from '@/assets/icons/global/outline/break.svg?component'
+import GlobalOutlineBulb from '@/assets/icons/global/outline/bulb.svg?component'
+import GlobalOutlineBusiness from '@/assets/icons/global/outline/business.svg?component'
 import GlobalOutlineCalendarAdd from '@/assets/icons/global/outline/calendar-add.svg?component'
 import GlobalOutlineCalendarDots from '@/assets/icons/global/outline/calendar-dots.svg?component'
 import GlobalOutlineCalendarMark from '@/assets/icons/global/outline/calendar-mark.svg?component'
@@ -892,6 +898,7 @@ import IntegrationsDeposit from '@/assets/icons/integrations/deposit.svg?compone
 import IntegrationsSmtp from '@/assets/icons/integrations/smtp.svg?component'
 import IntegrationsApi from '@/assets/icons/integrations/api.svg?component'
 import IntegrationsFacebookPixel from '@/assets/icons/integrations/facebook-pixel.svg?component'
+import IntegrationsGoogle from '@/assets/icons/integrations/google.svg?component'
 import IntegrationsGoogleAnalytics from '@/assets/icons/integrations/google-analytics.svg?component'
 import IntegrationsWhatsapp from '@/assets/icons/integrations/whatsapp.svg?component'
 import IntegrationsRecaptcha from '@/assets/icons/integrations/recaptcha.svg?component'
@@ -908,6 +915,7 @@ export default {
     smtp: IntegrationsSmtp,
     api: IntegrationsApi,
     'facebook-pixel': IntegrationsFacebookPixel,
+    google: IntegrationsGoogle,
     'google-analytics': IntegrationsGoogleAnalytics,
     whatsapp: IntegrationsWhatsapp,
     recaptcha: IntegrationsRecaptcha,
@@ -919,6 +927,8 @@ export default {
       'bill-check': GlobalFillBillCheck,
       'bill-cross': GlobalFillBillCross,
       break: GlobalFillBreak,
+      bulb: GlobalFillBulb,
+      business: GlobalFillBusiness,
       'calendar-add': GlobalFillCalendarAdd,
       'calendar-dots': GlobalFillCalendarDots,
       'calendar-mark': GlobalFillCalendarMark,
@@ -1073,6 +1083,8 @@ export default {
       'bill-check': GlobalLineBillCheck,
       'bill-cross': GlobalLineBillCross,
       break: GlobalLineBreak,
+      bulb: GlobalLineBulb,
+      business: GlobalLineBusiness,
       'calendar-add': GlobalLineCalendarAdd,
       'calendar-dots': GlobalLineCalendarDots,
       'calendar-mark': GlobalLineCalendarMark,
@@ -1214,6 +1226,8 @@ export default {
       'bill-check': GlobalOutlineBillCheck,
       'bill-cross': GlobalOutlineBillCross,
       break: GlobalOutlineBreak,
+      bulb: GlobalOutlineBulb,
+      business: GlobalOutlineBusiness,
       'calendar-add': GlobalOutlineCalendarAdd,
       'calendar-dots': GlobalOutlineCalendarDots,
       'calendar-mark': GlobalOutlineCalendarMark,

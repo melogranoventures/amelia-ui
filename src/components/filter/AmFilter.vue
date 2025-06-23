@@ -21,7 +21,7 @@
       :type="props.type"
       priority="secondary"
       :active="isWithValue"
-      @click="openFilterOptions(isMobile)"
+      @click="!props.disabled ? openFilterOptions(isMobile) : undefined"
     />
     <!-- /Button Mobile With Hide Icon -->
 
@@ -31,7 +31,7 @@
       ref="filterButtonRef"
       class="am-filter__button"
       :class="{ 'am-filter__button--border': props.type === 'border' }"
-      @click="openFilterOptions(isMobile)"
+      @click="!props.disabled ? openFilterOptions(isMobile) : undefined"
     >
       <!-- Icon -->
       <AmIcon
@@ -140,6 +140,7 @@
       :virtual-ref="filterButtonRef"
       :show-arrow="false"
       :width="popoverWidth"
+      :disabled="props.disabled"
       virtual-triggering
       popper-class="am-filter-popover"
       :popper-background="props.popperBackground"
@@ -185,7 +186,7 @@ import AmButtonAction from '../button/AmButtonAction.vue'
 const { isMobile } = utilResponsive()
 
 interface Props {
-  modelValue: (string | number)[] | string | number | null
+  modelValue?: (string | number)[] | string | number | null
   size?: 'l' | 'm' | 'd' | 's' | 'xs'
   popperClass?: string
   icon?: string
