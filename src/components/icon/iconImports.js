@@ -49,6 +49,7 @@ import GlobalFillEyeOpened from '@/assets/icons/global/fill/eye-opened.svg?compo
 import GlobalFillFilter from '@/assets/icons/global/fill/filter.svg?component'
 import GlobalFillFlag from '@/assets/icons/global/fill/flag.svg?component'
 import GlobalFillFlashDrive from '@/assets/icons/global/fill/flash-drive.svg?component'
+import GlobalFillFolder from '@/assets/icons/global/fill/folder.svg?component'
 import GlobalFillGift from '@/assets/icons/global/fill/gift.svg?component'
 import GlobalFillGlobe from '@/assets/icons/global/fill/globe.svg?component'
 import GlobalFillGridView from '@/assets/icons/global/fill/grid-view.svg?component'
@@ -197,6 +198,7 @@ import GlobalLineEyeOpened from '@/assets/icons/global/line/eye-opened.svg?compo
 import GlobalLineFilter from '@/assets/icons/global/line/filter.svg?component'
 import GlobalLineFlag from '@/assets/icons/global/line/flag.svg?component'
 import GlobalLineFlashDrive from '@/assets/icons/global/line/flash-drive.svg?component'
+import GlobalLineFolder from '@/assets/icons/global/line/folder.svg?component'
 import GlobalLineGift from '@/assets/icons/global/line/gift.svg?component'
 import GlobalLineGlobe from '@/assets/icons/global/line/globe.svg?component'
 import GlobalLineGridView from '@/assets/icons/global/line/grid-view.svg?component'
@@ -337,6 +339,7 @@ import GlobalOutlineEyeOpened from '@/assets/icons/global/outline/eye-opened.svg
 import GlobalOutlineFilter from '@/assets/icons/global/outline/filter.svg?component'
 import GlobalOutlineFlag from '@/assets/icons/global/outline/flag.svg?component'
 import GlobalOutlineFlashDrive from '@/assets/icons/global/outline/flash-drive.svg?component'
+import GlobalOutlineFolder from '@/assets/icons/global/outline/folder.svg?component'
 import GlobalOutlineGift from '@/assets/icons/global/outline/gift.svg?component'
 import GlobalOutlineGlobe from '@/assets/icons/global/outline/globe.svg?component'
 import GlobalOutlineGridView from '@/assets/icons/global/outline/grid-view.svg?component'
@@ -961,6 +964,7 @@ export default {
       filter: GlobalFillFilter,
       flag: GlobalFillFlag,
       'flash-drive': GlobalFillFlashDrive,
+      folder: GlobalFillFolder,
       gift: GlobalFillGift,
       globe: GlobalFillGlobe,
       'grid-view': GlobalFillGridView,
@@ -1109,6 +1113,7 @@ export default {
       filter: GlobalLineFilter,
       flag: GlobalLineFlag,
       'flash-drive': GlobalLineFlashDrive,
+      folder: GlobalLineFolder,
       gift: GlobalLineGift,
       globe: GlobalLineGlobe,
       'grid-view': GlobalLineGridView,
@@ -1249,6 +1254,7 @@ export default {
       filter: GlobalOutlineFilter,
       flag: GlobalOutlineFlag,
       'flash-drive': GlobalOutlineFlashDrive,
+      folder: GlobalOutlineFolder,
       gift: GlobalOutlineGift,
       globe: GlobalOutlineGlobe,
       'grid-view': GlobalOutlineGridView,

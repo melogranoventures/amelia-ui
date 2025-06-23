@@ -1,13 +1,22 @@
 <template>
-  <ElSegmented v-model="localModelValue" v-bind="{ ...$props, ...$attrs }" class="am-segmented" />
+  <ElSegmented
+    v-model="localModelValue"
+    v-bind="{ ...$props, ...$attrs }"
+    :class="['am-segmented', `am-segmented--${variant}`]"
+  />
 </template>
 
 <script setup lang="ts">
 import { computed } from 'vue'
 
-const props = defineProps<{
+interface Props {
   modelValue?: string | number
-}>()
+  variant?: 'd' | 'l'
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  variant: 'l'
+})
 
 const emit = defineEmits(['update:modelValue', 'change'])
 
@@ -28,14 +37,12 @@ const localModelValue = computed({
   &.el-segmented {
     padding: 4px;
     border-radius: 8px;
-    height: 48px;
     background: var(--map-base-danube-fill--3);
     width: 100%;
 
     // Item
     .el-segmented__item {
       display: flex;
-      padding: 9px 24px;
       justify-content: center;
       align-items: center;
       gap: var(--Spacing-sm, 8px);
@@ -75,6 +82,30 @@ const localModelValue = computed({
         font-style: normal;
         font-weight: 500;
         line-height: 22px;
+      }
+    }
+  }
+
+  // Default Size
+  &--d {
+    &.el-segmented {
+      height: 40px;
+
+      // Item
+      .el-segmented__item {
+        padding: 5px 24px;
+      }
+    }
+  }
+
+  // Large Size
+  &--l {
+    &.el-segmented {
+      height: 48px;
+
+      // Item
+      .el-segmented__item {
+        padding: 9px 24px;
       }
     }
   }
