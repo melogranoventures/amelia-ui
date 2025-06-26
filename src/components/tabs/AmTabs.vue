@@ -22,17 +22,26 @@ const props = withDefaults(defineProps<{
 .am-tabs {
   flex: 1;
 
+  // Header
+  .el-tabs__header {
+    height: unset;
+  }
+
+  // Standard Mode
   &.am-standard-mode {
+    // Header
     .el-tabs__header {
       margin-bottom: 16px;
       flex: 0 1 auto;
       width: fit-content;
 
+      // After
       .el-tabs__nav-wrap::after {
         background: var(--map-base-danube-stroke--2);
         height: 1px;
       }
 
+      // Item
       .el-tabs__item {
         height: 48px;
         padding: 0 16px;
@@ -41,10 +50,12 @@ const props = withDefaults(defineProps<{
         font-weight: 500;
         color: var(--map-base-danube-symbol-2);
 
+        // Hover
         &:hover {
           color: var(--map-brand-primary-symbol-0);
         }
 
+        // Active
         &.is-active {
           // After
           &:after {
@@ -60,6 +71,7 @@ const props = withDefaults(defineProps<{
     }
   }
 
+  // Card Mode
   &.am-card-mode {
     // Tabs Card
     &.el-tabs {
