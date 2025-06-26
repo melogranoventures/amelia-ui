@@ -902,6 +902,8 @@ import IntegrationsGoogle from '@/assets/icons/integrations/google.svg?component
 import IntegrationsGoogleAnalytics from '@/assets/icons/integrations/google-analytics.svg?component'
 import IntegrationsWhatsapp from '@/assets/icons/integrations/whatsapp.svg?component'
 import IntegrationsRecaptcha from '@/assets/icons/integrations/recaptcha.svg?component'
+import IntegrationsMicrosoft from '@/assets/icons/integrations/microsoft.svg?component'
+import IntegrationsApple from '@/assets/icons/integrations/apple.svg?component'
 
 export default {
   integrations: {
@@ -919,6 +921,8 @@ export default {
     'google-analytics': IntegrationsGoogleAnalytics,
     whatsapp: IntegrationsWhatsapp,
     recaptcha: IntegrationsRecaptcha,
+    microsoft: IntegrationsMicrosoft,
+    apple: IntegrationsApple
   },
   global: {
     fill: {
