@@ -1,12 +1,6 @@
 <template>
   <div>
-    <AmButtonOption
-      class="theme-switch"
-      active
-      input-size="l"
-      type="border"
-      @click="toggleTheme"
-    >
+    <AmButtonOption class="theme-switch" active input-size="l" type="border" @click="toggleTheme">
       Switch Theme
     </AmButtonOption>
 
@@ -17,26 +11,7 @@
       </AmFormItem>
       <AmIcon name="alb" category="flags" />
       <AmIcon name="srb" category="flags" />
-      <AmTable :data="tableData" style="width: 100%">
-        <AmTableColumn :fixed="true" type="selection" />
-        <AmTableColumn prop="date" label="Date" width="180" />
-        <AmTableColumn prop="name" label="Name" width="180" />
-        <AmTableColumn prop="address" label="Address" width="180" />
-        <AmTableColumn prop="date" label="Date" width="180" />
-        <AmTableColumn prop="name" label="Name" width="180" />
-        <AmTableColumn prop="address" label="Address" width="180" />
-        <AmTableColumn prop="date" label="Date" width="180" />
-        <AmTableColumn prop="name" label="Name" width="180" />
-        <AmTableColumn prop="address" label="Address" width="180" />
-        <AmTableColumn prop="date" label="Date" width="180" />
-        <AmTableColumn prop="name" label="Name" width="180" />
-        <AmTableColumn prop="address" label="Address" width="180" />
-        <AmTableColumn fixed="right" type="scroll">
-          <template #default="scope">
-            <AmButtonAction icon-start="dots" type="ghost" priority="secondary" size="xs" />
-          </template>
-        </AmTableColumn>
-      </AmTable>
+      <AmFilter v-model="filterValue" :options="filterOptions" :loading="filterLoading" />
     </div>
   </div>
 </template>
@@ -45,6 +20,18 @@
 import { nextTick, ref } from 'vue'
 
 const inputValue = ref('')
+const filterValue = ref([])
+const filterOptions = ref([
+  {
+    label: 'Option 1',
+    value: 'option1'
+  },
+  {
+    label: 'Option 2',
+    value: 'option2'
+  }
+])
+const filterLoading = ref(false)
 
 const isDark = ref(false)
 const toggleTheme = () => {

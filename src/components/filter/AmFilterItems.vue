@@ -13,7 +13,7 @@
           class="am-filter-item"
           :class="{
             'am-filter-item--parent': option.children,
-            'is-selected': isOptionSelected(option) && !Array.isArray(props.selectedItems)
+            'is-selected': isOptionSelected(option)
           }"
           @click="option.children ? undefined : onSelect(option)"
         >
@@ -327,7 +327,7 @@ const toggleCategory = (categoryValue: number | string) => {
     color: var(--map-base-yankees-text--1);
     font-size: 14px;
     @include tablet-and-up {
-     font-size: 12px;
+      font-size: 12px;
     }
   }
 }
