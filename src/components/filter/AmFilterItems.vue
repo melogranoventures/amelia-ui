@@ -13,7 +13,7 @@
           class="am-filter-item"
           :class="{
             'am-filter-item--parent': option.children,
-            'is-selected': isOptionSelected(option)
+            'is-selected': isOptionSelected(option) && !option.children
           }"
           @click="option.children ? undefined : onSelect(option)"
         >
@@ -69,6 +69,7 @@
               v-for="(child, index) in option.children"
               :key="index"
               class="am-filter-item"
+              :class="{ 'is-selected': isOptionSelected(child) }"
               @click="onSelect(child)"
             >
               {{ child.label }}
@@ -303,6 +304,9 @@ const toggleCategory = (categoryValue: number | string) => {
     // Items
     &__items {
       overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
   }
 
