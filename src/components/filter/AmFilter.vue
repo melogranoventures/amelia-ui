@@ -35,6 +35,7 @@
     >
       <!-- Icon -->
       <AmIcon
+        v-if="props.icon"
         :name="props.icon"
         :category="props.iconCategory"
         :color="props.iconColor"
@@ -355,7 +356,7 @@ const applySelection = () => {
 }
 
 const resetFilters = () => {
-  tempModelValue.value = Array.isArray(localModelValue) ? [] : null
+  tempModelValue.value = Array.isArray(localModelValue.value) ? [] : null
 }
 
 const executeRemoteMethod = async (value: string) => {
