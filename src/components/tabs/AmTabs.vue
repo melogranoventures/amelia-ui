@@ -1,7 +1,7 @@
 <template>
   <ElTabs
     class="am-tabs"
-    :class="{ 'am-card-mode': props.type === 'card', 'am-standard-mode': props.type === 'standard' }"
+    :class="{ 'am-card-mode': props.type === 'card', 'am-standard-mode': props.type === '' }"
     v-bind="{ ...$props, ...$attrs }"
   >
     <slot />
@@ -11,7 +11,7 @@
 <script setup lang="ts">
 
 const props = withDefaults(defineProps<{
-  type?: 'card' | 'standard'
+  type?: 'card' | 'border-card' | ''
 }>(), {
   type: 'card'
 })
