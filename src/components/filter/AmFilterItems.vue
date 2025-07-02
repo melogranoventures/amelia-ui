@@ -15,9 +15,9 @@
             'am-filter-item--parent': option.children,
             'is-selected': isOptionSelected(option) && !option.children
           }"
-          @click="option.children ? undefined : onSelect(option)"
+          @click="onSelect(option)"
         >
-          <div class="am-flex am-align-items-center am-gap-4">
+          <div class="am-flex am-align-items-center am-gap-8">
             <AmButtonOption
               v-if="option.children"
               type="ghost"
@@ -27,7 +27,7 @@
               size="xxs"
               class="am-filter-item__collapse-button"
               :class="{ collapsed: collapsedCategories.includes(option.value) }"
-              @click="toggleCategory(option.value)"
+              @click.stop="toggleCategory(option.value)"
             />
             <AmAvatar
               v-if="option.thumbPath !== undefined"
@@ -53,7 +53,7 @@
             v-if="Array.isArray(props.selectedItems)"
             :indeterminate="isOptionIndeterminate(option)"
             :model-value="isOptionSelected(option)"
-            @change="option.children ? onSelect(option) : undefined"
+            @change.prevent="option.children ? onSelect(option) : undefined"
           />
         </div>
         <!-- /Item Or Parent -->
@@ -257,7 +257,8 @@ const toggleCategory = (categoryValue: number | string) => {
   // Parent
   &--parent {
     margin: 0;
-    padding: 8px 8px 8px 0;
+    padding: 6px 8px 6px 0;
+    border-radius: 4px;
   }
 
   // Collapse Button

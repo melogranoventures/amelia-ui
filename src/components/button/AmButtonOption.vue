@@ -67,6 +67,7 @@ interface Props {
   iconEndType?: 'fill' | 'line' | 'outline'
   fullWidth?: boolean
   iconOnly?: boolean
+  preventBlur?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -77,11 +78,18 @@ const props = withDefaults(defineProps<Props>(), {
   active: false,
   iconStartCategory: 'global',
   iconEndCategory: 'global',
-  fullWidth: false
+  fullWidth: false,
+  preventBlur: false
 })
 
-const handleClick = () => {
-  ;(document?.activeElement as HTMLElement).blur()
+const emit = defineEmits(['click'])
+
+const handleClick = (event: Event) => {
+  emit('click', event)
+
+  if (!props.preventBlur) {
+    ;(document?.activeElement as HTMLElement).blur()
+  }
 }
 
 const handleMouseDown = (event: Event) => {

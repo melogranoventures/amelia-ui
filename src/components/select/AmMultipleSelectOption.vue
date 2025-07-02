@@ -7,18 +7,17 @@
     @click.stop="onParentClick(option)"
   >
     <!-- Collapse Button -->
-    <div
+    <AmButtonOption
       class="am-multi-select__parent__collapse-button"
+      type="ghost"
+      icon-start-type="outline"
+      icon-start="arrow-down"
+      icon-start-category="arrows"
+      size="xxs"
       :class="{ collapsed }"
+      prevent-blur
       @click.stop="collapsed = !collapsed"
-    >
-      <AmIcon
-        name="arrow-down"
-        category="arrows"
-        type="outline"
-        color="var(--map-base-danube-symbol-2)"
-      />
-    </div>
+    />
     <!-- /Collapse Button -->
 
     <!-- Label -->
@@ -57,11 +56,7 @@
   <!-- /Option -->
 
   <!-- Children -->
-  <div
-    v-if="option.children"
-    class="am-multi-select__children"
-    :class="{ collapsed }"
-  >
+  <div v-if="option.children" class="am-multi-select__children" :class="{ collapsed }">
     <div class="am-multi-select__children__items">
       <AmOption
         v-for="child in option.children"
@@ -87,7 +82,7 @@ const props = defineProps<{
   option: MultiSelectOption
   modelValue: (string | number | object)[]
   valueKey?: string
-  disabled?: boolean,
+  disabled?: boolean
   disabledValues?: (string | number | object)[]
 }>()
 
@@ -128,14 +123,15 @@ const isOptionDisabled = (option: MultiSelectOption) => {
 
 const isOptionSelected = (option: MultiSelectOption) => {
   if (option.children) {
-    const filteredChildren = option.children.filter(
-      (child) => !isOptionDisabled(child)
-    )
+    const filteredChildren = option.children.filter((child) => !isOptionDisabled(child))
 
-    return filteredChildren.length && filteredChildren.every((child) =>
-      props.valueKey
-        ? localModelValue.value.some((val) => val[props.valueKey] === child.value)
-        : localModelValue.value.includes(child.value)
+    return (
+      filteredChildren.length &&
+      filteredChildren.every((child) =>
+        props.valueKey
+          ? localModelValue.value.some((val) => val[props.valueKey] === child.value)
+          : localModelValue.value.includes(child.value)
+      )
     )
   }
 
@@ -145,9 +141,10 @@ const isOptionSelected = (option: MultiSelectOption) => {
 }
 
 const isOptionIndeterminate = (option: MultiSelectOption) => {
-  const filteredOption = { ...option, children: option.children.filter(
-    (child) => !isOptionDisabled(child)
-  )}
+  const filteredOption = {
+    ...option,
+    children: option.children.filter((child) => !isOptionDisabled(child))
+  }
 
   if (filteredOption.children) {
     const hasSelected = filteredOption.children.some((child) =>
@@ -170,18 +167,20 @@ const isOptionIndeterminate = (option: MultiSelectOption) => {
 const onParentClick = (option: MultiSelectOption) => {
   const newValue = [...localModelValue.value]
 
-  option.children.forEach(child => {
+  option.children.forEach((child) => {
     if ((isOptionIndeterminate(option) && isOptionSelected(child)) || isOptionDisabled(child)) {
       return
     }
 
     const valueIndex = props.valueKey
-      ? newValue.findIndex(val => val[props.valueKey] === child.value)
+      ? newValue.findIndex((val) => val[props.valueKey] === child.value)
       : newValue.indexOf(child.value)
 
-    valueIndex === -1
-      ? newValue.push(props.valueKey ? child : child.value)
-      : newValue.splice(valueIndex, 1)
+    if (valueIndex === -1) {
+      newValue.push(props.valueKey ? child : child.value)
+    } else {
+      newValue.splice(valueIndex, 1)
+    }
   })
 
   emit('update:modelValue', newValue)

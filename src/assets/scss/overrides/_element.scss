@@ -319,3 +319,11 @@
     outline: none;
   }
 }
+
+// Scrollbar
+.el-scrollbar {
+  --el-scrollbar-opacity: 1;
+  --el-scrollbar-bg-color: var(--theme-main-danube-o40);
+  --el-scrollbar-hover-opacity: 1;
+  --el-scrollbar-hover-bg-color: var(--map-brand-primary-fill-0);
+}

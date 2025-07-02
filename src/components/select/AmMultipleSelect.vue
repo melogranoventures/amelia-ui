@@ -196,6 +196,17 @@ onMounted(() => {
 }
 
 .el-select-dropdown {
+  @include scrollbar();
+  // Wrapper
+  .el-select-dropdown__wrap {
+    @include scrollbar();
+    margin: 0 16px;
+
+    .el-scrollbar__view {
+      @include scrollbar();
+    }
+  }
+
   // Dropdown Item
   .am-multi-select__item {
     display: flex;
@@ -203,9 +214,14 @@ onMounted(() => {
     font-size: 16px;
     line-height: 22px;
     font-weight: 400;
-    padding: 6px 16px;
+    padding: 6px 16px 6px 8px;
     gap: 8px;
     height: auto;
+
+    // RTL
+    @include rtl {
+      padding: 6px 8px 6px 16px;
+    }
 
     // Tablet & Up
     @include tablet-and-up {
@@ -226,10 +242,21 @@ onMounted(() => {
 
   .am-multi-select__parent {
     cursor: pointer;
-    padding: 8px 16px 8px 16px;
+    padding: 6px 16px 6px 0px;
+    gap: 8px;
+
+    // RTL
+    @include rtl {
+      padding: 6px 0px 6px 16px;
+    }
+
+    // Hover
+    &:hover {
+      background-color: unset !important;
+    }
 
     &.is-disabled {
-      opacity: .5;
+      opacity: 0.5;
       color: var(--map-base-yankees-text-0);
       background-color: transparent;
       cursor: not-allowed;
@@ -253,7 +280,6 @@ onMounted(() => {
     transition: grid-template-rows 200ms;
     @include flipProperty('padding-left', 'padding-right', 8px);
     @include flipProperty('border-left', 'border-right', 1px solid var(--theme-divider));
-    @include flipProperty('margin-left', 'margin-right', 24px);
 
     // Collapsed
     &.collapsed {
@@ -263,10 +289,14 @@ onMounted(() => {
     // Items
     &__items {
       overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
 
       // Child
       &__child {
         justify-content: space-between;
+        border-radius: 4px;
       }
     }
   }
