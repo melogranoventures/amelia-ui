@@ -3,14 +3,16 @@
     <div class="am-alert__icon">
       <AmIcon :name="getIconName()" :color="getIconColor()" size="xs" />
     </div>
-    <div v-if="props.title" class="am-alert__title medium-12">{{ props.title }}</div>
-    <div v-if="props.description" class="am-alert__desc regular-12">{{ props.description }}</div>
+    <div>
+      <div v-if="props.title" class="am-alert__title medium-12">{{ props.title }}</div>
+      <div v-if="props.description" class="am-alert__desc regular-12">{{ props.description }}</div>
+    </div>
   </div>
 </template>
 
 <script setup lang="ts">
 interface Props {
-  type?: 'info' | 'success' | 'warning' | 'error'
+  type?: 'info' | 'success' | 'warning' | 'error' | 'neutral'
   title?: string
   description?: string
 }
@@ -46,6 +48,10 @@ const getIconColor = () => {
 
   if (props.type === 'error') {
     return 'var(--map-status-error-symbol-2)'
+  }
+
+  if (props.type === 'neutral') {
+    return 'var(--map-base-danube-symbol-2)'
   }
 
   return 'var(--map-accent-sky-blue-symbol-2)'
@@ -109,6 +115,16 @@ const getIconColor = () => {
       // Content
       #{$title_and_desc} {
         color: var(--map-status-error-symbol-2);
+      }
+    }
+
+    &__neutral {
+      border: 1px solid var(--theme-main-danube-o60);
+      background: var(--theme-main-danube-o10);
+
+      // Content
+      #{$title_and_desc} {
+        color: var(--map-base-yankees-text-0);
       }
     }
   }
