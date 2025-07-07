@@ -23,6 +23,7 @@ import GlobalFillChatRoundDots from '@/assets/icons/global/fill/chat-round-dots.
 import GlobalFillCheck1 from '@/assets/icons/global/fill/check-1.svg?component'
 import GlobalFillCheck2 from '@/assets/icons/global/fill/check-2.svg?component'
 import GlobalFillCheckCircle from '@/assets/icons/global/fill/check-circle.svg?component'
+import GlobalFillCheckCircleMultiselect from '@/assets/icons/global/fill/check-circle-multiselect.svg?component'
 import GlobalFillCheckCircleStatus from '@/assets/icons/global/fill/check-circle-status.svg?component'
 import GlobalFillCheck from '@/assets/icons/global/fill/check.svg?component'
 import GlobalFillClockCircle from '@/assets/icons/global/fill/clock-circle.svg?component'
@@ -178,6 +179,7 @@ import GlobalLineChatRoundDots from '@/assets/icons/global/line/chat-round-dots.
 import GlobalLineCheck1 from '@/assets/icons/global/line/check-1.svg?component'
 import GlobalLineCheck2 from '@/assets/icons/global/line/check-2.svg?component'
 import GlobalLineCheckCircle from '@/assets/icons/global/line/check-circle.svg?component'
+import GlobalLineCheckCircleMultiselect from '@/assets/icons/global/line/check-circle-multiselect.svg?component'
 import GlobalLineClockCircle from '@/assets/icons/global/line/clock-circle.svg?component'
 import GlobalLineClockSquare from '@/assets/icons/global/line/clock-square.svg?component'
 import GlobalLineCloseCircle from '@/assets/icons/global/line/close-circle.svg?component'
@@ -321,6 +323,7 @@ import GlobalOutlineChatRoundDots from '@/assets/icons/global/outline/chat-round
 import GlobalOutlineCheck1 from '@/assets/icons/global/outline/check-1.svg?component'
 import GlobalOutlineCheck2 from '@/assets/icons/global/outline/check-2.svg?component'
 import GlobalOutlineCheckCircle from '@/assets/icons/global/outline/check-circle.svg?component'
+import GlobalOutlineCheckCircleMultiselect from '@/assets/icons/global/outline/check-circle-multiselect.svg?component'
 import GlobalOutlineClockCircle from '@/assets/icons/global/outline/clock-circle.svg?component'
 import GlobalOutlineClockSquare from '@/assets/icons/global/outline/clock-square.svg?component'
 import GlobalOutlineCloseCircle from '@/assets/icons/global/outline/close-circle.svg?component'
@@ -954,6 +957,7 @@ export default {
       'check-1': GlobalFillCheck1,
       'check-2': GlobalFillCheck2,
       'check-circle': GlobalFillCheckCircle,
+      'check-circle-multiselect': GlobalFillCheckCircleMultiselect,
       'check-circle-status': GlobalFillCheckCircleStatus,
       check: GlobalFillCheck,
       'clock-circle': GlobalFillClockCircle,
@@ -1109,6 +1113,7 @@ export default {
       'check-1': GlobalLineCheck1,
       'check-2': GlobalLineCheck2,
       'check-circle': GlobalLineCheckCircle,
+      'check-circle-multiselect': GlobalLineCheckCircleMultiselect,
       'clock-circle': GlobalLineClockCircle,
       'clock-square': GlobalLineClockSquare,
       'close-circle': GlobalLineCloseCircle,
@@ -1252,6 +1257,7 @@ export default {
       'check-1': GlobalOutlineCheck1,
       'check-2': GlobalOutlineCheck2,
       'check-circle': GlobalOutlineCheckCircle,
+      'check-circle-multiselect': GlobalOutlineCheckCircleMultiselect,
       'clock-circle': GlobalOutlineClockCircle,
       'clock-square': GlobalOutlineClockSquare,
       'close-circle': GlobalOutlineCloseCircle,
