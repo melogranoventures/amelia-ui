@@ -6,6 +6,7 @@
     v-bind="{ ...$props, ...$attrs }"
     multiple
     :automatic-dropdown="props.automaticDropdown"
+    :popper-class="`am-multi-select-popper`"
     :class="{
       'has-default-tag': props.defaultTag && (!localModelValue || localModelValue.length === 0)
     }"
@@ -195,115 +196,117 @@ onMounted(() => {
   }
 }
 
-.el-select-dropdown {
-  @include scrollbar();
-  // Wrapper
-  .el-select-dropdown__wrap {
+.am-multi-select-popper {
+  &.el-select-dropdown {
     @include scrollbar();
-    margin: 0 16px;
-
-    .el-scrollbar__view {
+    // Wrapper
+    .el-select-dropdown__wrap {
       @include scrollbar();
-    }
-  }
+      margin: 0 16px;
 
-  // Dropdown Item
-  .am-multi-select__item {
-    display: flex;
-    align-items: center;
-    font-size: 16px;
-    line-height: 22px;
-    font-weight: 400;
-    padding: 6px 16px 6px 8px;
-    gap: 8px;
-    height: auto;
-
-    // RTL
-    @include rtl {
-      padding: 6px 8px 6px 16px;
-    }
-
-    // Tablet & Up
-    @include tablet-and-up {
-      margin: 0;
-      font-size: 14px;
-      line-height: 20px;
-      gap: 4px;
-    }
-
-    &__subtitle {
-      color: var(--map-base-yankees-text--1);
-      font-size: 14px;
-      @include tablet-and-up {
-        font-size: 12px;
+      .el-scrollbar__view {
+        @include scrollbar();
       }
     }
-  }
 
-  .am-multi-select__parent {
-    cursor: pointer;
-    padding: 6px 16px 6px 0px;
-    gap: 8px;
+    // Dropdown Item
+    .am-multi-select__item {
+      display: flex;
+      align-items: center;
+      font-size: 16px;
+      line-height: 22px;
+      font-weight: 400;
+      padding: 6px 16px 6px 8px;
+      gap: 8px;
+      height: auto;
 
-    // RTL
-    @include rtl {
-      padding: 6px 0px 6px 16px;
+      // RTL
+      @include rtl {
+        padding: 6px 8px 6px 16px;
+      }
+
+      // Tablet & Up
+      @include tablet-and-up {
+        margin: 0;
+        font-size: 14px;
+        line-height: 20px;
+        gap: 4px;
+      }
+
+      &__subtitle {
+        color: var(--map-base-yankees-text--1);
+        font-size: 14px;
+        @include tablet-and-up {
+          font-size: 12px;
+        }
+      }
     }
 
-    // Hover
-    &:hover {
-      background-color: unset !important;
+    .am-multi-select__parent {
+      cursor: pointer;
+      padding: 6px 16px 6px 0px;
+      gap: 8px;
+
+      // RTL
+      @include rtl {
+        padding: 6px 0px 6px 16px;
+      }
+
+      // Hover
+      &:hover {
+        background-color: unset !important;
+      }
+
+      &.is-disabled {
+        opacity: 0.5;
+        color: var(--map-base-yankees-text-0);
+        background-color: transparent;
+        cursor: not-allowed;
+      }
+
+      // Collapse Button
+      &__collapse-button {
+        transition: 200ms ease;
+
+        // Collapsed
+        &.collapsed {
+          rotate: -90deg;
+        }
+      }
     }
 
-    &.is-disabled {
-      opacity: 0.5;
-      color: var(--map-base-yankees-text-0);
-      background-color: transparent;
-      cursor: not-allowed;
-    }
-
-    // Collapse Button
-    &__collapse-button {
-      transition: 200ms ease;
+    // Children
+    .am-multi-select__children {
+      display: grid;
+      grid-template-rows: 1fr;
+      transition: grid-template-rows 200ms;
+      @include flipProperty('padding-left', 'padding-right', 8px);
+      @include flipProperty('border-left', 'border-right', 1px solid var(--theme-divider));
 
       // Collapsed
       &.collapsed {
-        rotate: -90deg;
+        grid-template-rows: 0fr;
+      }
+
+      // Items
+      &__items {
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+
+        // Child
+        &__child {
+          justify-content: space-between;
+          border-radius: 4px;
+        }
       }
     }
-  }
 
-  // Children
-  .am-multi-select__children {
-    display: grid;
-    grid-template-rows: 1fr;
-    transition: grid-template-rows 200ms;
-    @include flipProperty('padding-left', 'padding-right', 8px);
-    @include flipProperty('border-left', 'border-right', 1px solid var(--theme-divider));
-
-    // Collapsed
-    &.collapsed {
-      grid-template-rows: 0fr;
+    // Tag Icon
+    .el-tag .el-icon {
+      color: var(--map-base-yankees-text-0);
     }
-
-    // Items
-    &__items {
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-
-      // Child
-      &__child {
-        justify-content: space-between;
-        border-radius: 4px;
-      }
-    }
-  }
-
-  // Tag Icon
-  .el-tag .el-icon {
-    color: var(--map-base-yankees-text-0);
   }
 }
 </style>

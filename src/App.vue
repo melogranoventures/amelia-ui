@@ -12,6 +12,7 @@
       <AmIcon name="alb" category="flags" />
       <AmIcon name="srb" category="flags" />
       <AmFilter v-model="filterValue" :options="filterOptions" :loading="filterLoading" />
+      <AmMultipleSelect v-model="filterValue" :options="filterOptions" :loading="filterLoading" />
     </div>
   </div>
 </template>
