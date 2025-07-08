@@ -919,8 +919,9 @@ export default {
     'custom-duration': IntegrationsCustomDuration,
     timezone: IntegrationsTimezone,
     deposit: IntegrationsDeposit,
-    smtp: IntegrationsSmtp,
     api: IntegrationsApi,
+  },
+  'integrations-keep-colors': {
     'facebook-pixel': IntegrationsFacebookPixel,
     google: IntegrationsGoogle,
     'google-analytics': IntegrationsGoogleAnalytics,
@@ -930,6 +931,7 @@ export default {
     apple: IntegrationsApple,
     meta: IntegrationsMeta,
     facebook: IntegrationsFacebook,
+    smtp: IntegrationsSmtp,
   },
   global: {
     fill: {

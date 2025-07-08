@@ -41,11 +41,16 @@ const props = withDefaults(defineProps<{
         height: 1px;
       }
 
+      .el-tabs__active-bar {
+        height: 3px;
+        background-color: var(--map-brand-primary-fill-0);
+      }
+
       // Item
       .el-tabs__item {
         height: 48px;
-        padding: 0 16px;
         font-size: 14px;
+        padding: 0;
         line-height: 20px;
         font-weight: 500;
         color: var(--map-base-danube-symbol-2);
@@ -55,17 +60,8 @@ const props = withDefaults(defineProps<{
           color: var(--map-brand-primary-symbol-0);
         }
 
-        // Active
-        &.is-active {
-          // After
-          &:after {
-            content: '';
-            height: 3px;
-            width: 100%;
-            position: absolute;
-            bottom: 0;
-            background-color: var(--map-brand-primary-fill-0);
-          }
+        span {
+          padding: 0 16px;
         }
       }
     }
