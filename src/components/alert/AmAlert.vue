@@ -1,5 +1,8 @@
 <template>
-  <div class="am-alert" :class="['am-alert__type__' + props.type]">
+  <div
+    class="am-alert"
+    :class="['am-alert__type__' + props.type, { 'am-alert--full-width': props.fullWidth }]"
+  >
     <div class="am-alert__icon">
       <AmIcon :name="getIconName()" :color="getIconColor()" size="xs" />
     </div>
@@ -15,10 +18,12 @@ interface Props {
   type?: 'info' | 'success' | 'warning' | 'error' | 'neutral'
   title?: string
   description?: string
+  fullWidth?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  type: 'info'
+  type: 'info',
+  fullWidth: false
 })
 
 const getIconName = () => {
@@ -69,8 +74,16 @@ const getIconColor = () => {
   border: 1px solid var(--map-accent-sky-blue-stroke--2);
   background: var(--map-accent-sky-blue-fill--4);
   border-radius: 4px;
+  align-self: flex-start;
 
   $title_and_desc: '.am-alert__title, .am-alert__desc';
+
+  // Full Width Modifier
+  &--full-width {
+    display: flex;
+    width: 100%;
+    align-self: stretch;
+  }
 
   // Content
   #{$title_and_desc} {
