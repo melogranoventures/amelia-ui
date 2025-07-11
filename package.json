@@ -1,6 +1,6 @@
 {
   "name": "amelia-booking-ui",
-  "version": "0.0.373",
+  "version": "0.0.374",
   "description": "A Vue 3 component library for Amelia Booking Plugin.",
   "type": "module",
   "repository": {
@@ -63,7 +63,7 @@
     "maz-ui": "^3.45.1",
     "v-money3": "^3.24.1",
     "vue": "^3.4.27",
-    "vue-component-type-helpers": "^2.0.29"
+    "vue-component-type-helpers": "^3.0.1"
   },
   "peerDependencies": {
     "vue": "^3.4.27"
@@ -100,6 +100,6 @@
     "vite": "^7.0.0",
     "vite-plugin-dts": "^4.0.2",
     "vite-svg-loader": "^5.1.0",
-    "vue-tsc": "^2.0.29"
+    "vue-tsc": "^3.0.1"
   }
 }

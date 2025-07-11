@@ -10,6 +10,8 @@ import dts from 'vite-plugin-dts'
 import { UnpluginVueComponentsResolver } from 'maz-ui/resolvers'
 import modifyMazIcons from './plugins/modify-maz-icons'
 
+const __dirname = path.dirname(fileURLToPath(import.meta.url))
+
 export default defineConfig({
   server: {
     port: 5174
@@ -26,7 +28,7 @@ export default defineConfig({
                 cleanupIds: false
               }
             }
-          },
+          }
         ]
       }
     }),
@@ -68,7 +70,6 @@ export default defineConfig({
   css: {
     preprocessorOptions: {
       scss: {
-        api: 'modern-compiler',
         additionalData: `@use "@/assets/scss/main" as *;`
       }
     }
