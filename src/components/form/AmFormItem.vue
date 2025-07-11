@@ -71,7 +71,7 @@
 </template>
 
 <script setup lang="ts">
-import { onUnmounted, onMounted, ref, nextTick, watch } from 'vue'
+import { onUnmounted, onMounted, ref, nextTick, watch, inject } from 'vue'
 import AmIcon from '../icon/AmIcon.vue'
 import utilResponsive from '@/utils/utilResponsive'
 import type { Editor } from '@tiptap/core'
