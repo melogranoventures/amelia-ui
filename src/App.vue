@@ -6,13 +6,8 @@
 
     <br />
     <div class="am-flex am-flex-direction-column am-gap-24">
-      <AmFormItem label="Name" prop="name" show-translate @translate="test()">
-        <AmInput v-model="inputValue" icon-start="srb" icon-start-category="flags" />
-      </AmFormItem>
-      <AmIcon name="alb" category="flags" />
-      <AmIcon name="srb" category="flags" />
-      <AmFilter v-model="filterValue" :options="filterOptions" :loading="filterLoading" />
       <AmMultipleSelect v-model="filterValue" :options="filterOptions" :loading="filterLoading" />
+      <AmMultipleSelect v-model="filterValue2" :options="filterOptions2" :loading="filterLoading" />
     </div>
   </div>
 </template>
@@ -20,8 +15,8 @@
 <script setup lang="ts">
 import { nextTick, ref } from 'vue'
 
-const inputValue = ref('')
 const filterValue = ref([])
+const filterValue2 = ref([])
 const filterOptions = ref([
   {
     id: 1,
@@ -72,6 +67,33 @@ const filterOptions = ref([
       { label: 'Aromatherapy Session', value: 14 },
       { label: 'Full Body Detox Treatment', value: 15 }
     ]
+  }
+])
+const filterOptions2 = ref([
+  {
+    id: 1,
+    label: 'Hair Care',
+    value: 1
+  },
+  {
+    id: 2,
+    label: 'Skin Care',
+    value: 2
+  },
+  {
+    id: 3,
+    label: 'Group Beauty Workshops',
+    value: 3
+  },
+  {
+    id: 4,
+    label: 'Recurring Beauty Treatments',
+    value: 4
+  },
+  {
+    id: 5,
+    label: 'Wellness & Spa',
+    value: 5
   }
 ])
 const filterLoading = ref(false)

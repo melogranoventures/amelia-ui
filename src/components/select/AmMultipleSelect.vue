@@ -202,7 +202,12 @@ onMounted(() => {
     // Wrapper
     .el-select-dropdown__wrap {
       @include scrollbar();
-      margin: 0 16px;
+      margin: 0;
+
+      // When children exist (parent elements are present)
+      &:has(.am-multi-select__parent) {
+        margin: 0 16px;
+      }
 
       .el-scrollbar__view {
         @include scrollbar();
@@ -219,6 +224,7 @@ onMounted(() => {
       padding: 6px 16px 6px 8px;
       gap: 8px;
       height: auto;
+      border-radius: 0px;
 
       // RTL
       @include rtl {
@@ -246,6 +252,7 @@ onMounted(() => {
       cursor: pointer;
       padding: 6px 16px 6px 0px;
       gap: 8px;
+      border-radius: 0px;
 
       // RTL
       @include rtl {
@@ -275,6 +282,11 @@ onMounted(() => {
       }
     }
 
+    // Standalone items (direct children of dropdown, not inside .am-multi-select__children)
+    .el-scrollbar__view > .am-multi-select__children__items__child {
+      border-radius: 0px !important;
+    }
+
     // Children
     .am-multi-select__children {
       display: grid;
@@ -298,7 +310,7 @@ onMounted(() => {
         // Child
         &__child {
           justify-content: space-between;
-          border-radius: 4px;
+          border-radius: 4px !important;
         }
       }
     }
