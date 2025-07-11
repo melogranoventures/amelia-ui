@@ -27,7 +27,9 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, nextTick } from 'vue'
+import { computed, ref, nextTick, inject } from 'vue'
+
+const t = inject('$t', (key: string) => key)
 
 const emit = defineEmits(['update:modelValue'])
 
@@ -99,8 +101,7 @@ const onColorPickerFocus = () => {
               'am-button-action__type__fill',
               'am-button-action__size__d'
             )
-            // TODO: Redesign - Internationalization
-            btn.textContent = 'Save'
+            btn.textContent = t('save')
           }
         })
       }

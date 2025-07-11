@@ -35,34 +35,32 @@
                   <AmCheckbox v-model="checkAll" :indeterminate="isIndeterminate" />
                 </div>
                 <div class="am-table__actions__content">
-                  <!-- TODO: Redesign - Internationalization -->
-                  <span class="medium-12 text-secondary">{{ checkedCount }} selected</span>
-                  <!-- TODO: Redesign - Internationalization -->
+                  <span class="medium-12 text-secondary">{{
+                    t('cancel')
+                  }}</span>
                   <AmPopover
                     :visible="deleteConfirmationVisible"
                     placement="bottom"
-                    title="Are you sure you want to delete these items?"
+                    :title="t('red_are_you_sure_delete_items')"
                     :width="240"
                     trigger="click"
                   >
                     <template #reference>
-                      <!-- TODO: Redesign - Internationalization -->
                       <AmButtonAction
                         priority="danger"
                         size="xxs"
                         @click="deleteConfirmationVisible = true"
                       >
-                        Delete
+                        {{ t('delete') }}
                       </AmButtonAction>
                     </template>
                     <div class="am-table__actions__content__delete am-ml-auto">
-                      <!-- TODO: Redesign - Internationalization -->
                       <AmButtonAction
                         priority="secondary"
                         size="xs"
                         @click="deleteConfirmationVisible = false"
                       >
-                        Close
+                        {{ t('close') }}
                       </AmButtonAction>
                       <AmButtonAction
                         priority="danger"
@@ -70,7 +68,7 @@
                         :loading="props.isBulkDeleteLoading"
                         @click="confirmDelete"
                       >
-                        {{ props.deleteLabel }}
+                        {{ t('delete') }}
                       </AmButtonAction>
                     </div>
                   </AmPopover>
@@ -260,7 +258,17 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, nextTick, computed, watch, useSlots, type VNode, type Slot } from 'vue'
+import {
+  ref,
+  onMounted,
+  nextTick,
+  computed,
+  watch,
+  useSlots,
+  type VNode,
+  type Slot,
+  inject
+} from 'vue'
 import AmTableCellRenderer from './AmTableCellRenderer.vue'
 import AmTableColumn from './AmTableColumn.vue'
 import AmCheckbox from '../checkbox/AmCheckbox.vue'
@@ -299,7 +307,6 @@ interface Props {
   data: TableRowData[] | unknown | null
   isLoading?: boolean
   isBulkDeleteLoading?: boolean
-  deleteLabel?: string
   groupBy?: string
   isWithRowBorder?: boolean
   rowClassName?: string | ((row: TableRowData, rowIndex: number) => string)
@@ -313,11 +320,11 @@ interface ScrollbarRef {
   getWrapRef: () => HTMLElement
 }
 
+const t = inject('$t', (key: string) => key)
+
 const props = withDefaults(defineProps<Props>(), {
   isLoading: false,
   isBulkDeleteLoading: false,
-  // TODO: Redesign - Internationalization
-  deleteLabel: 'Delete',
   isWithRowBorder: false,
   rowClassName: '',
   enableRowShadow: false,

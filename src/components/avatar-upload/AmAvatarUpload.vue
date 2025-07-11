@@ -8,13 +8,12 @@
       <!-- Empty State -->
       <div v-if="!imageSrc" class="am-flex am-flex-direction-column am-align-items-center am-gap-4">
         <AmIcon name="upload-cloud" size="l" color="var(--map-base-danube-fill-3)" />
-        <!-- TODO: Redesign - Internationalization -->
         <div class="am-flex am-flex-direction-column am-align-items-center">
           <div
             :class="isLargeSize ? 'medium-14' : 'medium-12'"
             style="color: var(--map-brand-primary-symbol-1)"
           >
-            Upload Avatar
+            {{ t('red_upload_avatar') }}
           </div>
           <div :class="isLargeSize ? 'regular-12' : 'regular-10'">PNG, JPG, JPEG</div>
         </div>
@@ -24,7 +23,6 @@
       <!-- Filled State -->
       <template v-else>
         <div class="am-avatar-upload__inner__replace">
-          <!-- TODO: Redesign - Internationalization -->
           <!-- Replace -->
           <AmIcon
             name="arrow-tail-refresh"
@@ -37,7 +35,7 @@
             :class="isLargeSize ? 'medium-14' : 'medium-12'"
             style="color: var(--primitive-white)"
           >
-            Replace
+            {{ t('red_replace') }}
           </div>
         </div>
         <!-- /Replace -->
@@ -59,7 +57,9 @@
 </template>
 
 <script setup lang="ts">
-import { computed, defineEmits } from 'vue'
+import { computed, defineEmits, inject } from 'vue'
+
+const t = inject('$t', (key: string) => key) 
 
 const props = withDefaults(
   defineProps<{

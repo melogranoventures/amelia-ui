@@ -90,8 +90,7 @@
     >
       <!-- Reset Button -->
       <template v-if="clearable" #titleButton>
-        <!-- TODO: Redesign - Internationalization -->
-        <AmButtonAction priority="danger" @click="resetFilters()">Reset</AmButtonAction>
+        <AmButtonAction priority="danger" @click="resetFilters()">{{ t('reset') }}</AmButtonAction>
       </template>
       <!-- Reset Button -->
 
@@ -101,7 +100,7 @@
         <div v-if="searchable" class="am-filter__search am-mb-16">
           <AmSearch
             v-model="filterText"
-            placeholder="Search"
+            :placeholder="t('search')"
             :should-collapse-on-mobile="false"
             @update:modelValue="executeRemoteMethod"
           />
@@ -122,11 +121,10 @@
 
       <!-- Footer -->
       <template #footer>
-        <!-- TODO: Redesign - Internationalization -->
         <AmButtonAction priority="secondary" full-width @click="closeFilterOptions()">
-          Cancel
+          {{ t('cancel') }}
         </AmButtonAction>
-        <AmButtonAction full-width @click="applySelection">Apply</AmButtonAction>
+        <AmButtonAction full-width @click="applySelection">{{ t('apply') }}</AmButtonAction>
       </template>
       <!-- /Footer -->
     </AmDialog>
@@ -153,7 +151,7 @@
       <div v-if="searchable" class="am-filter__search am-mb-8">
         <AmSearch
           v-model="filterText"
-          placeholder="Search"
+          :placeholder="t('search')"
           :should-collapse-on-mobile="false"
           @update:modelValue="executeRemoteMethod"
         />
@@ -179,10 +177,12 @@
 
 <script setup lang="ts">
 import { onClickOutside } from '@vueuse/core'
-import { ref, unref, computed, type Ref } from 'vue'
+import { ref, unref, computed, type Ref, inject } from 'vue'
 import type { IconCategory } from '@/types/icon-types'
 import utilResponsive from '@/utils/utilResponsive'
 import AmButtonAction from '../button/AmButtonAction.vue'
+
+const t = inject('$t', (key: string) => key)
 
 const { isMobile } = utilResponsive()
 

@@ -50,7 +50,7 @@
       <slot />
       <div v-if="showTranslate" class="am-form-item__translate" @click="onClickTranslate">
         <AmIcon name="globe" color="var(--map-base-danube-symbol-1)" size="xxs" />
-        <span class="medium-12">Translate</span>
+        <span class="medium-12">{{ t('translate') }}</span>
       </div>
       <div v-if="showInfo" class="am-form-item__info" :class="`am-${props.infoType}`">
         <AmIcon
@@ -76,6 +76,8 @@ import AmIcon from '../icon/AmIcon.vue'
 import utilResponsive from '@/utils/utilResponsive'
 import type { Editor } from '@tiptap/core'
 import AmTooltip from '@/components/tooltip/AmTooltip.vue'
+
+const t = inject('$t', (key: string) => key)
 
 const { isMobile } = utilResponsive()
 

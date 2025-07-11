@@ -37,7 +37,6 @@
 
       <!-- Buttons -->
       <div class="am-flex am-gap-16 am-mt-24 am-justify-content-end">
-        <!-- TODO: Redesign - Internationalization -->
         <AmButtonAction
           v-if="props.hasReset"
           type="border"
@@ -45,11 +44,10 @@
           size="s"
           @click.prevent="reset"
         >
-          Reset
+          {{ t('reset') }}
         </AmButtonAction>
-        <!-- TODO: Redesign - Internationalization -->
         <AmButtonAction :class="{ 'am-flex-1': props.hasReset }" size="s" @click.prevent="save">
-          Save
+          {{ t('save') }}
         </AmButtonAction>
       </div>
       <!-- /Buttons -->
@@ -65,10 +63,12 @@
 </template>
 
 <script setup lang="ts">
-import { ref, unref, reactive } from 'vue'
+import { ref, unref, reactive, inject } from 'vue'
 import type { FormInstance, FormRules } from 'element-plus'
 import AmForm from '@/components/form/AmForm.vue'
 import AmFormItem from '@/components/form/AmFormItem.vue'
+
+const t = inject('$t', (key: string) => key)
 
 const props = defineProps<{
   color: string
@@ -86,7 +86,6 @@ const formModel = reactive({
   hexColor: ''
 })
 
-// TODO: Redesign - Internationalization
 const validateHexColor = (rule: unknown, value: string, callback: (error?: Error) => void) => {
   if (!value) {
     callback()
@@ -96,7 +95,7 @@ const validateHexColor = (rule: unknown, value: string, callback: (error?: Error
   const hexRegex = /^#[0-9A-Fa-f]{6}$|^#[0-9A-Fa-f]{3}$/
 
   if (!hexRegex.test(value)) {
-    callback(new Error('Invalid hex color format.'))
+    callback(new Error(t('red_invalid_hex_color_message')))
   } else {
     callback()
   }

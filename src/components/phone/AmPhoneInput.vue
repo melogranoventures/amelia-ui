@@ -16,9 +16,9 @@
   >
     <template #no-results>
       <div class="am-flex am-gap-8 am-flex-direction-column am-align-items-center am-px-16 am-py-8">
-        <span class="medium-14">No results</span>
+        <span class="medium-14">{{ t('no_search_data') }}</span>
         <span class="regular-12 text-align-center">
-          Try adjusting your search to find what your are looking for.
+          {{ t('red_try_adjusting_search') }}
         </span>
       </div>
     </template>
@@ -32,7 +32,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, inject } from 'vue'
 import 'maz-ui/styles'
 import AmIcon from '../icon/AmIcon.vue'
 
@@ -41,6 +41,8 @@ interface Props {
   fetchCountry?: boolean
   popperBackground?: 'level-2-foreground' | 'level-1-foreground'
 }
+
+const t = inject('$t', (key: string) => key)
 
 const props = withDefaults(defineProps<Props>(), {
   fetchCountry: true,

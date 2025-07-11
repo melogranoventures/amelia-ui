@@ -95,10 +95,10 @@
     <!-- Empty State -->
     <div v-if="!filteredOptions.length && !loading" class="am-p-16">
       <div class="medium-14 am-mb-8 text-align-center">
-        {{ `No results for "${filterText}"` }}
+        {{ `${t('red_no_results_found_for')} "${filterText}"` }}
       </div>
       <div class="regular-12 text-align-center">
-        Try adjusting your search to find what your are looking for.
+        {{ t('red_try_adjusting_search') }}
       </div>
     </div>
     <!-- /Empty State -->
@@ -108,7 +108,7 @@
 <script setup lang="ts">
 import type { IconCategory } from '@/types/icon-types'
 import AmCheckbox from '@/components/checkbox/AmCheckbox.vue'
-import { computed, ref } from 'vue'
+import { computed, inject, ref } from 'vue'
 import AmButtonOption from '@/components/button/AmButtonOption.vue'
 import AmAvatar from '@/components/avatar/AmAvatar.vue'
 
@@ -130,6 +130,8 @@ interface Props {
   filterText: string
   loading: boolean
 }
+
+const t = inject('$t', (key: string) => key)
 
 const props = defineProps<Props>()
 

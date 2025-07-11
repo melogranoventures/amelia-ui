@@ -13,17 +13,19 @@
     >
       {{
         getAttributes(props.editor.state, 'heading').level
-          ? `Heading ${getAttributes(props.editor.state, 'heading').level}`
-          : 'Paragraph'
+          ? `${t('heading')} ${getAttributes(props.editor.state, 'heading').level}`
+          : t('red_paragraph')
       }}
     </AmButtonAction>
     <template #dropdown>
       <AmDropdownMenu>
         <AmDropdownItem :command="0">
-          <p>Paragraph</p>
+          <p>{{ t('red_paragraph') }}</p>
         </AmDropdownItem>
         <AmDropdownItem v-for="level in 6" :key="level" :command="level">
-          <component :is="'h' + level" data-item-type="heading"> Heading {{ level }} </component>
+          <component :is="'h' + level" data-item-type="heading">
+            {{ t('heading') }} {{ level }}
+          </component>
         </AmDropdownItem>
       </AmDropdownMenu>
     </template>
@@ -33,11 +35,13 @@
 <script setup lang="ts">
 import { Editor, getAttributes } from '@tiptap/vue-3'
 import type { Level } from '@tiptap/extension-heading'
-import { ref, type Ref } from 'vue'
+import { inject, ref, type Ref } from 'vue'
 
 const props = defineProps<{
   editor: Editor
 }>()
+
+const t = inject('$t', (key: string) => key)
 
 const isVisible: Ref = ref(false)
 
