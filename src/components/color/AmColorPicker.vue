@@ -21,6 +21,7 @@
       popper-class="am-input-color__color-picker-popper"
       show-arrow
       :predefine="colorSet"
+      :value-on-clear="valueOnClear"
       @focus="onColorPickerFocus"
     />
   </div>
@@ -37,9 +38,10 @@ const props = withDefaults(
   defineProps<{
     modelValue: string
     mode?: 'popover' | 'picker'
+    valueOnClear?: string
   }>(),
   {
-    mode: 'picker'
+    mode: 'picker',
   }
 )
 
