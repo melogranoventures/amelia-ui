@@ -6,3 +6,5 @@ export type IconCategory =
   | 'flags'
   | 'calendars'
   | 'text-formatting'
+  | 'integrations'
+  | 'integrations-keep-colors'

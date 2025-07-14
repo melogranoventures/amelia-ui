@@ -73,8 +73,8 @@ const getIconColor = () => {
   border-radius: 4px;
   border: 1px solid var(--map-accent-sky-blue-stroke--2);
   background: var(--map-accent-sky-blue-fill--4);
-  border-radius: 4px;
   align-self: flex-start;
+  box-sizing: border-box;
 
   $title_and_desc: '.am-alert__title, .am-alert__desc';
 
