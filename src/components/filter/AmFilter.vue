@@ -124,7 +124,7 @@
         <AmButtonAction priority="secondary" full-width @click="closeFilterOptions()">
           {{ t('cancel') }}
         </AmButtonAction>
-        <AmButtonAction full-width @click="applySelection">{{ t('apply') }}</AmButtonAction>
+        <AmButtonAction full-width @click="applySelection">{{ t('red_apply') }}</AmButtonAction>
       </template>
       <!-- /Footer -->
     </AmDialog>
