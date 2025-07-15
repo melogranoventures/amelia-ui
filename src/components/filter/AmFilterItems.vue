@@ -53,7 +53,7 @@
             v-if="Array.isArray(props.selectedItems)"
             :indeterminate="isOptionIndeterminate(option)"
             :model-value="isOptionSelected(option)"
-            @change.prevent="option.children ? onSelect(option) : undefined"
+            @change?.prevent="option.children ? onSelect(option) : undefined"
           />
         </div>
         <!-- /Item Or Parent -->
