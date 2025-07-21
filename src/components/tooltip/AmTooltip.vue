@@ -68,6 +68,7 @@ const localModelValue = computed({
     padding: 8px 12px;
     background: var(--theme-ground-level-2-background);
     color: var(--map-base-yankees-text-0);
+    word-break: break-word;
 
     // Arrow
     .el-popper__arrow {
