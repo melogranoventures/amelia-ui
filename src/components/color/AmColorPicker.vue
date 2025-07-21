@@ -78,8 +78,9 @@ const onColorPickerFocus = () => {
   nextTick(() => {
     const picker = colorPickerRef.value
     if (picker) {
-      const popper = document.querySelector('.am-input-color__color-picker-popper')
-      if (popper) {
+      // Select all poppers, not just the first one
+      const poppers = document.querySelectorAll('.am-input-color__color-picker-popper')
+      poppers.forEach((popper) => {
         const elInput = popper.querySelector('.el-input')
         if (elInput && !elInput.classList.contains('am-input')) {
           elInput.classList.add('am-input')
@@ -106,7 +107,7 @@ const onColorPickerFocus = () => {
             btn.textContent = t('save')
           }
         })
-      }
+      })
     }
   })
 }
