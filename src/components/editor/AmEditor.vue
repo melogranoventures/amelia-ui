@@ -282,6 +282,10 @@ defineExpose({
     & > :first-child {
       margin-top: 0;
       outline: none;
+
+      * {
+        margin: 0;
+      }
     }
 
     img {
