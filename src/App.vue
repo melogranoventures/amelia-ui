@@ -9,6 +9,7 @@
       <AmMultipleSelect v-model="filterValue" :options="filterOptions" :loading="filterLoading" />
       <AmMultipleSelect v-model="filterValue2" :options="filterOptions2" :loading="filterLoading" />
       <AmColorPicker v-model="color" />
+      <AmEditor v-model="editorContent" />
     </div>
   </div>
 </template>
@@ -19,6 +20,7 @@ import { nextTick, ref } from 'vue'
 const filterValue = ref([])
 const filterValue2 = ref([])
 const color = ref('#000000')
+const editorContent = ref('')
 const filterOptions = ref([
   {
     id: 1,
