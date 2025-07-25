@@ -3,27 +3,104 @@
     class="am-alert"
     :class="['am-alert__type__' + props.type, { 'am-alert--full-width': props.fullWidth }]"
   >
-    <div class="am-alert__icon">
-      <AmIcon :name="getIconName()" :color="getIconColor()" size="xs" />
+    <div class="am-alert__content">
+      <!-- Content Header -->
+      <div v-if="props.title" class="am-alert__content-header">
+        <!-- Icon -->
+        <div v-if="props.showIcon" class="am-alert__icon">
+          <AmIcon :name="getIconName()" :color="getIconColor()" size="xs" />
+        </div>
+        <!-- /Icon -->
+
+        <!-- Title -->
+        <div class="am-alert__title medium-14">{{ props.title }}</div>
+        <!-- /Title -->
+      </div>
+      <!-- /Content Header -->
+
+      <!-- Content Description -->
+      <div
+        v-if="props.description && !slots.description"
+        class="am-alert__desc am-flex am-gap-2 am-align-items-center"
+        :class="{ 'am-text-cut': props.truncateText }"
+      >
+        <!-- Icon & Description -->
+        <div class="am-flex am-gap-4 am-align-items-center">
+          <!-- Icon -->
+          <div v-if="props.showIcon && !props.title" class="am-alert__icon">
+            <AmIcon :name="getIconName()" :color="getIconColor()" size="xs" />
+          </div>
+          <!-- /Icon -->
+
+          <!-- Description -->
+          <div class="am-alert__desc regular-14">{{ props.description }}</div>
+          <!-- /Description -->
+        </div>
+        <!-- /Icon & Description -->
+
+        <!-- Description Tooltip -->
+        <AmTooltip
+          v-if="props.descriptionTooltip"
+          :content="props.descriptionTooltip"
+          placement="top"
+        >
+          <AmIcon :color="getIconColor()" name="question-circle" size="xs" @click.prevent />
+        </AmTooltip>
+        <!-- /Description Tooltip -->
+      </div>
+      <!-- /Content Description -->
+
+      <!-- Content Description (Slot) -->
+      <div
+        v-if="slots.description"
+        class="am-alert__desc regular-14"
+        :class="{ 'am-text-cut': props.truncateText }"
+      >
+        <slot name="description" />
+      </div>
+      <!-- /Content Description (Slot) -->
     </div>
-    <div>
-      <div v-if="props.title" class="am-alert__title medium-12">{{ props.title }}</div>
-      <div v-if="props.description" class="am-alert__desc regular-12">{{ props.description }}</div>
+
+    <!-- Actions -->
+    <div v-if="props.action">
+      <AmButtonAction
+        type="border"
+        :priority="getActionPriority()"
+        size="xs"
+        @click="props.action()"
+      >
+        {{ props.actionText }}
+      </AmButtonAction>
     </div>
+    <!-- /Actions -->
   </div>
 </template>
 
 <script setup lang="ts">
+import { useSlots } from 'vue'
+
 interface Props {
   type?: 'info' | 'success' | 'warning' | 'error' | 'neutral'
   title?: string
   description?: string
+  descriptionTooltip?: string
   fullWidth?: boolean
+  showIcon?: boolean
+  truncateText?: boolean
+  action?: () => void
+  actionText?: string
 }
+
+const slots = useSlots()
 
 const props = withDefaults(defineProps<Props>(), {
   type: 'info',
-  fullWidth: false
+  fullWidth: false,
+  showIcon: true,
+  descriptionTooltip: undefined,
+  truncateText: false,
+  action: undefined,
+  actionText: undefined
 })
 
 const getIconName = () => {
@@ -44,22 +121,36 @@ const getIconName = () => {
 
 const getIconColor = () => {
   if (props.type === 'success') {
-    return 'var(--map-status-success-symbol-2)'
+    return 'var(--map-status-success-symbol-1)'
   }
 
   if (props.type === 'warning') {
-    return 'var(--map-status-warning-symbol-2)'
+    return 'var(--map-status-warning-symbol-1)'
   }
 
   if (props.type === 'error') {
-    return 'var(--map-status-error-symbol-2)'
+    return 'var(--map-status-error-symbol-1)'
   }
 
   if (props.type === 'neutral') {
     return 'var(--map-base-danube-symbol-2)'
   }
 
-  return 'var(--map-accent-sky-blue-symbol-2)'
+  return 'var(--map-accent-sky-blue-symbol-1)'
+}
+
+const getActionPriority = () => {
+  if (props.type === 'neutral') {
+    return 'secondary'
+  } else if (props.type === 'success') {
+    return 'success'
+  } else if (props.type === 'warning') {
+    return 'warning'
+  } else if (props.type === 'error') {
+    return 'danger'
+  }
+
+  return 'primary'
 }
 </script>
 
@@ -67,16 +158,20 @@ const getIconColor = () => {
 // Alert
 .am-alert {
   display: inline-flex;
-  padding: 8px 16px;
+  padding: 16px;
   align-items: flex-start;
   gap: 8px;
-  border-radius: 4px;
+  border-radius: 8px;
   border: 1px solid var(--map-accent-sky-blue-stroke--2);
-  background: var(--map-accent-sky-blue-fill--4);
+  background: var(--theme-accent-sky-blue-o10);
   align-self: flex-start;
   box-sizing: border-box;
+  justify-content: space-between;
+  align-items: center;
 
   $title_and_desc: '.am-alert__title, .am-alert__desc';
+  $title: '.am-alert__title';
+  $desc: '.am-alert__desc';
 
   // Full Width Modifier
   &--full-width {
@@ -86,8 +181,24 @@ const getIconColor = () => {
   }
 
   // Content
+  &__content {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  // Content Header
+  &__content-header {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  // Content
   #{$title_and_desc} {
-    color: var(--map-accent-sky-blue-symbol-2);
+    color: var(--map-accent-sky-blue-symbol-1);
     text-align: start;
   }
 
@@ -101,43 +212,49 @@ const getIconColor = () => {
     // Success
     &__success {
       border: 1px solid var(--map-status-success-stroke--2);
-      background: var(--map-status-success-fill--4);
+      background: var(--theme-accent-success-o10);
 
       // Content
       #{$title_and_desc} {
-        color: var(--map-status-success-symbol-2);
+        color: var(--map-status-success-symbol-1);
       }
     }
 
     // Warning
     &__warning {
       border: 1px solid var(--map-status-warning-stroke--2);
-      background: var(--map-status-warning-fill--4);
+      background: var(--theme-accent-warning-o10);
 
       // Content
       #{$title_and_desc} {
-        color: var(--map-status-warning-symbol-2);
+        color: var(--map-status-warning-symbol-1);
       }
     }
 
     // Error
     &__error {
       border: 1px solid var(--map-status-error-stroke--2);
-      background: var(--map-status-error-fill--4);
+      background: var(--theme-accent-error-o10);
 
       // Content
       #{$title_and_desc} {
-        color: var(--map-status-error-symbol-2);
+        color: var(--map-status-error-symbol-1);
       }
     }
 
+    // Neutral
     &__neutral {
       border: 1px solid var(--theme-main-danube-o60);
       background: var(--theme-main-danube-o10);
 
-      // Content
-      #{$title_and_desc} {
+      // Title
+      #{$title} {
         color: var(--map-base-yankees-text-0);
+      }
+
+      // Description
+      #{$desc} {
+        color: var(--map-base-yankees-text--1);
       }
     }
   }

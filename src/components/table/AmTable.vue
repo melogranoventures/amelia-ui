@@ -36,7 +36,7 @@
                 </div>
                 <div class="am-table__actions__content">
                   <span class="medium-12 text-secondary">{{
-                    t('cancel')
+                    t('close')
                   }}</span>
                   <AmPopover
                     :visible="deleteConfirmationVisible"

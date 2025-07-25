@@ -122,7 +122,7 @@
       <!-- Footer -->
       <template #footer>
         <AmButtonAction priority="secondary" full-width @click="closeFilterOptions()">
-          {{ t('cancel') }}
+          {{ t('close') }}
         </AmButtonAction>
         <AmButtonAction full-width @click="applySelection">{{ t('red_apply') }}</AmButtonAction>
       </template>
