@@ -21,41 +21,36 @@
       <!-- Content Description -->
       <div
         v-if="props.description && !slots.description"
-        class="am-alert__desc am-flex am-gap-2 am-align-items-center"
-        :class="{ 'am-text-cut': props.truncateText }"
+        class="am-alert__desc am-flex am-gap-4 am-align-items-center am-flex-1 am-min-width-0"
       >
-        <!-- Icon & Description -->
-        <div class="am-flex am-gap-4 am-align-items-center">
-          <!-- Icon -->
-          <div v-if="props.showIcon && !props.title" class="am-alert__icon">
-            <AmIcon :name="getIconName()" :color="getIconColor()" size="xs" />
-          </div>
-          <!-- /Icon -->
-
-          <!-- Description -->
-          <div class="am-alert__desc regular-14">{{ props.description }}</div>
-          <!-- /Description -->
+        <!-- Icon -->
+        <div v-if="props.showIcon && !props.title" class="am-alert__icon">
+          <AmIcon :name="getIconName()" :color="getIconColor()" size="xs" />
         </div>
-        <!-- /Icon & Description -->
+        <!-- /Icon -->
 
-        <!-- Description Tooltip -->
-        <AmTooltip
-          v-if="props.descriptionTooltip"
-          :content="props.descriptionTooltip"
-          placement="top"
-        >
-          <AmIcon :color="getIconColor()" name="question-circle" size="xs" @click.prevent />
-        </AmTooltip>
-        <!-- /Description Tooltip -->
+        <!-- Description with Tooltip -->
+        <div class="am-flex am-gap-2 am-align-items-center am-flex-1 am-min-width-0">
+          <!-- Description -->
+          <div class="am-alert__desc regular-14 am-text-cut">{{ props.description }}</div>
+          <!-- /Description -->
+
+          <!-- Description Tooltip -->
+          <AmTooltip
+            v-if="props.descriptionTooltip"
+            :content="props.descriptionTooltip"
+            placement="top"
+          >
+            <AmIcon :color="getIconColor()" name="question-circle" size="xs" @click.prevent />
+          </AmTooltip>
+          <!-- /Description Tooltip -->
+        </div>
+        <!-- /Description with Tooltip -->
       </div>
       <!-- /Content Description -->
 
       <!-- Content Description (Slot) -->
-      <div
-        v-if="slots.description"
-        class="am-alert__desc regular-14"
-        :class="{ 'am-text-cut': props.truncateText }"
-      >
+      <div v-if="slots.description" class="am-alert__desc regular-14 am-text-cut">
         <slot name="description" />
       </div>
       <!-- /Content Description (Slot) -->
@@ -86,7 +81,6 @@ interface Props {
   descriptionTooltip?: string
   fullWidth?: boolean
   showIcon?: boolean
-  truncateText?: boolean
   action?: () => void
   actionText?: string
 }
@@ -98,7 +92,6 @@ const props = withDefaults(defineProps<Props>(), {
   fullWidth: false,
   showIcon: true,
   descriptionTooltip: undefined,
-  truncateText: false,
   action: undefined,
   actionText: undefined
 })
@@ -263,6 +256,15 @@ const getActionPriority = () => {
   .am-icon {
     height: 16px;
     width: 16px;
+  }
+
+  // Utility classes for proper text truncation
+  .am-flex-1 {
+    flex: 1;
+  }
+
+  .am-min-width-0 {
+    min-width: 0;
   }
 }
 </style>

@@ -6,10 +6,13 @@
 
     <br />
     <div class="am-flex am-flex-direction-column am-gap-24">
-      <AmMultipleSelect v-model="filterValue" :options="filterOptions" :loading="filterLoading" />
-      <AmMultipleSelect v-model="filterValue2" :options="filterOptions2" :loading="filterLoading" />
-      <AmColorPicker v-model="color" />
-      <AmEditor v-model="editorContent" />
+      <AmAlert
+        type="neutral"
+        title="Cron Instruction"
+        description="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+        description-tooltip="Cron Instruction Cron Instruction Cron Instruction Cron Instruction"
+        full-width
+      />
     </div>
   </div>
 </template>
