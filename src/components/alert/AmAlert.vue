@@ -3,6 +3,7 @@
     class="am-alert"
     :class="['am-alert__type__' + props.type, { 'am-alert--full-width': props.fullWidth }]"
   >
+    <!-- Content -->
     <div class="am-alert__content">
       <!-- Content Header -->
       <div v-if="props.title" class="am-alert__content-header">
@@ -21,18 +22,23 @@
       <!-- Content Description -->
       <div
         v-if="props.description && !slots.description"
-        class="am-alert__desc am-flex am-gap-4 am-align-items-center am-flex-1 am-min-width-0"
+        class="am-alert__desc am-flex am-gap-4 am-align-items-start am-flex-1 am-min-width-0"
       >
         <!-- Icon -->
         <div v-if="props.showIcon && !props.title" class="am-alert__icon">
-          <AmIcon :name="getIconName()" :color="getIconColor()" size="xs" />
+          <AmIcon :name="getIconName()" :color="getIconColor()" size="xs" class="am-mt-2" />
         </div>
         <!-- /Icon -->
 
         <!-- Description with Tooltip -->
-        <div class="am-flex am-gap-2 am-align-items-center am-flex-1 am-min-width-0">
+        <div class="am-flex am-gap-2 am-align-items-start am-flex-1 am-min-width-0">
           <!-- Description -->
-          <div class="am-alert__desc regular-14 am-text-cut">{{ props.description }}</div>
+          <div
+            class="am-alert__desc regular-14"
+            :class="{ 'am-text-cut': props.action && props.actionText }"
+          >
+            {{ props.description }}
+          </div>
           <!-- /Description -->
 
           <!-- Description Tooltip -->
@@ -55,6 +61,7 @@
       </div>
       <!-- /Content Description (Slot) -->
     </div>
+    <!-- /Content -->
 
     <!-- Actions -->
     <div v-if="props.action">
@@ -152,7 +159,7 @@ const getActionPriority = () => {
 .am-alert {
   display: inline-flex;
   padding: 16px;
-  align-items: flex-start;
+  align-items: center;
   gap: 8px;
   border-radius: 8px;
   border: 1px solid var(--map-accent-sky-blue-stroke--2);
@@ -160,7 +167,7 @@ const getActionPriority = () => {
   align-self: flex-start;
   box-sizing: border-box;
   justify-content: space-between;
-  align-items: center;
+  max-width: 100%;
 
   $title_and_desc: '.am-alert__title, .am-alert__desc';
   $title: '.am-alert__title';
