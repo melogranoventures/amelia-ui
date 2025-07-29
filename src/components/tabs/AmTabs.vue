@@ -9,12 +9,14 @@
 </template>
 
 <script setup lang="ts">
-
-const props = withDefaults(defineProps<{
-  type?: 'card' | 'border-card' | ''
-}>(), {
-  type: 'card'
-})
+const props = withDefaults(
+  defineProps<{
+    type?: 'card' | 'border-card' | ''
+  }>(),
+  {
+    type: 'card'
+  }
+)
 </script>
 
 <style lang="scss">
@@ -123,8 +125,9 @@ const props = withDefaults(defineProps<{
 
             // Hover
             &:hover {
-              background: linear-gradient(0deg, var(--theme-hover) 0%, var(--theme-hover) 100%),
-              var(--theme-main-danube-o5);
+              background:
+                linear-gradient(0deg, var(--theme-hover) 0%, var(--theme-hover) 100%),
+                var(--theme-main-danube-o5);
             }
 
             // Active
@@ -133,7 +136,7 @@ const props = withDefaults(defineProps<{
               color: var(--map-base-yankees-text-0);
               box-shadow: var(--shadow-sheet);
 
-              // Curved Lines
+              // Curved Lines Base
               &::before,
               &::after {
                 content: '';
@@ -145,16 +148,38 @@ const props = withDefaults(defineProps<{
                 border-radius: 50%;
               }
 
-              // Before
+              // Before (Left Curve)
               &::before {
                 left: -16px;
                 box-shadow: 8px 8px 0 var(--theme-ground-level-1-foreground);
               }
 
-              // After
+              // After (Right Curve)
               &::after {
                 right: -16px;
                 box-shadow: -8px 8px 0 var(--theme-ground-level-1-foreground);
+              }
+
+              // First Tab - Only Right Curve
+              &:first-child {
+                &::before {
+                  display: none;
+                }
+              }
+
+              // Last Tab - Only Left Curve
+              &:last-child {
+                &::after {
+                  display: none;
+                }
+              }
+
+              // Single Tab - No Curves
+              &:first-child:last-child {
+                &::before,
+                &::after {
+                  display: none;
+                }
               }
             }
           }
@@ -196,9 +221,9 @@ const props = withDefaults(defineProps<{
         // Next
         .el-tabs__nav-next {
           background: linear-gradient(
-              to left,
-              var(--theme-ground-level-1-foreground) 40px,
-              transparent
+            to left,
+            var(--theme-ground-level-1-foreground) 40px,
+            transparent
           );
 
           // Before
@@ -210,9 +235,9 @@ const props = withDefaults(defineProps<{
         // Prev
         .el-tabs__nav-prev {
           background: linear-gradient(
-              to right,
-              var(--theme-ground-level-1-foreground) 40px,
-              transparent
+            to right,
+            var(--theme-ground-level-1-foreground) 40px,
+            transparent
           );
 
           // Before
@@ -239,13 +264,7 @@ const props = withDefaults(defineProps<{
         .el-tabs__header {
           // Item
           .el-tabs__item {
-            // Child 2
-            &:nth-child(2) {
-              // Before
-              &::before {
-                display: none;
-              }
-            }
+            // No special rules needed - handled by first-child/last-child logic above
           }
         }
       }
