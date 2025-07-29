@@ -31,7 +31,7 @@
         <!-- /Icon -->
 
         <!-- Description with Tooltip -->
-        <div class="am-flex am-gap-2 am-align-items-start am-flex-1 am-min-width-0">
+        <div class="am-flex am-gap-2 am-align-items-center am-flex-1 am-min-width-0">
           <!-- Description -->
           <div
             class="am-alert__desc regular-14"
