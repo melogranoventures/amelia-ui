@@ -9,7 +9,7 @@
       <div v-if="props.title" class="am-alert__content-header">
         <!-- Icon -->
         <div v-if="props.showIcon" class="am-alert__icon">
-          <AmIcon :name="getIconName()" :color="getIconColor()" size="xs" />
+          <AmIcon :name="getIconName()" :color="getIconColor()" size="xxl" outer-size="18px" />
         </div>
         <!-- /Icon -->
 
@@ -26,17 +26,14 @@
       >
         <!-- Icon -->
         <div v-if="props.showIcon && !props.title" class="am-alert__icon">
-          <AmIcon :name="getIconName()" :color="getIconColor()" size="xs" class="am-mt-2" />
+          <AmIcon :name="getIconName()" :color="getIconColor()" size="xxl" outer-size="18px" />
         </div>
         <!-- /Icon -->
 
         <!-- Description with Tooltip -->
-        <div class="am-flex am-gap-2 am-align-items-center am-flex-1 am-min-width-0">
+        <div class="am-flex am-gap-6 am-align-items-center am-flex-1 am-min-width-0">
           <!-- Description -->
-          <div
-            class="am-alert__desc regular-14"
-            :class="{ 'am-text-cut': props.action && props.actionText }"
-          >
+          <div class="am-alert__desc regular-14">
             {{ props.description }}
           </div>
           <!-- /Description -->
@@ -47,7 +44,12 @@
             :content="props.descriptionTooltip"
             placement="top"
           >
-            <AmIcon :color="getIconColor()" name="question-circle" size="xs" @click.prevent />
+            <AmIcon
+              :color="getIconColor()"
+              name="question-circle"
+              outer-size="16px"
+              @click.prevent
+            />
           </AmTooltip>
           <!-- /Description Tooltip -->
         </div>
@@ -56,7 +58,7 @@
       <!-- /Content Description -->
 
       <!-- Content Description (Slot) -->
-      <div v-if="slots.description" class="am-alert__desc regular-14 am-text-cut">
+      <div v-if="slots.description" class="am-alert__desc regular-14">
         <slot name="description" />
       </div>
       <!-- /Content Description (Slot) -->
@@ -168,6 +170,7 @@ const getActionPriority = () => {
   box-sizing: border-box;
   justify-content: space-between;
   max-width: 100%;
+  flex-wrap: wrap;
 
   $title_and_desc: '.am-alert__title, .am-alert__desc';
   $title: '.am-alert__title';
@@ -182,7 +185,6 @@ const getActionPriority = () => {
 
   // Content
   &__content {
-    flex: 1;
     min-width: 0;
     display: flex;
     flex-direction: column;
@@ -192,8 +194,23 @@ const getActionPriority = () => {
   // Content Header
   &__content-header {
     display: flex;
-    align-items: center;
-    gap: 4px;
+    align-items: flex-start;
+    gap: 6px;
+
+    // Icon
+    .am-alert__icon {
+      margin-top: 1px;
+    }
+  }
+
+  // Content Description
+  &__desc {
+    word-break: break-word;
+
+    // Icon
+    .am-alert__icon {
+      margin-top: 1px;
+    }
   }
 
   // Content
@@ -257,21 +274,6 @@ const getActionPriority = () => {
         color: var(--map-base-yankees-text--1);
       }
     }
-  }
-
-  // Icon
-  .am-icon {
-    height: 16px;
-    width: 16px;
-  }
-
-  // Utility classes for proper text truncation
-  .am-flex-1 {
-    flex: 1;
-  }
-
-  .am-min-width-0 {
-    min-width: 0;
   }
 }
 </style>
