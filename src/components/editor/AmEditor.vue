@@ -173,6 +173,7 @@ import { AmEditorColorExtension } from './extensions/amEditorColorExtension.ts'
 import AmEditorClassExtension from './extensions/amEditorClassExtension.ts'
 import IndentExtension from './extensions/indentExtension.ts'
 import { Span, Div } from './extensions/htmElementsExtension.ts'
+import { HardBreak } from '@tiptap/extension-hard-break'
 import EditorColorPopover from '@/components/editor/components/EditorColorPopover.vue'
 
 const props = defineProps<{ modelValue?: string }>()
@@ -216,9 +217,16 @@ const editor = useEditor({
     }),
     Span,
     Div,
+    HardBreak.extend({
+      addKeyboardShortcuts () {
+        return {
+          Enter: () => this.editor.commands.setHardBreak()
+        }
+      }
+    }),
     Image.configure({
       inline: true,
-      allowBase64: true,
+      allowBase64: true
     }),
     Table,
     TableRow,
