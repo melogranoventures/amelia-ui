@@ -53,7 +53,7 @@
 import type { IconCategory } from '@/types/icon-types'
 
 interface Props {
-  priority?: 'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'white'
+  priority?: 'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'white' | 'yellow'
   type?: 'fill' | 'border' | 'ghost'
   size?: 'l' | 'm' | 'd' | 's' | 'xs' | 'xxs'
   disabled?: boolean
@@ -245,6 +245,14 @@ $type-ghost: '.am-button-action__type__ghost';
       var(--theme-bw-o90),
       $primitive-white,
       $primitive-white
+    ),
+    'yellow': (
+      $primitive-accent-yellow-0,
+      $primitive-base-yankees-1,
+      $primitive-accent-yellow-0,
+      var(--theme-bw-o90),
+      $primitive-accent-yellow-0,
+      $primitive-accent-yellow-0
     )
   );
 
