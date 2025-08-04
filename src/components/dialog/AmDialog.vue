@@ -122,7 +122,8 @@ const calculateDialogHeight = () => {
 .am-dialog {
   display: flex;
   max-width: 100%;
-  padding: 0;
+  padding-top: 0;
+  padding-bottom: 0;
   flex-direction: column;
   align-items: flex-start;
   background-color: var(--theme-ground-level-2-foreground);
@@ -132,7 +133,6 @@ const calculateDialogHeight = () => {
   position: absolute;
   bottom: 0;
   border-radius: 28px 28px 0 0;
-  overflow: hidden;
   min-width: 100%;
 
   @media only screen and (min-width: 783px) and (max-width: 961px) {
@@ -152,8 +152,7 @@ const calculateDialogHeight = () => {
     border-radius: 12px;
     position: relative;
     min-width: unset;
-    padding: 24px 0 0 0;
-
+    padding-top: 24px;
   }
 
   // Element Dialog
@@ -169,14 +168,14 @@ const calculateDialogHeight = () => {
       width: 100%;
       display: flex;
       justify-content: space-between;
-      padding: 0 16px;
+      padding: 0;
       box-sizing: border-box;
       display: flex;
       flex-direction: column;
 
       // Tablet And Up
       @include tablet-and-up {
-        padding: 0 24px;
+        padding: 0 8px;
       }
 
       // Drag Handle
@@ -233,7 +232,6 @@ const calculateDialogHeight = () => {
       box-sizing: border-box;
       color: var(--map-base-yankees-text-0);
       background-color: var(--theme-ground-level-2-foreground);
-      overflow: auto;
       padding-top: 8px;
 
       // Tablet And Up
@@ -244,11 +242,11 @@ const calculateDialogHeight = () => {
 
       // Body
       .am-dialog__body {
-        padding: 0 16px 24px;
+        padding: 0 0 24px;
 
         // Tablet And Up
         @include tablet-and-up {
-          padding: 0 24px 24px;
+          padding: 0 8px 24px;
         }
       }
     }
@@ -258,10 +256,12 @@ const calculateDialogHeight = () => {
       display: flex;
       justify-content: flex-end;
       gap: 12px;
-      width: 100%;
+      width: calc(100% + 32px);
       padding: 12px 16px;
       border-top: 1px solid var(--map-base-danube-stroke--2);
       margin-top: auto;
+      margin-left: -16px;
+      border-radius: 0;
       position: sticky;
       bottom: 0;
       z-index: 2;
@@ -270,6 +270,7 @@ const calculateDialogHeight = () => {
       // Tablet And Up
       @include tablet-and-up {
         padding: 12px 24px 24px;
+        border-radius: 0 0 12px 12px;
       }
 
       // Button

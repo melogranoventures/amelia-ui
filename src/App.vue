@@ -6,8 +6,16 @@
 
     <br />
     <div class="am-flex am-flex-direction-column am-gap-24">
-      <AmEditor v-model="editorContent" />
-      {{ editorContent }}
+      <AmDialog v-model="isDialogOpen">
+        <AmSelect v-model="selectedCountry">
+          <AmOption v-for="country in countries" :key="country.code" :value="country.code" />
+        </AmSelect>
+        <AmPhoneInput v-model="phone" />
+      </AmDialog>
+
+      <AmButtonAction v-model="isDialogOpen" @click="isDialogOpen = true"
+        >Open Dialog</AmButtonAction
+      >
     </div>
   </div>
 </template>
@@ -15,9 +23,14 @@
 <script setup lang="ts">
 import { nextTick, ref } from 'vue'
 
-const editorContent = ref(
-  'Dear <strong>%customer_full_name%</strong>,<br><br>The <strong>%service_name%</strong> appointment                      with <strong>%employee_full_name%</strong> at <strong>%location_address%</strong>, scheduled for                     <strong>%appointment_date_time%</strong> is waiting for a confirmation.<br><br>Thank you for                      choosing our company,<br><strong>%company_name%</strong>'
-)
+const isDialogOpen = ref(false)
+const phone = ref('')
+const selectedCountry = ref('')
+const countries = ref([
+  { code: 'US', name: 'United States' },
+  { code: 'CA', name: 'Canada' },
+  { code: 'GB', name: 'United Kingdom' }
+])
 
 const isDark = ref(false)
 const toggleTheme = () => {
