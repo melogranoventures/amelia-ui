@@ -122,8 +122,7 @@ const calculateDialogHeight = () => {
 .am-dialog {
   display: flex;
   max-width: 100%;
-  padding-top: 0;
-  padding-bottom: 0;
+  padding: 0;
   flex-direction: column;
   align-items: flex-start;
   background-color: var(--theme-ground-level-2-foreground);
@@ -134,6 +133,7 @@ const calculateDialogHeight = () => {
   bottom: 0;
   border-radius: 28px 28px 0 0;
   min-width: 100%;
+  overflow: hidden;
 
   @media only screen and (min-width: 783px) and (max-width: 961px) {
     max-width: calc(100% - 58px);
@@ -152,7 +152,8 @@ const calculateDialogHeight = () => {
     border-radius: 12px;
     position: relative;
     min-width: unset;
-    padding-top: 24px;
+    padding: 24px 16px 0;
+    overflow: visible;
   }
 
   // Element Dialog
@@ -168,7 +169,7 @@ const calculateDialogHeight = () => {
       width: 100%;
       display: flex;
       justify-content: space-between;
-      padding: 0;
+      padding: 0 16px;
       box-sizing: border-box;
       display: flex;
       flex-direction: column;
@@ -233,16 +234,18 @@ const calculateDialogHeight = () => {
       color: var(--map-base-yankees-text-0);
       background-color: var(--theme-ground-level-2-foreground);
       padding-top: 8px;
+      overflow: auto;
 
       // Tablet And Up
       @include tablet-and-up {
         height: initial;
         max-height: unset;
+        overflow: visible;
       }
 
       // Body
       .am-dialog__body {
-        padding: 0 0 24px;
+        padding: 0 16px 24px;
 
         // Tablet And Up
         @include tablet-and-up {
@@ -256,11 +259,10 @@ const calculateDialogHeight = () => {
       display: flex;
       justify-content: flex-end;
       gap: 12px;
-      width: calc(100% + 32px);
+      width: 100%;
       padding: 12px 16px;
       border-top: 1px solid var(--map-base-danube-stroke--2);
       margin-top: auto;
-      margin-left: -16px;
       border-radius: 0;
       position: sticky;
       bottom: 0;
@@ -271,6 +273,8 @@ const calculateDialogHeight = () => {
       @include tablet-and-up {
         padding: 12px 24px 24px;
         border-radius: 0 0 12px 12px;
+        width: calc(100% + 32px);
+        margin-left: -16px;
       }
 
       // Button
