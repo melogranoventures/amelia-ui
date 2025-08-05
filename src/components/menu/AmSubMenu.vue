@@ -102,6 +102,7 @@ const props = withDefaults(defineProps<Props>(), {
       .el-sub-menu__title {
         padding: 12px;
         height: 48px;
+        border-radius: 4px;
         background: transparent;
 
         &:hover {
