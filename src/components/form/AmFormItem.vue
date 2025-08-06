@@ -1017,7 +1017,7 @@ defineExpose({
     &.am-info {
       --am-info-text-color: var(--map-brand-primary-symbol-1);
       --am-info-border-color: var(--theme-accent-sky-blue-o60);
-      --am-info-bgr-color: var(--theme-accent-sky-blue-o10);
+      --am-info-bgr-color: transparent;
     }
   }
 

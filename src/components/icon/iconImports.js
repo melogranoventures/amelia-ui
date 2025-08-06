@@ -112,6 +112,7 @@ import GlobalFillSettings from '@/assets/icons/global/fill/settings.svg?componen
 import GlobalFillSideBar from '@/assets/icons/global/fill/side-bar.svg?component'
 import GlobalFillSmsHistory from '@/assets/icons/global/fill/sms-history.svg?component'
 import GlobalFillSmsPricing from '@/assets/icons/global/fill/sms-pricing.svg?component'
+import GlobalFillSmsSettings from '@/assets/icons/global/fill/sms-settings.svg?component'
 import GlobalFillSort from '@/assets/icons/global/fill/sort.svg?component'
 import GlobalFillSort2 from '@/assets/icons/global/fill/sort-2.svg?component'
 import GlobalFillSortAscending from '@/assets/icons/global/fill/sort-ascending.svg?component'
@@ -259,6 +260,7 @@ import GlobalLineSettings from '@/assets/icons/global/line/settings.svg?componen
 import GlobalLineSideBar from '@/assets/icons/global/line/side-bar.svg?component'
 import GlobalLineSmsHistory from '@/assets/icons/global/line/sms-history.svg?component'
 import GlobalLineSmsPricing from '@/assets/icons/global/line/sms-pricing.svg?component'
+import GlobalLineSmsSettings from '@/assets/icons/global/line/sms-settings.svg?component'
 import GlobalLineSort2 from '@/assets/icons/global/line/sort-2.svg?component'
 import GlobalLineSortAscending from '@/assets/icons/global/line/sort-ascending.svg?component'
 import GlobalLineSortDescending from '@/assets/icons/global/line/sort-descending.svg?component'
@@ -404,6 +406,7 @@ import GlobalOutlineSettings from '@/assets/icons/global/outline/settings.svg?co
 import GlobalOutlineSideBar from '@/assets/icons/global/outline/side-bar.svg?component'
 import GlobalOutlineSmsHistory from '@/assets/icons/global/outline/sms-history.svg?component'
 import GlobalOutlineSmsPricing from '@/assets/icons/global/outline/sms-pricing.svg?component'
+import GlobalOutlineSmsSettings from '@/assets/icons/global/outline/sms-settings.svg?component'
 import GlobalOutlineSort2 from '@/assets/icons/global/outline/sort-2.svg?component'
 import GlobalOutlineSortAscending from '@/assets/icons/global/outline/sort-ascending.svg?component'
 import GlobalOutlineSortDescending from '@/assets/icons/global/outline/sort-descending.svg?component'
@@ -1050,6 +1053,7 @@ export default {
       'side-bar': GlobalFillSideBar,
       'sms-history': GlobalFillSmsHistory,
       'sms-pricing': GlobalFillSmsPricing,
+      'sms-settings': GlobalFillSmsSettings,
       'sort-2': GlobalFillSort2,
       'sort-ascending': GlobalFillSortAscending,
       'sort-descending': GlobalFillSortDescending,
@@ -1197,6 +1201,7 @@ export default {
       'side-bar': GlobalLineSideBar,
       'sms-history': GlobalLineSmsHistory,
       'sms-pricing': GlobalLineSmsPricing,
+      'sms-settings': GlobalLineSmsSettings,
       'sort-2': GlobalLineSort2,
       'sort-ascending': GlobalLineSortAscending,
       'sort-descending': GlobalLineSortDescending,
@@ -1342,6 +1347,7 @@ export default {
       'side-bar': GlobalOutlineSideBar,
       'sms-history': GlobalOutlineSmsHistory,
       'sms-pricing': GlobalOutlineSmsPricing,
+      'sms-settings': GlobalOutlineSmsSettings,
       'sort-2': GlobalOutlineSort2,
       'sort-ascending': GlobalOutlineSortAscending,
       'sort-descending': GlobalOutlineSortDescending,
