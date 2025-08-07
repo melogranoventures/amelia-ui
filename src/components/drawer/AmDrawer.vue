@@ -107,6 +107,7 @@ const onOpen = () => {
 
     // Header
     .el-drawer__header {
+      min-height: 48px;
       padding: 8px 4px;
       margin-bottom: 0;
       display: flex;
@@ -114,6 +115,7 @@ const onOpen = () => {
 
       // Tablet And Up
       @include tablet-and-up {
+        min-height: 36px;
         padding: 24px 24px 16px 24px;
         gap: 8px;
       }
