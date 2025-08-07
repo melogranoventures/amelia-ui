@@ -24,7 +24,7 @@
   @include flipProperty('margin-left', 'margin-right', auto);
 }
 
-@for $i from 0 through 20 {
+@for $i from 0 through 24 {
   $value: $i * 2;
 
   .am-m-#{$value} {

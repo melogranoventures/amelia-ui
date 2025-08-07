@@ -76,6 +76,7 @@
           flex-direction: column;
           gap: 2px;
           padding: 0 16px;
+          height: 100%;
           color: var(--map-base-danube-symbol-2);
 
           // Active, Hover & Focus
@@ -115,6 +116,11 @@
     &.el-menu--vertical:not(.el-menu--collapse):not(.el-menu--popup-container) .am-menu-item {
       padding: 12px;
     }
+  }
+
+  // Force Desktop
+  &:is(.am-force-desktop) .am-menu.el-menu {
+    gap: 4px;
   }
 }
 </style>

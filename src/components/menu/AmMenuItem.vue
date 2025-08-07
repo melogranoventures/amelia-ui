@@ -2,7 +2,7 @@
   <ElMenuItem
     class="am-menu-item"
     v-bind="{ ...$props, ...$attrs }"
-    :class="[!isMobile ? 'regular-16' : 'medium-14', { 'is-invalid': props.isInvalid }]"
+    :class="[!isMobile || hasForceDesktop ? 'regular-16' : 'medium-14', { 'is-invalid': props.isInvalid }]"
   >
     <div class="am-menu-item__content">
       <AmIcon :color="iconColor" :name="props.iconName" :category="props.iconCategory" />
@@ -25,7 +25,7 @@
 
 <script setup lang="ts">
 import type { IconCategory } from '@/types/icon-types'
-import { computed } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import utilResponsive from '@/utils/utilResponsive.ts'
 
 const { isMobile } = utilResponsive()
@@ -43,6 +43,8 @@ const props = withDefaults(defineProps<Props>(), {
   iconCategory: 'global'
 })
 
+const hasForceDesktop = ref(false)
+
 const iconColor = computed(() => {
   if (props.isInvalid) {
     return 'var(--map-status-error-symbol-1)'
@@ -54,65 +56,86 @@ const iconColor = computed(() => {
 
   return 'var(--map-base-danube-fill-3)'
 })
+
+onMounted(() => {
+  const menuWrapper = document.querySelector('.am-menu-wrapper')
+  hasForceDesktop.value = menuWrapper?.classList.contains('am-force-desktop') || false
+})
 </script>
 
 <style lang="scss">
-.am-menu-item {
-  display: flex;
-  gap: 8px;
-  height: 48px;
-  flex: 1;
-  position: relative;
-
-  // Content
-  &__content {
-    flex: 1;
+.am-menu-wrapper {
+  .am-menu-item {
     display: flex;
-    align-items: center;
-    gap: 2px;
-    flex-direction: column;
-    padding: 10px 0 8px;
+    gap: 8px;
+    height: 48px;
+    flex: 1;
+    position: relative;
 
-    // Tablet & Up
-    @include tablet-and-up {
-      flex-direction: row;
-      gap: 8px;
-      padding: 0;
-    }
-
-    // Label
-    &__label {
+    // Content
+    &__content {
       flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      flex-direction: column;
+      padding: 10px 0 8px;
 
       // Tablet & Up
       @include tablet-and-up {
-        display: none;
+        flex-direction: row;
+        gap: 8px;
+        padding: 0;
       }
+
+      // Label
+      &__label {
+        flex: 1;
+
+        // Tablet & Up
+        @include tablet-and-up {
+          display: none;
+        }
+
+        // Desktop Large
+        @include desktop-large {
+          display: block;
+        }
+      }
+    }
+
+    // Error Icon
+    &__error-icon {
+      display: none;
 
       // Desktop Large
       @include desktop-large {
-        display: block;
+        display: flex;
+      }
+    }
+
+    // Invalid
+    &.is-invalid {
+      // Content
+      .am-menu-item__content {
+        // Label
+        &__label {
+          color: var(--map-status-error-symbol-0);
+        }
       }
     }
   }
 
-  // Error Icon
-  &__error-icon {
-    display: none;
+  &:is(.am-force-desktop) {
+    .am-menu-item {
+      &__content {
+        flex-direction: row;
+        gap: 8px;
+        padding: 0;
 
-    // Desktop Large
-    @include desktop-large {
-      display: flex;
-    }
-  }
-
-  // Invalid
-  &.is-invalid {
-    // Content
-    .am-menu-item__content {
-      // Label
-      &__label {
-        color: var(--map-status-error-symbol-0);
+        &__label {
+          display: block;
+        }
       }
     }
   }

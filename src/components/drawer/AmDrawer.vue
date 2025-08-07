@@ -8,7 +8,7 @@
     @open="onOpen"
   >
     <template #header>
-      <div v-if="isMobile || props.showBackButtonAlways" class="am-drawer__back">
+      <div v-if="(isMobile || props.showBackButtonAlways) && !hideBackButton" class="am-drawer__back">
         <AmButtonAction
           priority="secondary"
           type="ghost"
@@ -52,6 +52,7 @@ interface Props {
   modelValue?: boolean
   title: string
   showBackButtonAlways?: boolean
+  hideBackButton?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
