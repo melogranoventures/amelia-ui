@@ -28,11 +28,7 @@ export default defineConfigWithVueTs([
   // Add Vue's flat configuration and TypeScript configurations
   pluginVue.configs['flat/essential'], // Essential Vue rules for flat config
   vueTsConfigs.recommended, // Recommended TypeScript rules
-  ...compat.extends(
-    'eslint:recommended',
-    '@vue/eslint-config-prettier/skip-formatting',
-    'plugin:storybook/recommended'
-  ),
+  ...compat.extends('eslint:recommended', '@vue/eslint-config-prettier/skip-formatting'),
   {
     // General ESLint settings
     ignores: ['node_modules/**', 'dist/**'], // Ignored directories
