@@ -21,7 +21,7 @@
       popper-class="am-input-color__color-picker-popper"
       show-arrow
       :predefine="colorSet"
-      :value-on-clear="valueOnClear"
+      @change="onColorChange"
       @focus="onColorPickerFocus"
     />
   </div>
@@ -41,7 +41,7 @@ const props = withDefaults(
     valueOnClear?: string
   }>(),
   {
-    mode: 'picker',
+    mode: 'picker'
   }
 )
 
@@ -72,6 +72,13 @@ const colorSet = [
 
 const onColorSave = (color: string) => {
   localModelValue.value = color
+}
+
+const onColorChange = (color: string) => {
+  debugger
+  if (props.valueOnClear && !color) {
+    localModelValue.value = props.valueOnClear
+  }
 }
 
 const onColorPickerFocus = () => {

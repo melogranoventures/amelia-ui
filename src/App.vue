@@ -6,19 +6,7 @@
 
     <br />
     <div class="am-flex am-flex-direction-column am-gap-24">
-      <AmDialog v-model="isDialogOpen">
-        <AmSelect v-model="selectedCountry">
-          <AmOption v-for="country in countries" :key="country.code" :value="country.code" />
-        </AmSelect>
-        <AmPhoneInput v-model="phone" />
-      </AmDialog>
-
-      <AmButtonAction v-model="isDialogOpen" @click="isDialogOpen = true"
-        >Open Dialog</AmButtonAction
-      >
-      <AmSelect v-model="selectedCountry">
-        <AmOption v-for="country in countries" :key="country.code" :value="country.code" />
-      </AmSelect>
+      <AmColorPicker v-model="color" :value-on-clear="'#0000FF'" />
     </div>
   </div>
 </template>
@@ -34,6 +22,7 @@ const countries = ref([
   { code: 'CA', name: 'Canada' },
   { code: 'GB', name: 'United Kingdom' }
 ])
+const color = ref('#dd3333')
 
 const isDark = ref(false)
 const toggleTheme = () => {
