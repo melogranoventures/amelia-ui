@@ -1,17 +1,5 @@
-@font-face {
-  font-family: 'icomoon';
-  src: url('@/assets/fonts/icons/icomoon.eot?7g3r6f');
-  src:
-    url('@/assets/fonts/icons/icomoon.eot?7g3r6f#iefix') format('embedded-opentype'),
-    url('@/assets/fonts/icons/icomoon.ttf?7g3r6f') format('truetype'),
-    url('@/assets/fonts/icons/icomoon.woff?7g3r6f') format('woff'),
-    url('@/assets/fonts/icons/icomoon.svg?7g3r6f#icomoon') format('svg');
-  font-weight: normal;
-  font-style: normal;
-  font-display: block;
-}
-
-[class^="am-icon-"], [class*=" am-icon-"] {
+[class^='am-icon-'],
+[class*=' am-icon-'] {
   /* use !important to prevent issues with browser extensions that change fonts */
   font-family: 'icomoon' !important;
   speak: never;
@@ -27,38 +15,38 @@
 }
 
 .am-icon-plus:before {
-  content: "\e90a";
+  content: '\e90a';
 }
 .am-icon-check:before {
-  content: "\e910";
+  content: '\e910';
 }
 .am-icon-close:before {
-  content: "\e900";
+  content: '\e900';
 }
 .am-icon-dots:before {
-  content: "\e901";
+  content: '\e901';
 }
 .am-icon-arrow-left-outline:before {
-  content: "\e902";
+  content: '\e902';
 }
 .am-icon-arrow-right-outline:before {
-  content: "\e903";
+  content: '\e903';
 }
 .am-icon-double-arrow-left:before {
-  content: "\e904";
+  content: '\e904';
 }
 .am-icon-double-arrow-right:before {
-  content: "\e905";
+  content: '\e905';
 }
 .am-icon-arrow-down-outline:before {
-  content: "\e906";
+  content: '\e906';
 }
 .am-icon-arrow-down-fill:before {
-  content: "\e907";
+  content: '\e907';
 }
 .am-icon-close-circle-outline:before {
-  content: "\e908";
+  content: '\e908';
 }
 .am-icon-search:before {
-  content: "\e909";
+  content: '\e909';
 }

@@ -92,6 +92,21 @@ npm run build
 
 This will generate a `dist` directory with the compiled assets, ready for production deployment.
 
+## 📚 Documentation
+
+### Font System
+
+For detailed information about how fonts work in the amelia-ui library and how to manage them, see:
+
+**[📖 Font System Documentation](./FONTS.md)**
+
+This includes:
+
+- How fonts are loaded in the library vs consumer projects
+- Adding new IcoMoon icons
+- Development and production font loading
+- Troubleshooting font issues
+
 ## Adding a New Component
 
 Follow these instructions to add a new component to the project. The new component should be placed in the `src/components` directory, and its name should start with `Am`.
@@ -194,10 +209,12 @@ Depending on the style of the icon, place it in the appropriate subdirectory:
 Before adding the icon, ensure the SVG file follows these formatting rules:
 
 #### ✅ For Fill Icons (`src/icons/{type}/fill`)
+
 - If any element has `fill="color"`, remove the color value and set it to an empty string (`fill=""`).
 - **Do not** add any additional class.
 
 #### ✅ For Line and Outline Icons (`src/icons/{type}/line` and `src/icons/{type}/outline`)
+
 - If any element has `fill="color"`, remove the color value and set it to an empty string (`fill=""`).
 - Add the class `fill-path` to the element.
 - If the `<svg>` file has `stroke="color"`, remove the color value and set it to an empty string (`stroke=""`).
@@ -206,6 +223,7 @@ Before adding the icon, ensure the SVG file follows these formatting rules:
 ### Step 3: Importing the Icon in iconImports.js
 
 After adding the new icon, update the iconImports.js file to include it.
+
 - Ensure that the correct path is used (fill, line, or outline).
 
 ### Step 4: Testing the New Icon
@@ -217,4 +235,5 @@ After following all the above steps, make sure everything works as expected by a
 <AmIcon name="plug" color="blue" type="line" />
 <AmIcon name="plug" color="blue" type="outline" />
 ```
+
 - If the icons appear correctly with the assigned styles, then the process was successful.

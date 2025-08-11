@@ -31,6 +31,15 @@
   font-style: normal;
 }
 
+/* Icomoon Icon Font - Development Only */
+@font-face {
+  font-family: 'icomoon';
+  src: url('@/assets/fonts/icons/icomoon.ttf?7g3r6f') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
 /* Default Font */
 html,
 body,

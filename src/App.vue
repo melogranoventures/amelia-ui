@@ -16,6 +16,9 @@
       <AmButtonAction v-model="isDialogOpen" @click="isDialogOpen = true"
         >Open Dialog</AmButtonAction
       >
+      <AmSelect v-model="selectedCountry">
+        <AmOption v-for="country in countries" :key="country.code" :value="country.code" />
+      </AmSelect>
     </div>
   </div>
 </template>
