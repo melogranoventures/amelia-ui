@@ -913,6 +913,7 @@ import IntegrationsApple from '@/assets/icons/integrations/apple.svg?component'
 import IntegrationsAppleDark from '@/assets/icons/integrations/apple-dark.svg?component'
 import IntegrationsMeta from '@/assets/icons/integrations/meta.svg?component'
 import IntegrationsFacebook from '@/assets/icons/integrations/facebook.svg?component'
+import IntegrationsEnvato from '@/assets/icons/integrations/envato.svg?component'
 
 export default {
   integrations: {
@@ -924,6 +925,7 @@ export default {
     timezone: IntegrationsTimezone,
     deposit: IntegrationsDeposit,
     api: IntegrationsApi,
+    envato: IntegrationsEnvato,
   },
   'integrations-keep-colors': {
     'facebook-pixel': IntegrationsFacebookPixel,

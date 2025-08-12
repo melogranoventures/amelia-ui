@@ -1,10 +1,24 @@
 <template>
   <div class="am-menu-wrapper">
-    <ElMenu class="am-menu" v-bind="{ ...$props, ...$attrs }">
+    <ElMenu ref="elMenuRef" class="am-menu" v-bind="{ ...$props, ...$attrs }">
       <slot />
     </ElMenu>
   </div>
 </template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const elMenuRef = ref()
+
+const open = () => {
+  elMenuRef.value?.open()
+}
+
+defineExpose({
+  open
+})
+</script>
 
 <style lang="scss">
 // Menu Wrapper

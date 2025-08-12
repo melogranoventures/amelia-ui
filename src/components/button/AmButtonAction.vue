@@ -53,7 +53,7 @@
 import type { IconCategory } from '@/types/icon-types'
 
 interface Props {
-  priority?: 'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'white' | 'yellow'
+  priority?: 'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'white' | 'yellow' | 'envato'
   type?: 'fill' | 'border' | 'ghost'
   size?: 'l' | 'm' | 'd' | 's' | 'xs' | 'xxs'
   disabled?: boolean
@@ -253,6 +253,14 @@ $type-ghost: '.am-button-action__type__ghost';
       var(--theme-bw-o90),
       $primitive-accent-yellow-0,
       $primitive-accent-yellow-0
+    ),
+    'envato': (
+      rgba(141, 180, 82, 1),
+      $primitive-white,
+      rgba(141, 180, 82, 1),
+      var(--theme-bw-o90),
+      rgba(101, 133, 52, 1),
+      rgba(101, 133, 52, 1)
     )
   );
 
