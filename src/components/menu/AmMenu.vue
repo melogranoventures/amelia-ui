@@ -11,8 +11,8 @@ import { ref } from 'vue'
 
 const elMenuRef = ref()
 
-const open = () => {
-  elMenuRef.value?.open()
+const open = (index: string) => {
+  elMenuRef.value?.open(index)
 }
 
 defineExpose({
