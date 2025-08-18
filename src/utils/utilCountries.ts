@@ -66,6 +66,7 @@ const utilCountries = () => {
     ER: 'eri',
     ES: 'esp',
     ET: 'eth',
+    EU: 'eur',
     FI: 'fin',
     FJ: 'fji',
     FK: 'flk',
