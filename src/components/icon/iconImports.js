@@ -723,6 +723,7 @@ import FlagsEsh from '@/assets/icons/flags/esh.svg?component'
 import FlagsEsp from '@/assets/icons/flags/esp.svg?component'
 import FlagsEst from '@/assets/icons/flags/est.svg?component'
 import FlagsEth from '@/assets/icons/flags/eth.svg?component'
+import FlagsEur from '@/assets/icons/flags/eur.svg?component'
 import FlagsFin from '@/assets/icons/flags/fin.svg?component'
 import FlagsFji from '@/assets/icons/flags/fji.svg?component'
 import FlagsFlk from '@/assets/icons/flags/flk.svg?component'
@@ -1671,6 +1672,7 @@ export default {
     esp: FlagsEsp,
     est: FlagsEst,
     eth: FlagsEth,
+    eur: FlagsEur,
     fin: FlagsFin,
     fji: FlagsFji,
     flk: FlagsFlk,
