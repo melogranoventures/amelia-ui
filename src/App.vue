@@ -7,6 +7,12 @@
     <br />
     <div class="am-flex am-flex-direction-column am-gap-24">
       <AmColorPicker v-model="color" :value-on-clear="'#0000FF'" />
+      <AmCheckbox
+        v-model="isChecked"
+        label="Checkbox"
+        description="Lorem ipsum dolor sit amet"
+        tooltip="Lorem ipsum dolor sit amet"
+      />
     </div>
   </div>
 </template>
@@ -23,6 +29,8 @@ const countries = ref([
   { code: 'GB', name: 'United Kingdom' }
 ])
 const color = ref('#dd3333')
+
+const isChecked = ref(false)
 
 const isDark = ref(false)
 const toggleTheme = () => {

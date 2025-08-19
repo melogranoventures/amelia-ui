@@ -1,30 +1,35 @@
 <template>
   <div class="am-checkbox" :class="[props.labelPosition === 'left' ? 'label-left' : 'label-right']">
-    <ElCheckbox
-      v-if="$slots.default"
-      v-model="localModelValue"
-      v-bind="{ ...$props, ...$attrs }"
-      @input="(eventValue: string | number | boolean) => $emit('input', eventValue)"
-      @change="(eventValue: string | number | boolean) => $emit('change', eventValue)"
-    >
-      <slot />
-    </ElCheckbox>
-    <ElCheckbox
-      v-else
-      v-model="localModelValue"
-      v-bind="{ ...$props, ...$attrs }"
-      @input="(eventValue: string | number | boolean) => $emit('input', eventValue)"
-      @change="(eventValue: string | number | boolean) => $emit('change', eventValue)"
-    />
-    <AmTooltip v-if="props.tooltip" :content="props.tooltip" raw-content placement="top">
-      <AmIcon
-        name="question-circle"
-        type="outline"
-        size="xs"
-        color="var(--map-base-danube-symbol-2)"
-        @click.prevent
+    <div class="am-checkbox__content">
+      <ElCheckbox
+        v-if="$slots.default"
+        v-model="localModelValue"
+        v-bind="{ ...$props, ...$attrs }"
+        @input="(eventValue: string | number | boolean) => $emit('input', eventValue)"
+        @change="(eventValue: string | number | boolean) => $emit('change', eventValue)"
+      >
+        <slot />
+      </ElCheckbox>
+      <ElCheckbox
+        v-else
+        v-model="localModelValue"
+        v-bind="{ ...$props, ...$attrs }"
+        @input="(eventValue: string | number | boolean) => $emit('input', eventValue)"
+        @change="(eventValue: string | number | boolean) => $emit('change', eventValue)"
       />
-    </AmTooltip>
+      <AmTooltip v-if="props.tooltip" :content="props.tooltip" raw-content placement="top">
+        <AmIcon
+          name="question-circle"
+          type="outline"
+          size="xs"
+          color="var(--map-base-danube-symbol-2)"
+          @click.prevent
+        />
+      </AmTooltip>
+    </div>
+    <span v-if="props.description" class="am-checkbox__description regular-14 text-secondary">
+      {{ props.description }}
+    </span>
   </div>
 </template>
 
@@ -35,6 +40,7 @@ interface Props {
   modelValue?: string | number | boolean
   labelPosition?: 'right' | 'left'
   tooltip?: string
+  description?: string
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -60,8 +66,14 @@ $el: '.el-checkbox';
 .am-checkbox {
   -webkit-tap-highlight-color: transparent;
   display: flex;
-  gap: 4px;
-  align-items: center;
+  flex-direction: column;
+
+  // Content
+  &__content {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+  }
 
   // Element Checkbox
   #{$el} {
@@ -247,6 +259,18 @@ $el: '.el-checkbox';
         order: 1;
       }
     }
+
+    // Description
+    .am-checkbox__description {
+      @include flipProperty('margin-left', 'margin-right', 0);
+    }
+  }
+
+  // Description
+  &__description {
+    font-size: 12px;
+    color: var(--map-base-yankees-text-1);
+    @include flipProperty('margin-left', 'margin-right', 28px);
   }
 }
 </style>

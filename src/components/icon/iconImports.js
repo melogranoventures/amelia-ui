@@ -56,6 +56,7 @@ import GlobalFillFolder from '@/assets/icons/global/fill/folder.svg?component'
 import GlobalFillGift from '@/assets/icons/global/fill/gift.svg?component'
 import GlobalFillGlobe from '@/assets/icons/global/fill/globe.svg?component'
 import GlobalFillGridView from '@/assets/icons/global/fill/grid-view.svg?component'
+import GlobalFillGroupEvents from '@/assets/icons/global/fill/group-events.svg?component'
 import GlobalFillHome from '@/assets/icons/global/fill/home.svg?component'
 import GlobalFillImageAdd from '@/assets/icons/global/fill/image-add.svg?component'
 import GlobalFillImageEdit from '@/assets/icons/global/fill/image-edit.svg?component'
@@ -209,6 +210,7 @@ import GlobalLineFolder from '@/assets/icons/global/line/folder.svg?component'
 import GlobalLineGift from '@/assets/icons/global/line/gift.svg?component'
 import GlobalLineGlobe from '@/assets/icons/global/line/globe.svg?component'
 import GlobalLineGridView from '@/assets/icons/global/line/grid-view.svg?component'
+import GlobalLineGroupEvents from '@/assets/icons/global/line/group-events.svg?component'
 import GlobalLineHome from '@/assets/icons/global/line/home.svg?component'
 import GlobalLineImageAdd from '@/assets/icons/global/line/image-add.svg?component'
 import GlobalLineImageEdit from '@/assets/icons/global/line/image-edit.svg?component'
@@ -354,6 +356,7 @@ import GlobalOutlineFolder from '@/assets/icons/global/outline/folder.svg?compon
 import GlobalOutlineGift from '@/assets/icons/global/outline/gift.svg?component'
 import GlobalOutlineGlobe from '@/assets/icons/global/outline/globe.svg?component'
 import GlobalOutlineGridView from '@/assets/icons/global/outline/grid-view.svg?component'
+import GlobalOutlineGroupEvents from '@/assets/icons/global/outline/group-events.svg?component'
 import GlobalOutlineHome from '@/assets/icons/global/outline/home.svg?component'
 import GlobalOutlineImageAdd from '@/assets/icons/global/outline/image-add.svg?component'
 import GlobalOutlineImageEdit from '@/assets/icons/global/outline/image-edit.svg?component'
@@ -999,6 +1002,7 @@ export default {
       gift: GlobalFillGift,
       globe: GlobalFillGlobe,
       'grid-view': GlobalFillGridView,
+      'group-events': GlobalFillGroupEvents,
       home: GlobalFillHome,
       'image-add': GlobalFillImageAdd,
       'image-edit': GlobalFillImageEdit,
@@ -1152,6 +1156,7 @@ export default {
       gift: GlobalLineGift,
       globe: GlobalLineGlobe,
       'grid-view': GlobalLineGridView,
+      'group-events': GlobalLineGroupEvents,
       home: GlobalLineHome,
       'image-add': GlobalLineImageAdd,
       'image-edit': GlobalLineImageEdit,
@@ -1297,6 +1302,7 @@ export default {
       gift: GlobalOutlineGift,
       globe: GlobalOutlineGlobe,
       'grid-view': GlobalOutlineGridView,
+      'group-events': GlobalOutlineGroupEvents,
       home: GlobalOutlineHome,
       'image-add': GlobalOutlineImageAdd,
       'image-edit': GlobalOutlineImageEdit,
