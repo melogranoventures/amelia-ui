@@ -163,6 +163,12 @@ defineExpose({
         .el-select__placeholder {
           display: flex;
           color: var(--map-base-yankees-text-0);
+
+          span {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+          }
         }
 
         // Input
