@@ -253,6 +253,14 @@ const handleChange = (value: unknown) => {
       .el-cascader-menu {
         color: var(--map-base-yankees-text-0);
         border-right: none;
+        min-width: 176px;
+        max-width: 176px;
+
+        // Tablet & Up
+        @include tablet-and-up {
+          min-width: 180px;
+          max-width: 320px;
+        }
 
         // Element Cascader Menu Wrap
         .el-cascader-menu__wrap {
