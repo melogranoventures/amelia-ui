@@ -35,9 +35,9 @@
                   <AmCheckbox v-model="checkAll" :indeterminate="isIndeterminate" />
                 </div>
                 <div class="am-table__actions__content">
-                  <span class="medium-12 text-secondary">{{
-                    t('close')
-                  }}</span>
+                  <span class="medium-12 text-secondary">
+                    {{ t('red_count_selected', { count: checkedCount }) }}
+                  </span>
                   <AmPopover
                     :visible="deleteConfirmationVisible"
                     placement="bottom"
@@ -320,7 +320,7 @@ interface ScrollbarRef {
   getWrapRef: () => HTMLElement
 }
 
-const t = inject('$t', (key: string) => key)
+const t = inject<(key: string, ...args: unknown[]) => string>('$t', (key: string) => key)
 
 const props = withDefaults(defineProps<Props>(), {
   isLoading: false,

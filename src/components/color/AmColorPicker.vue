@@ -18,7 +18,7 @@
       v-if="mode === 'picker'"
       v-model="localModelValue"
       ref="colorPickerRef"
-      popper-class="am-input-color__color-picker-popper"
+      :popper-class="`am-input-color__color-picker-popper ${props.popperBackground}`"
       show-arrow
       :predefine="colorSet"
       @change="onColorChange"
@@ -39,9 +39,11 @@ const props = withDefaults(
     modelValue: string
     mode?: 'popover' | 'picker'
     valueOnClear?: string
+    popperBackground?: 'level-2-foreground' | 'level-1-foreground'
   }>(),
   {
-    mode: 'picker'
+    mode: 'picker',
+    popperBackground: 'level-2-foreground'
   }
 )
 
@@ -149,6 +151,16 @@ const onColorPickerFocus = () => {
     background: var(--theme-ground-level-2-foreground) !important;
     width: 308px;
 
+    // Level 1 Foreground
+    &.level-1-foreground {
+      background: var(--theme-ground-level-1-foreground) !important;
+    }
+
+    // Level 2 Foreground
+    &.level-2-foreground {
+      background: var(--theme-ground-level-2-foreground) !important;
+    }
+
     // Left & Right
     &[data-popper-placement^='left'],
     &[data-popper-placement^='right'] {
@@ -242,7 +254,14 @@ const onColorPickerFocus = () => {
       }
     }
 
-    // Arrow
+    // Level 1 Foreground Arrow
+    &.level-1-foreground .el-popper__arrow:before {
+      background: var(--theme-ground-level-1-foreground) !important;
+      border-color: var(--theme-ground-level-1-foreground) !important;
+    }
+
+    // Level 2 Foreground Arrow
+    &.level-2-foreground .el-popper__arrow:before,
     .el-popper__arrow:before {
       background: var(--theme-ground-level-2-foreground) !important;
       border-color: var(--theme-ground-level-2-foreground) !important;
