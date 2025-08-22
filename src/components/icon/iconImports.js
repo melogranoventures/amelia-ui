@@ -599,7 +599,6 @@ import OnlineChannelsLessonSpace from '@/assets/icons/online-channels/lesson-spa
 import OnlineChannelsMsTeams from '@/assets/icons/online-channels/ms-teams.svg?component'
 import OnlineChannelsWordpress from '@/assets/icons/online-channels/wordpress.svg?component'
 import OnlineChannelsZoom from '@/assets/icons/online-channels/zoom.svg?component'
-import OnlineChannelsWebhooks from '@/assets/icons/online-channels/webhooks.svg?component'
 import OnlineChannelsBuddyBoss from '@/assets/icons/online-channels/buddyboss.svg?component'
 
 // Calendars Icons
@@ -651,7 +650,6 @@ import PaymentMethodsWoocommerce from '@/assets/icons/payment-methods/woocommerc
 import PaymentMethodsMyCred from '@/assets/icons/payment-methods/mycred.svg?component'
 import PaymentMethodsSquare from '@/assets/icons/payment-methods/square.svg?component'
 import PaymentMethodsWoocommerceNew from '@/assets/icons/payment-methods/woocommerce-new.svg?component'
-
 
 // Flags Icons
 import FlagsAbk from '@/assets/icons/flags/abk.svg?component'
@@ -898,51 +896,53 @@ import FlagsZmb from '@/assets/icons/flags/zmb.svg?component'
 import FlagsZwe from '@/assets/icons/flags/zwe.svg?component'
 
 // Integrations
-import IntegrationsResources from '@/assets/icons/integrations/resources.svg?component'
-import IntegrationsTaxes from '@/assets/icons/integrations/taxes.svg?component'
-import IntegrationsRecurring from '@/assets/icons/integrations/recurring.svg?component'
-import IntegrationsCustomPricing from '@/assets/icons/integrations/custom-pricing.svg?component'
-import IntegrationsCustomDuration from '@/assets/icons/integrations/custom-duration.svg?component'
-import IntegrationsTimezone from '@/assets/icons/integrations/timezone.svg?component'
-import IntegrationsDeposit from '@/assets/icons/integrations/deposit.svg?component'
-import IntegrationsSmtp from '@/assets/icons/integrations/smtp.svg?component'
 import IntegrationsApi from '@/assets/icons/integrations/api.svg?component'
+import IntegrationsApple from '@/assets/icons/integrations/apple.svg?component'
+import IntegrationsAppleDark from '@/assets/icons/integrations/apple-dark.svg?component'
+import IntegrationsCustomDuration from '@/assets/icons/integrations/custom-duration.svg?component'
+import IntegrationsCustomPricing from '@/assets/icons/integrations/custom-pricing.svg?component'
+import IntegrationsDeposit from '@/assets/icons/integrations/deposit.svg?component'
+import IntegrationsEnvato from '@/assets/icons/integrations/envato.svg?component'
+import IntegrationsFacebook from '@/assets/icons/integrations/facebook.svg?component'
 import IntegrationsFacebookPixel from '@/assets/icons/integrations/facebook-pixel.svg?component'
 import IntegrationsGoogle from '@/assets/icons/integrations/google.svg?component'
 import IntegrationsGoogleAnalytics from '@/assets/icons/integrations/google-analytics.svg?component'
-import IntegrationsWhatsapp from '@/assets/icons/integrations/whatsapp.svg?component'
-import IntegrationsRecaptcha from '@/assets/icons/integrations/recaptcha.svg?component'
-import IntegrationsMicrosoft from '@/assets/icons/integrations/microsoft.svg?component'
-import IntegrationsApple from '@/assets/icons/integrations/apple.svg?component'
-import IntegrationsAppleDark from '@/assets/icons/integrations/apple-dark.svg?component'
 import IntegrationsMeta from '@/assets/icons/integrations/meta.svg?component'
-import IntegrationsFacebook from '@/assets/icons/integrations/facebook.svg?component'
-import IntegrationsEnvato from '@/assets/icons/integrations/envato.svg?component'
+import IntegrationsMicrosoft from '@/assets/icons/integrations/microsoft.svg?component'
+import IntegrationsRecaptcha from '@/assets/icons/integrations/recaptcha.svg?component'
+import IntegrationsRecurring from '@/assets/icons/integrations/recurring.svg?component'
+import IntegrationsResources from '@/assets/icons/integrations/resources.svg?component'
+import IntegrationsSmtp from '@/assets/icons/integrations/smtp.svg?component'
+import IntegrationsTaxes from '@/assets/icons/integrations/taxes.svg?component'
+import IntegrationsTimezone from '@/assets/icons/integrations/timezone.svg?component'
+import IntegrationsWebhooks from '@/assets/icons/integrations/webhooks.svg?component'
+import IntegrationsWhatsapp from '@/assets/icons/integrations/whatsapp.svg?component'
 
 export default {
   integrations: {
+    api: IntegrationsApi,
+    'custom-duration': IntegrationsCustomDuration,
+    'custom-pricing': IntegrationsCustomPricing,
+    deposit: IntegrationsDeposit,
+    envato: IntegrationsEnvato,
     recurring: IntegrationsRecurring,
     resources: IntegrationsResources,
+    smtp: IntegrationsSmtp,
     taxes: IntegrationsTaxes,
-    'custom-pricing': IntegrationsCustomPricing,
-    'custom-duration': IntegrationsCustomDuration,
     timezone: IntegrationsTimezone,
-    deposit: IntegrationsDeposit,
-    api: IntegrationsApi,
-    envato: IntegrationsEnvato,
+    webhooks: IntegrationsWebhooks
   },
   'integrations-keep-colors': {
+    apple: IntegrationsApple,
+    'apple-dark': IntegrationsAppleDark,
+    facebook: IntegrationsFacebook,
     'facebook-pixel': IntegrationsFacebookPixel,
     google: IntegrationsGoogle,
     'google-analytics': IntegrationsGoogleAnalytics,
-    whatsapp: IntegrationsWhatsapp,
-    recaptcha: IntegrationsRecaptcha,
-    microsoft: IntegrationsMicrosoft,
-    apple: IntegrationsApple,
-    'apple-dark': IntegrationsAppleDark,
     meta: IntegrationsMeta,
-    facebook: IntegrationsFacebook,
-    smtp: IntegrationsSmtp,
+    microsoft: IntegrationsMicrosoft,
+    recaptcha: IntegrationsRecaptcha,
+    whatsapp: IntegrationsWhatsapp
   },
   global: {
     fill: {
@@ -1099,7 +1099,7 @@ export default {
       whatsapp: GlobalFillWhatsapp,
       'widgets-2': GlobalFillWidgets2,
       widgets: GlobalFillWidgets,
-      'radio-circle': GlobalFillRadioCircle,
+      'radio-circle': GlobalFillRadioCircle
     },
     linear: {
       star: GlobalLinearStar
@@ -1549,8 +1549,7 @@ export default {
     instagram: OnlineChannelsInstagram,
     wordpress: OnlineChannelsWordpress,
     zoom: OnlineChannelsZoom,
-    webhooks: OnlineChannelsWebhooks,
-    'buddy-boss': OnlineChannelsBuddyBoss,
+    'buddy-boss': OnlineChannelsBuddyBoss
   },
   calendars: {
     'google-calendar': CalendarsGoogleCalendar,
@@ -1600,7 +1599,7 @@ export default {
     woocommerce: PaymentMethodsWoocommerce,
     myCred: PaymentMethodsMyCred,
     square: PaymentMethodsSquare,
-    'woocommerce-new': PaymentMethodsWoocommerceNew,
+    'woocommerce-new': PaymentMethodsWoocommerceNew
   },
   flags: {
     abk: FlagsAbk,
