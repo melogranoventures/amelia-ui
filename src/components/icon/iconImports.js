@@ -917,6 +917,8 @@ import IntegrationsTaxes from '@/assets/icons/integrations/taxes.svg?component'
 import IntegrationsTimezone from '@/assets/icons/integrations/timezone.svg?component'
 import IntegrationsWebhooks from '@/assets/icons/integrations/webhooks.svg?component'
 import IntegrationsWhatsapp from '@/assets/icons/integrations/whatsapp.svg?component'
+import IntegrationsPhpmailer from '@/assets/icons/integrations/phpmailer.svg?component'
+import IntegrationsMailgun from '@/assets/icons/integrations/mailgun.svg?component'
 
 export default {
   integrations: {
@@ -930,7 +932,7 @@ export default {
     smtp: IntegrationsSmtp,
     taxes: IntegrationsTaxes,
     timezone: IntegrationsTimezone,
-    webhooks: IntegrationsWebhooks
+    webhooks: IntegrationsWebhooks,
   },
   'integrations-keep-colors': {
     apple: IntegrationsApple,
@@ -942,7 +944,9 @@ export default {
     meta: IntegrationsMeta,
     microsoft: IntegrationsMicrosoft,
     recaptcha: IntegrationsRecaptcha,
-    whatsapp: IntegrationsWhatsapp
+    whatsapp: IntegrationsWhatsapp,
+    phpmailer: IntegrationsPhpmailer,
+    mailgun: IntegrationsMailgun,
   },
   global: {
     fill: {
