@@ -4,6 +4,7 @@
     ref="popoverRef"
     :width="showUrlInput ? 475 : 200"
     :placement="showUrlInput ? 'bottom-end' : 'bottom'"
+    :popper-background="props.popperBackground"
     @hide="onHide"
   >
     <template v-if="!showUrlInput">
@@ -52,9 +53,14 @@ import AmButtonAction from '@/components/button/AmButtonAction.vue'
 import type { UploadFile } from 'element-plus'
 import AmInput from '@/components/input/AmInput.vue'
 
-const props = defineProps<{
+interface Props {
   editor: Editor
-}>()
+  popperBackground?: 'level-2-foreground' | 'level-1-foreground'
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  popperBackground: 'level-2-foreground'
+})
 
 const popoverRef = ref(null)
 const showUrlInput = ref<boolean>(false)
@@ -72,12 +78,17 @@ const applyImageUrl = () => {
 }
 
 const readFileDataUrl = (file: File): Promise<string> => {
+  if (typeof FileReader === 'undefined') {
+    return Promise.reject(new Error('FileReader not supported'))
+  }
+
   const reader = new FileReader()
 
   return new Promise((resolve, reject) => {
-    reader.onload = (readerEvent: ProgressEvent<FileReader>) => {
-      if (readerEvent.target?.result) {
-        resolve(readerEvent.target.result as string)
+    reader.onload = (readerEvent: Event) => {
+      const target = readerEvent.target as FileReader
+      if (target?.result) {
+        resolve(target.result as string)
       } else {
         reject(new Error('Failed to read file'))
       }

@@ -1,6 +1,7 @@
 <template>
   <AmDropdown
     trigger="click"
+    :popper-background="props.popperBackground"
     @command="toggleHeading"
     @visible-change="(value: boolean) => (isVisible = value)"
   >
@@ -37,9 +38,14 @@ import { Editor, getAttributes } from '@tiptap/vue-3'
 import type { Level } from '@tiptap/extension-heading'
 import { inject, ref, type Ref } from 'vue'
 
-const props = defineProps<{
+interface Props {
   editor: Editor
-}>()
+  popperBackground?: 'level-2-foreground' | 'level-1-foreground'
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  popperBackground: 'level-2-foreground'
+})
 
 const t = inject('$t', (key: string) => key)
 

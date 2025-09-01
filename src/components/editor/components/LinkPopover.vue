@@ -1,5 +1,12 @@
 <template>
-  <AmPopover trigger="click" ref="popoverRef" :width="200" @show="onShow" @hide="onHide">
+  <AmPopover
+    trigger="click"
+    ref="popoverRef"
+    :width="200"
+    :popper-background="props.popperBackground"
+    @show="onShow"
+    @hide="onHide"
+  >
     <div class="am-flex am-gap-8">
       <AmInput placeholder="Enter Link" v-model="href" autofocus />
       <AmButtonAction
@@ -42,9 +49,14 @@ import AmCheckbox from '@/components/checkbox/AmCheckbox.vue'
 import AmButtonOption from '@/components/button/AmButtonOption.vue'
 import AmButtonAction from '@/components/button/AmButtonAction.vue'
 
-const props = defineProps<{
+interface Props {
   editor: Editor
-}>()
+  popperBackground?: 'level-2-foreground' | 'level-1-foreground'
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  popperBackground: 'level-2-foreground'
+})
 
 const popoverRef = ref(null)
 const href = ref<string>('')
@@ -69,7 +81,9 @@ const unlink = () => {
 }
 
 const openLink = () => {
-  window.open(href.value, '_blank')
+  if (typeof window !== 'undefined') {
+    window.open(href.value, '_blank')
+  }
 }
 
 const onShow = () => {

@@ -6,13 +6,7 @@
 
     <br />
     <div class="am-flex am-flex-direction-column am-gap-24">
-      <AmColorPicker v-model="color" :value-on-clear="'#0000FF'" />
-      <AmCheckbox
-        v-model="isChecked"
-        label="Checkbox"
-        description="Lorem ipsum dolor sit amet"
-        tooltip="Lorem ipsum dolor sit amet"
-      />
+      <AmEditor v-model="editor" :popper-background="popperBackground" />
     </div>
   </div>
 </template>
@@ -29,7 +23,8 @@ const countries = ref([
   { code: 'GB', name: 'United Kingdom' }
 ])
 const color = ref('#dd3333')
-
+const editor = ref('')
+const popperBackground = ref('level-1-foreground')
 const isChecked = ref(false)
 
 const isDark = ref(false)
@@ -55,6 +50,6 @@ const toggleTheme = () => {
 
 <style>
 body.am-theme-dark {
-  background-color: #161e27;
+  background-color: var(--theme-ground-level-2-foreground);
 }
 </style>

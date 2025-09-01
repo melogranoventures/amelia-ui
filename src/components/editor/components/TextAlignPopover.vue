@@ -1,5 +1,5 @@
 <template>
-  <AmPopover ref="popoverRef" trigger="click" width="auto">
+  <AmPopover ref="popoverRef" trigger="click" width="auto" :popper-background="popperBackground">
     <template #reference>
       <AmButtonOption
         size="s"
@@ -53,6 +53,7 @@ import { type Ref, ref } from 'vue'
 
 const props = defineProps<{
   editor: Editor
+  popperBackground?: 'level-2-foreground' | 'level-1-foreground'
 }>()
 
 const popoverRef: Ref = ref(null)

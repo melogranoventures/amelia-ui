@@ -2,6 +2,7 @@
   <AmDropdown
     ref="dropdownRef"
     trigger="click"
+    :popper-background="props.popperBackground"
     @command="setFontFamily"
     @visible-change="(value: boolean) => (isVisible = value)"
   >
@@ -33,9 +34,14 @@
 import { Editor, getMarkAttributes } from '@tiptap/vue-3'
 import { type Ref, ref } from 'vue'
 
-const props = defineProps<{
+interface Props {
   editor: Editor
-}>()
+  popperBackground?: 'level-2-foreground' | 'level-1-foreground'
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  popperBackground: 'level-2-foreground'
+})
 
 const fonts = ['Inter', 'Comic Sans MS', 'Sans Serif', 'serif', 'monospace', 'cursive']
 const dropdownRef: Ref = ref(null)

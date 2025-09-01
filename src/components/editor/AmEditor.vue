@@ -107,9 +107,13 @@
         @click="editor.chain().focus().indent().run()"
       />
 
-      <TextAlignPopover :editor="editor" />
+      <TextAlignPopover :editor="editor" :popper-background="props.popperBackground" />
 
-      <EditorColorPopover :editor="editor" text-style-property="color">
+      <EditorColorPopover
+        :editor="editor"
+        text-style-property="color"
+        :popper-background="props.popperBackground"
+      >
         <template #reference>
           <AmButtonOption
             size="s"
@@ -120,7 +124,11 @@
         </template>
       </EditorColorPopover>
 
-      <EditorColorPopover :editor="editor" text-style-property="backgroundColor">
+      <EditorColorPopover
+        :editor="editor"
+        text-style-property="backgroundColor"
+        :popper-background="props.popperBackground"
+      >
         <template #reference>
           <AmButtonOption
             size="s"
@@ -131,13 +139,13 @@
         </template>
       </EditorColorPopover>
 
-      <HeadingPopover :editor="editor" />
+      <HeadingPopover :editor="editor" :popper-background="props.popperBackground" />
 
-      <FontFamilyPopover :editor="editor" />
+      <FontFamilyPopover :editor="editor" :popper-background="props.popperBackground" />
 
-      <LinkPopover :editor="editor" />
+      <LinkPopover :editor="editor" :popper-background="props.popperBackground" />
 
-      <ImagePopover :editor="editor" />
+      <ImagePopover :editor="editor" :popper-background="props.popperBackground" />
     </div>
   </div>
 </template>
@@ -176,7 +184,10 @@ import { Span, Div } from './extensions/htmElementsExtension.ts'
 import { HardBreak } from '@tiptap/extension-hard-break'
 import EditorColorPopover from '@/components/editor/components/EditorColorPopover.vue'
 
-const props = defineProps<{ modelValue?: string }>()
+const props = defineProps<{
+  modelValue?: string
+  popperBackground?: 'level-2-foreground' | 'level-1-foreground'
+}>()
 
 const emit = defineEmits(['update:modelValue', 'input'])
 
@@ -218,7 +229,7 @@ const editor = useEditor({
     Span,
     Div,
     HardBreak.extend({
-      addKeyboardShortcuts () {
+      addKeyboardShortcuts() {
         return {
           Enter: () => this.editor.commands.setHardBreak()
         }
