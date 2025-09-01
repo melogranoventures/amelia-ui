@@ -105,16 +105,6 @@ const localModelValue = computed({
   },
   set(value) {
     emit('update:modelValue', value)
-    nextTick(() => {
-      const datePickerInput = amDatePickerRef.value.querySelector('.el-input__inner')
-      const dateRangePickerInputs = amDatePickerRef.value.querySelectorAll('.el-range-input')
-
-      if (datePickerInput) {
-        datePickerInput.blur()
-      } else if (dateRangePickerInputs.length) {
-        dateRangePickerInputs.forEach((input: { blur: () => void }) => input.blur())
-      }
-    })
   }
 })
 

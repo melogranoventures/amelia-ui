@@ -6,12 +6,15 @@
 
     <br />
     <div class="am-flex am-flex-direction-column am-gap-24">
-      <AmEditor v-model="editor" :popper-background="popperBackground" />
+      <AmDatePicker v-model="date" type="daterange" value-format="YYYY-MM-DD" />
+      <AmDatePicker v-model="date2" value-format="YYYY-MM-DD" />
+      <ElDatePicker v-model="date" type="daterange" value-format="YYYY-MM-DD" />
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
+import { ElDatePicker } from 'element-plus'
 import { nextTick, ref } from 'vue'
 
 const isDialogOpen = ref(false)
@@ -26,6 +29,8 @@ const color = ref('#dd3333')
 const editor = ref('')
 const popperBackground = ref('level-1-foreground')
 const isChecked = ref(false)
+const date = ref('')
+const date2 = ref('')
 
 const isDark = ref(false)
 const toggleTheme = () => {
