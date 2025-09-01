@@ -17,18 +17,6 @@
 import { ElDatePicker } from 'element-plus'
 import { nextTick, ref } from 'vue'
 
-const isDialogOpen = ref(false)
-const phone = ref('')
-const selectedCountry = ref('')
-const countries = ref([
-  { code: 'US', name: 'United States' },
-  { code: 'CA', name: 'Canada' },
-  { code: 'GB', name: 'United Kingdom' }
-])
-const color = ref('#dd3333')
-const editor = ref('')
-const popperBackground = ref('level-1-foreground')
-const isChecked = ref(false)
 const date = ref('')
 const date2 = ref('')
 

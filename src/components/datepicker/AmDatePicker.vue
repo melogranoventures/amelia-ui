@@ -10,6 +10,7 @@
             : localModelValue,
           'is-clearable': props.clearable
         }"
+        ref="elDatePickerRef"
         v-bind="{ ...$props, ...$attrs }"
         :popper-class="`am-date-picker-popper ${props.type === 'daterange' ? 'am-date-range-popper' : ''} ${props.popperBackground}`"
         :popper-options="{ placement: 'bottom-start' }"
@@ -24,7 +25,6 @@
             return [baseClass, loadingClass].filter(Boolean).join(' ')
           }
         "
-        @change="() => emit('change', localModelValue)"
       />
     </ElConfigProvider>
   </div>
@@ -61,6 +61,7 @@ interface Props {
   rangeSeparator?: string
   loading?: boolean
   cellClassName?: (date: Date) => string
+  valueFormat?: string
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -75,6 +76,7 @@ const props = withDefaults(defineProps<Props>(), {
 const emit = defineEmits(['update:modelValue', 'change'])
 
 const amDatePickerRef = ref()
+const elDatePickerRef = ref()
 
 const prefixIconComponent = props.prefixIcon
   ? shallowRef({
@@ -104,6 +106,20 @@ const localModelValue = computed({
     return props.modelValue
   },
   set(value) {
+    const currentValue = props.modelValue
+
+    if (Array.isArray(value) && Array.isArray(currentValue)) {
+      if (value.length === currentValue.length && value.every((v, i) => v === currentValue[i])) {
+        return
+      }
+    } else if (value === currentValue) {
+      return
+    }
+
+    nextTick(() => {
+      elDatePickerRef.value.blur()
+    })
+
     emit('update:modelValue', value)
   }
 })
