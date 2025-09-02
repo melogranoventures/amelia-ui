@@ -6,7 +6,12 @@
 
     <br />
     <div class="am-flex am-flex-direction-column am-gap-24">
-      <AmDatePicker v-model="date" type="daterange" value-format="YYYY-MM-DD" />
+      <AmDatePicker
+        v-model="date"
+        type="daterange"
+        value-format="YYYY-MM-DD"
+        @change="onChangeDate"
+      />
       <AmDatePicker v-model="date2" value-format="YYYY-MM-DD" />
       <ElDatePicker v-model="date" type="daterange" value-format="YYYY-MM-DD" />
     </div>
@@ -30,6 +35,10 @@ const toggleTheme = () => {
       document.body.classList.remove('am-theme-dark')
     }
   })
+}
+
+const onChangeDate = (date: string[]) => {
+  console.log('date', date)
 }
 </script>
 

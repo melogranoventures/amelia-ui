@@ -1,5 +1,11 @@
 <template>
-  <div class="am-checkbox" :class="[props.labelPosition === 'left' ? 'label-left' : 'label-right']">
+  <div
+    class="am-checkbox"
+    :class="[
+      props.labelPosition === 'left' ? 'label-left' : 'label-right',
+      props.fullWidth ? 'full-width' : ''
+    ]"
+  >
     <div class="am-checkbox__content">
       <ElCheckbox
         v-if="$slots.default"
@@ -41,10 +47,12 @@ interface Props {
   labelPosition?: 'right' | 'left'
   tooltip?: string
   description?: string
+  fullWidth?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  labelPosition: 'right'
+  labelPosition: 'right',
+  fullWidth: false
 })
 
 const emit = defineEmits(['update:modelValue', 'input', 'change'])
@@ -271,6 +279,14 @@ $el: '.el-checkbox';
     font-size: 12px;
     color: var(--map-base-yankees-text-1);
     @include flipProperty('margin-left', 'margin-right', 28px);
+  }
+
+  // Full Width
+  &.full-width {
+    // Element Checkbox
+    .el-checkbox {
+      width: 100%;
+    }
   }
 }
 </style>

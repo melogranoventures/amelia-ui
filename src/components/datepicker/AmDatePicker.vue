@@ -25,6 +25,7 @@
             return [baseClass, loadingClass].filter(Boolean).join(' ')
           }
         "
+        @change="() => emit('change', localModelValue)"
       />
     </ElConfigProvider>
   </div>
