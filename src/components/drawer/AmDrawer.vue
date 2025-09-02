@@ -8,7 +8,10 @@
     @open="onOpen"
   >
     <template #header>
-      <div v-if="(isMobile || props.showBackButtonAlways) && !hideBackButton" class="am-drawer__back">
+      <div
+        v-if="(isMobile || props.showBackButtonAlways) && !hideBackButton"
+        class="am-drawer__back"
+      >
         <AmButtonAction
           priority="secondary"
           type="ghost"
@@ -74,7 +77,7 @@ const localModelValue = computed({
 })
 
 const computedSize = computed(() => {
-  return isMobile.value ? '100%' : 600
+  return isMobile.value ? '100%' : 624
 })
 
 const onOpen = () => {
@@ -83,106 +86,126 @@ const onOpen = () => {
 </script>
 
 <style lang="scss">
-// Drawer
-.am-drawer {
-  // Element Drawer
-  &.el-drawer {
-    background: var(--theme-ground-level-2-background);
-    height: 100%;
+// Drawer Splitter
+.el-drawer-splitter {
+  // Tablet And Up
+  @include tablet-and-up {
+    height: calc(100% - 32px);
+    top: 32px;
+  }
 
+  // Splitter Panel
+  .el-splitter-panel {
+    overflow: unset;
+  }
+
+  // Second Splitter Panel
+  .el-splitter-panel:nth-child(3) {
     // Tablet And Up
     @include tablet-and-up {
-      border-radius: 16px;
-      box-shadow: var(--shadow-300);
       margin: 24px;
-      height: calc(100% - 80px);
-      top: 32px;
     }
+  }
 
-    // WordPress Tabled Width
-    @media (min-width: 768px) and (max-width: 782px) {
-      height: calc(100% - 92px);
-      top: 46px;
-    }
-
-    // Header
-    .el-drawer__header {
-      min-height: 48px;
-      padding: 8px 4px;
-      margin-bottom: 0;
-      display: flex;
-      gap: 4px;
+  // Drawer
+  .am-drawer {
+    // Element Drawer
+    &.el-drawer {
+      background: var(--theme-ground-level-2-background);
+      height: 100%;
 
       // Tablet And Up
       @include tablet-and-up {
-        min-height: 36px;
-        padding: 24px 24px 16px 24px;
-        gap: 8px;
+        border-radius: 16px;
+        box-shadow: var(--shadow-300);
+        top: 32px;
       }
 
-      // Title Mobile
-      .am-drawer__title-mobile {
-        display: block;
-        flex: 1;
+      // WordPress Tabled Width
+      @media (min-width: 768px) and (max-width: 782px) {
+        height: calc(100% - 92px);
+        top: 46px;
+      }
+
+      // Header
+      .el-drawer__header {
+        min-height: 48px;
+        padding: 8px 4px;
+        margin-bottom: 0;
+        display: flex;
+        gap: 4px;
 
         // Tablet And Up
         @include tablet-and-up {
-          display: none;
+          min-height: 36px;
+          padding: 24px 24px 16px 24px;
+          gap: 8px;
         }
-      }
 
-      // Title Tablet And Up
-      .am-drawer__title-tablet-and-up {
-        display: none;
-
-        // Tablet And Up
-        @include tablet-and-up {
+        // Title Mobile
+        .am-drawer__title-mobile {
           display: block;
           flex: 1;
+
+          // Tablet And Up
+          @include tablet-and-up {
+            display: none;
+          }
         }
-      }
 
-      // Back
-      .am-drawer__back {
-        display: flex;
-        flex: none;
-      }
+        // Title Tablet And Up
+        .am-drawer__title-tablet-and-up {
+          display: none;
 
-      // Close
-      .am-drawer__close {
-        display: none;
+          // Tablet And Up
+          @include tablet-and-up {
+            display: block;
+            flex: 1;
+          }
+        }
 
-        // Tablet And Up
-        @include tablet-and-up {
+        // Back
+        .am-drawer__back {
           display: flex;
+          flex: none;
         }
-      }
-    }
 
-    // Body
-    .el-drawer__body {
-      padding: 0;
+        // Close
+        .am-drawer__close {
+          display: none;
 
-      // Tablet And Up
-      @include tablet-and-up {
-        padding: 0 8px 24px 24px;
-
-        // Scrollbar
-        > .el-scrollbar {
-          // Scrollbar Wrap
-          > .el-scrollbar__wrap {
-            margin-right: 16px;
+          // Tablet And Up
+          @include tablet-and-up {
+            display: flex;
           }
         }
       }
 
-      // Scrollbar View
-      .el-scrollbar__view {
-        // First Div
-        > div:first-child {
-          display: flex;
-          flex-direction: column;
-          gap: 8px;
+      // Body
+      .el-drawer__body {
+        padding: 0;
+
+        // Tablet And Up
+        @include tablet-and-up {
+          padding: 0 8px 24px 24px;
+
+          // Scrollbar
+          > .el-scrollbar {
+            // Scrollbar Wrap
+            > .el-scrollbar__wrap {
+              margin-right: 16px;
+            }
+          }
+        }
+
+        // Scrollbar View
+        .el-scrollbar__view {
+          // First Div
+          > div:first-child {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+          }
         }
       }
     }
