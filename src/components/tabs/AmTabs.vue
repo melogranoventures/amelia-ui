@@ -61,10 +61,6 @@ const props = withDefaults(
         &:hover {
           color: var(--map-brand-primary-symbol-0);
         }
-
-        span {
-          padding: 0 16px;
-        }
       }
     }
   }
