@@ -6,14 +6,7 @@
 
     <br />
     <div class="am-flex am-flex-direction-column am-gap-24">
-      <AmDatePicker
-        v-model="date"
-        type="daterange"
-        value-format="YYYY-MM-DD"
-        @change="onChangeDate"
-      />
-      <AmDatePicker v-model="date2" value-format="YYYY-MM-DD" />
-      <ElDatePicker v-model="date" type="daterange" value-format="YYYY-MM-DD" />
+      <AmColorPicker v-model="color" />
     </div>
   </div>
 </template>
@@ -24,6 +17,7 @@ import { nextTick, ref } from 'vue'
 
 const date = ref('')
 const date2 = ref('')
+const color = ref(null)
 
 const isDark = ref(false)
 const toggleTheme = () => {

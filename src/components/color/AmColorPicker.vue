@@ -77,7 +77,6 @@ const onColorSave = (color: string) => {
 }
 
 const onColorChange = (color: string) => {
-  debugger
   if (props.valueOnClear && !color) {
     localModelValue.value = props.valueOnClear
   }
@@ -89,14 +88,16 @@ const onColorPickerFocus = () => {
     if (picker) {
       // Select all poppers, not just the first one
       const poppers = document.querySelectorAll('.am-input-color__color-picker-popper')
+      console.log(poppers)
       poppers.forEach((popper) => {
         const elInput = popper.querySelector('.el-input')
         if (elInput && !elInput.classList.contains('am-input')) {
           elInput.classList.add('am-input')
           elInput.classList.add('am-input__size__d')
+          elInput.classList.add('am-width-100')
           elInput.classList.remove('el-input--small')
         }
-        const buttons = popper.querySelectorAll('.el-color-dropdown__btns button')
+        const buttons = popper.querySelectorAll('.el-button')
         buttons.forEach((btn, i) => {
           btn.className = ''
           if (i === 0) {
@@ -106,12 +107,14 @@ const onColorPickerFocus = () => {
               'am-button-action__type__fill',
               'am-button-action__size__d'
             )
+            btn.textContent = t('clear')
           } else if (i === 1) {
             btn.classList.add(
               'am-button-action',
               'am-button-action__priority__primary',
               'am-button-action__type__fill',
-              'am-button-action__size__d'
+              'am-button-action__size__d',
+              'am-ml-12'
             )
             btn.textContent = t('save')
           }
@@ -150,6 +153,24 @@ const onColorPickerFocus = () => {
     padding: 16px !important;
     background: var(--theme-ground-level-2-foreground) !important;
     width: 308px;
+
+    // Color Picker Panel
+    .el-color-picker-panel {
+      background: transparent;
+      padding: 0;
+      width: 100%;
+
+      // Footer
+      &__footer {
+        flex-direction: column;
+        gap: 16px;
+
+        // Input
+        .el-input {
+          width: 100%;
+        }
+      }
+    }
 
     // Level 1 Foreground
     &.level-1-foreground {
@@ -231,26 +252,6 @@ const onColorPickerFocus = () => {
         > div {
           border-radius: 50%;
         }
-      }
-    }
-
-    // Input & Buttons
-    .el-color-dropdown__btns {
-      margin-top: 16px;
-      display: flex;
-      flex-wrap: wrap;
-      row-gap: 16px;
-      column-gap: 12px;
-      justify-content: flex-end;
-
-      // Input
-      .el-color-dropdown__value {
-        width: 100%;
-      }
-
-      // OK Button
-      .el-color-dropdown__btn {
-        margin: 0;
       }
     }
 
