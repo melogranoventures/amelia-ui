@@ -107,7 +107,7 @@ const onColorPickerFocus = () => {
               'am-button-action__type__fill',
               'am-button-action__size__d'
             )
-            btn.textContent = t('clear')
+            btn.textContent = t('red_clear')
           } else if (i === 1) {
             btn.classList.add(
               'am-button-action',
