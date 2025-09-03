@@ -155,7 +155,7 @@ const prefixIconColorWhenActiveComputed = computed(() => {
     &.el-input__wrapper {
       display: flex;
       border-radius: 8px;
-      box-shadow: none;
+      box-shadow: none !important;
       padding: 0 12px;
       border: 1px solid var(--map-base-danube-stroke-1);
       overflow: hidden;
