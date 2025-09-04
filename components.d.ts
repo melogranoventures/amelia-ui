@@ -113,7 +113,6 @@ declare module 'vue' {
     HeadingPopover: typeof import('./src/components/editor/components/HeadingPopover.vue')['default']
     ImagePopover: typeof import('./src/components/editor/components/ImagePopover.vue')['default']
     LinkPopover: typeof import('./src/components/editor/components/LinkPopover.vue')['default']
-    MazPhoneNumberInput: typeof import('maz-ui/components/MazPhoneNumberInput')['default']
     TextAlignPopover: typeof import('./src/components/editor/components/TextAlignPopover.vue')['default']
   }
 }

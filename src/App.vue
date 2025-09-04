@@ -5,9 +5,12 @@
     </AmButtonOption>
 
     <br />
-    <div class="am-flex am-flex-direction-column am-gap-24">
-      <AmColorPicker v-model="color" />
+    <div class="am-flex am-gap-24">
+      <AmFormItem label="Phone">
+        <AmPhoneInput v-model="phone1" class="am-flex-1" />
+      </AmFormItem>
     </div>
+    v-mode {{ phone1 }}
   </div>
 </template>
 
@@ -18,6 +21,7 @@ import { nextTick, ref } from 'vue'
 const date = ref('')
 const date2 = ref('')
 const color = ref(null)
+const phone1 = ref('+381637111346')
 
 const isDark = ref(false)
 const toggleTheme = () => {

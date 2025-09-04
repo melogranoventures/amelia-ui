@@ -120,7 +120,7 @@ let resizeObserver: ResizeObserver | null = null
 let mutationDisabledClassObserver: MutationObserver | null = null
 let mutationVisibleChangeObserver: MutationObserver | null = null
 
-onMounted(() => {
+onMounted(async () => {
   const input = formItem.value?.querySelector('.el-input__inner') as HTMLInputElement | null
 
   if (input) {
@@ -154,11 +154,10 @@ onMounted(() => {
     }
   }
 
-  const phoneInput = formItem.value?.querySelector(
-    '.m-phone-input .m-input-input'
-  ) as HTMLInputElement | null
+  const phoneInput = formItem.value?.querySelector('.vti__input') as HTMLInputElement | null
 
   if (phoneInput) {
+    await nextTick()
     checkPhoneValue(phoneInput)
   }
 
@@ -408,6 +407,14 @@ const updateHasValue = () => {
 const onLabelClick = () => {
   if (props.inputRef?.focus) {
     props.inputRef.focus()
+  } else {
+    // Fallback: try to focus input directly if no inputRef is provided
+    const input = formItem.value?.querySelector(
+      '.el-input__inner, .el-textarea__inner, .vti__input'
+    )
+    if (input && 'focus' in input && typeof (input as any).focus === 'function') {
+      ;(input as any).focus()
+    }
   }
 }
 
@@ -473,7 +480,7 @@ defineExpose({
         // Hover
         &:hover:not(.is-filled) .el-input__wrapper,
         &:hover .el-select__wrapper,
-        &:hover .am-phone-input.m-phone-number-input .m-input .m-input-wrapper {
+        &:hover .am-phone-input .vue-tel-input {
           border-color: var(--map-brand-primary-stroke-0);
         }
       }
@@ -514,11 +521,7 @@ defineExpose({
       // Hover via Label
       &:hover + .el-form-item__content :not(.is-filled) .el-input__wrapper,
       &:hover + .el-form-item__content .el-select__wrapper,
-      &:hover
-        + .el-form-item__content
-        .am-phone-input.m-phone-number-input
-        .m-input
-        .m-input-wrapper {
+      &:hover + .el-form-item__content .am-phone-input .vue-tel-input {
         border-color: var(--map-brand-primary-stroke-0);
       }
     }
@@ -564,7 +567,7 @@ defineExpose({
         > div:nth-child(1) {
           .el-input__wrapper,
           .el-select__wrapper,
-          .am-phone-input.m-phone-number-input .m-input .m-input-wrapper {
+          .am-phone-input .vue-tel-input {
             border-color: var(--map-base-yankees-text--1) !important;
           }
         }
@@ -871,7 +874,7 @@ defineExpose({
     }
 
     // Phone Input
-    .am-phone-input.m-phone-number-input .m-input .m-input-wrapper {
+    .am-phone-input .vue-tel-input {
       border-color: var(--map-status-error-stroke-2);
     }
 

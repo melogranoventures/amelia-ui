@@ -1,398 +1,494 @@
 <template>
-  <MazPhoneNumberInput
-    v-model="localModelValue"
-    class="am-phone-input"
-    v-bind="{ ...$props, ...$attrs }"
-    :fetch-country="fetchCountry"
-    label=""
-    show-code-on-list
-    :ignored-countries="['AC', 'GP', 'MF', 'CX', 'KN', 'WF', 'YT', 'RE', 'SH', 'PM']"
-    :translations="{
-      phoneInput: {
-        example: ''
-      }
-    }"
-    @blur="onBlur()"
-  >
-    <template #no-results>
-      <div class="am-flex am-gap-8 am-flex-direction-column am-align-items-center am-px-16 am-py-8">
-        <span class="medium-14">{{ t('no_search_data') }}</span>
-        <span class="regular-12 text-align-center">
-          {{ t('red_try_adjusting_search') }}
-        </span>
-      </div>
-    </template>
-    <template #selector-flag="{ countryCode }">
-      <AmIcon :category="'flags'" size="l" :name="getThreeLetterCode(countryCode)" />
-    </template>
-    <template #country-list-flag="{ countryCode }">
-      <AmIcon :category="'flags'" size="l" :name="getThreeLetterCode(countryCode)" />
-    </template>
-  </MazPhoneNumberInput>
+  <div class="am-phone-input">
+    <VueTelInput
+      ref="vueTelRef"
+      v-model="localModelValue"
+      :input-options="{
+        placeholder: isInputFocused ? examplePhoneNumber : ''
+      }"
+      :ignored-countries="[
+        'AC',
+        'GP',
+        'MF',
+        'CX',
+        'KN',
+        'WF',
+        'YT',
+        'RE',
+        'SH',
+        'PM',
+        'IO',
+        'CC',
+        'GF',
+        'NC',
+        'PS',
+        'SJ',
+        'EH'
+      ]"
+      mode="national"
+      :valid-characters-only="true"
+      @focus="onInputFocus"
+      @blur="onInputBlur"
+      @country-changed="onCountryChanged"
+      @open="onDropdownOpen"
+      @close="onDropdownClose"
+      @on-input="onInput"
+    >
+      <template #arrow-icon>
+        <AmIcon category="arrows" name="arrow-down" color="var(--map-base-danube-symbol-2)" />
+      </template>
+    </VueTelInput>
+    <div class="am-phone-input__flag" v-if="selectedCountryCode">
+      <AmIcon
+        :category="'flags'"
+        size="l"
+        :name="getThreeLetterCode(selectedCountryCode.toUpperCase())"
+      />
+    </div>
+  </div>
 </template>
 
 <script setup lang="ts">
-import { computed, inject } from 'vue'
-import 'maz-ui/styles'
+import { VueTelInput } from 'vue-tel-input'
+import { computed, ref, nextTick, createApp, onUnmounted, onBeforeMount } from 'vue'
+import { parsePhoneNumberFromString, getExampleNumber, type CountryCode } from 'libphonenumber-js'
+import examples from 'libphonenumber-js/mobile/examples'
 import AmIcon from '../icon/AmIcon.vue'
 import utilCountries from '@/utils/utilCountries.ts'
-
 const { getThreeLetterCode } = utilCountries()
 
 interface Props {
   modelValue?: string | undefined
-  fetchCountry?: boolean
   popperBackground?: 'level-2-foreground' | 'level-1-foreground'
 }
 
-const t = inject('$t', (key: string) => key)
-
 const props = withDefaults(defineProps<Props>(), {
-  fetchCountry: true,
   popperBackground: 'level-2-foreground'
 })
 
-const emit = defineEmits(['update:modelValue', 'blur'])
+const emit = defineEmits(['update:modelValue', 'update'])
+
+const selectedCountryCode = ref<string>('')
+const vueTelRef = ref<InstanceType<typeof VueTelInput> | null>(null)
+const mountedIcons = ref<{ app: ReturnType<typeof createApp>; element: unknown }[]>([])
+const internalValue = ref<string>('')
+const manuallySelectedCountry = ref<string>('')
+const isInputFocused = ref<boolean>(false)
 
 const localModelValue = computed({
   get() {
-    return props.modelValue
+    return internalValue.value
   },
   set(value) {
-    emit('update:modelValue', value)
+    internalValue.value = value
   }
 })
-
-const onBlur = () => {
-  emit('blur')
-}
 
 const popperBackgroundColor = computed(() => {
   return props.popperBackground === 'level-2-foreground'
     ? 'var(--theme-ground-level-2-foreground)'
     : 'var(--theme-ground-level-1-foreground)'
 })
+
+// Get example phone number for the selected country
+const examplePhoneNumber = computed(() => {
+  if (!selectedCountryCode.value) return ''
+
+  try {
+    const exampleNumber = getExampleNumber(selectedCountryCode.value as CountryCode, examples)
+    if (exampleNumber) {
+      return exampleNumber.formatNational()
+    }
+  } catch {
+    console.warn(`No example available for country: ${selectedCountryCode.value}`)
+  }
+
+  return ''
+})
+
+const onCountryChanged = (country: { iso2: string }) => {
+  selectedCountryCode.value = country.iso2
+  manuallySelectedCountry.value = country.iso2
+}
+
+const onDropdownOpen = () => {
+  nextTick(() => {
+    replaceFlagsInDropdown()
+  })
+}
+
+const onDropdownClose = () => {
+  cleanUpMountedIcons()
+}
+
+const onInputFocus = () => {
+  isInputFocused.value = true
+}
+
+const onInputBlur = () => {
+  isInputFocused.value = false
+}
+
+const onInput = (
+  value: string,
+  phoneObject: { country: string; valid: boolean; number: string }
+) => {
+  // If user manually selected a country, prioritize it over auto-detection
+  // Only update if there's no manually selected country or if the number is long enough to be confident
+  if (manuallySelectedCountry.value) {
+    // Keep manually selected country unless the number is clearly from another country
+    // and is long enough to be confident (more than 6 digits)
+    if (
+      phoneObject.country &&
+      phoneObject.country !== manuallySelectedCountry.value &&
+      value.length > 6
+    ) {
+      selectedCountryCode.value = phoneObject.country
+      manuallySelectedCountry.value = '' // Clear manual selection if auto-detection is confident
+    } else {
+      selectedCountryCode.value = manuallySelectedCountry.value
+    }
+  } else if (phoneObject.country) {
+    selectedCountryCode.value = phoneObject.country
+  }
+
+  // Use phoneObject.number which is the full international number without spaces
+  const internationalNumber = phoneObject.number
+
+  // Emit the full international number (with + and country code, no spaces)
+  emit('update:modelValue', internationalNumber)
+  emit('update', { countryCode: selectedCountryCode.value, isValid: phoneObject.valid })
+}
+
+const replaceFlagsInDropdown = async () => {
+  await nextTick()
+
+  cleanUpMountedIcons()
+  mountedIcons.value = []
+
+  if (typeof globalThis === 'undefined' || !globalThis.document) return
+
+  const flagElements = globalThis.document.querySelectorAll('.vti__dropdown-list .vti__flag')
+
+  flagElements.forEach((flagElement) => {
+    const classList = Array.from(flagElement.classList)
+    const countryCode = classList.find((cls) => cls !== 'vti__flag' && cls.length === 2)
+
+    if (countryCode && !flagElement.querySelector('.am-dropdown-flag-replacement')) {
+      const threeLetterCode = getThreeLetterCode(countryCode.toUpperCase())
+
+      // Only create icon if we have a valid three letter code
+      if (threeLetterCode) {
+        // Hide the original flag
+        const htmlElement = flagElement as unknown as { style: { display: string } }
+        htmlElement.style.display = 'none'
+
+        // Create container for AmIcon
+        const iconContainer = globalThis.document.createElement('div')
+        iconContainer.className = 'am-dropdown-flag-replacement'
+        iconContainer.style.cssText = `
+          display: inline-block;
+          width: 24px;
+          height: 24px;
+        `
+
+        // Create Vue app instance for the AmIcon
+        const iconApp = createApp(AmIcon, {
+          category: 'flags',
+          size: 'l',
+          name: threeLetterCode
+        })
+
+        // Mount the icon
+        iconApp.mount(iconContainer)
+
+        // Insert the icon container after the original flag
+        flagElement.parentNode?.insertBefore(iconContainer, flagElement.nextSibling)
+
+        // Store reference for cleanup
+        mountedIcons.value.push({ app: iconApp, element: iconContainer })
+      } else {
+        // If no three letter code found, just hide the original flag
+        const htmlElement = flagElement as unknown as { style: { display: string } }
+        htmlElement.style.display = 'none'
+      }
+    }
+  })
+}
+
+const cleanUpMountedIcons = () => {
+  mountedIcons.value.forEach(({ app, element }) => {
+    try {
+      app.unmount()
+      if (element && typeof (element as { remove?: () => void }).remove === 'function') {
+        ;(element as { remove: () => void }).remove()
+      }
+    } catch (error) {
+      console.warn('Error cleaning up mounted icon:', error)
+    }
+  })
+}
+
+const convertInternationalToNational = (internationalNumber: string) => {
+  if (!internationalNumber.startsWith('+')) return null
+
+  try {
+    const phoneNumber = parsePhoneNumberFromString(internationalNumber)
+
+    if (phoneNumber && phoneNumber.country) {
+      const nationalFormatted = phoneNumber.format('NATIONAL')
+
+      return {
+        nationalFormatted,
+        countryCode: phoneNumber.country
+      }
+    }
+  } catch (error) {
+    console.warn('Error parsing phone number:', error)
+  }
+
+  return null
+}
+
+onBeforeMount(() => {
+  // Handle initial conversion from international to national format
+  if (props.modelValue) {
+    const conversion = convertInternationalToNational(props.modelValue)
+    if (conversion) {
+      // Set the national formatted value for VueTelInput
+      internalValue.value = conversion.nationalFormatted
+      selectedCountryCode.value = conversion.countryCode
+    }
+  }
+
+  // Fallback: get active country from vue-tel-input if not set
+  const vueTelInstance = vueTelRef.value
+  if (
+    vueTelInstance &&
+    'activeCountry' in vueTelInstance &&
+    vueTelInstance.activeCountry &&
+    !selectedCountryCode.value
+  ) {
+    const activeCountry = vueTelInstance.activeCountry as { iso2: string }
+    selectedCountryCode.value = activeCountry.iso2
+  }
+})
+
+onUnmounted(() => {
+  cleanUpMountedIcons()
+})
+
+const focus = () => {
+  const input = vueTelRef.value?.$el?.querySelector('.vti__input')
+  if (input && 'focus' in input && typeof input.focus === 'function') {
+    input.focus()
+  }
+}
+
+defineExpose({
+  focus
+})
 </script>
 
 <style lang="scss">
 // Phone Input
 .am-phone-input {
-  // Moz Phone Number Input
-  &.m-phone-number-input {
-    flex-direction: row !important;
+  position: relative;
+  display: flex;
+  align-items: center;
 
-    // Hover
-    &:hover {
-      // Phone Input & Country Selector Input
-      .m-phone-input,
-      .m-country-selector .m-select-input {
-        // Input Wrapper
-        .m-input-wrapper {
-          border-color: var(--map-brand-primary-stroke-0) !important;
-        }
-      }
+  // Vue Tel Input
+  .vue-tel-input {
+    height: 40px;
+    border-radius: 8px;
+    box-shadow: none !important;
+    border: 1px solid var(--map-base-danube-stroke-1);
+    flex: 1;
+    display: flex;
+
+    // Border Primary
+    &:focus-within,
+    &:hover,
+    &:active {
+      border-color: var(--map-brand-primary-stroke-0);
     }
 
-    // Common Input (Country Selector & Phone Input)
-    .m-input {
-      height: 40px;
+    // Dropdown
+    .vti__dropdown {
+      display: flex;
+      flex-direction: column;
+      align-content: center;
+      justify-content: center;
+      position: relative;
+      cursor: pointer;
+      outline: none;
 
-      // Input Wrapper
-      .m-input-wrapper {
-        border-width: 1px;
-        border-color: var(--map-base-danube-stroke-1);
-        border-radius: 0px;
-        background-color: transparent;
+      // Selection
+      .vti__selection {
+        display: flex;
+        align-items: center;
+        gap: 4px;
 
-        // Input Wrapper Input
-        .m-input-wrapper-input {
-          height: 38px;
-
-          // Native Input
-          input {
-            font-size: 16px;
-            font-style: normal;
-            font-weight: 400;
-            padding: 0 12px 0 4px;
-            color: var(--map-base-yankees-text-0);
-            box-shadow: none;
-            outline: none;
-
-            // RTL
-            @include rtl {
-              padding: 0 4px 0 12px;
-            }
-          }
-
-          // Input Label
-          .m-input-label {
-            display: none;
-          }
-        }
-      }
-    }
-
-    // Country Selector
-    .m-country-selector {
-      min-width: inherit !important;
-
-      // Select
-      .m-country-selector__select {
-        width: 64px !important;
-
-        // Input
-        .m-input {
-          // Select Input
-          &.m-select-input {
-            width: 64px;
-
-            // Input Wrapper
-            .m-input-wrapper {
-              @include flipProperty('border-bottom-left-radius', 'border-bottom-right-radius', 8px);
-              @include flipProperty('border-top-left-radius', 'border-top-right-radius', 8px);
-              @include flipProperty('border-right', 'border-left', none);
-
-              // Input Wrapper Input
-              .m-input-wrapper-input {
-                // Native Input
-                input {
-                  width: 0;
-                  padding: 0 !important;
-                }
-              }
-
-              // Arrow
-              .m-input-wrapper-right {
-                padding: 0;
-
-                // Button
-                button {
-                  padding: 0;
-                  transition: var(--el-transition-duration);
-                  outline: none;
-
-                  // Svg
-                  svg {
-                    display: none;
-                  }
-
-                  // Before
-                  &:before {
-                    color: var(--map-base-danube-symbol-2);
-                    font-size: 24px;
-                    width: 24px;
-                    height: 24px;
-                    line-height: normal;
-                    font-family: 'icomoon', serif;
-                    content: '\e907';
-                    font-style: normal;
-                  }
-                }
-              }
-            }
-          }
-
-          // Search Input
-          &.m-select-list__search-input {
-            padding: 0 8px 8px;
-            // Input Wrapper
-            .m-input-wrapper {
-              border-radius: 8px;
-
-              // Input Wrapper Left
-              .m-input-wrapper-left {
-                width: 24px;
-                box-sizing: content-box;
-                @include flipProperty('padding-left', 'padding-right', 8px);
-
-                // SVG
-                svg {
-                  display: none;
-                }
-
-                // Before
-                &:before {
-                  display: flex;
-                  justify-content: center;
-                  font-family: 'icomoon', serif;
-                  color: var(--map-base-danube-symbol-2);
-                  content: '\e909';
-                  font-weight: 500;
-                  font-size: 22px;
-                }
-              }
-
-              // Input Wrapper Input
-              .m-input-wrapper-input {
-                height: 30px;
-
-                // Native Input
-                input {
-                  cursor: text;
-                  font-size: 16px;
-                  font-style: normal;
-                  font-weight: 400;
-
-                  // Placeholder
-                  &::placeholder {
-                    color: var(--map-base-yankees-text--1);
-                  }
-                }
-              }
-            }
-          }
-        }
-
-        // Open
-        &.--is-open {
-          // Arrow
-          .m-input-wrapper-right {
-            // Button
-            button {
-              transform: rotate(180deg);
-            }
-          }
-        }
-
-        // Popper
-        .m-select-list {
-          transform: translate(0, 4px) !important;
-          box-shadow: var(--shadow-100);
-          border-radius: 4px;
-          border: none;
-          background: v-bind(popperBackgroundColor);
-          min-width: 250px !important;
-          padding: 8px 0px;
-
-          // Scroll Wrapper
-          .m-select-list__scroll-wrapper {
-            gap: 0;
-            @include flipProperty('margin-right', 'margin-left', 4px);
-            @include scrollbar();
-
-            // Option
-            .m-select-list-item {
-              padding: 0 8px;
-              height: 36px;
-              overflow: hidden;
-              border-radius: 0;
-              cursor: pointer;
-              -webkit-tap-highlight-color: transparent;
-              color: var(--map-base-yankees-text-0);
-
-              // Hover & Keyboard Selected
-              &:hover,
-              &.--is-keyboard-selected {
-                background: var(--theme-hover);
-              }
-
-              // Selected
-              &.--is-selected {
-                background: var(--theme-main-brand-o10) !important;
-
-                // Item
-                .m-country-selector__select__item {
-                  color: var(--theme-main-brand-0) !important;
-
-                  // Code
-                  :nth-child(2) {
-                    color: var(--theme-main-brand-0) !important;
-                  }
-                }
-              }
-
-              // Item
-              .m-country-selector__select__item {
-                gap: 8px;
-                font-size: 14px;
-                font-style: normal;
-                font-weight: 400;
-
-                // Code
-                :nth-child(2) {
-                  order: 2;
-                  text-align: right;
-                  color: var(--map-base-yankees-text--2);
-
-                  // RTL
-                  @include rtl {
-                    text-align: left;
-                  }
-                }
-
-                // Selected
-                .maz-font-semibold {
-                  font-weight: 400;
-                }
-              }
-            }
-          }
+        // Flag
+        .vti__flag {
+          visibility: hidden;
+          margin: 0;
+          width: 24px;
         }
       }
 
-      // Flag
-      .m-country-selector__country-flag {
-        top: 50%;
-        transform: translateY(-50%);
-        bottom: unset;
-        height: 100%;
-        @include flipProperty('left', 'right', 0);
-        @include flipProperty('padding-left', 'padding-right', 12px);
-        @include flipProperty('padding-right', 'padding-left', 0);
+      // Dropdown List
+      .vti__dropdown-list {
+        z-index: 1;
+        left: 0;
+        padding: 0;
+        margin: 0;
+        list-style: none;
+        max-height: 224px;
+        position: absolute;
+        background-color: v-bind(popperBackgroundColor);
+        min-width: 250px !important;
+        width: unset;
+        box-shadow: var(--shadow-100);
+        border-radius: 4px;
+        border: none;
+        padding: 8px 0px;
+        overflow-y: scroll;
+        @include scrollbar();
 
-        // Icon
-        .am-icon {
-          pointer-events: none;
+        // Below
+        &.below {
+          top: 45px;
         }
-      }
-    }
 
-    // Phone Input
-    .m-phone-input {
-      margin-top: 0 !important;
-      min-width: unset;
-      flex: 1 1 auto !important;
-      @include flipProperty('margin-left', 'margin-right', 0);
-
-      // Input Wrapper
-      .m-input-wrapper {
-        width: 100%;
-        @include flipProperty('border-top-right-radius', 'border-top-left-radius', 8px !important);
-        @include flipProperty(
-          'border-bottom-right-radius',
-          'border-bottom-left-radius',
-          8px !important
-        );
-        @include flipProperty('border-left', 'border-right', none);
-      }
-
-      // Focused
-      &.--is-focused:not(.--has-state) {
-        // Example
-        .m-input-label {
-          line-height: normal;
-          color: var(--map-base-yankees-text--1);
-          padding: 0;
-          transform: none;
+        // Item
+        .vti__dropdown-item {
+          height: 36px;
           display: flex;
-          font-size: 16px;
+          align-items: center;
+          gap: 8px;
+          font-size: 14px;
           font-style: normal;
           font-weight: 400;
-          @include flipProperty('left', 'right', 4px);
+          padding: 0 8px;
+          text-overflow: ellipsis;
+          overflow: hidden;
+          white-space: nowrap;
+          @include transition();
+
+          // Country
+          strong {
+            font-weight: 400;
+            color: var(--theme-main-text-0);
+          }
+
+          // Hovered
+          &.highlighted {
+            background: var(--theme-hover);
+          }
+
+          // Selected
+          &[aria-selected='true'] {
+            background: var(--theme-main-brand-o10);
+
+            // Country & Phone Code
+            strong,
+            span {
+              color: var(--theme-main-brand-0);
+            }
+          }
+
+          // Phone Code
+          span {
+            color: var(--theme-main-text--2);
+            @include flipProperty('margin-left', 'margin-right', auto);
+          }
         }
       }
     }
 
-    // Focus Within
-    &:focus-within {
-      // Phone Input & Country Selector Input
-      .m-phone-input,
-      .m-country-selector .m-select-input {
-        // Input Wrapper
-        .m-input-wrapper {
-          border-color: var(--map-brand-primary-stroke-0) !important;
+    // Dropdown
+    .vti__dropdown {
+      border-radius: 8px;
+      min-width: 64px;
+      width: 64px;
+      padding: 0;
+      box-sizing: border-box;
+      background-color: transparent !important;
+      @include flipProperty('padding-left', 'padding-right', 12px);
+
+      // Icon
+      .am-icon {
+        @include transition();
+      }
+
+      // Open
+      &.open {
+        // Selection
+        .vti__selection {
+          // Icon
+          .am-icon {
+            transform: rotate(180deg);
+          }
         }
       }
+    }
+
+    // Input
+    .vti__input {
+      font-size: 16px;
+      font-style: normal;
+      font-weight: 400;
+      padding: 0 12px 0 4px;
+      color: var(--map-base-yankees-text-0);
+      background-color: transparent;
+      border: none;
+      width: 100%;
+      outline: none;
+      @include flipProperty('border-top-right-radius', 'border-top-left-radius', 8px);
+      @include flipProperty('border-bottom-right-radius', 'border-bottom-left-radius', 8px);
+
+      // Placeholder
+      &::placeholder {
+        color: var(--map-base-yankees-text--1);
+      }
+    }
+  }
+
+  // Selected Country Flag
+  &__flag {
+    position: absolute;
+    pointer-events: none;
+    z-index: 1;
+    @include flipProperty('left', 'right', 12px);
+
+    // Icon
+    .am-icon {
+      width: 24px;
+      height: 24px;
+    }
+  }
+
+  // Example Phone Number
+  &__example {
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--theme-main-text--2);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+
+    // Example Label
+    &-label {
+      font-weight: 400;
+      color: var(--theme-main-text--2);
+    }
+
+    // Example Number
+    &-number {
+      font-weight: 500;
+      color: var(--theme-main-text--1);
+      font-family: monospace;
     }
   }
 }

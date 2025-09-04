@@ -7,8 +7,6 @@ import Components from 'unplugin-vue-components/vite'
 import { ElementPlusResolver } from 'unplugin-vue-components/resolvers'
 import svgLoader from 'vite-svg-loader'
 import dts from 'vite-plugin-dts'
-import { UnpluginVueComponentsResolver } from 'maz-ui/resolvers'
-import modifyMazIcons from './plugins/modify-maz-icons.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
@@ -51,7 +49,6 @@ export default defineConfig({
       '@tiptap/vue-3',
       // UI libraries
       'element-plus',
-      'maz-ui',
       // Utilities
       '@vueuse/core',
       'libphonenumber-js',
@@ -78,13 +75,12 @@ export default defineConfig({
       resolvers: [ElementPlusResolver()]
     }),
     Components({
-      resolvers: [ElementPlusResolver(), UnpluginVueComponentsResolver()]
+      resolvers: [ElementPlusResolver()]
     }),
     dts({
       outDir: './dist/types',
       exclude: ['**/stories/**/*']
-    }),
-    modifyMazIcons()
+    })
   ],
   build: {
     lib: {
