@@ -94,11 +94,16 @@
 
     <!-- Empty State -->
     <div v-if="!filteredOptions.length && !loading" class="am-p-16">
-      <div class="medium-14 am-mb-8 text-align-center">
-        {{ `${t('red_no_results_found_for')} "${filterText}"` }}
-      </div>
-      <div class="regular-12 text-align-center">
-        {{ t('red_try_adjusting_search') }}
+      <template v-if="filterText">
+        <div class="medium-14 am-mb-8 text-align-center">
+          {{ `${t('red_no_results_found_for')} "${filterText}"` }}
+        </div>
+        <div class="regular-12 text-align-center">
+          {{ t('red_try_adjusting_search') }}
+        </div>
+      </template>
+      <div v-else class="medium-14 text-align-center">
+        {{ t('red_no_results_found_empty') }}
       </div>
     </div>
     <!-- /Empty State -->
