@@ -65,7 +65,7 @@ const props = withDefaults(defineProps<Props>(), {
   iconStartCategory: 'global',
   iconStartType: 'fill',
   fitInputWidth: true,
-  automaticDropdown: true
+  automaticDropdown: false
 })
 
 const emit = defineEmits(['update:modelValue'])
