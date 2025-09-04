@@ -781,13 +781,18 @@ const prefixIconColorWhenActiveComputed = computed(() => {
           padding-bottom: 16px;
 
           // Label
-          div {
+          .el-date-range-picker__header-label {
             font-size: 16px;
             font-style: normal;
             font-weight: 500;
             padding: 0 2px;
             line-height: 24px;
             color: var(--theme-main-text-0);
+
+            // Hover
+            &:hover {
+              color: var(--map-brand-primary-symbol-0);
+            }
           }
 
           // Prev & Next Button
