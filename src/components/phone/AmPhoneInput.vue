@@ -1,5 +1,5 @@
 <template>
-  <div class="am-phone-input">
+  <div ref="phoneInputRef" class="am-phone-input">
     <VueTelInput
       ref="vueTelRef"
       v-model="localModelValue"
@@ -55,25 +55,26 @@ import { parsePhoneNumberFromString, getExampleNumber, type CountryCode } from '
 import examples from 'libphonenumber-js/mobile/examples'
 import AmIcon from '../icon/AmIcon.vue'
 import utilCountries from '@/utils/utilCountries.ts'
+import { usePopperBackground } from '@/utils/utilPopper'
 const { getThreeLetterCode } = utilCountries()
 
 interface Props {
   modelValue?: string | undefined
-  popperBackground?: 'level-2-foreground' | 'level-1-foreground'
 }
 
-const props = withDefaults(defineProps<Props>(), {
-  popperBackground: 'level-2-foreground'
-})
+const props = withDefaults(defineProps<Props>(), {})
 
 const emit = defineEmits(['update:modelValue', 'update'])
 
 const selectedCountryCode = ref<string>('')
 const vueTelRef = ref<InstanceType<typeof VueTelInput> | null>(null)
+const phoneInputRef = ref<globalThis.HTMLElement | null>(null)
 const mountedIcons = ref<{ app: ReturnType<typeof createApp>; element: unknown }[]>([])
 const internalValue = ref<string>('')
 const manuallySelectedCountry = ref<string>('')
 const isInputFocused = ref<boolean>(false)
+
+const dynamicPopperBackground = usePopperBackground(phoneInputRef)
 
 const localModelValue = computed({
   get() {
@@ -85,7 +86,7 @@ const localModelValue = computed({
 })
 
 const popperBackgroundColor = computed(() => {
-  return props.popperBackground === 'level-2-foreground'
+  return dynamicPopperBackground.value === 'level-2-foreground'
     ? 'var(--theme-ground-level-2-foreground)'
     : 'var(--theme-ground-level-1-foreground)'
 })

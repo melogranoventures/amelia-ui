@@ -7,16 +7,16 @@
       'am-cascader--dynamic': dynamicWidth,
       [cascaderInstanceId]: dynamicWidth
     }"
-    :popper-class="`am-cascader-popper ${props.popperBackground}`"
+    :popper-class="`am-cascader-popper ${dynamicPopperBackground}`"
     @change="handleChange"
   />
 </template>
 
 <script setup lang="ts">
 import { ref, nextTick, watch, onMounted } from 'vue'
+import { usePopperBackground } from '@/utils/utilPopper'
 
 interface Props {
-  popperBackground?: 'level-2-foreground' | 'level-1-foreground'
   dynamicWidth?: boolean
   minWidth?: number
   maxWidth?: number
@@ -24,7 +24,6 @@ interface Props {
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  popperBackground: 'level-2-foreground',
   dynamicWidth: true,
   minWidth: 0,
   maxWidth: 400
@@ -35,6 +34,8 @@ const emit = defineEmits(['update:modelValue', 'change'])
 const cascaderRef = ref()
 const calculatedWidth = ref(224)
 const cascaderInstanceId = ref(`cascader-${Math.random().toString(36).substring(2, 11)}`)
+
+const dynamicPopperBackground = usePopperBackground(cascaderRef)
 
 // Watch for value changes to recalculate width
 watch(
@@ -66,8 +67,7 @@ const calculateDynamicWidth = () => {
 
       // Try to find by unique instance ID if we still don't have the right element
       if (!cascaderEl || !cascaderEl.querySelector) {
-        // eslint-disable-next-line no-undef
-        const foundEl = document.querySelector(`.${cascaderInstanceId.value}`)
+        const foundEl = globalThis.document?.querySelector(`.${cascaderInstanceId.value}`)
 
         cascaderEl = foundEl
       }
@@ -80,37 +80,37 @@ const calculateDynamicWidth = () => {
         const displayText = hasValue ? inputEl.value : inputEl.placeholder || 'Select'
 
         // Create a temporary element to measure text width
-        // eslint-disable-next-line no-undef
-        const tempEl = document.createElement('span')
-        tempEl.style.visibility = 'hidden'
-        tempEl.style.position = 'absolute'
+        const tempEl = globalThis.document?.createElement('span')
+        if (tempEl) {
+          tempEl.style.visibility = 'hidden'
+          tempEl.style.position = 'absolute'
 
-        // eslint-disable-next-line no-undef
-        const inputStyles = getComputedStyle(inputEl)
-        tempEl.style.fontSize = inputStyles.fontSize
-        tempEl.style.fontFamily = inputStyles.fontFamily
-        tempEl.style.fontWeight = inputStyles.fontWeight
-        tempEl.style.letterSpacing = inputStyles.letterSpacing
-        tempEl.textContent = displayText
+          const inputStyles = globalThis.window?.getComputedStyle(inputEl)
+          if (inputStyles) {
+            tempEl.style.fontSize = inputStyles.fontSize
+            tempEl.style.fontFamily = inputStyles.fontFamily
+            tempEl.style.fontWeight = inputStyles.fontWeight
+            tempEl.style.letterSpacing = inputStyles.letterSpacing
+          }
+          tempEl.textContent = displayText
 
-        // eslint-disable-next-line no-undef
-        document.body.appendChild(tempEl)
-        const textWidth = tempEl.offsetWidth
-        // eslint-disable-next-line no-undef
-        document.body.removeChild(tempEl)
+          globalThis.document?.body.appendChild(tempEl)
+          const textWidth = tempEl.offsetWidth
+          globalThis.document?.body.removeChild(tempEl)
 
-        // Use the measured text width
-        const finalTextWidth = textWidth
+          // Use the measured text width
+          const finalTextWidth = textWidth
 
-        // Add a small buffer to prevent text overflow and ellipsis
-        const OVERFLOW_BUFFER = 4 // pixels to prevent text cutoff
-        const bufferedWidth = finalTextWidth + OVERFLOW_BUFFER
-        const newWidth = Math.min(Math.max(bufferedWidth, props.minWidth), props.maxWidth)
+          // Add a small buffer to prevent text overflow and ellipsis
+          const OVERFLOW_BUFFER = 4 // pixels to prevent text cutoff
+          const bufferedWidth = finalTextWidth + OVERFLOW_BUFFER
+          const newWidth = Math.min(Math.max(bufferedWidth, props.minWidth), props.maxWidth)
 
-        calculatedWidth.value = newWidth
+          calculatedWidth.value = newWidth
 
-        // Apply the width directly to the input element only
-        inputEl.style.width = `${newWidth}px`
+          // Apply the width directly to the input element only
+          inputEl.style.width = `${newWidth}px`
+        }
       }
     } catch (error) {
       console.error('Error calculating dynamic width:', error)

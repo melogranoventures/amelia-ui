@@ -6,7 +6,7 @@
     :style="{ width: props.fullWidth ? '100%' : undefined }"
     v-bind="{ ...$props, ...$attrs }"
     :popper-class="
-      `am-select-popper ${props.popperBackground}` +
+      `am-select-popper ${dynamicPopperBackground}` +
       (props.popperClass ? ' ' + props.popperClass : '')
     "
     placeholder=""
@@ -44,6 +44,7 @@
 <script setup lang="ts">
 import { computed, useSlots, ref, nextTick } from 'vue'
 import type { IconCategory } from '@/types/icon-types'
+import { usePopperBackground } from '@/utils/utilPopper'
 
 interface Props {
   modelValue?: string | number | boolean | null | object
@@ -55,13 +56,11 @@ interface Props {
   clearable?: boolean
   multiple?: boolean
   fullWidth?: boolean
-  popperBackground?: 'level-2-foreground' | 'level-1-foreground'
   fitInputWidth?: boolean
   automaticDropdown?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  popperBackground: 'level-2-foreground',
   iconStartCategory: 'global',
   iconStartType: 'fill',
   fitInputWidth: true,
@@ -98,6 +97,8 @@ const hasValue = computed(() => {
     localModelValue.value !== ''
   )
 })
+
+const dynamicPopperBackground = usePopperBackground(selectRef)
 
 const focus = () => {
   selectRef.value?.focus()

@@ -74,3 +74,4 @@ export type { RuleItem, ValidateError, ValidateFieldsError } from 'async-validat
 
 // Utils
 export { default as utilCountries } from '@/utils/utilCountries.ts'
+export { usePopperBackground, type PopperBackgroundLevel } from '@/utils/utilPopper.ts'

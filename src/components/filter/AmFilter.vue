@@ -1,5 +1,6 @@
 <template>
   <div
+    ref="filterContainerRef"
     class="am-filter"
     :class="[
       `size-${props.size}`,
@@ -142,7 +143,7 @@
       :disabled="props.disabled"
       virtual-triggering
       popper-class="am-filter-popover"
-      :popper-background="props.popperBackground"
+      :popper-background="dynamicPopperBackground"
       :is-with-scrollbar="false"
       @before-enter="isOpen = true"
       @after-leave="closeFilterOptions()"
@@ -181,6 +182,7 @@ import { ref, unref, computed, type Ref, inject } from 'vue'
 import type { IconCategory } from '@/types/icon-types'
 import utilResponsive from '@/utils/utilResponsive'
 import AmButtonAction from '../button/AmButtonAction.vue'
+import { usePopperBackground } from '@/utils/utilPopper'
 
 const t = inject('$t', (key: string) => key)
 
@@ -217,7 +219,6 @@ interface Props {
   popoverWidth?: string
   showOnlyIconOnMobile?: boolean
   type?: 'fill' | 'border'
-  popperBackground?: 'level-2-foreground' | 'level-1-foreground'
   isFullWidth?: boolean
   remoteMethod?: (search: string) => Promise<void>
 }
@@ -228,8 +229,7 @@ const props = withDefaults(defineProps<Props>(), {
   popoverWidth: '325px',
   searchable: true,
   type: 'fill',
-  isFullWidth: false,
-  popperBackground: 'level-2-foreground'
+  isFullWidth: false
 })
 
 const emit = defineEmits(['update:modelValue', 'visibleChange', 'change'])
@@ -238,7 +238,10 @@ const isOpen: Ref<boolean> = ref(false)
 const isLoading: Ref<boolean> = ref(false)
 const filterButtonRef = ref(null)
 const filterPopoverRef = ref(null)
+const filterContainerRef = ref<globalThis.HTMLElement | null>(null)
 const filterText: Ref<string> = ref('')
+
+const dynamicPopperBackground = usePopperBackground(filterContainerRef)
 
 onClickOutside(filterButtonRef, () => {
   unref(filterPopoverRef)

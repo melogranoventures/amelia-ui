@@ -1,5 +1,6 @@
 <template>
   <div
+    ref="editorRef"
     class="am-editor"
     :class="{
       'is-focused': editor?.isFocused
@@ -107,12 +108,12 @@
         @click="editor.chain().focus().indent().run()"
       />
 
-      <TextAlignPopover :editor="editor" :popper-background="props.popperBackground" />
+      <TextAlignPopover :editor="editor" :popper-background="dynamicPopperBackground" />
 
       <EditorColorPopover
         :editor="editor"
         text-style-property="color"
-        :popper-background="props.popperBackground"
+        :popper-background="dynamicPopperBackground"
       >
         <template #reference>
           <AmButtonOption
@@ -127,7 +128,7 @@
       <EditorColorPopover
         :editor="editor"
         text-style-property="backgroundColor"
-        :popper-background="props.popperBackground"
+        :popper-background="dynamicPopperBackground"
       >
         <template #reference>
           <AmButtonOption
@@ -139,13 +140,13 @@
         </template>
       </EditorColorPopover>
 
-      <HeadingPopover :editor="editor" :popper-background="props.popperBackground" />
+      <HeadingPopover :editor="editor" :popper-background="dynamicPopperBackground" />
 
-      <FontFamilyPopover :editor="editor" :popper-background="props.popperBackground" />
+      <FontFamilyPopover :editor="editor" :popper-background="dynamicPopperBackground" />
 
-      <LinkPopover :editor="editor" :popper-background="props.popperBackground" />
+      <LinkPopover :editor="editor" :popper-background="dynamicPopperBackground" />
 
-      <ImagePopover :editor="editor" :popper-background="props.popperBackground" />
+      <ImagePopover :editor="editor" :popper-background="dynamicPopperBackground" />
     </div>
   </div>
 </template>
@@ -155,7 +156,8 @@ import { useEditor, EditorContent } from '@tiptap/vue-3'
 import { Document } from '@tiptap/extension-document'
 import { Text } from '@tiptap/extension-text'
 import { Paragraph } from '@tiptap/extension-paragraph'
-import { computed, watch } from 'vue'
+import { computed, watch, ref } from 'vue'
+import { usePopperBackground } from '@/utils/utilPopper'
 import { Color } from '@tiptap/extension-color'
 import { Bold } from '@tiptap/extension-bold'
 import { TextStyle } from '@tiptap/extension-text-style'
@@ -186,10 +188,12 @@ import EditorColorPopover from '@/components/editor/components/EditorColorPopove
 
 const props = defineProps<{
   modelValue?: string
-  popperBackground?: 'level-2-foreground' | 'level-1-foreground'
 }>()
 
 const emit = defineEmits(['update:modelValue', 'input'])
+
+const editorRef = ref<globalThis.HTMLElement | null>(null)
+const dynamicPopperBackground = usePopperBackground(editorRef)
 
 const localModelValue = computed({
   get() {

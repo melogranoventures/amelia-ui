@@ -1,17 +1,19 @@
 <template>
-  <div class="am-popover">
+  <div ref="popoverContainerRef" class="am-popover">
     <ElPopover
       ref="elPopoverRef"
       v-bind="{ ...$props, ...$attrs }"
       :popper-class="
-        `am-popover-popper ${props.popperBackground}` +
+        `am-popover-popper ${dynamicPopperBackground}` +
         (props.isWithScrollbar ? ' is-with-scrollbar' : '') +
         (props.popperClass ? ' ' + props.popperClass : '')
       "
       @show="$emit('show')"
     >
       <template v-if="$slots.reference" #reference>
-        <slot name="reference" />
+        <div ref="referenceSlotRef">
+          <slot name="reference" />
+        </div>
       </template>
       <template v-if="$slots.default && props.isWithScrollbar">
         <AmScrollbar>
@@ -26,23 +28,70 @@
 </template>
 
 <script setup lang="ts">
-import { ref, type Ref } from 'vue'
+import { ref, type Ref, computed, useSlots } from 'vue'
 import { ElPopover } from 'element-plus'
 import AmScrollbar from '../scrollbar/AmScrollbar.vue'
+import { usePopperBackground } from '@/utils/utilPopper'
 
 interface Props {
   popperClass?: string
-  popperBackground?: 'level-2-foreground' | 'level-1-foreground'
+  popperBackground?: 'level-2-foreground' | 'level-1-foreground' | null
   isWithScrollbar?: boolean
+  virtualRef?:
+    | Ref<globalThis.HTMLElement | null>
+    | globalThis.HTMLElement
+    | { $el: globalThis.HTMLElement }
+    | null
+  virtualTriggering?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
   popperClass: undefined,
-  popperBackground: 'level-2-foreground',
-  isWithScrollbar: true
+  isWithScrollbar: true,
+  virtualRef: undefined,
+  virtualTriggering: false,
+  popperBackground: null
 })
 
 const elPopoverRef: Ref<typeof ElPopover> = ref()
+const popoverContainerRef = ref<globalThis.HTMLElement | null>(null)
+const referenceSlotRef = ref<globalThis.HTMLElement | null>(null)
+
+// Use the reference slot content for background detection, with fallbacks
+const slots = useSlots()
+const dynamicPopperBackground = computed(() => {
+  if (props.popperBackground) {
+    return props.popperBackground
+  }
+
+  // Priority: 1. Reference slot, 2. Virtual ref, 3. Container fallback
+  let targetRef
+
+  if (slots.reference) {
+    // Use reference slot content
+    targetRef = referenceSlotRef
+  } else if (props.virtualRef) {
+    // Use virtual ref when provided - resolve the element and get its parent
+    let element: globalThis.HTMLElement | null = null
+
+    if (props.virtualRef && typeof props.virtualRef === 'object' && '$el' in props.virtualRef) {
+      element = (props.virtualRef as { $el: globalThis.HTMLElement }).$el
+    }
+    // Handle direct HTMLElement
+    else if (props.virtualRef instanceof globalThis.HTMLElement) {
+      element = props.virtualRef
+    }
+
+    // Get the parent element instead of the target element itself
+    const parentElement = element?.parentElement || element
+    targetRef = ref(parentElement)
+  } else {
+    // Fallback to container
+    targetRef = popoverContainerRef
+  }
+
+  return usePopperBackground(targetRef).value
+})
 
 const hide = () => {
   elPopoverRef.value?.hide()

@@ -18,7 +18,7 @@
       v-if="mode === 'picker'"
       v-model="localModelValue"
       ref="colorPickerRef"
-      :popper-class="`am-input-color__color-picker-popper ${props.popperBackground}`"
+      :popper-class="`am-input-color__color-picker-popper ${dynamicPopperBackground}`"
       show-arrow
       :predefine="colorSet"
       @change="onColorChange"
@@ -29,6 +29,7 @@
 
 <script setup lang="ts">
 import { computed, ref, nextTick, inject } from 'vue'
+import { usePopperBackground } from '@/utils/utilPopper'
 
 const t = inject('$t', (key: string) => key)
 
@@ -39,17 +40,16 @@ const props = withDefaults(
     modelValue: string
     mode?: 'popover' | 'picker'
     valueOnClear?: string
-    popperBackground?: 'level-2-foreground' | 'level-1-foreground'
   }>(),
   {
-    mode: 'picker',
-    popperBackground: 'level-2-foreground'
+    mode: 'picker'
   }
 )
 
 const inputRef = ref()
 const popoverRef = ref()
 const colorPickerRef = ref()
+const dynamicPopperBackground = usePopperBackground(colorPickerRef)
 const localModelValue = computed({
   get() {
     return props.modelValue
@@ -87,7 +87,8 @@ const onColorPickerFocus = () => {
     const picker = colorPickerRef.value
     if (picker) {
       // Select all poppers, not just the first one
-      const poppers = document.querySelectorAll('.am-input-color__color-picker-popper')
+      const poppers =
+        globalThis.document?.querySelectorAll('.am-input-color__color-picker-popper') || []
       console.log(poppers)
       poppers.forEach((popper) => {
         const elInput = popper.querySelector('.el-input')

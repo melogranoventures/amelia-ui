@@ -12,7 +12,7 @@
         }"
         ref="elDatePickerRef"
         v-bind="{ ...$props, ...$attrs }"
-        :popper-class="`am-date-picker-popper ${props.type === 'daterange' ? 'am-date-range-popper' : ''} ${props.popperBackground}`"
+        :popper-class="`am-date-picker-popper ${props.type === 'daterange' ? 'am-date-range-popper' : ''} ${dynamicPopperBackground}`"
         :popper-options="{ placement: 'bottom-start' }"
         :prefix-icon="prefixIconComponent"
         :clear-icon="clearIconComponent"
@@ -35,6 +35,7 @@
 import { AmIcon } from '@/index'
 import { dayjs } from 'element-plus'
 import { computed, h, nextTick, ref, shallowRef } from 'vue'
+import { usePopperBackground } from '@/utils/utilPopper'
 
 interface Props {
   modelValue?: string | number | Date | [Date, Date] | [string, string] | null
@@ -58,7 +59,6 @@ interface Props {
     | 'daterange'
     | 'monthrange'
     | 'yearrange'
-  popperBackground?: 'level-2-foreground' | 'level-1-foreground'
   rangeSeparator?: string
   loading?: boolean
   cellClassName?: (date: Date) => string
@@ -70,7 +70,6 @@ const props = withDefaults(defineProps<Props>(), {
   prefixIconColor: 'var(--map-base-danube-symbol-2)',
   clearIconType: 'outline',
   type: 'date',
-  popperBackground: 'level-2-foreground',
   rangeSeparator: '-'
 })
 
@@ -78,6 +77,8 @@ const emit = defineEmits(['update:modelValue', 'change'])
 
 const amDatePickerRef = ref()
 const elDatePickerRef = ref()
+
+const dynamicPopperBackground = usePopperBackground(amDatePickerRef)
 
 const prefixIconComponent = props.prefixIcon
   ? shallowRef({
