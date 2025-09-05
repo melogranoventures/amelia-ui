@@ -355,6 +355,7 @@ defineExpose({
         border: none;
         padding: 8px 0px;
         overflow-y: scroll;
+        z-index: 10;
         @include scrollbar();
 
         // Below
