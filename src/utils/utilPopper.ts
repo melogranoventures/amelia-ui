@@ -8,6 +8,7 @@ export type PopperBackgroundLevel = 'level-1-foreground' | 'level-2-foreground'
 
 /**
  * Determines the appropriate popper background level based on the component's background color.
+ * Traverses up the DOM tree until it finds a parent with level-1-foreground or level-2-foreground background.
  * If the component has level-2-foreground background, returns level-1-foreground for the popper and vice versa.
  * This ensures proper contrast between the component and its dropdown.
  *
@@ -26,39 +27,36 @@ const getDynamicPopperBackground = (
     return 'level-2-foreground'
   }
 
-  // Method 1: Try to get the actual rendered background color by traversing up the DOM
-  let actualBackgroundColor = 'rgba(0, 0, 0, 0)'
+  // Get the theme colors once for comparison
+  const { level1Color, level2Color } = getThemeColors()
+
+  // Traverse up the DOM tree to find a parent with one of our target background colors
   let currentElement: globalThis.Element | null = componentElement
 
-  while (currentElement && actualBackgroundColor === 'rgba(0, 0, 0, 0)') {
+  while (currentElement) {
     try {
       const computedStyle = globalThis.window?.getComputedStyle(currentElement)
       if (computedStyle) {
         const bgColor = computedStyle.backgroundColor
-        if (bgColor !== 'rgba(0, 0, 0, 0)' && bgColor !== 'transparent') {
-          actualBackgroundColor = bgColor
-          break
+
+        // Check if this element has one of our target theme colors
+        if (bgColor === level2Color) {
+          return 'level-1-foreground'
+        } else if (bgColor === level1Color) {
+          return 'level-2-foreground'
         }
       }
     } catch (error) {
       console.error('Error getting computed style for element:', currentElement, error)
       break
     }
+
+    // Move to parent element and continue searching
     currentElement = currentElement.parentElement
   }
 
-  // Method 2: Compare with CSS variable values
-  const { level1Color, level2Color } = getThemeColors()
-
-  // Compare the actual background color with our theme colors
-  if (actualBackgroundColor === level2Color) {
-    return 'level-1-foreground'
-  } else if (actualBackgroundColor === level1Color) {
-    return 'level-2-foreground'
-  } else {
-    // Fallback: if we can't determine, default to level-2
-    return 'level-2-foreground'
-  }
+  // Fallback: if we can't find any parent with target colors, default to level-2
+  return 'level-2-foreground'
 }
 
 /**
