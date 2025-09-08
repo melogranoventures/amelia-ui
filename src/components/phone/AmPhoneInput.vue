@@ -91,6 +91,8 @@ const popperBackgroundColor = computed(() => {
     : 'var(--theme-ground-level-1-foreground)'
 })
 
+const phoneInputWidth = ref<string>('100%')
+
 // Get example phone number for the selected country
 const examplePhoneNumber = computed(() => {
   if (!selectedCountryCode.value) return ''
@@ -114,6 +116,11 @@ const onCountryChanged = (country: { iso2: string }) => {
 
 const onDropdownOpen = () => {
   nextTick(() => {
+    if (phoneInputRef.value) {
+      const rect = phoneInputRef.value.getBoundingClientRect()
+      phoneInputWidth.value = `${rect.width}px`
+    }
+
     replaceFlagsInDropdown()
   })
 }
@@ -340,7 +347,6 @@ defineExpose({
 
       // Dropdown List
       .vti__dropdown-list {
-        z-index: 1;
         left: 0;
         padding: 0;
         margin: 0;
@@ -348,8 +354,8 @@ defineExpose({
         max-height: 224px;
         position: absolute;
         background-color: v-bind(popperBackgroundColor);
-        min-width: 250px !important;
-        width: unset;
+        width: v-bind(phoneInputWidth) !important;
+        min-width: unset !important;
         box-shadow: var(--shadow-100);
         border-radius: 4px;
         border: none;
@@ -382,6 +388,9 @@ defineExpose({
           strong {
             font-weight: 400;
             color: var(--theme-main-text-0);
+            text-overflow: ellipsis;
+            overflow: hidden;
+            white-space: nowrap;
           }
 
           // Hovered

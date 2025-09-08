@@ -9,14 +9,7 @@
       <div class="am-flex am-gap-24"></div>
       <div class="am-flex am-gap-24"></div>
       <div class="am-flex am-gap-24">
-        <AmButtonAction ref="buttonRef">Click me</AmButtonAction>
-        <AmPopover
-          trigger="click"
-          title="Title"
-          content="Top Left prompts info"
-          :virtual-ref="buttonRef"
-          virtual-triggering
-        />
+        <AmPhoneInput v-model="phone" class="am-flex-1" />
       </div>
       <AmEditor v-model="editor" />
     </div>
@@ -27,6 +20,7 @@
 import { nextTick, ref, onBeforeMount } from 'vue'
 
 const buttonRef = ref()
+const phone = ref('')
 const editor = ref('')
 
 const isDark = ref(true)
