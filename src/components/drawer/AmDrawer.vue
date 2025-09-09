@@ -77,7 +77,7 @@ const localModelValue = computed({
 })
 
 const computedSize = computed(() => {
-  return isMobile.value ? '100%' : 624
+  return isMobile.value ? '100%' : 600
 })
 
 const onOpen = () => {
@@ -86,127 +86,105 @@ const onOpen = () => {
 </script>
 
 <style lang="scss">
-// Drawer Splitter
-.el-drawer-splitter {
+// Drawer
+.am-drawer.el-drawer {
+  background: var(--theme-ground-level-2-foreground);
+  background: var(--theme-ground-level-2-background);
+  height: 100%;
+
   // Tablet And Up
   @include tablet-and-up {
-    height: calc(100% - 32px);
+    height: calc(100% - 80px);
     top: 32px;
+    margin: 24px;
+    border-radius: 16px;
+    box-shadow: var(--shadow-300);
   }
 
-  // Splitter Panel
-  .el-splitter-panel {
-    overflow: unset;
+  // WordPress Tabled Width
+  @media (min-width: 768px) and (max-width: 782px) {
+    height: calc(100% - 92px);
+    top: 46px;
   }
 
-  // Second Splitter Panel
-  .el-splitter-panel:nth-child(3) {
+  // Header
+  .el-drawer__header {
+    min-height: 48px;
+    padding: 8px 4px;
+    margin-bottom: 0;
+    display: flex;
+    gap: 4px;
+
     // Tablet And Up
     @include tablet-and-up {
-      margin: 24px;
+      min-height: 36px;
+      padding: 24px 24px 16px 24px;
+      gap: 8px;
     }
-  }
 
-  // Drawer
-  .am-drawer {
-    // Element Drawer
-    &.el-drawer {
-      background: var(--theme-ground-level-2-background);
-      height: 100%;
+    // Title Mobile
+    .am-drawer__title-mobile {
+      display: block;
+      flex: 1;
 
       // Tablet And Up
       @include tablet-and-up {
-        border-radius: 16px;
-        box-shadow: var(--shadow-300);
-        top: 32px;
+        display: none;
       }
+    }
 
-      // WordPress Tabled Width
-      @media (min-width: 768px) and (max-width: 782px) {
-        height: calc(100% - 92px);
-        top: 46px;
+    // Title Tablet And Up
+    .am-drawer__title-tablet-and-up {
+      display: none;
+
+      // Tablet And Up
+      @include tablet-and-up {
+        display: block;
+        flex: 1;
       }
+    }
 
-      // Header
-      .el-drawer__header {
-        min-height: 48px;
-        padding: 8px 4px;
-        margin-bottom: 0;
+    // Back
+    .am-drawer__back {
+      display: flex;
+      flex: none;
+    }
+
+    // Close
+    .am-drawer__close {
+      display: none;
+
+      // Tablet And Up
+      @include tablet-and-up {
         display: flex;
-        gap: 4px;
+      }
+    }
+  }
 
-        // Tablet And Up
-        @include tablet-and-up {
-          min-height: 36px;
-          padding: 24px 24px 16px 24px;
-          gap: 8px;
-        }
+  // Body
+  .el-drawer__body {
+    padding: 0;
 
-        // Title Mobile
-        .am-drawer__title-mobile {
-          display: block;
-          flex: 1;
+    // Tablet And Up
+    @include tablet-and-up {
+      padding: 0 8px 24px 24px;
 
-          // Tablet And Up
-          @include tablet-and-up {
-            display: none;
-          }
-        }
-
-        // Title Tablet And Up
-        .am-drawer__title-tablet-and-up {
-          display: none;
-
-          // Tablet And Up
-          @include tablet-and-up {
-            display: block;
-            flex: 1;
-          }
-        }
-
-        // Back
-        .am-drawer__back {
-          display: flex;
-          flex: none;
-        }
-
-        // Close
-        .am-drawer__close {
-          display: none;
-
-          // Tablet And Up
-          @include tablet-and-up {
-            display: flex;
-          }
+      // Scrollbar
+      > .el-scrollbar {
+        // Scrollbar Wrap
+        > .el-scrollbar__wrap {
+          margin-right: 16px;
         }
       }
+    }
 
-      // Body
-      .el-drawer__body {
-        padding: 0;
-
-        // Tablet And Up
-        @include tablet-and-up {
-          padding: 0 8px 24px 24px;
-
-          // Scrollbar
-          > .el-scrollbar {
-            // Scrollbar Wrap
-            > .el-scrollbar__wrap {
-              margin-right: 16px;
-            }
-          }
-        }
-
-        // Scrollbar View
-        .el-scrollbar__view {
-          // First Div
-          > div:first-child {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-          }
-        }
+    // Scrollbar View
+    .el-scrollbar__view {
+      // First Div
+      > div:first-child {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
       }
     }
   }

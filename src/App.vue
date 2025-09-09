@@ -7,11 +7,14 @@
     <br />
     <div class="am-flex am-gap-24 am-flex-direction-column">
       <div class="am-flex am-gap-24"></div>
-      <div class="am-flex am-gap-24"></div>
       <div class="am-flex am-gap-24">
-        <AmPhoneInput v-model="phone" class="am-flex-1" />
+        <AmButtonAction @click="isDrawerVisible = true">Open Drawer</AmButtonAction>
       </div>
-      <AmEditor v-model="editor" />
+      <AmDrawer v-model="isDrawerVisible" title="Drawer">
+        <div>
+          <p>Drawer</p>
+        </div>
+      </AmDrawer>
     </div>
   </div>
 </template>
@@ -22,6 +25,7 @@ import { nextTick, ref, onBeforeMount } from 'vue'
 const buttonRef = ref()
 const phone = ref('')
 const editor = ref('')
+const isDrawerVisible = ref(false)
 
 const isDark = ref(true)
 
