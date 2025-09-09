@@ -650,6 +650,8 @@ import PaymentMethodsWoocommerce from '@/assets/icons/payment-methods/woocommerc
 import PaymentMethodsMyCred from '@/assets/icons/payment-methods/mycred.svg?component'
 import PaymentMethodsSquare from '@/assets/icons/payment-methods/square.svg?component'
 import PaymentMethodsWoocommerceNew from '@/assets/icons/payment-methods/woocommerce-new.svg?component'
+import PaymentMethodsPaddle from '@/assets/icons/payment-methods/paddle.svg?component'
+import PaymentMethodsPaddleDark from '@/assets/icons/payment-methods/paddle-dark.svg?component'
 
 // Flags Icons
 import FlagsAbk from '@/assets/icons/flags/abk.svg?component'
@@ -1603,7 +1605,9 @@ export default {
     woocommerce: PaymentMethodsWoocommerce,
     myCred: PaymentMethodsMyCred,
     square: PaymentMethodsSquare,
-    'woocommerce-new': PaymentMethodsWoocommerceNew
+    'woocommerce-new': PaymentMethodsWoocommerceNew,
+    paddle: PaymentMethodsPaddle,
+    'paddle-dark': PaymentMethodsPaddleDark,
   },
   flags: {
     abk: FlagsAbk,

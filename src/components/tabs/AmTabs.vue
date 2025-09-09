@@ -31,6 +31,8 @@ const props = withDefaults(
 
   // Standard Mode
   &.am-standard-mode {
+    overflow: auto;
+
     // Header
     .el-tabs__header {
       margin-bottom: 16px;
