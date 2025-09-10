@@ -42,7 +42,7 @@
                     :visible="deleteConfirmationVisible"
                     placement="bottom"
                     :title="t('red_are_you_sure_delete_items')"
-                    :width="240"
+                    :width="176"
                     trigger="click"
                   >
                     <template #reference>
@@ -54,8 +54,9 @@
                         {{ t('delete') }}
                       </AmButtonAction>
                     </template>
-                    <div class="am-table__actions__content__delete am-ml-auto">
+                    <div class="am-table__actions__content__delete">
                       <AmButtonAction
+                        class="am-ml-auto"
                         priority="secondary"
                         size="xs"
                         @click="deleteConfirmationVisible = false"
