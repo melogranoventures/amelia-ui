@@ -6,6 +6,7 @@
       :input-options="{
         placeholder: isInputFocused ? examplePhoneNumber : ''
       }"
+      :default-country="defaultCountry"
       :ignored-countries="[
         'AC',
         'GP',
@@ -60,6 +61,7 @@ const { getThreeLetterCode } = utilCountries()
 
 interface Props {
   modelValue?: string | undefined
+  defaultCountry?: string | undefined
 }
 
 const props = withDefaults(defineProps<Props>(), {})

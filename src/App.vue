@@ -15,6 +15,7 @@
           <p>Drawer</p>
         </div>
       </AmDrawer>
+      <AmPhoneInput v-model="phone" />
     </div>
   </div>
 </template>
