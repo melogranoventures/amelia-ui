@@ -18,7 +18,7 @@ const getBrightness = (color: string) => {
 }
 
 // Helper function to convert any color format to RGB
-const colorToRGB = (color: string): { r: number, g: number, b: number } | null => {
+const colorToRGB = (color: string): { r: number; g: number; b: number } | null => {
   // Handle hex
   if (isHex(color)) {
     return hexToRGB(color)
@@ -41,7 +41,9 @@ const colorToRGB = (color: string): { r: number, g: number, b: number } | null =
   const computedColor = window.getComputedStyle(tempEl).color
   document.body.removeChild(tempEl)
 
-  const computed = computedColor.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*(?:,\s*[\d.]+\s*)?\)/)
+  const computed = computedColor.match(
+    /rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*(?:,\s*[\d.]+\s*)?\)/
+  )
   if (computed) {
     return {
       r: parseInt(computed[1], 10),
@@ -54,11 +56,10 @@ const colorToRGB = (color: string): { r: number, g: number, b: number } | null =
 }
 
 // Helper function to convert hex to RGB
-const hexToRGB = (hex: string): { r: number, g: number, b: number } => {
+const hexToRGB = (hex: string): { r: number; g: number; b: number } => {
   // Handle shorthand hex (#fff)
-  const normalized = hex.length === 4 ?
-    `#${hex[1]}${hex[1]}${hex[2]}${hex[2]}${hex[3]}${hex[3]}` :
-    hex
+  const normalized =
+    hex.length === 4 ? `#${hex[1]}${hex[1]}${hex[2]}${hex[2]}${hex[3]}${hex[3]}` : hex
 
   return {
     r: parseInt(normalized.slice(1, 3), 16),

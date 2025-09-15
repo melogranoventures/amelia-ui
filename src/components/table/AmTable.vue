@@ -1389,8 +1389,7 @@ defineExpose({
       &:hover {
         // Cell
         .am-table__body__cell {
-          background:
-            linear-gradient(0deg, var(--theme-hover) 0%, var(--theme-hover) 100%),
+          background: linear-gradient(0deg, var(--theme-hover) 0%, var(--theme-hover) 100%),
             var(--theme-ground-level-2-foreground);
         }
       }

@@ -59,7 +59,7 @@
 <script setup lang="ts">
 import { computed, defineEmits, inject } from 'vue'
 
-const t = inject('$t', (key: string) => key) 
+const t = inject('$t', (key: string) => key)
 
 const props = withDefaults(
   defineProps<{

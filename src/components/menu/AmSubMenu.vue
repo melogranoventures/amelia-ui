@@ -1,9 +1,6 @@
 <template>
   <div class="am-sub-menu-wrapper">
-    <ElSubMenu
-      class="am-sub-menu"
-      v-bind="{ ...$props, ...$attrs }"
-    >
+    <ElSubMenu class="am-sub-menu" v-bind="{ ...$props, ...$attrs }">
       <template #title>
         <AmIcon
           color="var(--map-base-danube-fill-3)"
@@ -84,7 +81,6 @@ onMounted(() => {
         .el-icon {
           display: none;
         }
-
 
         // Sub Menu Title
         .am-sub-menu__title {

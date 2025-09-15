@@ -909,6 +909,7 @@ import IntegrationsFacebook from '@/assets/icons/integrations/facebook.svg?compo
 import IntegrationsFacebookPixel from '@/assets/icons/integrations/facebook-pixel.svg?component'
 import IntegrationsGoogle from '@/assets/icons/integrations/google.svg?component'
 import IntegrationsGoogleAnalytics from '@/assets/icons/integrations/google-analytics.svg?component'
+import IntegrationsGoogleConnect from '@/assets/icons/integrations/google-white.svg?component'
 import IntegrationsMeta from '@/assets/icons/integrations/meta.svg?component'
 import IntegrationsMicrosoft from '@/assets/icons/integrations/microsoft.svg?component'
 import IntegrationsRecaptcha from '@/assets/icons/integrations/recaptcha.svg?component'
@@ -934,7 +935,7 @@ export default {
     smtp: IntegrationsSmtp,
     taxes: IntegrationsTaxes,
     timezone: IntegrationsTimezone,
-    webhooks: IntegrationsWebhooks,
+    webhooks: IntegrationsWebhooks
   },
   'integrations-keep-colors': {
     apple: IntegrationsApple,
@@ -943,12 +944,13 @@ export default {
     'facebook-pixel': IntegrationsFacebookPixel,
     google: IntegrationsGoogle,
     'google-analytics': IntegrationsGoogleAnalytics,
+    'google-white': IntegrationsGoogleConnect,
     meta: IntegrationsMeta,
     microsoft: IntegrationsMicrosoft,
     recaptcha: IntegrationsRecaptcha,
     whatsapp: IntegrationsWhatsapp,
     phpmailer: IntegrationsPhpmailer,
-    mailgun: IntegrationsMailgun,
+    mailgun: IntegrationsMailgun
   },
   global: {
     fill: {
@@ -1607,7 +1609,7 @@ export default {
     square: PaymentMethodsSquare,
     'woocommerce-new': PaymentMethodsWoocommerceNew,
     paddle: PaymentMethodsPaddle,
-    'paddle-dark': PaymentMethodsPaddleDark,
+    'paddle-dark': PaymentMethodsPaddleDark
   },
   flags: {
     abk: FlagsAbk,

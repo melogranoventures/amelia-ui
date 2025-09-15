@@ -7,6 +7,5 @@
 <style lang="scss">
 // Timeline
 .am-timeline {
-
 }
 </style>

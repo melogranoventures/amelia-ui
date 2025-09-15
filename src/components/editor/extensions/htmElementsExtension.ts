@@ -10,14 +10,14 @@ export const Div = Node.create({
   parseHTML() {
     return [
       {
-        tag: 'div',
-      },
+        tag: 'div'
+      }
     ]
   },
 
   renderHTML({ HTMLAttributes }) {
     return ['div', HTMLAttributes, 0]
-  },
+  }
 })
 
 export const Span = Node.create({
@@ -32,12 +32,12 @@ export const Span = Node.create({
   parseHTML() {
     return [
       {
-        tag: 'span',
-      },
+        tag: 'span'
+      }
     ]
   },
 
   renderHTML({ HTMLAttributes }) {
     return ['span', HTMLAttributes, 0]
-  },
+  }
 })

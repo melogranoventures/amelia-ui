@@ -123,8 +123,7 @@ const props = withDefaults(
 
             // Hover
             &:hover {
-              background:
-                linear-gradient(0deg, var(--theme-hover) 0%, var(--theme-hover) 100%),
+              background: linear-gradient(0deg, var(--theme-hover) 0%, var(--theme-hover) 100%),
                 var(--theme-main-danube-o5);
             }
 
