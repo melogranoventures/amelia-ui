@@ -1,8 +1,8 @@
 <template>
   <ElSegmented
     v-model="localModelValue"
-    v-bind="{ ...$props, ...$attrs }"
-    :class="['am-segmented', `am-segmented--${variant}`]"
+    v-bind="{ ...filteredProps, ...$attrs }"
+    :class="['am-segmented', `am-segmented--${variant}`, { 'am-segmented--full-width': fullWidth }]"
   />
 </template>
 
@@ -12,10 +12,12 @@ import { computed } from 'vue'
 interface Props {
   modelValue?: string | number
   variant?: 'd' | 'l'
+  fullWidth?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  variant: 'l'
+  variant: 'l',
+  fullWidth: true
 })
 
 const emit = defineEmits(['update:modelValue', 'change'])
@@ -28,6 +30,13 @@ const localModelValue = computed({
     emit('update:modelValue', value)
   }
 })
+
+// Filter out fullWidth from props to avoid passing it to ElSegmented
+const filteredProps = computed(() => {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const { fullWidth, ...rest } = props
+  return rest
+})
 </script>
 
 <style lang="scss">
@@ -38,7 +47,6 @@ const localModelValue = computed({
     padding: 4px;
     border-radius: 8px;
     background: var(--map-base-danube-fill--3);
-    width: 100%;
 
     // Item
     .el-segmented__item {
@@ -107,6 +115,20 @@ const localModelValue = computed({
       .el-segmented__item {
         padding: 9px 24px;
       }
+    }
+  }
+
+  // Full Width
+  &--full-width {
+    &.el-segmented {
+      width: 100%;
+    }
+  }
+
+  // Not Full Width - prevent flex stretching
+  &:not(&--full-width) {
+    &.el-segmented {
+      align-self: flex-start;
     }
   }
 }

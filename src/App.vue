@@ -16,6 +16,19 @@
         </div>
       </AmDrawer>
       <AmPhoneInput v-model="phone" />
+      <AmSegmented v-model="segmented" :options="['Option 1', 'Option 2', 'Option 3']" />
+      <AmSegmented
+        v-model="segmented"
+        :full-width="false"
+        :options="['Option 1', 'Option 2', 'Option 3']"
+      />
+      <div>
+        <AmSegmented
+          v-model="segmented"
+          :full-width="false"
+          :options="['Option 1', 'Option 2', 'Option 3']"
+        />
+      </div>
     </div>
   </div>
 </template>
@@ -27,6 +40,7 @@ const buttonRef = ref()
 const phone = ref('')
 const editor = ref('')
 const isDrawerVisible = ref(false)
+const segmented = ref('Option 1')
 
 const isDark = ref(true)
 
