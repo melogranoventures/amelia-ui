@@ -2,6 +2,7 @@
   <div ref="phoneInputRef" class="am-phone-input">
     <VueTelInput
       ref="vueTelRef"
+      :key="defaultCountry"
       v-model="localModelValue"
       :input-options="{
         placeholder: isInputFocused ? examplePhoneNumber : ''
@@ -51,7 +52,7 @@
 
 <script setup lang="ts">
 import { VueTelInput } from 'vue-tel-input'
-import { computed, ref, nextTick, createApp, onUnmounted, onBeforeMount } from 'vue'
+import { computed, ref, nextTick, createApp, onUnmounted, onBeforeMount, watch } from 'vue'
 import { parsePhoneNumberFromString, getExampleNumber, type CountryCode } from 'libphonenumber-js'
 import examples from 'libphonenumber-js/mobile/examples'
 import AmIcon from '../icon/AmIcon.vue'

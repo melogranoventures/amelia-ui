@@ -8,27 +8,15 @@
     <div class="am-flex am-gap-24 am-flex-direction-column">
       <div class="am-flex am-gap-24"></div>
       <div class="am-flex am-gap-24">
-        <AmButtonAction @click="isDrawerVisible = true">Open Drawer</AmButtonAction>
+        <AmButtonAction @click="changeDefaultCountry">Change Default Country</AmButtonAction>
       </div>
       <AmDrawer v-model="isDrawerVisible" title="Drawer">
         <div>
           <p>Drawer</p>
         </div>
       </AmDrawer>
-      <AmPhoneInput v-model="phone" />
-      <AmSegmented v-model="segmented" :options="['Option 1', 'Option 2', 'Option 3']" />
-      <AmSegmented
-        v-model="segmented"
-        :full-width="false"
-        :options="['Option 1', 'Option 2', 'Option 3']"
-      />
-      <div>
-        <AmSegmented
-          v-model="segmented"
-          :full-width="false"
-          :options="['Option 1', 'Option 2', 'Option 3']"
-        />
-      </div>
+      {{ phone }}
+      <AmPhoneInput v-model="phone" :default-country="defaultCountry" />
     </div>
   </div>
 </template>
@@ -41,8 +29,13 @@ const phone = ref('')
 const editor = ref('')
 const isDrawerVisible = ref(false)
 const segmented = ref('Option 1')
+const defaultCountry = ref(null)
 
 const isDark = ref(true)
+
+const changeDefaultCountry = () => {
+  defaultCountry.value = 'US'
+}
 
 const toggleTheme = () => {
   isDark.value = !isDark.value
