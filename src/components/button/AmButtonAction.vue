@@ -255,12 +255,12 @@ $type-ghost: '.am-button-action__type__ghost';
       $primitive-accent-yellow-0
     ),
     'envato': (
-      rgba(141, 180, 82, 1),
+      #87e64b,
       $primitive-white,
-      rgba(141, 180, 82, 1),
+      #87e64b,
       var(--theme-bw-o90),
-      rgba(101, 133, 52, 1),
-      rgba(101, 133, 52, 1)
+      #6cc832,
+      #6cc832
     )
   );
 
