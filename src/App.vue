@@ -19,6 +19,7 @@
       <AmPhoneInput v-model="phone" :default-country="defaultCountry" />
       AAA
       <AmIcon name="google" category="integrations" color="white" />
+      <AmProgress :percentage="50" />
     </div>
   </div>
 </template>
