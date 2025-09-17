@@ -9,8 +9,7 @@
 <script setup lang="ts">
 interface Props {
   percentage: number
-  status: 'success' | 'error' | 'warning'
-  strokeWidth: number
+  strokeWidth?: number
 }
 
 const props = withDefaults(defineProps<Props>(), {
