@@ -17,6 +17,8 @@
       </AmDrawer>
       {{ phone }}
       <AmPhoneInput v-model="phone" :default-country="defaultCountry" />
+      AAA
+      <AmIcon name="google" category="integrations" color="white" />
     </div>
   </div>
 </template>

@@ -929,6 +929,7 @@ export default {
     'custom-pricing': IntegrationsCustomPricing,
     deposit: IntegrationsDeposit,
     envato: IntegrationsEnvato,
+    google: IntegrationsGoogle,
     recurring: IntegrationsRecurring,
     resources: IntegrationsResources,
     smtp: IntegrationsSmtp,
