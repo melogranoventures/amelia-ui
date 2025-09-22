@@ -16,9 +16,9 @@
         </div>
       </AmDrawer>
       {{ phone }}
-      <AmPhoneInput v-model="phone" :default-country="defaultCountry" />
       AAA
       <AmIcon name="google" category="integrations" color="white" />
+      <AmIcon name="mailchimp" category="integrations-keep-colors" />
       <AmProgress :percentage="50" />
     </div>
   </div>
@@ -26,6 +26,7 @@
 
 <script setup lang="ts">
 import { nextTick, ref, onBeforeMount } from 'vue'
+import AmIcon from '@/components/icon/AmIcon.vue'
 
 const buttonRef = ref()
 const phone = ref('')

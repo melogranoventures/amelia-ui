@@ -921,6 +921,7 @@ import IntegrationsWebhooks from '@/assets/icons/integrations/webhooks.svg?compo
 import IntegrationsWhatsapp from '@/assets/icons/integrations/whatsapp.svg?component'
 import IntegrationsPhpmailer from '@/assets/icons/integrations/phpmailer.svg?component'
 import IntegrationsMailgun from '@/assets/icons/integrations/mailgun.svg?component'
+import IntegrationsMailchimp from '@/assets/icons/integrations/mailchimp.svg?component'
 
 export default {
   integrations: {
@@ -950,6 +951,7 @@ export default {
     whatsapp: IntegrationsWhatsapp,
     phpmailer: IntegrationsPhpmailer,
     mailgun: IntegrationsMailgun,
+    mailchimp: IntegrationsMailchimp,
   },
   global: {
     fill: {
