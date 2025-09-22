@@ -89,7 +89,6 @@ const onColorPickerFocus = () => {
       // Select all poppers, not just the first one
       const poppers =
         globalThis.document?.querySelectorAll('.am-input-color__color-picker-popper') || []
-      console.log(poppers)
       poppers.forEach((popper) => {
         const elInput = popper.querySelector('.el-input')
         if (elInput && !elInput.classList.contains('am-input')) {

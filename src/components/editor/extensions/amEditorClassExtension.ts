@@ -50,7 +50,6 @@ const PreserveClassExtension = Extension.create({
               return styleDeclarations.length ? styleDeclarations.join('; ') : null
             },
             renderHTML: attrs => {
-              console.log(attrs)
               const styles: string[] = []
 
               if (attrs.style) {
