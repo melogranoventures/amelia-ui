@@ -15,7 +15,7 @@
         icon-start-category="text-formatting"
         icon-start="text-bold"
         :active="editor.isActive('bold')"
-        @click="editor.chain().focus().toggleBold().run()"
+        @click="editor.chain().setTextAlign('center').run()"
       />
 
       <AmButtonOption
@@ -215,6 +215,7 @@ const editor = useEditor({
     Strike,
     Blockquote,
     TextStyle,
+
     Color,
     TextAlign.configure({
       types: ['heading', 'paragraph']
@@ -232,13 +233,7 @@ const editor = useEditor({
     }),
     Span,
     Div,
-    HardBreak.extend({
-      addKeyboardShortcuts() {
-        return {
-          Enter: () => this.editor.commands.setHardBreak()
-        }
-      }
-    }),
+    HardBreak,
     Image.configure({
       inline: true,
       allowBase64: true
@@ -249,7 +244,7 @@ const editor = useEditor({
     TableCell,
     IndentExtension,
     AmEditorColorExtension,
-    AmEditorClassExtension
+    AmEditorClassExtension,
   ],
   content: localModelValue.value,
   onUpdate: () => {

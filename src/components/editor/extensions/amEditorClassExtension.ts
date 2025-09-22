@@ -33,14 +33,33 @@ const PreserveClassExtension = Extension.create({
           },
           style: {
             default: null,
-            parseHTML: element => element.getAttribute('style'),
-            renderHTML: attributes => {
-              const existingStyle = attributes.style || undefined
-              return {
-                style: existingStyle,
-              }
+            parseHTML: el => {
+              const style = el.getAttribute('style')
+              if (!style) return null
+
+              // Filter out managed props and store only preserved styles
+              const managedProps = ['text-align', 'text-indent']
+              const styleDeclarations = style.split(';')
+                .map(s => s.trim())
+                .filter(s => s.length > 0)
+                .filter(s => {
+                  const prop = s.split(':')[0]?.trim().toLowerCase()
+                  return !managedProps.includes(prop)
+                })
+
+              return styleDeclarations.length ? styleDeclarations.join('; ') : null
             },
-          }
+            renderHTML: attrs => {
+              console.log(attrs)
+              const styles: string[] = []
+
+              if (attrs.style) {
+                styles.push(attrs.style)
+              }
+
+              return styles.length ? { style: styles.join('; ') } : {}
+            }
+          },
         },
       },
     ]
