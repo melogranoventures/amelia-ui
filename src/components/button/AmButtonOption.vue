@@ -28,7 +28,7 @@
       :name="props.iconStart"
       :category="props.iconStartCategory"
       :type="props.iconStartType"
-      size="d"
+      :size="props.size === 'xxs' ? 's' : 'd'"
       class="am-button-option__icon-start"
     />
     <span v-if="$slots.default">
@@ -39,7 +39,7 @@
       :name="props.iconEnd"
       :category="props.iconEndCategory"
       :type="props.iconEndType"
-      size="d"
+      :size="props.size === 'xxs' ? 's' : 'd'"
       class="am-button-option__icon-end"
     />
     <svg class="am-button-option__transition" width="100%" height="100%" fill="none">

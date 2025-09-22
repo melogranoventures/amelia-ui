@@ -129,6 +129,13 @@ const localModelValue = computed({
 const prefixIconColorWhenActiveComputed = computed(() => {
   return props.prefixIconColorWhenActive || props.prefixIconColor
 })
+
+defineExpose({
+  handleOpen: () => elDatePickerRef.value?.handleOpen(),
+  handleClose: () => elDatePickerRef.value?.handleClose(),
+  focus: () => elDatePickerRef.value?.focus(),
+  blur: () => elDatePickerRef.value?.blur()
+})
 </script>
 
 <style lang="scss">
