@@ -15,6 +15,8 @@
     :placeholder="''"
     :type="localInputType"
     @input="(value: string) => emit('input', value)"
+    @focus="inputFocused"
+    @click="inputClicked"
   >
     <template v-if="!!slots['prefix'] || props.iconStart" #prefix>
       <slot name="prefix">
@@ -142,6 +144,26 @@ const togglePasswordVisibility = () => {
   }
 
   localInputType.value = 'password'
+}
+
+const setInputCursorPosition = () => {
+  if (props.type === 'money' && props.moneyOptions.suffix && elInputRef.value?.ref) {
+    const inputEl = elInputRef.value.ref
+    const suffixLength = props.moneyOptions.suffix.length
+    const position = format(props.modelValue, props.moneyOptions).length - suffixLength
+    setTimeout(() => {
+      // Set cursor position before the suffix
+      inputEl.setSelectionRange(position, position)
+    }, 100)
+  }
+}
+
+const inputFocused = () => {
+  setInputCursorPosition()
+}
+
+const inputClicked = () => {
+  setInputCursorPosition()
 }
 
 const focus = () => {

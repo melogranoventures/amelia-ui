@@ -244,7 +244,7 @@ const editor = useEditor({
     TableCell,
     IndentExtension,
     AmEditorColorExtension,
-    AmEditorClassExtension,
+    AmEditorClassExtension
   ],
   content: localModelValue.value,
   onUpdate: () => {

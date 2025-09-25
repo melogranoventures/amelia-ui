@@ -936,7 +936,7 @@ export default {
     smtp: IntegrationsSmtp,
     taxes: IntegrationsTaxes,
     timezone: IntegrationsTimezone,
-    webhooks: IntegrationsWebhooks,
+    webhooks: IntegrationsWebhooks
   },
   'integrations-keep-colors': {
     apple: IntegrationsApple,
@@ -951,7 +951,7 @@ export default {
     whatsapp: IntegrationsWhatsapp,
     phpmailer: IntegrationsPhpmailer,
     mailgun: IntegrationsMailgun,
-    mailchimp: IntegrationsMailchimp,
+    mailchimp: IntegrationsMailchimp
   },
   global: {
     fill: {
@@ -1610,7 +1610,7 @@ export default {
     square: PaymentMethodsSquare,
     'woocommerce-new': PaymentMethodsWoocommerceNew,
     paddle: PaymentMethodsPaddle,
-    'paddle-dark': PaymentMethodsPaddleDark,
+    'paddle-dark': PaymentMethodsPaddleDark
   },
   flags: {
     abk: FlagsAbk,

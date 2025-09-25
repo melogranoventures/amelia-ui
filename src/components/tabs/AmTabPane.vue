@@ -8,7 +8,9 @@
           v-if="iconName"
           :name="iconName"
           :category="iconCategory || 'global'"
-          :color="isActive ? 'var(--map-brand-primary-symbol-0)' : 'var(--map-base-danube-symbol-2)'"
+          :color="
+            isActive ? 'var(--map-brand-primary-symbol-0)' : 'var(--map-base-danube-symbol-2)'
+          "
         />
         <span>{{ props.label }}</span>
       </div>
@@ -18,11 +20,9 @@
 
 <script setup lang="ts">
 const props = defineProps<{
-  label: string,
-  iconName?: string,
-  iconCategory?: string,
+  label: string
+  iconName?: string
+  iconCategory?: string
   isActive?: boolean
 }>()
 </script>
-
-

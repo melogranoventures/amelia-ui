@@ -20,6 +20,19 @@
       <AmIcon name="google" category="integrations" color="white" />
       <AmIcon name="mailchimp" category="integrations-keep-colors" />
       <AmProgress :percentage="50" />
+      <AmInput
+        v-model="money"
+        label="Money Input"
+        type="money"
+        :money-options="{
+          decimal: '.',
+          precision: 2,
+          prefix: '',
+          suffix: ' USD',
+          thousands: ','
+        }"
+      />
+      <AmColorPicker v-model="color" mode="popover" />
     </div>
   </div>
 </template>
@@ -27,13 +40,21 @@
 <script setup lang="ts">
 import { nextTick, ref, onBeforeMount } from 'vue'
 import AmIcon from '@/components/icon/AmIcon.vue'
+import AmInput from '@/components/input/AmInput.vue'
+import AmProgress from '@/components/progress/AmProgress.vue'
+import AmDrawer from '@/components/drawer/AmDrawer.vue'
+import AmButtonAction from '@/components/button/AmButtonAction.vue'
+import AmButtonOption from '@/components/button/AmButtonOption.vue'
+import AmColorPicker from '@/components/color/AmColorPicker.vue'
 
 const buttonRef = ref()
 const phone = ref('')
+const money = ref()
 const editor = ref('')
 const isDrawerVisible = ref(false)
 const segmented = ref('Option 1')
 const defaultCountry = ref(null)
+const color = ref('#ff0000')
 
 const isDark = ref(true)
 

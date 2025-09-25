@@ -2,7 +2,10 @@
   <ElMenuItem
     class="am-menu-item"
     v-bind="{ ...$props, ...$attrs }"
-    :class="[!isMobile || hasForceDesktop ? 'regular-16' : 'medium-14', { 'is-invalid': props.isInvalid }]"
+    :class="[
+      !isMobile || hasForceDesktop ? 'regular-16' : 'medium-14',
+      { 'is-invalid': props.isInvalid }
+    ]"
   >
     <div class="am-menu-item__content">
       <AmIcon :color="iconColor" :name="props.iconName" :category="props.iconCategory" />

@@ -53,7 +53,15 @@
 import type { IconCategory } from '@/types/icon-types'
 
 interface Props {
-  priority?: 'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'white' | 'yellow' | 'envato'
+  priority?:
+    | 'primary'
+    | 'secondary'
+    | 'success'
+    | 'warning'
+    | 'danger'
+    | 'white'
+    | 'yellow'
+    | 'envato'
   type?: 'fill' | 'border' | 'ghost'
   size?: 'l' | 'm' | 'd' | 's' | 'xs' | 'xxs'
   disabled?: boolean
