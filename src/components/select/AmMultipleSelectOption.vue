@@ -43,6 +43,7 @@
     :value="props.valueKey ? option : option.value"
     :label="option.label"
     :disabled="isOptionDisabled(option)"
+    @click="() => emit('change', option.value)"
   >
     <div>
       {{ option.label }}
@@ -65,6 +66,7 @@
         :value="props.valueKey ? child : child.value"
         :label="child.label"
         :disabled="isOptionDisabled(child)"
+        @click="() => emit('change', child.value)"
       >
         <span class="am-text-cut">{{ child.label }}</span>
         <AmCheckbox :disabled="isOptionDisabled(child)" :model-value="isOptionSelected(child)" />
@@ -88,18 +90,21 @@ const props = defineProps<{
 
 const collapsed = ref<boolean>(false)
 
-const emit = defineEmits(['update:modelValue'])
+const emit = defineEmits(['update:modelValue', 'change'])
 
 const localModelValue = computed({
   get() {
     return props.modelValue
   },
   set(value) {
+    emit('change', value)
     emit('update:modelValue', value)
   }
 })
 
 const isOptionDisabled = (option: MultiSelectOption) => {
+  if (props.disabled) return true
+
   if (props.disabledValues) {
     if (option.children) {
       return option.children.every((child) =>
@@ -123,7 +128,9 @@ const isOptionDisabled = (option: MultiSelectOption) => {
 
 const isOptionSelected = (option: MultiSelectOption) => {
   if (option.children) {
-    const filteredChildren = option.children.filter((child) => !isOptionDisabled(child))
+    let filteredChildren = props.disabled
+      ? option.children
+      : option.children.filter((child) => !isOptionDisabled(child))
 
     return (
       filteredChildren.length &&
@@ -143,7 +150,9 @@ const isOptionSelected = (option: MultiSelectOption) => {
 const isOptionIndeterminate = (option: MultiSelectOption) => {
   const filteredOption = {
     ...option,
-    children: option.children.filter((child) => !isOptionDisabled(child))
+    children: props.disabled
+      ? option.children
+      : option.children.filter((child) => !isOptionDisabled(child))
   }
 
   if (filteredOption.children) {
@@ -184,5 +193,6 @@ const onParentClick = (option: MultiSelectOption) => {
   })
 
   emit('update:modelValue', newValue)
+  emit('change', newValue)
 }
 </script>

@@ -8,9 +8,16 @@
     :automatic-dropdown="props.automaticDropdown"
     :popper-class="`am-multi-select-popper`"
     :class="{
-      'has-default-tag': props.defaultTag && (!localModelValue || localModelValue.length === 0)
+      'has-default-tag': props.defaultTag && (!localModelValue || localModelValue.length === 0),
+      'not-closable-tags': !props.closableTags
     }"
   >
+    <template v-if="!!useSlots()['header']" #header>
+      <div class="am-multi-select__header">
+        <slot name="header" />
+      </div>
+    </template>
+
     <slot v-if="$slots.default" />
     <AmMultipleSelectOption
       v-else
@@ -26,7 +33,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, type Ref, watch, onMounted, nextTick } from 'vue'
+import { computed, ref, type Ref, watch, onMounted, nextTick, useSlots } from 'vue'
 import AmMultipleSelectOption from '@/components/select/AmMultipleSelectOption.vue'
 import type { MultiSelectOption } from '@/types/multi-select-option'
 
@@ -37,14 +44,16 @@ interface Props {
   valueKey?: string
   automaticDropdown?: boolean
   defaultTag?: string
+  closableTags?: boolean
   disabledValues?: (string | number | object)[]
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  clearable: true
+  clearable: true,
+  closableTags: true,
 })
 
-const emit = defineEmits(['update:modelValue'])
+const emit = defineEmits(['update:modelValue', 'optionChange'])
 
 const amSelectRef: Ref = ref()
 
@@ -178,6 +187,20 @@ onMounted(() => {
     updateFormItemState()
   })
 })
+
+const focus = () => {
+  amSelectRef.value?.focus()
+}
+
+const blur = () => {
+  amSelectRef.value?.selectRef?.value.blur()
+  amSelectRef.value?.selectRef?.value.inputRef.blur()
+}
+
+defineExpose({
+  focus,
+  blur
+})
 </script>
 
 <style lang="scss">
@@ -193,6 +216,16 @@ onMounted(() => {
   // Default Tag
   .am-multi-select-default-tag {
     margin-right: auto;
+  }
+
+  // Tags
+  &.not-closable-tags {
+    .el-tag {
+      padding-right: 8px;
+    }
+    .el-tag__close {
+      display: none;
+    }
   }
 }
 
@@ -246,6 +279,12 @@ onMounted(() => {
           font-size: 12px;
         }
       }
+    }
+
+    .am-multi-select__header {
+      border-bottom: 1px solid var(--theme-divider);
+      padding: 8px 16px;
+      margin-bottom: 8px;
     }
 
     .am-multi-select__parent {

@@ -266,7 +266,7 @@ const calculateDialogHeight = () => {
       border-radius: 0;
       position: sticky;
       bottom: 0;
-      z-index: 2;
+      z-index: 5;
       background-color: var(--theme-ground-level-2-foreground);
 
       // Tablet And Up
