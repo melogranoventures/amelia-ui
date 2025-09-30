@@ -272,6 +272,7 @@ const handleChange = (value: unknown) => {
             .el-cascader-node {
               padding: 0 8px;
               height: 36px;
+              margin-bottom: 0;
 
               // Hover
               &:hover {
