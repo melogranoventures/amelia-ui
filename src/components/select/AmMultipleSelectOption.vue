@@ -128,7 +128,7 @@ const isOptionDisabled = (option: MultiSelectOption) => {
 
 const isOptionSelected = (option: MultiSelectOption) => {
   if (option.children) {
-    let filteredChildren = props.disabled
+    const filteredChildren = props.disabled
       ? option.children
       : option.children.filter((child) => !isOptionDisabled(child))
 
