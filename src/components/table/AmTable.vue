@@ -218,7 +218,7 @@
                         getRowClassName(row, rowIndex),
                         {
                           selected: row.checked,
-                          'am-table__body__row--hoverable': props.hoverable
+                          'am-table__body__row__hoverable': props.hoverable
                         }
                       ]"
                       @click="handleRowClick(row)"
@@ -1158,7 +1158,7 @@ defineExpose({
       height: 64px;
 
       // Only apply hover styles and pointer cursor when hoverable
-      &--hoverable {
+      &__hoverable {
         cursor: pointer;
 
         // Hover
