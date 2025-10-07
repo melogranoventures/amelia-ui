@@ -398,7 +398,7 @@ const totalColumnWidth = computed(() => {
   }, 0)
 })
 
-const tableWidth = computed(() => scrollBarRef.value?.getWrapRef().clientWidth || 0)
+const tableWidth = computed(() => scrollBarRef?.value?.getWrapRef().clientWidth || 0)
 
 const remainingSpace = computed(() => {
   return Math.max(tableWidth.value - totalColumnWidth.value, 0)
@@ -564,7 +564,7 @@ onMounted(() => {
 })
 
 const syncPosition = () => {
-  const wrapRef = scrollBarRef.value ? scrollBarRef.value.getWrapRef() : null
+  const wrapRef = scrollBarRef.value ? scrollBarRef.value?.getWrapRef() : null
   if (!wrapRef) return
   const { scrollLeft, offsetWidth, scrollWidth } = wrapRef
   const maxScrollLeftPosition = scrollWidth - offsetWidth - 1
@@ -581,7 +581,7 @@ const syncPosition = () => {
 }
 
 const setScrollClass = (className: string) => {
-  const wrapRef = scrollBarRef.value.getWrapRef()
+  const wrapRef = scrollBarRef.value?.getWrapRef()
   if (!wrapRef) return
 
   const classList = Array.from(wrapRef.classList).filter(
@@ -592,7 +592,7 @@ const setScrollClass = (className: string) => {
 }
 
 const checkHorizontalScroll = () => {
-  const wrapRef = scrollBarRef.value ? scrollBarRef.value.getWrapRef() : null
+  const wrapRef = scrollBarRef.value ? scrollBarRef.value?.getWrapRef() : null
   if (!wrapRef) return
   const { offsetWidth, scrollWidth } = wrapRef
   hasHorizontalScroll.value = scrollWidth > offsetWidth
@@ -614,7 +614,7 @@ const isFirstRightFixedColumn = (index: number) => {
 }
 
 const calculateOffsets = () => {
-  const wrapRef = scrollBarRef.value.getWrapRef()
+  const wrapRef = scrollBarRef.value?.getWrapRef()
   const leftOffsets: number[] = []
   const rightOffsets: number[] = []
   let currentLeftOffset = 0
@@ -623,7 +623,7 @@ const calculateOffsets = () => {
   displayedColumns.value.forEach((column, index) => {
     if (column.fixed === 'left' || column.fixed === true) {
       // Use the actual width of the column element
-      const columnElement = wrapRef.querySelectorAll('.am-table__header__cell')[
+      const columnElement = wrapRef?.querySelectorAll('.am-table__header__cell')[
         index
       ] as HTMLElement
       if (columnElement) {
@@ -639,7 +639,7 @@ const calculateOffsets = () => {
   for (let i = displayedColumns.value.length - 1; i >= 0; i--) {
     const column = displayedColumns.value[i]
     if (column.fixed === 'right') {
-      const columnElement = wrapRef.querySelectorAll('.am-table__header__cell')[i] as HTMLElement
+      const columnElement = wrapRef?.querySelectorAll('.am-table__header__cell')[i] as HTMLElement
       if (columnElement) {
         rightOffsets[i] = currentRightOffset
         currentRightOffset += columnElement.offsetWidth
@@ -718,11 +718,11 @@ const getColumnStyle = (column: TableColumn, index: number, row?: TableRow) => {
 }
 
 const getTotalFixedLeftWidth = () => {
-  const wrapRef = scrollBarRef.value.getWrapRef()
+  const wrapRef = scrollBarRef.value?.getWrapRef()
 
   return displayedColumns.value.reduce((totalWidth, column, index) => {
     if (column.fixed === 'left' || column.fixed === true) {
-      const columnElement = wrapRef.querySelectorAll('.am-table__header__cell')[
+      const columnElement = wrapRef?.querySelectorAll('.am-table__header__cell')[
         index
       ] as HTMLElement
       return totalWidth + (columnElement ? columnElement.offsetWidth : 0)
@@ -744,13 +744,13 @@ const getTotalFixedRightWidth = () => {
 }
 
 const scrollToNextColumn = () => {
-  const wrapRef = scrollBarRef.value.getWrapRef()
+  const wrapRef = scrollBarRef.value?.getWrapRef()
   if (!wrapRef) return
 
   const fixedRightWidth = getTotalFixedRightWidth()
   const { scrollLeft, offsetWidth } = wrapRef
   const nextColumnIndex = displayedColumns.value.findIndex((_column, index) => {
-    const columnElement = wrapRef.querySelectorAll('.am-table__header__cell')[index] as HTMLElement
+    const columnElement = wrapRef?.querySelectorAll('.am-table__header__cell')[index] as HTMLElement
     return (
       columnElement.offsetLeft + columnElement.offsetWidth >
       scrollLeft + offsetWidth - fixedRightWidth
@@ -758,7 +758,7 @@ const scrollToNextColumn = () => {
   })
 
   if (nextColumnIndex !== -1) {
-    const nextColumnElement = wrapRef.querySelectorAll('.am-table__header__cell')[
+    const nextColumnElement = wrapRef?.querySelectorAll('.am-table__header__cell')[
       nextColumnIndex
     ] as HTMLElement
     const fixedLeftWidth = getTotalFixedLeftWidth()
@@ -770,21 +770,21 @@ const scrollToNextColumn = () => {
 }
 
 const scrollToPreviousColumn = () => {
-  const wrapRef = scrollBarRef.value.getWrapRef()
+  const wrapRef = scrollBarRef.value?.getWrapRef()
   if (!wrapRef) return
 
   const fixedLeftWidth = getTotalFixedLeftWidth()
   const { scrollLeft, offsetWidth } = wrapRef
   const fixedRightWidth = getTotalFixedRightWidth()
   const previousColumnIndex = [...displayedColumns.value].reverse().findIndex((_column, index) => {
-    const columnElement = wrapRef.querySelectorAll('.am-table__header__cell')[
+    const columnElement = wrapRef?.querySelectorAll('.am-table__header__cell')[
       displayedColumns.value.length - 1 - index
     ] as HTMLElement
     return columnElement.offsetLeft < scrollLeft + fixedLeftWidth
   })
 
   if (previousColumnIndex !== -1) {
-    const previousColumnElement = wrapRef.querySelectorAll('.am-table__header__cell')[
+    const previousColumnElement = wrapRef?.querySelectorAll('.am-table__header__cell')[
       displayedColumns.value.length - 1 - previousColumnIndex
     ] as HTMLElement
     wrapRef.scrollTo({
