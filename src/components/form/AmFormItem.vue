@@ -97,6 +97,7 @@ export interface FormItemProps {
   infoText?: string
   staticLabel?: boolean
   warning?: boolean
+  forceHasValue?: boolean
 }
 
 const props = withDefaults(defineProps<FormItemProps>(), {
@@ -105,13 +106,14 @@ const props = withDefaults(defineProps<FormItemProps>(), {
   showInfo: false,
   infoType: 'default',
   staticLabel: false,
-  warning: false
+  warning: false,
+  forceHasValue: false
 })
 
 const emit = defineEmits(['translate'])
 
 const formItem = ref<HTMLElement | null>(null)
-const hasValue = ref(false)
+const hasValue = ref(props.forceHasValue)
 const hasPrefix = ref(false)
 const isFormItemActive = ref(false)
 const isContentHovered = ref(false)
@@ -206,6 +208,10 @@ onUnmounted(() => {
 
 const checkInputValue = (input: HTMLInputElement) => {
   const checkValue = () => {
+    if (props.forceHasValue) {
+      return hasValue.value = true
+    }
+
     hasValue.value = input.value !== ''
   }
 
@@ -394,7 +400,10 @@ const updateHasValue = () => {
     const textarea = formItem.value?.querySelector('.el-textarea__inner') as HTMLInputElement | null
     const select = formItem.value?.querySelector('.el-select') as HTMLElement | null
 
-    if (input) {
+    if (props.forceHasValue) {
+      return hasValue.value = true
+    }
+    else if (input) {
       hasValue.value = input.value !== ''
     } else if (textarea) {
       hasValue.value = textarea.value !== ''
