@@ -209,11 +209,7 @@ $transition: '.am-button-expanding__transition';
 
   // Color
   &__color__magenta {
-    background: linear-gradient(
-      135deg,
-      $primitive-accent-magenta--2 0%,
-      $primitive-accent-magenta-1 100%
-    );
+    background: linear-gradient(269deg, #9663FF 5.2%, #A87FDE 24.17%, #F48DB4 91.62%);
   }
 
   // Icons
