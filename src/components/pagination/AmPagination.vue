@@ -3,6 +3,7 @@
     class="am-pagination"
     v-model:page-size="pageSize"
     :pager-count="5"
+    :page-sizes="pageSizes"
     layout="total, sizes, prev, pager, next, jumper"
     v-bind="{ ...$props, ...$attrs }"
     @current-change="handleCurrentChange"
@@ -15,17 +16,24 @@ import { ref } from 'vue'
 type Props = {
   total: number
   background?: boolean
+  pageSizes?: number[]
+  scrollRef?: any
 }
 
-withDefaults(defineProps<Props>(), {
+const props = withDefaults(defineProps<Props>(), {
   total: 0,
-  background: false
+  background: false,
+  scrollRef: null,
 })
 
 const pageSize = ref(10)
 
 const handleCurrentChange = () => {
-  window.scrollTo(0, 0)
+  if (props.scrollRef) {
+    props.scrollRef.scrollIntoView({ behavior: 'smooth' })
+  } else {
+    window.scrollTo(0, 0)
+  }
 }
 </script>
 
