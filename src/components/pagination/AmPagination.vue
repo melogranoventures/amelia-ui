@@ -29,7 +29,9 @@ const props = withDefaults(defineProps<Props>(), {
 const pageSize = ref(10)
 
 const handleCurrentChange = () => {
-  if (props.scrollRef) {
+  if (props.scrollRef && props.scrollRef.$el) {
+    props.scrollRef.$el.scrollIntoView({ behavior: 'smooth' })
+  } else if (props.scrollRef) {
     props.scrollRef.scrollIntoView({ behavior: 'smooth' })
   } else {
     window.scrollTo(0, 0)
