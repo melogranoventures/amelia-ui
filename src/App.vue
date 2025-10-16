@@ -17,10 +17,11 @@
       </AmDrawer>
       {{ phone }}
       AAA
+      <AmButtonExpanding size="xs" icon-start="video"></AmButtonExpanding>
       <AmIcon name="google" category="integrations" color="white" />
       <AmIcon name="mailchimp" category="integrations-keep-colors" />
       <AmProgress :percentage="50" />
-      <AmButtonAction>  Click me</AmButtonAction>
+      <AmButtonAction> Click me</AmButtonAction>
       <AmInput
         v-model="money"
         label="Money Input"
