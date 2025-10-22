@@ -20,6 +20,22 @@
       <AmButtonExpanding size="xs" icon-start="video"></AmButtonExpanding>
       <AmIcon name="google" category="integrations" color="white" />
       <AmIcon name="mailchimp" category="integrations-keep-colors" />
+
+      <AmIcon name="qr" category="global" />
+      <AmIcon name="cam" category="global" />
+      <AmIcon name="torch" category="global" />
+      <AmIcon name="torch-on" category="global"/>
+
+      <AmIcon name="qr" category="global" type="line" color="#000"/>
+      <AmIcon name="cam" category="global" type="line" color="#000"/>
+      <AmIcon name="torch" category="global" type="line" color="#000"/>
+      <AmIcon name="torch-on" category="global" type="line" color="#000"/>
+
+      <AmIcon name="qr" category="global" type="outline"/>
+      <AmIcon name="cam" category="global" type="outline"/>
+      <AmIcon name="torch" category="global" type="outline"/>
+      <AmIcon name="torch-on" category="global" type="outline"/>
+
       <AmProgress :percentage="50" />
       <AmButtonAction> Click me</AmButtonAction>
       <AmInput
