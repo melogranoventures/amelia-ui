@@ -6,65 +6,24 @@
 
     <br />
     <div class="am-flex am-gap-24 am-flex-direction-column">
-      <div class="am-flex am-gap-24"></div>
-      <div class="am-flex am-gap-24">
-        <AmButtonAction @click="changeDefaultCountry">Change Default Country</AmButtonAction>
-      </div>
-      <AmDrawer v-model="isDrawerVisible" title="Drawer">
-        <div>
-          <p>Drawer</p>
-        </div>
-      </AmDrawer>
-      {{ phone }}
-      AAA
-      <AmButtonExpanding size="xs" icon-start="video"></AmButtonExpanding>
-      <AmIcon name="google" category="integrations" color="white" />
-      <AmIcon name="mailchimp" category="integrations-keep-colors" />
-
-      <AmIcon name="qr" category="global" />
-      <AmIcon name="cam" category="global" />
-      <AmIcon name="torch" category="global" />
-      <AmIcon name="torch-on" category="global"/>
-
-      <AmIcon name="qr" category="global" type="line" color="#000"/>
-      <AmIcon name="cam" category="global" type="line" color="#000"/>
-      <AmIcon name="torch" category="global" type="line" color="#000"/>
-      <AmIcon name="torch-on" category="global" type="line" color="#000"/>
-
-      <AmIcon name="qr" category="global" type="outline"/>
-      <AmIcon name="cam" category="global" type="outline"/>
-      <AmIcon name="torch" category="global" type="outline"/>
-      <AmIcon name="torch-on" category="global" type="outline"/>
-
-      <AmProgress :percentage="50" />
-      <AmButtonAction> Click me</AmButtonAction>
-      <AmInput
-        v-model="money"
-        label="Money Input"
-        type="money"
-        :money-options="{
-          decimal: '.',
-          precision: 2,
-          prefix: '',
-          suffix: ' USD',
-          thousands: ','
-        }"
-      />
-      <AmColorPicker v-model="color" mode="popover" />
+      <AmFormItem ref="dateFormItemRef" :prop="'dateRange'" required>
+        <AmDatePicker
+          v-model="dateRange"
+          type="daterange"
+          value-format="YYYY-MM-DD"
+          clearable
+          start-placeholder="Start Date"
+          end-placeholder="End Date"
+        />
+      </AmFormItem>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
 import { nextTick, ref, onBeforeMount } from 'vue'
-import AmIcon from '@/components/icon/AmIcon.vue'
-import AmInput from '@/components/input/AmInput.vue'
-import AmProgress from '@/components/progress/AmProgress.vue'
-import AmDrawer from '@/components/drawer/AmDrawer.vue'
-import AmButtonAction from '@/components/button/AmButtonAction.vue'
-import AmButtonOption from '@/components/button/AmButtonOption.vue'
-import AmColorPicker from '@/components/color/AmColorPicker.vue'
 
+const dateRange = ref<[Date, Date] | null>(null)
 const buttonRef = ref()
 const phone = ref('')
 const money = ref()
