@@ -100,11 +100,7 @@ $transition: '.am-button-expanding__transition';
   font-weight: 500;
   line-height: 22px;
   color: $primitive-white;
-  background: linear-gradient(
-    135deg,
-    $primitive-accent-sky-blue--2 0%,
-    $primitive-accent-blue-1 100%
-  );
+  background: var(--map-brand-primary-fill-0);
   line-height: normal;
   overflow: hidden;
   @include transition();
@@ -119,13 +115,23 @@ $transition: '.am-button-expanding__transition';
     height: 200%;
     background-image: linear-gradient(
       135deg,
-      rgba($primitive-white, 0) 40%,
-      rgba($primitive-white, 0.2) 50%,
-      rgba($primitive-white, 0) 60%
+      rgba($primitive-accent-amelia-blue-4, 0) 40%,
+      rgba($primitive-accent-amelia-blue-4, 0.2) 50%,
+      rgba($primitive-accent-amelia-blue-4, 0) 60%
     );
     animation: shimmer 2s linear infinite;
     animation-iteration-count: 3;
     content: '';
+
+    // Dark
+    @include dark {
+      background-image: linear-gradient(
+        135deg,
+        rgba($primitive-accent-violet--4, 0) 40%,
+        rgba($primitive-accent-violet--4, 0.2) 50%,
+        rgba($primitive-accent-violet--4, 0) 60%
+      );
+    }
   }
 
   // Animation
@@ -209,11 +215,7 @@ $transition: '.am-button-expanding__transition';
 
   // Color
   &__color__magenta {
-    background: linear-gradient(
-      135deg,
-      $primitive-accent-magenta--2 0%,
-      $primitive-accent-magenta-1 100%
-    );
+    background: var(--theme-accent-magenta-0);
   }
 
   // Icons

@@ -153,6 +153,11 @@ import GlobalFillWhatsapp from '@/assets/icons/global/fill/whatsapp.svg?componen
 import GlobalFillWidgets2 from '@/assets/icons/global/fill/widgets-2.svg?component'
 import GlobalFillWidgets from '@/assets/icons/global/fill/widgets.svg?component'
 import GlobalFillRadioCircle from '@/assets/icons/global/fill/radio-circle.svg?component'
+import GlobalFillQr from '@/assets/icons/global/fill/qr.svg?component'
+import GlobalFillCam from '@/assets/icons/global/fill/cam.svg?component'
+import GlobalFillTorch from '@/assets/icons/global/fill/torch.svg?component'
+import GlobalFillTorchOn from '@/assets/icons/global/fill/torch-on.svg?component'
+import GlobalFillScan from '@/assets/icons/global/fill/scan.svg?component'
 
 // Global Linear Icons
 import GlobalLinearStar from '@/assets/icons/global/linear/star.svg?component'
@@ -302,6 +307,11 @@ import GlobalLineWhatsapp from '@/assets/icons/global/line/whatsapp.svg?componen
 import GlobalLineWidgets2 from '@/assets/icons/global/line/widgets-2.svg?component'
 import GlobalLineWidgets from '@/assets/icons/global/line/widgets.svg?component'
 import GlobalLineRadioCircle from '@/assets/icons/global/line/radio-circle.svg?component'
+import GlobalLineQr from '@/assets/icons/global/line/qr.svg?component'
+import GlobalLineCam from '@/assets/icons/global/line/cam.svg?component'
+import GlobalLineTorch from '@/assets/icons/global/line/torch.svg?component'
+import GlobalLineTorchOn from '@/assets/icons/global/line/torch-on.svg?component'
+import GlobalLineScan from '@/assets/icons/global/line/scan.svg?component'
 
 // Global Outline Icons
 import GlobalOutlineAudioVideo from '@/assets/icons/global/outline/audio-video.svg?component'
@@ -449,6 +459,11 @@ import GlobalOutlineWhatsapp from '@/assets/icons/global/outline/whatsapp.svg?co
 import GlobalOutlineWidgets2 from '@/assets/icons/global/outline/widgets-2.svg?component'
 import GlobalOutlineWidgets from '@/assets/icons/global/outline/widgets.svg?component'
 import GlobalOutlineRadioCircle from '@/assets/icons/global/outline/radio-circle.svg?component'
+import GlobalOutlineQr from '@/assets/icons/global/outline/qr.svg?component'
+import GlobalOutlineCam from '@/assets/icons/global/outline/cam.svg?component'
+import GlobalOutlineTorch from '@/assets/icons/global/outline/torch.svg?component'
+import GlobalOutlineTorchOn from '@/assets/icons/global/outline/torch-on.svg?component'
+import GlobalOutlineScan from '@/assets/icons/global/outline/scan.svg?component'
 
 // Arrow Fill Icons
 import ArrowsFillArrowAltRoundDown from '@/assets/icons/arrows/fill/arrow-alt-round-down.svg?component'
@@ -1108,7 +1123,12 @@ export default {
       whatsapp: GlobalFillWhatsapp,
       'widgets-2': GlobalFillWidgets2,
       widgets: GlobalFillWidgets,
-      'radio-circle': GlobalFillRadioCircle
+      'radio-circle': GlobalFillRadioCircle,
+      cam: GlobalFillCam,
+      qr: GlobalFillQr,
+      torch: GlobalFillTorch,
+      'torch-on': GlobalFillTorchOn,
+      scan: GlobalFillScan
     },
     linear: {
       star: GlobalLinearStar
@@ -1257,7 +1277,12 @@ export default {
       whatsapp: GlobalLineWhatsapp,
       'widgets-2': GlobalLineWidgets2,
       widgets: GlobalLineWidgets,
-      'radio-circle': GlobalLineRadioCircle
+      'radio-circle': GlobalLineRadioCircle,
+      cam: GlobalLineCam,
+      qr: GlobalLineQr,
+      torch: GlobalLineTorch,
+      'torch-on': GlobalLineTorchOn,
+      scan: GlobalLineScan
     },
     outline: {
       'audio-video': GlobalOutlineAudioVideo,
@@ -1404,7 +1429,12 @@ export default {
       whatsapp: GlobalOutlineWhatsapp,
       'widgets-2': GlobalOutlineWidgets2,
       widgets: GlobalOutlineWidgets,
-      'radio-circle': GlobalOutlineRadioCircle
+      'radio-circle': GlobalOutlineRadioCircle,
+      cam: GlobalOutlineCam,
+      qr: GlobalOutlineQr,
+      torch: GlobalOutlineTorch,
+      'torch-on': GlobalOutlineTorchOn,
+      scan: GlobalOutlineScan
     }
   },
   arrows: {

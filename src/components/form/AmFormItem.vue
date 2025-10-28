@@ -97,6 +97,7 @@ export interface FormItemProps {
   infoText?: string
   staticLabel?: boolean
   warning?: boolean
+  forceHasValue?: boolean
 }
 
 const props = withDefaults(defineProps<FormItemProps>(), {
@@ -105,13 +106,14 @@ const props = withDefaults(defineProps<FormItemProps>(), {
   showInfo: false,
   infoType: 'default',
   staticLabel: false,
-  warning: false
+  warning: false,
+  forceHasValue: false
 })
 
 const emit = defineEmits(['translate'])
 
 const formItem = ref<HTMLElement | null>(null)
-const hasValue = ref(false)
+const hasValue = ref(props.forceHasValue)
 const hasPrefix = ref(false)
 const isFormItemActive = ref(false)
 const isContentHovered = ref(false)
@@ -206,6 +208,10 @@ onUnmounted(() => {
 
 const checkInputValue = (input: HTMLInputElement) => {
   const checkValue = () => {
+    if (props.forceHasValue) {
+      return (hasValue.value = true)
+    }
+
     hasValue.value = input.value !== ''
   }
 
@@ -394,7 +400,9 @@ const updateHasValue = () => {
     const textarea = formItem.value?.querySelector('.el-textarea__inner') as HTMLInputElement | null
     const select = formItem.value?.querySelector('.el-select') as HTMLElement | null
 
-    if (input) {
+    if (props.forceHasValue) {
+      return (hasValue.value = true)
+    } else if (input) {
       hasValue.value = input.value !== ''
     } else if (textarea) {
       hasValue.value = textarea.value !== ''
@@ -463,6 +471,51 @@ defineExpose({
 </script>
 
 <style lang="scss">
+// Required Asterisk Mixins
+@mixin required-asterisk($background-color: v-bind('labelBackground')) {
+  padding: 0 4px;
+  width: 7px;
+  position: absolute;
+  display: inline-table;
+  content: '*';
+  color: var(--map-status-error-symbol-1);
+  z-index: 2;
+  transform: translate(0, -50%);
+  background-color: $background-color;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 700;
+  border-radius: 4px;
+  @include flipProperty('left', 'right', 16px);
+}
+
+@mixin required-asterisk-after($background-color: v-bind('labelBackground')) {
+  width: 7px;
+  content: '*';
+  color: var(--map-status-error-symbol-1);
+  z-index: 2;
+  background-color: $background-color;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 700;
+  @include flipProperty('margin-left', 'margin-right', 2px);
+}
+
+@mixin required-asterisk-static($background-color: v-bind('labelBackground')) {
+  position: static;
+  transform: none;
+  padding: 0;
+  order: 2;
+  width: 7px;
+  display: inline-table;
+  content: '*';
+  color: var(--map-status-error-symbol-1);
+  background-color: $background-color;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 700;
+}
+
 // Form Item
 .am-form-item {
   position: relative;
@@ -717,6 +770,11 @@ defineExpose({
           }
         }
       }
+
+      // Keep asterisk visible even when active (since there's no label to show it)
+      &.is-required:not(.is-no-asterisk):not(.is-static-label):before {
+        @include required-asterisk();
+      }
     }
 
     // Label
@@ -759,15 +817,7 @@ defineExpose({
     // Asterisk
     .is-required:not(.is-no-asterisk) > .el-form-item__label > span:after,
     &.is-required:not(.is-no-asterisk) > .el-form-item__label > span:after {
-      width: 7px;
-      content: '*';
-      color: var(--map-status-error-symbol-1);
-      z-index: 2;
-      background-color: v-bind('labelBackground');
-      font-size: 14px;
-      font-style: normal;
-      font-weight: 700;
-      @include flipProperty('margin-left', 'margin-right', 2px);
+      @include required-asterisk-after();
     }
   }
 
@@ -824,25 +874,10 @@ defineExpose({
   }
 
   // Label In Input
-  &:not(:focus-within),
-  :not(.is-active),
-  :not(.has-value) {
+  &:not(:focus-within):not(.is-active):not(.has-value) {
     // Asterisk
     .is-required:not(.is-no-asterisk):not(.has-value):not(.is-active):not(.is-static-label):before {
-      padding: 0 4px;
-      width: 7px;
-      position: absolute;
-      display: inline-table;
-      content: '*';
-      color: var(--map-status-error-symbol-1);
-      z-index: 2;
-      transform: translate(0, -50%);
-      background-color: v-bind('labelBackground');
-      font-size: 14px;
-      font-style: normal;
-      font-weight: 700;
-      border-radius: 4px;
-      @include flipProperty('left', 'right', 16px);
+      @include required-asterisk(v-bind('labelBackground'));
     }
   }
 
@@ -1033,18 +1068,7 @@ defineExpose({
 
     // Asterisk
     &.is-required:before {
-      position: static;
-      transform: none;
-      padding: 0;
-      order: 2;
-      width: 7px;
-      display: inline-table;
-      content: '*';
-      color: var(--map-status-error-symbol-1);
-      background-color: v-bind('labelBackground');
-      font-size: 14px;
-      font-style: normal;
-      font-weight: 700;
+      @include required-asterisk-static();
     }
 
     // Label
