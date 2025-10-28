@@ -214,7 +214,13 @@
                       v-for="(row, rowIndex) in group.rows"
                       :key="rowIndex"
                       class="am-table__body__row"
-                      :class="[getRowClassName(row, rowIndex), { selected: row.checked }]"
+                      :class="[
+                        getRowClassName(row, rowIndex),
+                        {
+                          selected: row.checked,
+                          'am-table__body__row__hoverable': props.hoverable
+                        }
+                      ]"
                       @click="handleRowClick(row)"
                     >
                       <div
@@ -315,6 +321,7 @@ interface Props {
   gapBetweenRows?: number
   alwaysShowScrollbar?: boolean
   groupByFormatter?: (value: string) => string
+  hoverable?: boolean
 }
 
 interface ScrollbarRef {
@@ -331,7 +338,8 @@ const props = withDefaults(defineProps<Props>(), {
   enableRowShadow: false,
   gapBetweenRows: 4,
   alwaysShowScrollbar: false,
-  groupByFormatter: (value: string) => value
+  groupByFormatter: (value: string) => value,
+  hoverable: true
 })
 
 const slots = useSlots()
@@ -1147,14 +1155,18 @@ defineExpose({
       border-radius: 8px;
       align-items: center;
       box-sizing: border-box;
-      cursor: pointer;
       height: 64px;
 
-      // Hover
-      &:hover {
-        // Cell
-        .am-table__body__cell {
-          background-color: var(--theme-ground-level-2-background);
+      // Only apply hover styles and pointer cursor when hoverable
+      &__hoverable {
+        cursor: pointer;
+
+        // Hover
+        &:hover {
+          // Cell
+          .am-table__body__cell {
+            background-color: var(--theme-ground-level-2-background);
+          }
         }
       }
 
