@@ -15,7 +15,7 @@
         icon-start-category="text-formatting"
         icon-start="text-bold"
         :active="editor.isActive('bold')"
-        @click="editor.chain().setTextAlign('center').run()"
+        @click="editor.chain().focus().toggleBold().run()"
       />
 
       <AmButtonOption
@@ -147,6 +147,15 @@
       <LinkPopover :editor="editor" :popper-background="dynamicPopperBackground" />
 
       <ImagePopover :editor="editor" :popper-background="dynamicPopperBackground" />
+
+      <AmButtonOption
+        size="s"
+        type="ghost"
+        icon-start-category="text-formatting"
+        icon-start="text-clear-format"
+        title="Reset formatting"
+        @click="editor.chain().focus().resetStyle().run()"
+      />
     </div>
   </div>
 </template>
@@ -185,6 +194,7 @@ import IndentExtension from './extensions/indentExtension.ts'
 import { Span, Div } from './extensions/htmElementsExtension.ts'
 import { HardBreak } from '@tiptap/extension-hard-break'
 import EditorColorPopover from '@/components/editor/components/EditorColorPopover.vue'
+import ResetStyleExtension from './extensions/resetStyleExtension'
 
 const props = defineProps<{
   modelValue?: string
@@ -245,6 +255,8 @@ const editor = useEditor({
     IndentExtension,
     AmEditorColorExtension,
     AmEditorClassExtension
+    ,
+    ResetStyleExtension
   ],
   content: localModelValue.value,
   onUpdate: () => {
