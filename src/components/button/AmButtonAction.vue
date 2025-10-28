@@ -343,6 +343,7 @@ $type-ghost: '.am-button-action__type__ghost';
           #{$icon-start},
           #{$icon-end} {
             fill: var(--map-brand-primary-symbol-0);
+            stroke: var(--map-brand-primary-symbol-0);
           }
         }
 

@@ -6,6 +6,7 @@
 
     <br />
     <div class="am-flex am-gap-24 am-flex-direction-column">
+      <AmButtonAction priority="primary" type="border" icon-start="location" icon-start-type="line">Test</AmButtonAction>
       <AmFormItem ref="dateFormItemRef" :prop="'dateRange'" required>
         <AmDatePicker
           v-model="dateRange"
@@ -22,6 +23,7 @@
 
 <script setup lang="ts">
 import { nextTick, ref, onBeforeMount } from 'vue'
+import AmButtonAction from '@/components/button/AmButtonAction.vue'
 
 const dateRange = ref<[Date, Date] | null>(null)
 const buttonRef = ref()
