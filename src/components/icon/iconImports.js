@@ -158,6 +158,7 @@ import GlobalFillCam from '@/assets/icons/global/fill/cam.svg?component'
 import GlobalFillTorch from '@/assets/icons/global/fill/torch.svg?component'
 import GlobalFillTorchOn from '@/assets/icons/global/fill/torch-on.svg?component'
 import GlobalFillScan from '@/assets/icons/global/fill/scan.svg?component'
+import GlobalFillJail from '@/assets/icons/global/fill/jail.svg?component'
 
 // Global Linear Icons
 import GlobalLinearStar from '@/assets/icons/global/linear/star.svg?component'
@@ -312,6 +313,7 @@ import GlobalLineCam from '@/assets/icons/global/line/cam.svg?component'
 import GlobalLineTorch from '@/assets/icons/global/line/torch.svg?component'
 import GlobalLineTorchOn from '@/assets/icons/global/line/torch-on.svg?component'
 import GlobalLineScan from '@/assets/icons/global/line/scan.svg?component'
+import GlobalLineJail from '@/assets/icons/global/line/jail.svg?component'
 
 // Global Outline Icons
 import GlobalOutlineAudioVideo from '@/assets/icons/global/outline/audio-video.svg?component'
@@ -464,6 +466,7 @@ import GlobalOutlineCam from '@/assets/icons/global/outline/cam.svg?component'
 import GlobalOutlineTorch from '@/assets/icons/global/outline/torch.svg?component'
 import GlobalOutlineTorchOn from '@/assets/icons/global/outline/torch-on.svg?component'
 import GlobalOutlineScan from '@/assets/icons/global/outline/scan.svg?component'
+import GlobalOutlineJail from '@/assets/icons/global/outline/jail.svg?component'
 
 // Arrow Fill Icons
 import ArrowsFillArrowAltRoundDown from '@/assets/icons/arrows/fill/arrow-alt-round-down.svg?component'
@@ -1129,7 +1132,8 @@ export default {
       qr: GlobalFillQr,
       torch: GlobalFillTorch,
       'torch-on': GlobalFillTorchOn,
-      scan: GlobalFillScan
+      scan: GlobalFillScan,
+      jail: GlobalFillJail
     },
     linear: {
       star: GlobalLinearStar
@@ -1283,7 +1287,8 @@ export default {
       qr: GlobalLineQr,
       torch: GlobalLineTorch,
       'torch-on': GlobalLineTorchOn,
-      scan: GlobalLineScan
+      scan: GlobalLineScan,
+      jail: GlobalLineJail
     },
     outline: {
       'audio-video': GlobalOutlineAudioVideo,
@@ -1435,7 +1440,8 @@ export default {
       qr: GlobalOutlineQr,
       torch: GlobalOutlineTorch,
       'torch-on': GlobalOutlineTorchOn,
-      scan: GlobalOutlineScan
+      scan: GlobalOutlineScan,
+      jail: GlobalOutlineJail
     }
   },
   arrows: {
