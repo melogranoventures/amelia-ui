@@ -656,6 +656,7 @@ import EditorX2Down from '@/assets/icons/text-formatting/x2-down.svg'
 import EditorX2Up from '@/assets/icons/text-formatting/x2-up.svg'
 
 // Payment Methods Icons
+import PaymentMethodsBarion from '@/assets/icons/payment-methods/barion.svg?component'
 import PaymentMethodsMollie from '@/assets/icons/payment-methods/mollie.svg?component'
 import PaymentMethodsOliver from '@/assets/icons/payment-methods/oliver.svg?component'
 import PaymentMethodsPaypal from '@/assets/icons/payment-methods/paypal.svg?component'
@@ -1630,6 +1631,7 @@ export default {
     'x2-up': EditorX2Up
   },
   'payment-methods': {
+    barion: PaymentMethodsBarion,
     mollie: PaymentMethodsMollie,
     oliver: PaymentMethodsOliver,
     paypal: PaymentMethodsPaypal,
