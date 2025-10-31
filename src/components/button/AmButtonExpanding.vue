@@ -15,6 +15,7 @@
       v-if="props.iconStart"
       :name="props.iconStart"
       :category="props.iconStartCategory"
+      :type="props.iconStartType"
       :size="getIconSize()"
       class="am-button-expanding__icon-start"
     />
@@ -25,6 +26,7 @@
       v-if="props.iconEnd"
       :name="props.iconEnd"
       :category="props.iconEndCategory"
+      :type="props.iconEndType"
       :size="getIconSize()"
       class="am-button-expanding__icon-end"
     />
@@ -46,13 +48,17 @@ interface Props {
   iconEnd?: string
   iconStartCategory?: IconCategory
   iconEndCategory?: IconCategory
+  iconStartType?: 'fill' | 'line' | 'outline'
+  iconEndType?: 'fill' | 'line' | 'outline'
 }
 
 const props = withDefaults(defineProps<Props>(), {
   size: 'd',
   color: 'blue',
   iconStartCategory: 'global',
-  iconEndCategory: 'global'
+  iconEndCategory: 'global',
+  iconStartType: 'fill',
+  iconEndType: 'fill'
 })
 
 const getIconSize = () => {

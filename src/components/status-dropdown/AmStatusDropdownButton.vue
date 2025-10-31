@@ -22,7 +22,6 @@
       :name="props.icon"
       :category="props.iconCategory"
       :type="props.iconType"
-      size="l"
     />
     <span v-if="$slots.default && props.showLabel"><slot></slot></span>
     <AmIcon
@@ -62,7 +61,7 @@ interface Props {
 
 const props = withDefaults(defineProps<Props>(), {
   iconCategory: 'global',
-  iconType: 'fill',
+  iconType: 'line',
   size: 'd',
   isEditable: true,
   maxWidth: 'none',

@@ -84,7 +84,7 @@ const props = withDefaults(defineProps<Props>(), {
   loading: false,
   iconStartCategory: 'global',
   iconEndCategory: 'global',
-  iconStartType: 'fill',
+  iconStartType: 'line',
   iconEndType: 'fill',
   fullWidth: false,
   iconOnly: false
@@ -264,7 +264,7 @@ $type-ghost: '.am-button-action__type__ghost';
     ),
     'envato': (
       #87e64b,
-      $primitive-white,
+      #141614,
       #87e64b,
       var(--theme-bw-o90),
       #6cc832,

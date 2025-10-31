@@ -181,6 +181,7 @@ $transition: '.am-button-option__transition';
     #{$icon-start},
     #{$icon-end} {
       fill: var(--map-brand-primary-symbol-1);
+      stroke: var(--map-brand-primary-symbol-1);
     }
   }
 

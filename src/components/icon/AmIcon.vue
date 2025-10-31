@@ -25,7 +25,7 @@ type Props = {
 
 const props = withDefaults(defineProps<Props>(), {
   category: 'global',
-  type: 'fill',
+  type: 'line',
   size: 'd',
   outerSize: '24px'
 })

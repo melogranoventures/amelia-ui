@@ -174,11 +174,12 @@ import GlobalLineBusiness from '@/assets/icons/global/line/business.svg?componen
 import GlobalLineCalendarAdd from '@/assets/icons/global/line/calendar-add.svg?component'
 import GlobalLineCalendarDots from '@/assets/icons/global/line/calendar-dots.svg?component'
 import GlobalLineCalendarMark from '@/assets/icons/global/line/calendar-mark.svg?component'
-import GlobalLineCalendarMinimalistic2 from '@/assets/icons/global/line/calendar-minimalistic-2.svg?component'
 import GlobalLineCalendarMinimalistic from '@/assets/icons/global/line/calendar-minimalistic.svg?component'
+import GlobalLineCalendarMinimalistic2 from '@/assets/icons/global/line/calendar-minimalistic-2.svg?component'
 import GlobalLineCalendarOff from '@/assets/icons/global/line/calendar-off.svg?component'
 import GlobalLineCalendarSearch from '@/assets/icons/global/line/calendar-search.svg?component'
 import GlobalLineCalendarSpecialDate from '@/assets/icons/global/line/calendar-special-date.svg?component'
+import GlobalLineCam from '@/assets/icons/global/line/cam.svg?component'
 import GlobalLineCart from '@/assets/icons/global/line/cart.svg?component'
 import GlobalLineCartCheck from '@/assets/icons/global/line/cart-check.svg?component'
 import GlobalLineCartCross from '@/assets/icons/global/line/cart-cross.svg?component'
@@ -190,19 +191,21 @@ import GlobalLineCheckCircle from '@/assets/icons/global/line/check-circle.svg?c
 import GlobalLineCheckCircleMultiselect from '@/assets/icons/global/line/check-circle-multiselect.svg?component'
 import GlobalLineClockCircle from '@/assets/icons/global/line/clock-circle.svg?component'
 import GlobalLineClockSquare from '@/assets/icons/global/line/clock-square.svg?component'
+import GlobalLineClose from '@/assets/icons/global/line/close.svg?component'
 import GlobalLineCloseCircle from '@/assets/icons/global/line/close-circle.svg?component'
 import GlobalLineCopy from '@/assets/icons/global/line/copy.svg?component'
 import GlobalLineCustomFieldActive from '@/assets/icons/global/line/custom-field-active.svg?component'
 import GlobalLineDetails from '@/assets/icons/global/line/details.svg?component'
+import GlobalLineDots from '@/assets/icons/global/line/dots.svg?component'
 import GlobalLineDotsCircle from '@/assets/icons/global/line/dots-circle.svg?component'
 import GlobalLineDotsSquare from '@/assets/icons/global/line/dots-square.svg?component'
-import GlobalLineDots from '@/assets/icons/global/line/dots.svg?component'
-import GlobalLineDownloadCloud from '@/assets/icons/global/line/download-cloud.svg?component'
 import GlobalLineDownload from '@/assets/icons/global/line/download.svg?component'
+import GlobalLineDownloadCloud from '@/assets/icons/global/line/download-cloud.svg?component'
+import GlobalLineDrag from '@/assets/icons/global/line/drag.svg?component'
+import GlobalLineEdit from '@/assets/icons/global/line/edit.svg?component'
 import GlobalLineEditCircle from '@/assets/icons/global/line/edit-circle.svg?component'
 import GlobalLineEditLine from '@/assets/icons/global/line/edit-line.svg?component'
 import GlobalLineEditSquare from '@/assets/icons/global/line/edit-square.svg?component'
-import GlobalLineEdit from '@/assets/icons/global/line/edit.svg?component'
 import GlobalLineEmail from '@/assets/icons/global/line/email.svg?component'
 import GlobalLineEmployee from '@/assets/icons/global/line/employee.svg?component'
 import GlobalLineEmptyCircle from '@/assets/icons/global/line/empty-circle.svg?component'
@@ -218,34 +221,36 @@ import GlobalLineGlobe from '@/assets/icons/global/line/globe.svg?component'
 import GlobalLineGridView from '@/assets/icons/global/line/grid-view.svg?component'
 import GlobalLineGroupEvents from '@/assets/icons/global/line/group-events.svg?component'
 import GlobalLineHome from '@/assets/icons/global/line/home.svg?component'
+import GlobalLineImage from '@/assets/icons/global/line/image.svg?component'
 import GlobalLineImageAdd from '@/assets/icons/global/line/image-add.svg?component'
 import GlobalLineImageEdit from '@/assets/icons/global/line/image-edit.svg?component'
 import GlobalLineImageGallery from '@/assets/icons/global/line/image-gallery.svg?component'
-import GlobalLineImage from '@/assets/icons/global/line/image.svg?component'
 import GlobalLineImageUpload from '@/assets/icons/global/line/image-upload.svg?component'
 import GlobalLineImport from '@/assets/icons/global/line/import.svg?component'
 import GlobalLineInfo from '@/assets/icons/global/line/info.svg?component'
+import GlobalLineJail from '@/assets/icons/global/line/jail.svg?component'
 import GlobalLineKey from '@/assets/icons/global/line/key.svg?component'
 import GlobalLineLinkBroken from '@/assets/icons/global/line/link-broken.svg?component'
 import GlobalLineLinkClosed from '@/assets/icons/global/line/link-closed.svg?component'
 import GlobalLineLinkRelated from '@/assets/icons/global/line/link-related.svg?component'
-import GlobalLineListView2 from '@/assets/icons/global/line/list-view-2.svg?component'
 import GlobalLineListView from '@/assets/icons/global/line/list-view.svg?component'
+import GlobalLineListView2 from '@/assets/icons/global/line/list-view-2.svg?component'
+import GlobalLineLocation from '@/assets/icons/global/line/location.svg?component'
 import GlobalLineLocationAdd from '@/assets/icons/global/line/location-add.svg?component'
 import GlobalLineLocationPin from '@/assets/icons/global/line/location-pin.svg?component'
 import GlobalLineLocationSearch from '@/assets/icons/global/line/location-search.svg?component'
-import GlobalLineLocation from '@/assets/icons/global/line/location.svg?component'
 import GlobalLineLockClosed from '@/assets/icons/global/line/lock-closed.svg?component'
 import GlobalLineLockOpened from '@/assets/icons/global/line/lock-opened.svg?component'
 import GlobalLineLogIn from '@/assets/icons/global/line/log-in.svg?component'
 import GlobalLineLogOutL from '@/assets/icons/global/line/log-out-l.svg?component'
 import GlobalLineLogOutR from '@/assets/icons/global/line/log-out-r.svg?component'
 import GlobalLineMenu from '@/assets/icons/global/line/menu.svg?component'
+import GlobalLineMinus from '@/assets/icons/global/line/minus.svg?component'
 import GlobalLineMinusCircle from '@/assets/icons/global/line/minus-circle.svg?component'
 import GlobalLineMinusSquare from '@/assets/icons/global/line/minus-square.svg?component'
 import GlobalLineMoon from '@/assets/icons/global/line/moon.svg?component'
-import GlobalLineNotesTips from '@/assets/icons/global/line/notes-tips.svg?component'
 import GlobalLineNote from '@/assets/icons/global/line/note.svg?component'
+import GlobalLineNotesTips from '@/assets/icons/global/line/notes-tips.svg?component'
 import GlobalLineNotification from '@/assets/icons/global/line/notification.svg?component'
 import GlobalLineNumber from '@/assets/icons/global/line/number.svg?component'
 import GlobalLinePackage1 from '@/assets/icons/global/line/package-1.svg?component'
@@ -254,13 +259,17 @@ import GlobalLinePhone from '@/assets/icons/global/line/phone.svg?component'
 import GlobalLinePieChart from '@/assets/icons/global/line/pie-chart.svg?component'
 import GlobalLinePin from '@/assets/icons/global/line/pin.svg?component'
 import GlobalLinePlug from '@/assets/icons/global/line/plug.svg?component'
+import GlobalLinePlus from '@/assets/icons/global/line/plus.svg?component'
 import GlobalLinePlusCircle from '@/assets/icons/global/line/plus-circle.svg?component'
 import GlobalLinePlusSquare from '@/assets/icons/global/line/plus-square.svg?component'
 import GlobalLinePreview from '@/assets/icons/global/line/preview.svg?component'
-import GlobalLineQuestionCircle from '@/assets/icons/global/line/question-circle.svg?component'
+import GlobalLineQr from '@/assets/icons/global/line/qr.svg?component'
 import GlobalLineQuestion from '@/assets/icons/global/line/question.svg?component'
+import GlobalLineQuestionCircle from '@/assets/icons/global/line/question-circle.svg?component'
+import GlobalLineRadioCircle from '@/assets/icons/global/line/radio-circle.svg?component'
 import GlobalLineRejected from '@/assets/icons/global/line/rejected.svg?component'
 import GlobalLineRename from '@/assets/icons/global/line/rename.svg?component'
+import GlobalLineScan from '@/assets/icons/global/line/scan.svg?component'
 import GlobalLineSearch from '@/assets/icons/global/line/search.svg?component'
 import GlobalLineSend from '@/assets/icons/global/line/send.svg?component'
 import GlobalLineService from '@/assets/icons/global/line/service.svg?component'
@@ -269,27 +278,30 @@ import GlobalLineSideBar from '@/assets/icons/global/line/side-bar.svg?component
 import GlobalLineSmsHistory from '@/assets/icons/global/line/sms-history.svg?component'
 import GlobalLineSmsPricing from '@/assets/icons/global/line/sms-pricing.svg?component'
 import GlobalLineSmsSettings from '@/assets/icons/global/line/sms-settings.svg?component'
+import GlobalLineSort from '@/assets/icons/global/line/sort.svg?component'
 import GlobalLineSort2 from '@/assets/icons/global/line/sort-2.svg?component'
 import GlobalLineSortAscending from '@/assets/icons/global/line/sort-ascending.svg?component'
 import GlobalLineSortDescending from '@/assets/icons/global/line/sort-descending.svg?component'
-import GlobalLineSort from '@/assets/icons/global/line/sort.svg?component'
 import GlobalLineStar from '@/assets/icons/global/line/star.svg?component'
 import GlobalLineSun from '@/assets/icons/global/line/sun.svg?component'
 import GlobalLineTable from '@/assets/icons/global/line/table.svg?component'
 import GlobalLineTag from '@/assets/icons/global/line/tag.svg?component'
 import GlobalLineTextField from '@/assets/icons/global/line/text-field.svg?component'
+import GlobalLineTicket from '@/assets/icons/global/line/ticket.svg?component'
 import GlobalLineTicketDiscount from '@/assets/icons/global/line/ticket-discount.svg?component'
 import GlobalLineTicketStar from '@/assets/icons/global/line/ticket-star.svg?component'
-import GlobalLineTicket from '@/assets/icons/global/line/ticket.svg?component'
+import GlobalLineTimeHistory from '@/assets/icons/global/line/time-history.svg?component'
 import GlobalLineTimeHistory2 from '@/assets/icons/global/line/time-history-2.svg?component'
 import GlobalLineTimeHistory3 from '@/assets/icons/global/line/time-history-3.svg?component'
-import GlobalLineTimeHistory from '@/assets/icons/global/line/time-history.svg?component'
 import GlobalLineTimer from '@/assets/icons/global/line/timer.svg?component'
+import GlobalLineTorch from '@/assets/icons/global/line/torch.svg?component'
+import GlobalLineTorchOn from '@/assets/icons/global/line/torch-on.svg?component'
 import GlobalLineTrashBin from '@/assets/icons/global/line/trash-bin.svg?component'
 import GlobalLineUpcoming from '@/assets/icons/global/line/upcoming.svg?component'
 import GlobalLineUpdate from '@/assets/icons/global/line/update.svg?component'
-import GlobalLineUploadCloud from '@/assets/icons/global/line/upload-cloud.svg?component'
 import GlobalLineUpload from '@/assets/icons/global/line/upload.svg?component'
+import GlobalLineUploadCloud from '@/assets/icons/global/line/upload-cloud.svg?component'
+import GlobalLineUser from '@/assets/icons/global/line/user.svg?component'
 import GlobalLineUserAdd from '@/assets/icons/global/line/user-add.svg?component'
 import GlobalLineUserBlocked from '@/assets/icons/global/line/user-blocked.svg?component'
 import GlobalLineUserCircle from '@/assets/icons/global/line/user-circle.svg?component'
@@ -298,22 +310,14 @@ import GlobalLineUserNoShow2 from '@/assets/icons/global/line/user-no-show-2.svg
 import GlobalLineUserNoShowBrick from '@/assets/icons/global/line/user-no-show-brick.svg?component'
 import GlobalLineUserNoShowCross from '@/assets/icons/global/line/user-no-show-cross.svg?component'
 import GlobalLineUserSquare from '@/assets/icons/global/line/user-square.svg?component'
-import GlobalLineUser from '@/assets/icons/global/line/user.svg?component'
 import GlobalLineUserTwo from '@/assets/icons/global/line/user-two.svg?component'
-import GlobalLineVideoCamera from '@/assets/icons/global/line/video-camera.svg?component'
 import GlobalLineVideo from '@/assets/icons/global/line/video.svg?component'
+import GlobalLineVideoCamera from '@/assets/icons/global/line/video-camera.svg?component'
 import GlobalLineWallet from '@/assets/icons/global/line/wallet.svg?component'
 import GlobalLineWarning from '@/assets/icons/global/line/warning.svg?component'
 import GlobalLineWhatsapp from '@/assets/icons/global/line/whatsapp.svg?component'
-import GlobalLineWidgets2 from '@/assets/icons/global/line/widgets-2.svg?component'
 import GlobalLineWidgets from '@/assets/icons/global/line/widgets.svg?component'
-import GlobalLineRadioCircle from '@/assets/icons/global/line/radio-circle.svg?component'
-import GlobalLineQr from '@/assets/icons/global/line/qr.svg?component'
-import GlobalLineCam from '@/assets/icons/global/line/cam.svg?component'
-import GlobalLineTorch from '@/assets/icons/global/line/torch.svg?component'
-import GlobalLineTorchOn from '@/assets/icons/global/line/torch-on.svg?component'
-import GlobalLineScan from '@/assets/icons/global/line/scan.svg?component'
-import GlobalLineJail from '@/assets/icons/global/line/jail.svg?component'
+import GlobalLineWidgets2 from '@/assets/icons/global/line/widgets-2.svg?component'
 
 // Global Outline Icons
 import GlobalOutlineAudioVideo from '@/assets/icons/global/outline/audio-video.svg?component'
@@ -326,11 +330,12 @@ import GlobalOutlineBusiness from '@/assets/icons/global/outline/business.svg?co
 import GlobalOutlineCalendarAdd from '@/assets/icons/global/outline/calendar-add.svg?component'
 import GlobalOutlineCalendarDots from '@/assets/icons/global/outline/calendar-dots.svg?component'
 import GlobalOutlineCalendarMark from '@/assets/icons/global/outline/calendar-mark.svg?component'
-import GlobalOutlineCalendarMinimalistic2 from '@/assets/icons/global/outline/calendar-minimalistic-2.svg?component'
 import GlobalOutlineCalendarMinimalistic from '@/assets/icons/global/outline/calendar-minimalistic.svg?component'
+import GlobalOutlineCalendarMinimalistic2 from '@/assets/icons/global/outline/calendar-minimalistic-2.svg?component'
 import GlobalOutlineCalendarOff from '@/assets/icons/global/outline/calendar-off.svg?component'
 import GlobalOutlineCalendarSearch from '@/assets/icons/global/outline/calendar-search.svg?component'
 import GlobalOutlineCalendarSpecialDate from '@/assets/icons/global/outline/calendar-special-date.svg?component'
+import GlobalOutlineCam from '@/assets/icons/global/outline/cam.svg?component'
 import GlobalOutlineCart from '@/assets/icons/global/outline/cart.svg?component'
 import GlobalOutlineCartCheck from '@/assets/icons/global/outline/cart-check.svg?component'
 import GlobalOutlineCartCross from '@/assets/icons/global/outline/cart-cross.svg?component'
@@ -342,19 +347,20 @@ import GlobalOutlineCheckCircle from '@/assets/icons/global/outline/check-circle
 import GlobalOutlineCheckCircleMultiselect from '@/assets/icons/global/outline/check-circle-multiselect.svg?component'
 import GlobalOutlineClockCircle from '@/assets/icons/global/outline/clock-circle.svg?component'
 import GlobalOutlineClockSquare from '@/assets/icons/global/outline/clock-square.svg?component'
+import GlobalOutlineClose from '@/assets/icons/global/outline/close.svg?component'
 import GlobalOutlineCloseCircle from '@/assets/icons/global/outline/close-circle.svg?component'
 import GlobalOutlineCopy from '@/assets/icons/global/outline/copy.svg?component'
 import GlobalOutlineCustomFieldActive from '@/assets/icons/global/outline/custom-field-active.svg?component'
 import GlobalOutlineDetails from '@/assets/icons/global/outline/details.svg?component'
+import GlobalOutlineDots from '@/assets/icons/global/outline/dots.svg?component'
 import GlobalOutlineDotsCircle from '@/assets/icons/global/outline/dots-circle.svg?component'
 import GlobalOutlineDotsSquare from '@/assets/icons/global/outline/dots-square.svg?component'
-import GlobalOutlineDots from '@/assets/icons/global/outline/dots.svg?component'
-import GlobalOutlineDownloadCloud from '@/assets/icons/global/outline/download-cloud.svg?component'
 import GlobalOutlineDownload from '@/assets/icons/global/outline/download.svg?component'
+import GlobalOutlineDownloadCloud from '@/assets/icons/global/outline/download-cloud.svg?component'
+import GlobalOutlineEdit from '@/assets/icons/global/outline/edit.svg?component'
 import GlobalOutlineEditCircle from '@/assets/icons/global/outline/edit-circle.svg?component'
 import GlobalOutlineEditLine from '@/assets/icons/global/outline/edit-line.svg?component'
 import GlobalOutlineEditSquare from '@/assets/icons/global/outline/edit-square.svg?component'
-import GlobalOutlineEdit from '@/assets/icons/global/outline/edit.svg?component'
 import GlobalOutlineEmail from '@/assets/icons/global/outline/email.svg?component'
 import GlobalOutlineEmployee from '@/assets/icons/global/outline/employee.svg?component'
 import GlobalOutlineEmptyCircle from '@/assets/icons/global/outline/empty-circle.svg?component'
@@ -370,35 +376,37 @@ import GlobalOutlineGlobe from '@/assets/icons/global/outline/globe.svg?componen
 import GlobalOutlineGridView from '@/assets/icons/global/outline/grid-view.svg?component'
 import GlobalOutlineGroupEvents from '@/assets/icons/global/outline/group-events.svg?component'
 import GlobalOutlineHome from '@/assets/icons/global/outline/home.svg?component'
+import GlobalOutlineImage from '@/assets/icons/global/outline/image.svg?component'
 import GlobalOutlineImageAdd from '@/assets/icons/global/outline/image-add.svg?component'
 import GlobalOutlineImageEdit from '@/assets/icons/global/outline/image-edit.svg?component'
 import GlobalOutlineImageGallery from '@/assets/icons/global/outline/image-gallery.svg?component'
-import GlobalOutlineImage from '@/assets/icons/global/outline/image.svg?component'
 import GlobalOutlineImageUpload from '@/assets/icons/global/outline/image-upload.svg?component'
 import GlobalOutlineImport from '@/assets/icons/global/outline/import.svg?component'
 import GlobalOutlineInfo from '@/assets/icons/global/outline/info.svg?component'
+import GlobalOutlineJail from '@/assets/icons/global/outline/jail.svg?component'
 import GlobalOutlineKey from '@/assets/icons/global/outline/key.svg?component'
 import GlobalOutlineLinkBroken from '@/assets/icons/global/outline/link-broken.svg?component'
 import GlobalOutlineLinkClosed from '@/assets/icons/global/outline/link-closed.svg?component'
 import GlobalOutlineLinkRelated from '@/assets/icons/global/outline/link-related.svg?component'
-import GlobalOutlineListView2 from '@/assets/icons/global/outline/list-view-2.svg?component'
 import GlobalOutlineListView from '@/assets/icons/global/outline/list-view.svg?component'
+import GlobalOutlineListView2 from '@/assets/icons/global/outline/list-view-2.svg?component'
 import GlobalOutlineLoader from '@/assets/icons/global/outline/loader.svg?component'
+import GlobalOutlineLocation from '@/assets/icons/global/outline/location.svg?component'
 import GlobalOutlineLocationAdd from '@/assets/icons/global/outline/location-add.svg?component'
 import GlobalOutlineLocationPin from '@/assets/icons/global/outline/location-pin.svg?component'
 import GlobalOutlineLocationSearch from '@/assets/icons/global/outline/location-search.svg?component'
-import GlobalOutlineLocation from '@/assets/icons/global/outline/location.svg?component'
 import GlobalOutlineLockClosed from '@/assets/icons/global/outline/lock-closed.svg?component'
 import GlobalOutlineLockOpened from '@/assets/icons/global/outline/lock-opened.svg?component'
 import GlobalOutlineLogIn from '@/assets/icons/global/outline/log-in.svg?component'
 import GlobalOutlineLogOutL from '@/assets/icons/global/outline/log-out-l.svg?component'
 import GlobalOutlineLogOutR from '@/assets/icons/global/outline/log-out-r.svg?component'
 import GlobalOutlineMenu from '@/assets/icons/global/outline/menu.svg?component'
+import GlobalOutlineMinus from '@/assets/icons/global/outline/minus.svg?component'
 import GlobalOutlineMinusCircle from '@/assets/icons/global/outline/minus-circle.svg?component'
 import GlobalOutlineMinusSquare from '@/assets/icons/global/outline/minus-square.svg?component'
 import GlobalOutlineMoon from '@/assets/icons/global/outline/moon.svg?component'
-import GlobalOutlineNotesTips from '@/assets/icons/global/outline/notes-tips.svg?component'
 import GlobalOutlineNote from '@/assets/icons/global/outline/note.svg?component'
+import GlobalOutlineNotesTips from '@/assets/icons/global/outline/notes-tips.svg?component'
 import GlobalOutlineNotification from '@/assets/icons/global/outline/notification.svg?component'
 import GlobalOutlineNumber from '@/assets/icons/global/outline/number.svg?component'
 import GlobalOutlinePackage1 from '@/assets/icons/global/outline/package-1.svg?component'
@@ -407,13 +415,17 @@ import GlobalOutlinePhone from '@/assets/icons/global/outline/phone.svg?componen
 import GlobalOutlinePieChart from '@/assets/icons/global/outline/pie-chart.svg?component'
 import GlobalOutlinePin from '@/assets/icons/global/outline/pin.svg?component'
 import GlobalOutlinePlug from '@/assets/icons/global/outline/plug.svg?component'
+import GlobalOutlinePlus from '@/assets/icons/global/outline/plus.svg?component'
 import GlobalOutlinePlusCircle from '@/assets/icons/global/outline/plus-circle.svg?component'
 import GlobalOutlinePlusSquare from '@/assets/icons/global/outline/plus-square.svg?component'
 import GlobalOutlinePreview from '@/assets/icons/global/outline/preview.svg?component'
-import GlobalOutlineQuestionCircle from '@/assets/icons/global/outline/question-circle.svg?component'
+import GlobalOutlineQr from '@/assets/icons/global/outline/qr.svg?component'
 import GlobalOutlineQuestion from '@/assets/icons/global/outline/question.svg?component'
+import GlobalOutlineQuestionCircle from '@/assets/icons/global/outline/question-circle.svg?component'
+import GlobalOutlineRadioCircle from '@/assets/icons/global/outline/radio-circle.svg?component'
 import GlobalOutlineRejected from '@/assets/icons/global/outline/rejected.svg?component'
 import GlobalOutlineRename from '@/assets/icons/global/outline/rename.svg?component'
+import GlobalOutlineScan from '@/assets/icons/global/outline/scan.svg?component'
 import GlobalOutlineSearch from '@/assets/icons/global/outline/search.svg?component'
 import GlobalOutlineSend from '@/assets/icons/global/outline/send.svg?component'
 import GlobalOutlineService from '@/assets/icons/global/outline/service.svg?component'
@@ -422,27 +434,30 @@ import GlobalOutlineSideBar from '@/assets/icons/global/outline/side-bar.svg?com
 import GlobalOutlineSmsHistory from '@/assets/icons/global/outline/sms-history.svg?component'
 import GlobalOutlineSmsPricing from '@/assets/icons/global/outline/sms-pricing.svg?component'
 import GlobalOutlineSmsSettings from '@/assets/icons/global/outline/sms-settings.svg?component'
+import GlobalOutlineSort from '@/assets/icons/global/outline/sort.svg?component'
 import GlobalOutlineSort2 from '@/assets/icons/global/outline/sort-2.svg?component'
 import GlobalOutlineSortAscending from '@/assets/icons/global/outline/sort-ascending.svg?component'
 import GlobalOutlineSortDescending from '@/assets/icons/global/outline/sort-descending.svg?component'
-import GlobalOutlineSort from '@/assets/icons/global/outline/sort.svg?component'
 import GlobalOutlineStar from '@/assets/icons/global/outline/star.svg?component'
 import GlobalOutlineSun from '@/assets/icons/global/outline/sun.svg?component'
 import GlobalOutlineTable from '@/assets/icons/global/outline/table.svg?component'
 import GlobalOutlineTag from '@/assets/icons/global/outline/tag.svg?component'
 import GlobalOutlineTextField from '@/assets/icons/global/outline/text-field.svg?component'
+import GlobalOutlineTicket from '@/assets/icons/global/outline/ticket.svg?component'
 import GlobalOutlineTicketDiscount from '@/assets/icons/global/outline/ticket-discount.svg?component'
 import GlobalOutlineTicketStar from '@/assets/icons/global/outline/ticket-star.svg?component'
-import GlobalOutlineTicket from '@/assets/icons/global/outline/ticket.svg?component'
+import GlobalOutlineTimeHistory from '@/assets/icons/global/outline/time-history.svg?component'
 import GlobalOutlineTimeHistory2 from '@/assets/icons/global/outline/time-history-2.svg?component'
 import GlobalOutlineTimeHistory3 from '@/assets/icons/global/outline/time-history-3.svg?component'
-import GlobalOutlineTimeHistory from '@/assets/icons/global/outline/time-history.svg?component'
 import GlobalOutlineTimer from '@/assets/icons/global/outline/timer.svg?component'
+import GlobalOutlineTorch from '@/assets/icons/global/outline/torch.svg?component'
+import GlobalOutlineTorchOn from '@/assets/icons/global/outline/torch-on.svg?component'
 import GlobalOutlineTrashBin from '@/assets/icons/global/outline/trash-bin.svg?component'
 import GlobalOutlineUpcoming from '@/assets/icons/global/outline/upcoming.svg?component'
 import GlobalOutlineUpdate from '@/assets/icons/global/outline/update.svg?component'
-import GlobalOutlineUploadCloud from '@/assets/icons/global/outline/upload-cloud.svg?component'
 import GlobalOutlineUpload from '@/assets/icons/global/outline/upload.svg?component'
+import GlobalOutlineUploadCloud from '@/assets/icons/global/outline/upload-cloud.svg?component'
+import GlobalOutlineUser from '@/assets/icons/global/outline/user.svg?component'
 import GlobalOutlineUserAdd from '@/assets/icons/global/outline/user-add.svg?component'
 import GlobalOutlineUserBlocked from '@/assets/icons/global/outline/user-blocked.svg?component'
 import GlobalOutlineUserCircle from '@/assets/icons/global/outline/user-circle.svg?component'
@@ -451,22 +466,14 @@ import GlobalOutlineUserNoShow2 from '@/assets/icons/global/outline/user-no-show
 import GlobalOutlineUserNoShowBrick from '@/assets/icons/global/outline/user-no-show-brick.svg?component'
 import GlobalOutlineUserNoShowCross from '@/assets/icons/global/outline/user-no-show-cross.svg?component'
 import GlobalOutlineUserSquare from '@/assets/icons/global/outline/user-square.svg?component'
-import GlobalOutlineUser from '@/assets/icons/global/outline/user.svg?component'
 import GlobalOutlineUserTwo from '@/assets/icons/global/outline/user-two.svg?component'
-import GlobalOutlineVideoCamera from '@/assets/icons/global/outline/video-camera.svg?component'
 import GlobalOutlineVideo from '@/assets/icons/global/outline/video.svg?component'
+import GlobalOutlineVideoCamera from '@/assets/icons/global/outline/video-camera.svg?component'
 import GlobalOutlineWallet from '@/assets/icons/global/outline/wallet.svg?component'
 import GlobalOutlineWarning from '@/assets/icons/global/outline/warning.svg?component'
 import GlobalOutlineWhatsapp from '@/assets/icons/global/outline/whatsapp.svg?component'
-import GlobalOutlineWidgets2 from '@/assets/icons/global/outline/widgets-2.svg?component'
 import GlobalOutlineWidgets from '@/assets/icons/global/outline/widgets.svg?component'
-import GlobalOutlineRadioCircle from '@/assets/icons/global/outline/radio-circle.svg?component'
-import GlobalOutlineQr from '@/assets/icons/global/outline/qr.svg?component'
-import GlobalOutlineCam from '@/assets/icons/global/outline/cam.svg?component'
-import GlobalOutlineTorch from '@/assets/icons/global/outline/torch.svg?component'
-import GlobalOutlineTorchOn from '@/assets/icons/global/outline/torch-on.svg?component'
-import GlobalOutlineScan from '@/assets/icons/global/outline/scan.svg?component'
-import GlobalOutlineJail from '@/assets/icons/global/outline/jail.svg?component'
+import GlobalOutlineWidgets2 from '@/assets/icons/global/outline/widgets-2.svg?component'
 
 // Arrow Fill Icons
 import ArrowsFillArrowAltRoundDown from '@/assets/icons/arrows/fill/arrow-alt-round-down.svg?component'
@@ -526,6 +533,8 @@ import ArrowsLineArrowAltSquareDown from '@/assets/icons/arrows/line/arrow-alt-s
 import ArrowsLineArrowAltSquareLeft from '@/assets/icons/arrows/line/arrow-alt-square-left.svg?component'
 import ArrowsLineArrowAltSquareRight from '@/assets/icons/arrows/line/arrow-alt-square-right.svg?component'
 import ArrowsLineArrowAltSquareUp from '@/assets/icons/arrows/line/arrow-alt-square-up.svg?component'
+import ArrowsLineArrowDown from '@/assets/icons/arrows/line/arrow-down.svg?component'
+import ArrowsLineArrowDownUp from '@/assets/icons/arrows/line/arrow-down-up.svg?component'
 import ArrowsLineArrowRoundDown from '@/assets/icons/arrows/line/arrow-round-down.svg?component'
 import ArrowsLineArrowRoundLeftDown from '@/assets/icons/arrows/line/arrow-round-left-down.svg?component'
 import ArrowsLineArrowRoundLeftUp from '@/assets/icons/arrows/line/arrow-round-left-up.svg?component'
@@ -1165,6 +1174,7 @@ export default {
       'check-circle-multiselect': GlobalLineCheckCircleMultiselect,
       'clock-circle': GlobalLineClockCircle,
       'clock-square': GlobalLineClockSquare,
+      close: GlobalLineClose,
       'close-circle': GlobalLineCloseCircle,
       copy: GlobalLineCopy,
       'custom-field-active': GlobalLineCustomFieldActive,
@@ -1174,6 +1184,7 @@ export default {
       dots: GlobalLineDots,
       'download-cloud': GlobalLineDownloadCloud,
       download: GlobalLineDownload,
+      drag: GlobalLineDrag,
       'edit-circle': GlobalLineEditCircle,
       'edit-line': GlobalLineEditLine,
       'edit-square': GlobalLineEditSquare,
@@ -1216,6 +1227,7 @@ export default {
       'log-out-l': GlobalLineLogOutL,
       'log-out-r': GlobalLineLogOutR,
       menu: GlobalLineMenu,
+      minus: GlobalLineMinus,
       'minus-circle': GlobalLineMinusCircle,
       'minus-square': GlobalLineMinusSquare,
       moon: GlobalLineMoon,
@@ -1229,6 +1241,7 @@ export default {
       'pie-chart': GlobalLinePieChart,
       pin: GlobalLinePin,
       plug: GlobalLinePlug,
+      plus: GlobalLinePlus,
       'plus-circle': GlobalLinePlusCircle,
       'plus-square': GlobalLinePlusSquare,
       preview: GlobalLinePreview,
@@ -1317,6 +1330,7 @@ export default {
       'check-circle-multiselect': GlobalOutlineCheckCircleMultiselect,
       'clock-circle': GlobalOutlineClockCircle,
       'clock-square': GlobalOutlineClockSquare,
+      close: GlobalOutlineClose,
       'close-circle': GlobalOutlineCloseCircle,
       copy: GlobalOutlineCopy,
       'custom-field-active': GlobalOutlineCustomFieldActive,
@@ -1369,6 +1383,7 @@ export default {
       'log-out-l': GlobalOutlineLogOutL,
       'log-out-r': GlobalOutlineLogOutR,
       menu: GlobalOutlineMenu,
+      minus: GlobalOutlineMinus,
       'minus-circle': GlobalOutlineMinusCircle,
       'minus-square': GlobalOutlineMinusSquare,
       moon: GlobalOutlineMoon,
@@ -1382,6 +1397,7 @@ export default {
       'pie-chart': GlobalOutlinePieChart,
       pin: GlobalOutlinePin,
       plug: GlobalOutlinePlug,
+      plus: GlobalOutlinePlus,
       'plus-circle': GlobalOutlinePlusCircle,
       'plus-square': GlobalOutlinePlusSquare,
       'question-circle': GlobalOutlineQuestionCircle,
@@ -1503,6 +1519,8 @@ export default {
       'arrow-alt-square-left': ArrowsLineArrowAltSquareLeft,
       'arrow-alt-square-right': ArrowsLineArrowAltSquareRight,
       'arrow-alt-square-up': ArrowsLineArrowAltSquareUp,
+      'arrow-down': ArrowsLineArrowDown,
+      'arrow-down-up': ArrowsLineArrowDownUp,
       'arrow-round-down': ArrowsLineArrowRoundDown,
       'arrow-round-left-down': ArrowsLineArrowRoundLeftDown,
       'arrow-round-left-up': ArrowsLineArrowRoundLeftUp,

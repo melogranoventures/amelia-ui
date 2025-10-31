@@ -254,6 +254,7 @@ defineExpose({
       // Range Icon
       .el-range__icon svg {
         fill: v-bind(prefixIconColorWhenActiveComputed);
+        stroke: v-bind(prefixIconColorWhenActiveComputed);
       }
     }
   }
@@ -266,6 +267,7 @@ defineExpose({
       // Range Icon
       .el-range__icon svg {
         fill: v-bind(prefixIconColorWhenActiveComputed);
+        stroke: v-bind(prefixIconColorWhenActiveComputed);
       }
     }
 

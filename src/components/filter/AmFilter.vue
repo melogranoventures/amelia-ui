@@ -229,7 +229,8 @@ const props = withDefaults(defineProps<Props>(), {
   popoverWidth: '325px',
   searchable: true,
   type: 'fill',
-  isFullWidth: false
+  isFullWidth: false,
+  iconColor: 'var(--map-base-danube-symbol-2)'
 })
 
 const emit = defineEmits(['update:modelValue', 'visibleChange', 'change'])

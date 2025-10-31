@@ -62,7 +62,7 @@ interface Props {
 
 const props = withDefaults(defineProps<Props>(), {
   iconStartCategory: 'global',
-  iconStartType: 'fill',
+  iconStartType: 'line',
   fitInputWidth: true,
   automaticDropdown: false
 })
@@ -215,7 +215,7 @@ defineExpose({
             font-size: 24px;
             width: 24px;
             font-family: 'icomoon', serif;
-            content: '\e907';
+            content: '\e906';
             font-style: normal;
           }
         }

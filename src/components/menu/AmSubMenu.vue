@@ -22,7 +22,7 @@
             type="outline"
             name="arrow-down"
             category="arrows"
-            color="var(--theme-main-text-0)"
+            color="var(--map-base-danube-symbol-2)"
             :size="isDesktopLarge || hasForceDesktop ? 's' : 'xs'"
             :outer-size="isDesktopLarge || hasForceDesktop ? '24px' : '13px'"
             prevent-blur
