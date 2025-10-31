@@ -94,8 +94,8 @@ const props = withDefaults(defineProps<Props>(), {
   type: 'text',
   iconStartCategory: 'global',
   iconEndCategory: 'global',
-  iconStartType: 'fill',
-  iconEndType: 'fill',
+  iconStartType: 'line',
+  iconEndType: 'line',
   inputSize: 'd',
   passwordInput: false,
   moneyOptions: () => ({

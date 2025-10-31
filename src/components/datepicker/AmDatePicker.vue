@@ -45,7 +45,7 @@ interface Props {
   prefixIcon?: string
   prefixIconColor?: string
   prefixIconColorWhenActive?: string
-  clearIconType?: 'fill' | 'outline'
+  clearIconType?: 'fill' | 'outline' | 'line'
   type?:
     | 'year'
     | 'years'
@@ -68,7 +68,7 @@ interface Props {
 const props = withDefaults(defineProps<Props>(), {
   prefixIcon: 'calendar-mark',
   prefixIconColor: 'var(--map-base-danube-symbol-2)',
-  clearIconType: 'outline',
+  clearIconType: 'line',
   type: 'date',
   rangeSeparator: '-'
 })
