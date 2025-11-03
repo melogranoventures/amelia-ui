@@ -210,6 +210,16 @@ defineExpose({
     // Selected items
     .el-select__wrapper {
       gap: 24px;
+
+      .el-select__selection {
+        flex-wrap: nowrap;
+
+        .el-select__selected-item {
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+      }
     }
   }
 
@@ -350,6 +360,12 @@ defineExpose({
         &__child {
           justify-content: space-between;
           border-radius: 4px !important;
+
+          div:first-child {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+          }
         }
       }
     }
