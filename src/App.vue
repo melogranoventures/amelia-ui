@@ -6,27 +6,10 @@
 
     <br />
     <div class="am-flex am-gap-24 am-flex-direction-column">
-      <AmButtonAction priority="primary" type="border" icon-start="location" icon-start-type="line"
-        >Test</AmButtonAction
-      >
-      <AmFormItem ref="dateFormItemRef" :prop="'dateRange'" required>
-        <AmDatePicker
-          v-model="dateRange"
-          type="daterange"
-          value-format="YYYY-MM-DD"
-          clearable
-          start-placeholder="Start Date"
-          end-placeholder="End Date"
-        />
+      <AmFormItem label="Test" show-translate>
+        <AmInput type="text" />
       </AmFormItem>
-      <AmButtonAction priority="primary" icon-start="service" icon-start-type="fill"
-        >Add</AmButtonAction
-      >
-      <AmButtonAction priority="primary" icon-start="service">Add</AmButtonAction>
-      <AmButtonAction priority="primary" icon-start="service" icon-start-type="outline">Add</AmButtonAction>
-      <AmIcon name="arrow-down-up" category="arrows" type="fill" color="red" />
-      <AmIcon name="arrow-down-up" category="arrows" type="line" color="red" />
-      <AmIcon name="arrow-down-up" category="arrows" type="outline" color="red" />
+      <AmIcon name="radio-circle" type="line" color="red" />
     </div>
   </div>
 </template>

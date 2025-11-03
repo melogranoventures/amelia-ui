@@ -159,9 +159,9 @@
           <template #template>
             <div
               class="am-table__body"
-              :class="[props.gapBetweenRows ? `am-gap-${props.gapBetweenRows}` : 'am-gap-4']"
+              :class="[props.gapBetweenRows ? `am-gap-${props.gapBetweenRows}` : '']"
             >
-              <AmSkeletonItem v-for="n in 10" :key="n" style="height: 64px" />
+              <AmSkeletonItem v-for="n in 6" :key="n" style="height: 56px" class="am-my-4" />
             </div>
           </template>
           <template #default>
@@ -172,7 +172,7 @@
                   ? 'am-gap-24'
                   : props.gapBetweenRows
                     ? `am-gap-${props.gapBetweenRows}`
-                    : 'am-gap-4'
+                    : ''
               ]"
             >
               <div
@@ -339,7 +339,7 @@ const props = withDefaults(defineProps<Props>(), {
   isWithRowBorder: false,
   rowClassName: '',
   enableRowShadow: false,
-  gapBetweenRows: 4,
+  gapBetweenRows: 0,
   alwaysShowScrollbar: false,
   groupByFormatter: (value: string) => value,
   hoverable: true
@@ -974,7 +974,7 @@ defineExpose({
   &__holder {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 24px;
     flex: 1;
     padding-bottom: 12px;
 
@@ -1155,10 +1155,10 @@ defineExpose({
   &__body {
     // Row
     &__row {
-      border-radius: 8px;
       align-items: center;
       box-sizing: border-box;
       height: 64px;
+      border-bottom: 1px solid var(--theme-divider);
 
       // Only apply hover styles and pointer cursor when hoverable
       &__hoverable {
@@ -1177,37 +1177,7 @@ defineExpose({
       &.selected {
         // Cell
         .am-table__body__cell {
-          background-color: var(--theme-ground-level-2-background);
-
-          // Content
-          .am-table__body__cell__content {
-            border-top: 1px solid var(--map-brand-primary-stroke--2);
-            border-bottom: 1px solid var(--map-brand-primary-stroke--2);
-          }
-
-          // First Of Type
-          &:first-of-type {
-            // Content
-            .am-table__body__cell__content {
-              @include flipProperty(
-                'border-left',
-                'border-right',
-                1px solid var(--map-brand-primary-stroke--2)
-              );
-            }
-          }
-
-          // Last Of Type
-          &:last-of-type {
-            // Content
-            .am-table__body__cell__content {
-              @include flipProperty(
-                'border-right',
-                'border-left',
-                1px solid var(--map-brand-primary-stroke--2)
-              );
-            }
-          }
+          background-color: var(--theme-main-brand-o5);
         }
       }
 
@@ -1253,8 +1223,6 @@ defineExpose({
 
       // First Of Type
       &:first-of-type {
-        border-radius: 8px 0 0 8px;
-
         // With Row Border
         &.is-with-color-border {
           box-shadow: inset 5px 0 0 -1px var(--row-border-color, var(--map-brand-primary-stroke--2));
@@ -1262,7 +1230,6 @@ defineExpose({
 
         // Cell Content
         .am-table__body__cell__content {
-          border-radius: 8px 0 0 8px;
           @include flipProperty('border-left', 'border-right', 1px solid transparent);
           @include flipProperty('padding-left', 'padding-right', 15px);
           @include flipProperty('padding-right', 'padding-left', 16px);
@@ -1271,11 +1238,8 @@ defineExpose({
 
       // Last Of Type
       &:last-of-type {
-        border-radius: 0 8px 8px 0;
-
         // Cell Content
         .am-table__body__cell__content {
-          border-radius: 0 8px 8px 0;
           @include flipProperty('border-right', 'border-left', 1px solid transparent);
           @include flipProperty('padding-right', 'padding-left', 27px);
         }
@@ -1420,7 +1384,6 @@ defineExpose({
         content: '';
         position: absolute;
         inset: 0;
-        border-radius: 8px;
         pointer-events: none;
         box-shadow:
           0px 1px 2px 0px rgba(18, 26, 38, 0.3),

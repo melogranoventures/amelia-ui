@@ -262,11 +262,13 @@ import GlobalLinePlug from '@/assets/icons/global/line/plug.svg?component'
 import GlobalLinePlus from '@/assets/icons/global/line/plus.svg?component'
 import GlobalLinePlusCircle from '@/assets/icons/global/line/plus-circle.svg?component'
 import GlobalLinePlusSquare from '@/assets/icons/global/line/plus-square.svg?component'
+import GlobalLinePrepaid from '@/assets/icons/global/line/prepaid.svg?component'
 import GlobalLinePreview from '@/assets/icons/global/line/preview.svg?component'
 import GlobalLineQr from '@/assets/icons/global/line/qr.svg?component'
 import GlobalLineQuestion from '@/assets/icons/global/line/question.svg?component'
 import GlobalLineQuestionCircle from '@/assets/icons/global/line/question-circle.svg?component'
 import GlobalLineRadioCircle from '@/assets/icons/global/line/radio-circle.svg?component'
+import GlobalLineRefund from '@/assets/icons/global/line/refund.svg?component'
 import GlobalLineRejected from '@/assets/icons/global/line/rejected.svg?component'
 import GlobalLineRename from '@/assets/icons/global/line/rename.svg?component'
 import GlobalLineScan from '@/assets/icons/global/line/scan.svg?component'
@@ -535,40 +537,41 @@ import ArrowsLineArrowAltSquareRight from '@/assets/icons/arrows/line/arrow-alt-
 import ArrowsLineArrowAltSquareUp from '@/assets/icons/arrows/line/arrow-alt-square-up.svg?component'
 import ArrowsLineArrowDown from '@/assets/icons/arrows/line/arrow-down.svg?component'
 import ArrowsLineArrowDownUp from '@/assets/icons/arrows/line/arrow-down-up.svg?component'
+import ArrowsLineArrowLeft from '@/assets/icons/arrows/line/arrow-left.svg?component'
+import ArrowsLineArrowLinkRightUp from '@/assets/icons/arrows/line/arrow-link-right-up.svg?component'
 import ArrowsLineArrowRoundDown from '@/assets/icons/arrows/line/arrow-round-down.svg?component'
+import ArrowsLineArrowRoundLeft from '@/assets/icons/arrows/line/arrow-round-left.svg?component'
 import ArrowsLineArrowRoundLeftDown from '@/assets/icons/arrows/line/arrow-round-left-down.svg?component'
 import ArrowsLineArrowRoundLeftUp from '@/assets/icons/arrows/line/arrow-round-left-up.svg?component'
-import ArrowsLineArrowRoundLeft from '@/assets/icons/arrows/line/arrow-round-left.svg?component'
 import ArrowsLineArrowRoundRefresh from '@/assets/icons/arrows/line/arrow-round-refresh.svg?component'
+import ArrowsLineArrowRoundRight from '@/assets/icons/arrows/line/arrow-round-right.svg?component'
 import ArrowsLineArrowRoundRightDown from '@/assets/icons/arrows/line/arrow-round-right-down.svg?component'
 import ArrowsLineArrowRoundRightUp from '@/assets/icons/arrows/line/arrow-round-right-up.svg?component'
-import ArrowsLineArrowRoundRight from '@/assets/icons/arrows/line/arrow-round-right.svg?component'
 import ArrowsLineArrowRoundSortHorizontal from '@/assets/icons/arrows/line/arrow-round-sort-horizontal.svg?component'
 import ArrowsLineArrowRoundSortVertical from '@/assets/icons/arrows/line/arrow-round-sort-vertical.svg?component'
 import ArrowsLineArrowRoundUp from '@/assets/icons/arrows/line/arrow-round-up.svg?component'
 import ArrowsLineArrowSquareDown from '@/assets/icons/arrows/line/arrow-square-down.svg?component'
+import ArrowsLineArrowSquareLeft from '@/assets/icons/arrows/line/arrow-square-left.svg?component'
 import ArrowsLineArrowSquareLeftDown from '@/assets/icons/arrows/line/arrow-square-left-down.svg?component'
 import ArrowsLineArrowSquareLeftUp from '@/assets/icons/arrows/line/arrow-square-left-up.svg?component'
-import ArrowsLineArrowSquareLeft from '@/assets/icons/arrows/line/arrow-square-left.svg?component'
 import ArrowsLineArrowSquareRefresh from '@/assets/icons/arrows/line/arrow-square-refresh.svg?component'
+import ArrowsLineArrowSquareRight from '@/assets/icons/arrows/line/arrow-square-right.svg?component'
 import ArrowsLineArrowSquareRightDown from '@/assets/icons/arrows/line/arrow-square-right-down.svg?component'
 import ArrowsLineArrowSquareRightUp from '@/assets/icons/arrows/line/arrow-square-right-up.svg?component'
-import ArrowsLineArrowSquareRight from '@/assets/icons/arrows/line/arrow-square-right.svg?component'
 import ArrowsLineArrowSquareSortHorizontal from '@/assets/icons/arrows/line/arrow-square-sort-horizontal.svg?component'
 import ArrowsLineArrowSquareSortVertical from '@/assets/icons/arrows/line/arrow-square-sort-vertical.svg?component'
 import ArrowsLineArrowSquareUp from '@/assets/icons/arrows/line/arrow-square-up.svg?component'
 import ArrowsLineArrowTailDown from '@/assets/icons/arrows/line/arrow-tail-down.svg?component'
+import ArrowsLineArrowTailLeft from '@/assets/icons/arrows/line/arrow-tail-left.svg?component'
 import ArrowsLineArrowTailLeftDown from '@/assets/icons/arrows/line/arrow-tail-left-down.svg?component'
 import ArrowsLineArrowTailLeftUp from '@/assets/icons/arrows/line/arrow-tail-left-up.svg?component'
-import ArrowsLineArrowTailLeft from '@/assets/icons/arrows/line/arrow-tail-left.svg?component'
 import ArrowsLineArrowTailRefresh from '@/assets/icons/arrows/line/arrow-tail-refresh.svg?component'
+import ArrowsLineArrowTailRight from '@/assets/icons/arrows/line/arrow-tail-right.svg?component'
 import ArrowsLineArrowTailRightDown from '@/assets/icons/arrows/line/arrow-tail-right-down.svg?component'
 import ArrowsLineArrowTailRightUp from '@/assets/icons/arrows/line/arrow-tail-right-up.svg?component'
-import ArrowsLineArrowTailRight from '@/assets/icons/arrows/line/arrow-tail-right.svg?component'
 import ArrowsLineArrowTailUp from '@/assets/icons/arrows/line/arrow-tail-up.svg?component'
-import ArrowsLineArrowLinkRightUp from '@/assets/icons/arrows/line/arrow-link-right-up.svg?component'
-import ArrowsLineExpand from '@/assets/icons/arrows/line/arrow-expand.svg?component'
 import ArrowsLineCollapse from '@/assets/icons/arrows/line/arrow-collapse.svg?component'
+import ArrowsLineExpand from '@/assets/icons/arrows/line/arrow-expand.svg?component'
 
 // Arrow Outline Icons
 import ArrowsOutlineArrowAltRoundDown from '@/assets/icons/arrows/outline/arrow-alt-round-down.svg?component'
@@ -1244,9 +1247,11 @@ export default {
       plus: GlobalLinePlus,
       'plus-circle': GlobalLinePlusCircle,
       'plus-square': GlobalLinePlusSquare,
+      prepaid: GlobalLinePrepaid,
       preview: GlobalLinePreview,
       'question-circle': GlobalLineQuestionCircle,
       question: GlobalLineQuestion,
+      refund: GlobalLineRefund,
       rejected: GlobalLineRejected,
       rename: GlobalLineRename,
       search: GlobalLineSearch,
@@ -1521,6 +1526,7 @@ export default {
       'arrow-alt-square-up': ArrowsLineArrowAltSquareUp,
       'arrow-down': ArrowsLineArrowDown,
       'arrow-down-up': ArrowsLineArrowDownUp,
+      'arrow-left': ArrowsLineArrowLeft,
       'arrow-round-down': ArrowsLineArrowRoundDown,
       'arrow-round-left-down': ArrowsLineArrowRoundLeftDown,
       'arrow-round-left-up': ArrowsLineArrowRoundLeftUp,

@@ -701,7 +701,7 @@ defineExpose({
 
         // Icon
         .am-icon svg path {
-          fill: var(--map-brand-primary-symbol-0);
+          stroke: var(--map-brand-primary-symbol-0);
         }
       }
     }
@@ -862,8 +862,9 @@ defineExpose({
       }
 
       // Icon
-      .am-icon svg path {
-        fill: var(--map-brand-primary-symbol-0) !important;
+      .am-icon svg path,
+      .am-icon svg .stroke-path {
+        stroke: var(--map-brand-primary-symbol-0) !important;
       }
     }
 
@@ -921,8 +922,9 @@ defineExpose({
       }
 
       // Icon
-      .am-icon svg path {
-        fill: var(--map-status-error-symbol-2);
+      .am-icon svg path,
+      .am-icon svg .stroke-path {
+        stroke: var(--map-status-error-symbol-2);
       }
     }
   }
@@ -961,8 +963,9 @@ defineExpose({
       }
 
       // Icon
-      .am-icon svg path {
-        fill: var(--map-status-warning-symbol-2);
+      .am-icon svg path,
+      .am-icon svg .stroke-path {
+        stroke: var(--map-status-warning-symbol-2);
       }
     }
   }
@@ -1005,8 +1008,9 @@ defineExpose({
       }
 
       // Icon
-      .am-icon svg path {
-        fill: var(--map-brand-primary-symbol-0);
+      .am-icon svg path,
+      .am-icon svg .stroke-path {
+        stroke: var(--map-brand-primary-symbol-0);
       }
     }
   }
