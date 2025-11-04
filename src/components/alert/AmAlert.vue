@@ -135,10 +135,10 @@ const getIconColor = () => {
   }
 
   if (props.type === 'neutral') {
-    return 'var(--map-base-danube-symbol-2)'
+    return 'var(--map-accent-sky-blue-symbol-1)'
   }
 
-  return 'var(--map-accent-sky-blue-symbol-1)'
+  return 'var(--map-base-danube-symbol-2)'
 }
 
 const getActionPriority = () => {
@@ -160,12 +160,11 @@ const getActionPriority = () => {
 // Alert
 .am-alert {
   display: inline-flex;
-  padding: 16px;
+  padding: 12px;
   align-items: center;
   gap: 8px;
   border-radius: 8px;
-  border: 1px solid var(--map-accent-sky-blue-stroke--2);
-  background: var(--theme-accent-sky-blue-o10);
+  background: var(--map-base-danube-fill--4);
   align-self: flex-start;
   box-sizing: border-box;
   justify-content: space-between;
@@ -215,7 +214,7 @@ const getActionPriority = () => {
 
   // Content
   #{$title_and_desc} {
-    color: var(--map-accent-sky-blue-symbol-1);
+    color: var(--map-base-yankees-text-0);
     text-align: start;
   }
 
@@ -228,50 +227,41 @@ const getActionPriority = () => {
   &__type {
     // Success
     &__success {
-      border: 1px solid var(--map-status-success-stroke--2);
-      background: var(--theme-accent-success-o10);
+      background: var(--map-status-success-fill--3);
 
       // Content
       #{$title_and_desc} {
-        color: var(--map-status-success-symbol-1);
+        color: var(--map-status-success-symbol-2);
       }
     }
 
     // Warning
     &__warning {
-      border: 1px solid var(--map-status-warning-stroke--2);
-      background: var(--theme-accent-warning-o10);
+      background: var(--map-status-warning-fill--3);
 
       // Content
       #{$title_and_desc} {
-        color: var(--map-status-warning-symbol-1);
+        color: var(--map-status-warning-symbol-2);
       }
     }
 
     // Error
     &__error {
-      border: 1px solid var(--map-status-error-stroke--2);
-      background: var(--theme-accent-error-o10);
+      background: var(--map-status-error-fill--3);
 
       // Content
       #{$title_and_desc} {
-        color: var(--map-status-error-symbol-1);
+        color: var(--map-status-error-symbol-2);
       }
     }
 
     // Neutral
     &__neutral {
-      border: 1px solid var(--theme-main-danube-o60);
-      background: var(--theme-main-danube-o10);
+      background: var(--map-accent-sky-blue-fill--4);
 
-      // Title
-      #{$title} {
-        color: var(--map-base-yankees-text-0);
-      }
-
-      // Description
-      #{$desc} {
-        color: var(--map-base-yankees-text--1);
+      // Content
+      #{$title_and_desc} {
+        color: var(--map-accent-sky-blue-symbol-2);
       }
     }
   }

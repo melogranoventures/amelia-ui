@@ -80,25 +80,25 @@
 /** Dark **/
 :root .am-theme-dark {
   // Brand
-  --theme-main-brand-4: #{$primitive-accent-violet--4};
-  --theme-main-brand-3: #{$primitive-accent-violet--3};
-  --theme-main-brand-2: #{$primitive-accent-violet--2};
-  --theme-main-brand-1: #{$primitive-accent-violet--1};
-  --theme-main-brand-0: #{$primitive-accent-violet-0};
-  --theme-main-brand--1: #{$primitive-accent-violet-1};
-  --theme-main-brand--2: #{$primitive-accent-violet-2};
-  --theme-main-brand--3: #{$primitive-accent-violet-3};
-  --theme-main-brand--4: #{$primitive-accent-violet-4};
-  --theme-main-brand-o90: #{hex-to-rgba($primitive-accent-violet-0, 0.9)};
-  --theme-main-brand-o80: #{hex-to-rgba($primitive-accent-violet-0, 0.8)};
-  --theme-main-brand-o70: #{hex-to-rgba($primitive-accent-violet-0, 0.7)};
-  --theme-main-brand-o60: #{hex-to-rgba($primitive-accent-violet-0, 0.6)};
-  --theme-main-brand-o50: #{hex-to-rgba($primitive-accent-violet-0, 0.5)};
-  --theme-main-brand-o40: #{hex-to-rgba($primitive-accent-violet-0, 0.4)};
-  --theme-main-brand-o30: #{hex-to-rgba($primitive-accent-violet-0, 0.3)};
-  --theme-main-brand-o20: #{hex-to-rgba($primitive-accent-violet-0, 0.2)};
-  --theme-main-brand-o10: #{hex-to-rgba($primitive-accent-violet-0, 0.1)};
-  --theme-main-brand-o5: #{hex-to-rgba($primitive-accent-violet-0, 0.1)};
+  --theme-main-brand-4: #{$primitive-accent-sky-blue--4};
+  --theme-main-brand-3: #{$primitive-accent-sky-blue--3};
+  --theme-main-brand-2: #{$primitive-accent-sky-blue--2};
+  --theme-main-brand-1: #{$primitive-accent-sky-blue--1};
+  --theme-main-brand-0: #{$primitive-accent-sky-blue-0};
+  --theme-main-brand--1: #{$primitive-accent-sky-blue-1};
+  --theme-main-brand--2: #{$primitive-accent-sky-blue-2};
+  --theme-main-brand--3: #{$primitive-accent-sky-blue-3};
+  --theme-main-brand--4: #{$primitive-accent-sky-blue-4};
+  --theme-main-brand-o90: #{hex-to-rgba($primitive-accent-sky-blue-0, 0.9)};
+  --theme-main-brand-o80: #{hex-to-rgba($primitive-accent-sky-blue-0, 0.8)};
+  --theme-main-brand-o70: #{hex-to-rgba($primitive-accent-sky-blue-0, 0.7)};
+  --theme-main-brand-o60: #{hex-to-rgba($primitive-accent-sky-blue-0, 0.6)};
+  --theme-main-brand-o50: #{hex-to-rgba($primitive-accent-sky-blue-0, 0.5)};
+  --theme-main-brand-o40: #{hex-to-rgba($primitive-accent-sky-blue-0, 0.4)};
+  --theme-main-brand-o30: #{hex-to-rgba($primitive-accent-sky-blue-0, 0.3)};
+  --theme-main-brand-o20: #{hex-to-rgba($primitive-accent-sky-blue-0, 0.2)};
+  --theme-main-brand-o10: #{hex-to-rgba($primitive-accent-sky-blue-0, 0.1)};
+  --theme-main-brand-o5: #{hex-to-rgba($primitive-accent-sky-blue-0, 0.1)};
 
   // Danube
   --theme-main-danube-5: #{$primitive-accent-dusk--5};

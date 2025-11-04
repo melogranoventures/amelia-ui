@@ -185,6 +185,7 @@ import GlobalLineCartCheck from '@/assets/icons/global/line/cart-check.svg?compo
 import GlobalLineCartCross from '@/assets/icons/global/line/cart-cross.svg?component'
 import GlobalLineCc from '@/assets/icons/global/line/cc.svg?component'
 import GlobalLineChatRoundDots from '@/assets/icons/global/line/chat-round-dots.svg?component'
+import GlobalLineCheck from '@/assets/icons/global/line/check.svg?component'
 import GlobalLineCheck1 from '@/assets/icons/global/line/check-1.svg?component'
 import GlobalLineCheck2 from '@/assets/icons/global/line/check-2.svg?component'
 import GlobalLineCheckCircle from '@/assets/icons/global/line/check-circle.svg?component'
@@ -1171,6 +1172,7 @@ export default {
       'cart-cross': GlobalLineCartCross,
       cc: GlobalLineCc,
       'chat-round-dots': GlobalLineChatRoundDots,
+      check: GlobalLineCheck,
       'check-1': GlobalLineCheck1,
       'check-2': GlobalLineCheck2,
       'check-circle': GlobalLineCheckCircle,

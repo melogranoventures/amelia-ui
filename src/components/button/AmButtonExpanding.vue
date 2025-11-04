@@ -133,9 +133,9 @@ $transition: '.am-button-expanding__transition';
     @include dark {
       background-image: linear-gradient(
         135deg,
-        rgba($primitive-accent-violet--4, 0) 40%,
-        rgba($primitive-accent-violet--4, 0.2) 50%,
-        rgba($primitive-accent-violet--4, 0) 60%
+        rgba($primitive-accent-sky-blue--4, 0) 40%,
+        rgba($primitive-accent-sky-blue--4, 0.2) 50%,
+        rgba($primitive-accent-sky-blue--4, 0) 60%
       );
     }
   }

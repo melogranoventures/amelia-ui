@@ -10,6 +10,27 @@
         <AmInput type="text" />
       </AmFormItem>
       <AmIcon name="radio-circle" type="line" color="red" />
+      <AmAlert type="info" title="Info" description="This is an info alert" />
+      <AmAlert type="success" title="Success" description="This is an success alert" />
+      <AmAlert type="warning" title="Warning" description="This is an warning alert" />
+      <AmAlert type="error" title="Error" description="This is an error alert" />
+      <AmAlert type="neutral" title="Neutral" description="This is an neutral alert" />
+      <AmButtonAction @click="AmMessage({ message: 'This is an info message' })">
+        Info
+      </AmButtonAction>
+      <AmButtonAction
+        @click="AmMessage({ type: 'success', message: 'This is an success message' })"
+      >
+        Success
+      </AmButtonAction>
+      <AmButtonAction
+        @click="AmMessage({ type: 'warning', message: 'This is an warning message' })"
+      >
+        Warning
+      </AmButtonAction>
+      <AmButtonAction @click="AmMessage({ type: 'error', message: 'This is an error message' })">
+        Error
+      </AmButtonAction>
     </div>
   </div>
 </template>
@@ -17,6 +38,7 @@
 <script setup lang="ts">
 import { nextTick, ref, onBeforeMount } from 'vue'
 import AmButtonAction from '@/components/button/AmButtonAction.vue'
+import AmMessage from '@/plugins/amMessage'
 
 const dateRange = ref<[Date, Date] | null>(null)
 const buttonRef = ref()
