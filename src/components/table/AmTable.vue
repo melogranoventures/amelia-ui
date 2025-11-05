@@ -433,7 +433,7 @@ const hasSelectionColumn = computed(() => {
 const calculatedBeforeHeight = computed(() => {
   const headerHeight = 52
   const rowHeight = 64
-  const gapBetweenRows = props.gapBetweenRows || 4
+  const gapBetweenRows = props.gapBetweenRows || 0
   const gapBetweenGroups = 24
   const groupHeaderHeight = 48
   const paddingBottom = 12
@@ -1177,7 +1177,14 @@ defineExpose({
       &.selected {
         // Cell
         .am-table__body__cell {
-          background-color: var(--theme-main-brand-o5);
+          // Opacity Brand Color 0.05 but because of opacity can't use it so we use the hex code
+          background-color: #f6f5fd;
+
+          // Dark
+          @include dark {
+            // Opacity Brand Color 0.05 but because of opacity can't use it so we use the hex code
+            background-color: #23253d;
+          }
         }
       }
 
