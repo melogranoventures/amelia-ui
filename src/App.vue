@@ -31,6 +31,7 @@
       <AmButtonAction @click="AmMessage({ type: 'error', message: 'This is an error message' })">
         Error
       </AmButtonAction>
+      <AmSearch variant="filled" />
     </div>
   </div>
 </template>

@@ -323,6 +323,12 @@ const clearInput = () => {
       border-color: transparent;
     }
 
+    // Input Focused & Hover
+    &.is-input-focused:not(.is-disabled),
+    &:hover:not(:focus-within):not(.is-disabled) {
+      border-color: transparent;
+    }
+
     // Hover
     &:hover:not(:focus-within) {
       background-color: var(--map-base-danube-fill--4);
