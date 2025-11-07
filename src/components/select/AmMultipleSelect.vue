@@ -218,6 +218,10 @@ defineExpose({
           overflow: hidden;
           text-overflow: ellipsis;
           white-space: nowrap;
+
+          .el-tag {
+            overflow: hidden;
+          }
         }
       }
     }
