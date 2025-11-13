@@ -121,17 +121,13 @@ const isFormItemDisabled = ref(false)
 let resizeObserver: ResizeObserver | null = null
 let mutationDisabledClassObserver: MutationObserver | null = null
 let mutationVisibleChangeObserver: MutationObserver | null = null
+let mutationPrefixClassObserver: MutationObserver | null = null
 
 onMounted(async () => {
   const input = formItem.value?.querySelector('.el-input__inner') as HTMLInputElement | null
 
   if (input) {
     checkInputValue(input)
-
-    const inputWrapper = formItem.value?.querySelector('.el-input') as HTMLElement | null
-    if (inputWrapper) {
-      hasPrefix.value = inputWrapper.classList.contains('is-icon-start')
-    }
   }
 
   const textarea = formItem.value?.querySelector('.el-textarea__inner') as HTMLInputElement | null
@@ -144,8 +140,6 @@ onMounted(async () => {
   const selectInput = select?.querySelector('.el-select__input') as HTMLElement | null
 
   if (select) {
-    hasPrefix.value = select.classList.contains('is-icon-start')
-
     if (selectInput) {
       checkSelectValue(selectInput)
     }
@@ -180,6 +174,9 @@ onMounted(async () => {
   // Observe mutations to check for disabled class
   observeDisabledClassMutations()
 
+  // Observe mutations to check for prefix class (is-icon-start)
+  observePrefixClassMutations()
+
   // Observe mutations for datepicker visible change
   if (getFormItemType() === 'datepicker') {
     observeVisibleChangeMutations()
@@ -203,6 +200,10 @@ onUnmounted(() => {
 
   if (mutationVisibleChangeObserver) {
     mutationVisibleChangeObserver.disconnect()
+  }
+
+  if (mutationPrefixClassObserver) {
+    mutationPrefixClassObserver.disconnect()
   }
 })
 
@@ -366,6 +367,39 @@ const observeVisibleChangeMutations = () => {
     attributes: true,
     attributeFilter: ['aria-expanded']
   })
+}
+
+const checkForPrefixClass = () => {
+  const inputWrapper = formItem.value?.querySelector('.el-input') as HTMLElement | null
+  const select = formItem.value?.querySelector('.el-select') as HTMLElement | null
+
+  if (inputWrapper && inputWrapper.classList.contains('is-icon-start')) {
+    hasPrefix.value = true
+    return
+  }
+
+  if (select && select.classList.contains('is-icon-start')) {
+    hasPrefix.value = true
+    return
+  }
+
+  hasPrefix.value = false
+}
+
+const observePrefixClassMutations = () => {
+  mutationPrefixClassObserver = new MutationObserver(() => {
+    checkForPrefixClass()
+  })
+
+  mutationPrefixClassObserver.observe(formItem.value as Node, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ['class']
+  })
+
+  // Initial check
+  checkForPrefixClass()
 }
 
 const getFormItemType = () => {
