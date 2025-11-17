@@ -281,8 +281,8 @@ defineExpose({
           opacity: 1;
           visibility: visible;
 
-          // Tablet & Up
-          @include tablet-and-up {
+          // Desktop Small & Up
+          @include desktop-small-and-up {
             opacity: 0;
             visibility: hidden;
           }
