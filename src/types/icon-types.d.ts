@@ -8,3 +8,4 @@ export type IconCategory =
   | 'text-formatting'
   | 'integrations'
   | 'integrations-keep-colors'
+  | 'customize'

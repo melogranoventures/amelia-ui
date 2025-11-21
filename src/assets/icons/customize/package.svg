@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+  <rect width="23" height="19" x=".5" y="2.5" fill="var(--map-brand-primary-stroke-0)" fill-opacity=".2" rx="3.5"/>
+  <rect width="23" height="19" x=".5" y="2.5" stroke="var(--map-brand-primary-stroke-0)" rx="3.5"/>
+  <path fill="var(--map-brand-primary-fill--2)" d="M7 8.5 12 6l5.5 2.5v6L12 17l-5-2.5v-6Z"/>
+  <path fill="var(--map-brand-primary-stroke-0)" fill-rule="evenodd" d="M11.77 6.05a.563.563 0 0 1 .46 0l5.438 2.437c.202.09.332.291.332.513v6c0 .222-.13.423-.332.513l-5.438 2.438a.563.563 0 0 1-.46 0l-5.438-2.438A.563.563 0 0 1 6 15V9c0-.222.13-.423.332-.513l5.438-2.438ZM7.125 9.868v4.767l4.313 1.933v-4.767L7.125 9.869Zm5.438 1.933v4.767l4.312-1.933V9.869l-4.313 1.933ZM16.063 9 12 10.821 7.938 9 12 7.179 16.062 9Z" clip-rule="evenodd"/>
+</svg>

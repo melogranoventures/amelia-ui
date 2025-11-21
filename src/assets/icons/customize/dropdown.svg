@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+  <rect width="23" height="19" x=".5" y="2.5" fill="var(--map-brand-primary-stroke-0)" fill-opacity=".2" rx="3.5"/>
+  <rect width="23" height="19" x=".5" y="2.5" stroke="var(--map-brand-primary-stroke-0)" rx="3.5"/>
+  <rect width="13" height="2" x="5.5" y="5.5" fill="var(--map-brand-primary-fill--2)" stroke="var(--map-brand-primary-stroke-0)" rx="1"/>
+  <rect width="13" height="9" x="5.5" y="9.5" fill="var(--map-brand-primary-fill--2)" stroke="var(--map-brand-primary-stroke-0)" rx="1.5"/>
+</svg>
