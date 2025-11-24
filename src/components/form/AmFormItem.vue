@@ -118,10 +118,13 @@ const hasPrefix = ref(false)
 const isFormItemActive = ref(false)
 const isContentHovered = ref(false)
 const isFormItemDisabled = ref(false)
+
+let valueCheckInterval: number | null = null
 let resizeObserver: ResizeObserver | null = null
 let mutationDisabledClassObserver: MutationObserver | null = null
 let mutationVisibleChangeObserver: MutationObserver | null = null
 let mutationPrefixClassObserver: MutationObserver | null = null
+let mutationValueObserver: MutationObserver | null = null
 
 onMounted(async () => {
   const input = formItem.value?.querySelector('.el-input__inner') as HTMLInputElement | null
@@ -159,6 +162,13 @@ onMounted(async () => {
 
   if (getFormItemType() === 'editor') {
     checkEditorValue()
+
+    // Watch for editor content changes
+    if (props.inputRef?.editor) {
+      props.inputRef.editor.on('update', () => {
+        hasValue.value = props.inputRef?.hasContent ? props.inputRef.hasContent() : false
+      })
+    }
   }
 
   // Watch for focus and blur events on the entire form item
@@ -187,6 +197,56 @@ onMounted(async () => {
       })
     }
   }
+
+  // Observe value changes for automatic hasValue updates
+  observeValueChanges()
+
+  // Check for value changes periodically (lightweight check)
+  // This catches programmatic value changes that MutationObserver might miss
+  valueCheckInterval = setInterval(() => {
+    const formItemType = getFormItemType()
+
+    if (formItemType === 'input' || formItemType === 'datepicker') {
+      const input = formItem.value?.querySelector('.el-input__inner') as HTMLInputElement | null
+      if (input) {
+        const currentHasValue = input.value !== ''
+        if (currentHasValue !== hasValue.value) {
+          hasValue.value = currentHasValue
+        }
+      }
+    } else if (formItemType === 'textarea') {
+      const textarea = formItem.value?.querySelector(
+        '.el-textarea__inner'
+      ) as HTMLInputElement | null
+      if (textarea) {
+        const currentHasValue = textarea.value !== ''
+        if (currentHasValue !== hasValue.value) {
+          hasValue.value = currentHasValue
+        }
+      }
+    } else if (formItemType === 'select') {
+      const select = formItem.value?.querySelector('.el-select') as HTMLElement | null
+      if (select) {
+        const currentHasValue = select.classList.contains('has-value')
+        if (currentHasValue !== hasValue.value) {
+          hasValue.value = currentHasValue
+        }
+      }
+    } else if (formItemType === 'phone') {
+      const phoneInput = formItem.value?.querySelector('.vti__input') as HTMLInputElement | null
+      if (phoneInput) {
+        const currentHasValue = phoneInput.value !== ''
+        if (currentHasValue !== hasValue.value) {
+          hasValue.value = currentHasValue
+        }
+      }
+    } else if (formItemType === 'editor') {
+      const currentHasValue = props?.inputRef?.hasContent ? props.inputRef.hasContent() : false
+      if (currentHasValue !== hasValue.value) {
+        hasValue.value = currentHasValue
+      }
+    }
+  }, 50) as unknown as number
 })
 
 onUnmounted(() => {
@@ -204,6 +264,14 @@ onUnmounted(() => {
 
   if (mutationPrefixClassObserver) {
     mutationPrefixClassObserver.disconnect()
+  }
+
+  if (mutationValueObserver) {
+    mutationValueObserver.disconnect()
+  }
+
+  if (valueCheckInterval) {
+    clearInterval(valueCheckInterval)
   }
 })
 
@@ -402,6 +470,31 @@ const observePrefixClassMutations = () => {
   checkForPrefixClass()
 }
 
+const observeValueChanges = () => {
+  // Debounce to avoid too frequent updates
+  let timeoutId: number | null = null
+
+  mutationValueObserver = new MutationObserver(() => {
+    if (timeoutId) {
+      clearTimeout(timeoutId)
+    }
+
+    timeoutId = setTimeout(() => {
+      // Automatically update hasValue when content changes
+      updateHasValue()
+      timeoutId = null
+    }, 10) as unknown as number
+  })
+
+  mutationValueObserver.observe(formItem.value as Node, {
+    childList: true,
+    subtree: true,
+    characterData: true,
+    attributes: true,
+    attributeFilter: ['value', 'class', 'aria-expanded']
+  })
+}
+
 const getFormItemType = () => {
   if (formItem.value?.querySelector('.el-date-editor')) {
     return 'datepicker'
@@ -430,19 +523,38 @@ const onClickTranslate = () => {
 
 const updateHasValue = () => {
   nextTick(() => {
+    const formItemType = getFormItemType()
     const input = formItem.value?.querySelector('.el-input__inner') as HTMLInputElement | null
     const textarea = formItem.value?.querySelector('.el-textarea__inner') as HTMLInputElement | null
     const select = formItem.value?.querySelector('.el-select') as HTMLElement | null
+    const phoneInput = formItem.value?.querySelector('.vti__input') as HTMLInputElement | null
 
     if (props.forceHasValue) {
       return (hasValue.value = true)
-    } else if (input) {
-      hasValue.value = input.value !== ''
+    }
+
+    // Check different input types
+    let newHasValue = false
+    if (formItemType === 'editor') {
+      // For editor, check if inputRef has content
+      newHasValue = props?.inputRef?.hasContent ? props.inputRef.hasContent() : false
+    } else if (formItemType === 'phone' && phoneInput) {
+      newHasValue = phoneInput.value !== ''
+    } else if (formItemType === 'datepicker' && input) {
+      newHasValue = input.value !== ''
+    } else if (formItemType === 'select') {
+      checkSelectHasValue()
+      return
     } else if (textarea) {
-      hasValue.value = textarea.value !== ''
+      newHasValue = textarea.value !== ''
+    } else if (input) {
+      newHasValue = input.value !== ''
     } else if (select) {
       checkSelectHasValue()
+      return
     }
+
+    hasValue.value = newHasValue
   })
 }
 
@@ -495,6 +607,51 @@ watch(
       if (selectInput) {
         selectInput.addEventListener('blur', checkSelectHasValue)
       }
+    }
+  }
+)
+
+// Watch inputRef changes (primarily for editor when switching instances)
+watch(
+  () => props.inputRef,
+  (newInputRef, oldInputRef) => {
+    // For editor type, manage event listeners
+    if (getFormItemType() === 'editor') {
+      // Remove old editor listener if it exists
+      if (oldInputRef?.editor) {
+        oldInputRef.editor.off('update')
+      }
+
+      // Add new editor listener
+      if (newInputRef?.editor) {
+        const updateEditorHasValue = () => {
+          hasValue.value = newInputRef.hasContent ? newInputRef.hasContent() : false
+        }
+
+        newInputRef.editor.on('update', updateEditorHasValue)
+
+        // Update immediately
+        nextTick(() => {
+          updateEditorHasValue()
+        })
+      }
+    } else {
+      // For other types, just update hasValue when inputRef changes
+      nextTick(() => {
+        updateHasValue()
+      })
+    }
+  }
+)
+
+// Watch forceHasValue prop changes
+watch(
+  () => props.forceHasValue,
+  (newValue) => {
+    if (newValue) {
+      hasValue.value = true
+    } else {
+      updateHasValue()
     }
   }
 )
