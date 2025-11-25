@@ -3,35 +3,35 @@
     <AmButtonOption class="theme-switch" active input-size="l" type="border" @click="toggleTheme">
       Switch Theme
     </AmButtonOption>
-
     <br />
-    <div class="am-flex am-gap-24 am-flex-direction-column">
-      <AmFormItem label="Test" show-translate>
-        <AmInput type="text" />
-      </AmFormItem>
-      <AmIcon name="radio-circle" type="line" color="red" />
-      <AmAlert type="info" title="Info" description="This is an info alert" />
-      <AmAlert type="success" title="Success" description="This is an success alert" />
-      <AmAlert type="warning" title="Warning" description="This is an warning alert" />
-      <AmAlert type="error" title="Error" description="This is an error alert" />
-      <AmAlert type="neutral" title="Neutral" description="This is an neutral alert" />
-      <AmButtonAction @click="AmMessage({ message: 'This is an info message' })">
-        Info
-      </AmButtonAction>
-      <AmButtonAction
-        @click="AmMessage({ type: 'success', message: 'This is an success message' })"
-      >
-        Success
-      </AmButtonAction>
-      <AmButtonAction
-        @click="AmMessage({ type: 'warning', message: 'This is an warning message' })"
-      >
-        Warning
-      </AmButtonAction>
-      <AmButtonAction @click="AmMessage({ type: 'error', message: 'This is an error message' })">
-        Error
-      </AmButtonAction>
-      <AmSearch variant="filled" />
+    <!-- Icon Grid: 5 columns -->
+    <div class="customize-icon-grid">
+      <!-- /Icon Grid: 5 columns -->
+      <AmIcon name="header" category="customize" color="var(--map-brand-primary-stroke-0)" />
+      <AmIcon name="footer" category="customize" color="var(--map-brand-primary-stroke-0)" />
+      <AmIcon name="sidebar" category="customize" color="var(--map-brand-primary-stroke-0)" />
+      <AmIcon name="sbs" category="customize" color="var(--map-brand-primary-stroke-0)" />
+      <AmIcon name="background-1" category="customize" color="var(--map-brand-primary-stroke-0)" />
+      <AmIcon name="inputs-1" category="customize" color="var(--map-brand-primary-stroke-0)" />
+      <AmIcon name="modal" category="customize" color="var(--map-brand-primary-stroke-0)" />
+      <AmIcon name="dropdown" category="customize" color="var(--map-brand-primary-stroke-0)" />
+      <AmIcon name="calendar" category="customize" color="var(--map-brand-primary-stroke-0)" />
+      <AmIcon name="layout" category="customize" color="var(--map-brand-primary-stroke-0)" />
+      <AmIcon name="cards" category="customize" color="var(--map-brand-primary-stroke-0)" />
+      <AmIcon name="button" category="customize" color="var(--map-brand-primary-stroke-0)" />
+      <AmIcon name="font" category="customize" color="var(--map-brand-primary-stroke-0)" />
+      <AmIcon name="language" category="customize" color="var(--map-brand-primary-stroke-0)" />
+      <AmIcon name="scroll" category="customize" color="var(--map-brand-primary-stroke-0)" />
+      <AmIcon name="rating" category="customize" color="var(--map-brand-primary-stroke-0)" />
+      <AmIcon name="color" category="customize" color="var(--map-brand-primary-stroke-0)" />
+      <AmIcon name="package" category="customize" color="var(--map-brand-primary-stroke-0)" />
+      <AmIcon name="text" category="customize" color="var(--map-brand-primary-stroke-0)" />
+      <AmIcon name="background-2" category="customize" color="var(--map-brand-primary-stroke-0)" />
+      <AmIcon name="inputs-2" category="customize" color="var(--map-brand-primary-stroke-0)" />
+      <AmIcon name="code" category="customize" color="var(--map-brand-primary-stroke-0)" />
+      <AmIcon name="state" category="customize" color="var(--map-brand-primary-stroke-0)" />
+      <AmIcon name="steps" category="customize" color="var(--map-brand-primary-stroke-0)" />
+      <AmIcon name="options" category="customize" color="var(--map-brand-primary-stroke-0)" />
     </div>
   </div>
 </template>
@@ -82,6 +82,12 @@ onBeforeMount(() => {
   position: fixed;
   bottom: 32px;
   right: 32px;
+}
+
+.customize-icon-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
 }
 </style>
 

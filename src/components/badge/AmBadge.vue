@@ -1,7 +1,7 @@
 <template>
   <div
     ref="badge"
-    class="am-badge medium-12"
+    class="am-badge"
     :class="[`size-${props.size}`, `color-${props.color}`]"
     :style="
       rawColor
@@ -75,6 +75,9 @@ $badge-radius: 16px;
   justify-content: center;
   border-radius: $badge-radius;
   padding: $badge-padding-default;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 500;
 
   &__content {
     text-overflow: ellipsis;

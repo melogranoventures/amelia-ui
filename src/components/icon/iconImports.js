@@ -955,6 +955,33 @@ import IntegrationsPhpmailer from '@/assets/icons/integrations/phpmailer.svg?com
 import IntegrationsMailgun from '@/assets/icons/integrations/mailgun.svg?component'
 import IntegrationsMailchimp from '@/assets/icons/integrations/mailchimp.svg?component'
 
+// Customize Icons
+import CustomizeBackground1 from '@/assets/icons/customize/background-1.svg?component'
+import CustomizeBackground2 from '@/assets/icons/customize/background-2.svg?component'
+import CustomizeButton from '@/assets/icons/customize/button.svg?component'
+import CustomizeCalendar from '@/assets/icons/customize/calendar.svg?component'
+import CustomizeCards from '@/assets/icons/customize/cards.svg?component'
+import CustomizeCode from '@/assets/icons/customize/code.svg?component'
+import CustomizeColor from '@/assets/icons/customize/color.svg?component'
+import CustomizeDropdown from '@/assets/icons/customize/dropdown.svg?component'
+import CustomizeFont from '@/assets/icons/customize/font.svg?component'
+import CustomizeFooter from '@/assets/icons/customize/footer.svg?component'
+import CustomizeHeader from '@/assets/icons/customize/header.svg?component'
+import CustomizeInputs1 from '@/assets/icons/customize/inputs-1.svg?component'
+import CustomizeInputs2 from '@/assets/icons/customize/inputs-2.svg?component'
+import CustomizeLanguage from '@/assets/icons/customize/language.svg?component'
+import CustomizeLayout from '@/assets/icons/customize/layout.svg?component'
+import CustomizeModal from '@/assets/icons/customize/modal.svg?component'
+import CustomizeOptions from '@/assets/icons/customize/options.svg?component'
+import CustomizePackage from '@/assets/icons/customize/package.svg?component'
+import CustomizeRating from '@/assets/icons/customize/rating.svg?component'
+import CustomizeSbs from '@/assets/icons/customize/sbs.svg?component'
+import CustomizeScroll from '@/assets/icons/customize/scroll.svg?component'
+import CustomizeSidebar from '@/assets/icons/customize/sidebar.svg?component'
+import CustomizeState from '@/assets/icons/customize/state.svg?component'
+import CustomizeSteps from '@/assets/icons/customize/steps.svg?component'
+import CustomizeText from '@/assets/icons/customize/text.svg?component'
+
 export default {
   integrations: {
     api: IntegrationsApi,
@@ -1919,5 +1946,32 @@ export default {
     zaf: FlagsZaf,
     zmb: FlagsZmb,
     zwe: FlagsZwe
+  },
+  customize: {
+    'background-1': CustomizeBackground1,
+    'background-2': CustomizeBackground2,
+    button: CustomizeButton,
+    calendar: CustomizeCalendar,
+    cards: CustomizeCards,
+    code: CustomizeCode,
+    color: CustomizeColor,
+    dropdown: CustomizeDropdown,
+    font: CustomizeFont,
+    footer: CustomizeFooter,
+    header: CustomizeHeader,
+    'inputs-1': CustomizeInputs1,
+    'inputs-2': CustomizeInputs2,
+    language: CustomizeLanguage,
+    layout: CustomizeLayout,
+    modal: CustomizeModal,
+    options: CustomizeOptions,
+    package: CustomizePackage,
+    rating: CustomizeRating,
+    sbs: CustomizeSbs,
+    scroll: CustomizeScroll,
+    sidebar: CustomizeSidebar,
+    state: CustomizeState,
+    steps: CustomizeSteps,
+    text: CustomizeText
   }
 }
