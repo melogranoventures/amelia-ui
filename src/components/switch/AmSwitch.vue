@@ -14,7 +14,13 @@
         class="am-switch__text-block__title am-flex am-align-items-center am-gap-4"
       >
         <slot name="icon" />
-        <div v-if="props.title" class="medium-16">{{ props.title }}</div>
+        <div
+          v-if="props.title"
+          class="medium-16 am-cursor-pointer"
+          @click="!props.disabled ? localModelValue = !localModelValue : null"
+        >
+          {{ props.title }}
+        </div>
         <AmTooltip v-if="props.tooltip" :content="props.tooltip" raw-content placement="top">
           <AmIcon
             name="question-circle"
