@@ -3,8 +3,7 @@
     class="am-table"
     :class="{
       'has-horizontal-scroll': hasHorizontalScroll,
-      'is-grouped': props.groupBy,
-      'has-row-shadow': props.enableRowShadow
+      'is-grouped': props.groupBy
     }"
   >
     <div ref="hiddenColumns" style="display: none">
@@ -320,7 +319,6 @@ interface Props {
   groupBy?: string
   isWithRowBorder?: boolean
   rowClassName?: string | ((row: TableRowData, rowIndex: number) => string)
-  enableRowShadow?: boolean
   gapBetweenRows?: number
   alwaysShowScrollbar?: boolean
   groupByFormatter?: (value: string) => string
@@ -338,7 +336,6 @@ const props = withDefaults(defineProps<Props>(), {
   isBulkDeleteLoading: false,
   isWithRowBorder: false,
   rowClassName: '',
-  enableRowShadow: false,
   gapBetweenRows: 0,
   alwaysShowScrollbar: false,
   groupByFormatter: (value: string) => value,
@@ -436,14 +433,13 @@ const calculatedBeforeHeight = computed(() => {
   const gapBetweenRows = props.gapBetweenRows || 0
   const gapBetweenGroups = 24
   const groupHeaderHeight = 48
-  const paddingBottom = 12
+  const gap = 24
 
   if (!props.groupBy || props.isLoading) {
     const numberOfRows = props.isLoading
       ? 10
       : groupedData.value.reduce((total, group) => total + group.rows.length, 0)
-    const height =
-      headerHeight + numberOfRows * rowHeight + (numberOfRows - 1) * gapBetweenRows + paddingBottom
+    const height = headerHeight + gap + numberOfRows * rowHeight + numberOfRows * gapBetweenRows - 4
     return `${height}px`
   }
 
@@ -460,7 +456,7 @@ const calculatedBeforeHeight = computed(() => {
     }
 
     return totalHeight + groupHeight
-  }, headerHeight + paddingBottom)
+  }, headerHeight)
 
   return `${totalHeight}px`
 })
@@ -1320,7 +1316,7 @@ defineExpose({
     // Scrolling Middle, Scrolling Left
     .is-scrolling-middle,
     .is-scrolling-left {
-      // Header & Body Cell
+      // Header Cell
       .am-table__header__cell {
         // First Column
         &.is-first-column {
@@ -1362,41 +1358,6 @@ defineExpose({
     // Body First Cell Content
     .am-table__body__cell:first-of-type .am-table__body__cell__content {
       @include flipProperty('padding-left', 'padding-right', 47px);
-    }
-  }
-
-  // Has Row Shadow
-  &.has-row-shadow {
-    // Body Row
-    .am-table__body__row {
-      position: relative;
-
-      // Hover
-      &:hover {
-        // Cell
-        .am-table__body__cell {
-          background:
-            linear-gradient(0deg, var(--theme-hover) 0%, var(--theme-hover) 100%),
-            var(--theme-ground-level-2-foreground);
-        }
-      }
-
-      // Cell
-      .am-table__body__cell {
-        background-color: var(--theme-ground-level-2-foreground);
-      }
-
-      // Shadow
-      &::after {
-        content: '';
-        position: absolute;
-        inset: 0;
-        pointer-events: none;
-        box-shadow:
-          0px 1px 2px 0px rgba(18, 26, 38, 0.3),
-          0px 1px 3px 1px rgba(18, 26, 38, 0.15);
-        z-index: 1;
-      }
     }
   }
 }
