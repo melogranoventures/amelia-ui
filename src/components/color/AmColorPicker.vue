@@ -1,10 +1,13 @@
 <template>
   <div class="am-input-color">
-    <AmInput v-model="localModelValue" ref="inputRef" readonly>
+    <AmInput v-if="display === 'input'" v-model="localModelValue" ref="inputRef" readonly>
       <template #suffix>
         <div class="am-input-color__circle" :style="{ 'background-color': localModelValue }" />
       </template>
     </AmInput>
+
+    <div v-if="display === 'circle'" class="am-input-color__circle" :style="{ 'background-color': localModelValue }" />
+
     <ColorPopover
       v-if="mode === 'popover'"
       ref="popoverRef"
@@ -34,7 +37,7 @@ import { usePopperBackground } from '@/utils/utilPopper'
 
 const t = inject('$t', (key: string) => key)
 
-const emit = defineEmits(['update:modelValue'])
+const emit = defineEmits(['update:modelValue', 'change'])
 
 const props = withDefaults(
   defineProps<{
@@ -42,9 +45,11 @@ const props = withDefaults(
     mode?: 'popover' | 'picker'
     valueOnClear?: string
     showAlpha?: boolean
+    display: 'input' | 'circle'
   }>(),
   {
-    mode: 'picker'
+    mode: 'picker',
+    display: 'input'
   }
 )
 
@@ -76,12 +81,16 @@ const colorSet = [
 
 const onColorSave = (color: string) => {
   localModelValue.value = color
+
+  emit('change', color || '')
 }
 
 const onColorChange = (color: string) => {
   if (props.valueOnClear && !color) {
     localModelValue.value = props.valueOnClear
   }
+
+  emit('change', color || props.valueOnClear || '')
 }
 
 const onColorPickerFocus = () => {
