@@ -20,6 +20,7 @@
       ref="colorPickerRef"
       :popper-class="`am-input-color__color-picker-popper ${dynamicPopperBackground}`"
       show-arrow
+      :show-alpha="showAlpha"
       :predefine="colorSet"
       @change="onColorChange"
       @focus="onColorPickerFocus"
@@ -40,6 +41,7 @@ const props = withDefaults(
     modelValue: string
     mode?: 'popover' | 'picker'
     valueOnClear?: string
+    showAlpha?: boolean
   }>(),
   {
     mode: 'picker'
