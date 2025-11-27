@@ -17,7 +17,12 @@
         <div
           v-if="props.title"
           class="medium-16 am-cursor-pointer"
-          @click="!props.disabled ? localModelValue = !localModelValue : null"
+          @click="
+            !props.disabled && [
+              emit('update:modelValue', !props.modelValue),
+              emit('change', !props.modelValue)
+            ]
+          "
         >
           {{ props.title }}
         </div>
