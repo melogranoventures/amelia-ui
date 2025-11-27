@@ -45,7 +45,7 @@ const props = withDefaults(
     mode?: 'popover' | 'picker'
     valueOnClear?: string
     showAlpha?: boolean
-    display: 'input' | 'circle'
+    display?: 'input' | 'circle'
   }>(),
   {
     mode: 'picker',
