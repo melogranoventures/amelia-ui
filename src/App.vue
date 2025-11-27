@@ -32,6 +32,9 @@
       <AmIcon name="state" category="customize" color="var(--map-brand-primary-stroke-0)" />
       <AmIcon name="steps" category="customize" color="var(--map-brand-primary-stroke-0)" />
       <AmIcon name="options" category="customize" color="var(--map-brand-primary-stroke-0)" />
+
+      <AmColorPicker v-model="color" display="circle"/>
+      <AmColorPicker v-model="color" display="input"/>
     </div>
   </div>
 </template>
