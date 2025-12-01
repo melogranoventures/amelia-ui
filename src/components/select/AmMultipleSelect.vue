@@ -227,11 +227,6 @@ defineExpose({
     }
   }
 
-  // Default Tag
-  .am-multi-select-default-tag {
-    margin-right: auto;
-  }
-
   // Tags
   &.not-closable-tags {
     .el-tag {
