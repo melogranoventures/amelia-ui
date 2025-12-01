@@ -42,6 +42,8 @@ const filteredProps = computed(() => {
 <style lang="scss">
 // Segmented
 .am-segmented {
+  overflow-x: auto;
+
   // Element Segmented
   &.el-segmented {
     padding: 4px;
