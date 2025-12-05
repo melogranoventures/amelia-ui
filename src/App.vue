@@ -6,35 +6,7 @@
     <br />
     <!-- Icon Grid: 5 columns -->
     <div class="customize-icon-grid">
-      <!-- /Icon Grid: 5 columns -->
-      <AmIcon name="header" category="customize" color="var(--map-brand-primary-stroke-0)" />
-      <AmIcon name="footer" category="customize" color="var(--map-brand-primary-stroke-0)" />
-      <AmIcon name="sidebar" category="customize" color="var(--map-brand-primary-stroke-0)" />
-      <AmIcon name="sbs" category="customize" color="var(--map-brand-primary-stroke-0)" />
-      <AmIcon name="background-1" category="customize" color="var(--map-brand-primary-stroke-0)" />
-      <AmIcon name="inputs-1" category="customize" color="var(--map-brand-primary-stroke-0)" />
-      <AmIcon name="modal" category="customize" color="var(--map-brand-primary-stroke-0)" />
-      <AmIcon name="dropdown" category="customize" color="var(--map-brand-primary-stroke-0)" />
-      <AmIcon name="calendar" category="customize" color="var(--map-brand-primary-stroke-0)" />
-      <AmIcon name="layout" category="customize" color="var(--map-brand-primary-stroke-0)" />
-      <AmIcon name="cards" category="customize" color="var(--map-brand-primary-stroke-0)" />
-      <AmIcon name="button" category="customize" color="var(--map-brand-primary-stroke-0)" />
-      <AmIcon name="font" category="customize" color="var(--map-brand-primary-stroke-0)" />
-      <AmIcon name="language" category="customize" color="var(--map-brand-primary-stroke-0)" />
-      <AmIcon name="scroll" category="customize" color="var(--map-brand-primary-stroke-0)" />
-      <AmIcon name="rating" category="customize" color="var(--map-brand-primary-stroke-0)" />
-      <AmIcon name="color" category="customize" color="var(--map-brand-primary-stroke-0)" />
-      <AmIcon name="package" category="customize" color="var(--map-brand-primary-stroke-0)" />
-      <AmIcon name="text" category="customize" color="var(--map-brand-primary-stroke-0)" />
-      <AmIcon name="background-2" category="customize" color="var(--map-brand-primary-stroke-0)" />
-      <AmIcon name="inputs-2" category="customize" color="var(--map-brand-primary-stroke-0)" />
-      <AmIcon name="code" category="customize" color="var(--map-brand-primary-stroke-0)" />
-      <AmIcon name="state" category="customize" color="var(--map-brand-primary-stroke-0)" />
-      <AmIcon name="steps" category="customize" color="var(--map-brand-primary-stroke-0)" />
-      <AmIcon name="options" category="customize" color="var(--map-brand-primary-stroke-0)" />
-
-      <AmColorPicker v-model="color" display="circle"/>
-      <AmColorPicker v-model="color" display="input"/>
+      <AmButtonAction @click="notify">Show Notification</AmButtonAction>
     </div>
   </div>
 </template>
@@ -55,6 +27,12 @@ const defaultCountry = ref(null)
 const color = ref('#ff0000')
 
 const isDark = ref(true)
+
+const notify = () => {
+  AmMessage({
+    message: 'Notification'
+  })
+}
 
 const changeDefaultCountry = () => {
   defaultCountry.value = 'US'
