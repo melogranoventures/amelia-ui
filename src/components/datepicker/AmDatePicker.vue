@@ -41,9 +41,7 @@ import localeMap from '@/assets/language/localeMap'
 const injectedLocale = inject<string>('$locale', 'en')
 dayjs.locale(injectedLocale)
 
-const elementLocale = computed(() => {
-  return localeMap[injectedLocale as keyof typeof localeMap] || localeMap['en']
-})
+const elementLocale = localeMap[injectedLocale as keyof typeof localeMap] || localeMap['en']
 
 interface Props {
   modelValue?: string | number | Date | [Date, Date] | [string, string] | null
