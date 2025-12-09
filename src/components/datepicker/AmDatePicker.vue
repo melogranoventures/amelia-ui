@@ -1,6 +1,6 @@
 <template>
   <div ref="amDatePickerRef" class="am-date-picker">
-    <ElConfigProvider>
+    <ElConfigProvider :locale="elementLocale">
       <ElDatePicker
         v-model="localModelValue"
         class="am-input am-input__size__default"
@@ -33,9 +33,15 @@
 
 <script setup lang="ts">
 import { AmIcon } from '@/index'
-import { dayjs } from 'element-plus'
-import { computed, h, nextTick, ref, shallowRef } from 'vue'
+import { computed, h, inject, nextTick, ref, shallowRef } from 'vue'
 import { usePopperBackground } from '@/utils/utilPopper'
+import { dayjs } from 'element-plus'
+import localeMap from '@/assets/language/localeMap'
+
+const injectedLocale = inject<string>('$locale', 'en')
+dayjs.locale(injectedLocale)
+
+const elementLocale = localeMap[injectedLocale as keyof typeof localeMap] || localeMap['en']
 
 interface Props {
   modelValue?: string | number | Date | [Date, Date] | [string, string] | null
@@ -100,8 +106,6 @@ const clearIconComponent = shallowRef({
     })
   }
 })
-
-dayjs['en'].weekStart = props.weekStart !== undefined ? props.weekStart : 1
 
 const localModelValue = computed({
   get() {
