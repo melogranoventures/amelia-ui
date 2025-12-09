@@ -115,7 +115,7 @@ const props = withDefaults(
             display: flex;
             line-height: 22px;
             height: 40px;
-            padding: 8px 16px;
+            padding: 8px 0;
             justify-content: center;
             align-items: center;
             border-radius: 8px 8px 0 0;

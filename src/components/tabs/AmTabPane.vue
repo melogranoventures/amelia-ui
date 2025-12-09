@@ -1,9 +1,10 @@
 <template>
   <ElTabPane v-bind="{ ...$props, ...$attrs }">
     <slot />
-    <template v-if="$slots.label" #label>
+    <template #label>
       <div class="am-px-16">
-        <slot name="label" />
+        <slot v-if="$slots.label" name="label" />
+        <span v-else>{{ label }}</span>
       </div>
     </template>
   </ElTabPane>
