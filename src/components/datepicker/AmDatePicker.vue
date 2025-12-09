@@ -1,6 +1,6 @@
 <template>
   <div ref="amDatePickerRef" class="am-date-picker">
-    <ElConfigProvider :locale="elementPlusLocale">
+    <ElConfigProvider :locale="elementLocale">
       <ElDatePicker
         v-model="localModelValue"
         class="am-input am-input__size__default"
@@ -33,17 +33,17 @@
 
 <script setup lang="ts">
 import { AmIcon } from '@/index'
-import { dayjs } from 'element-plus'
-import { computed, h, inject, nextTick, ref, shallowRef, watch, isRef } from 'vue'
+import { computed, h, inject, nextTick, ref, shallowRef } from 'vue'
 import { usePopperBackground } from '@/utils/utilPopper'
-import { normalizeLocale, elementPlusLocales } from './localeMap'
+import { dayjs } from 'element-plus'
+import localeMap from '@/assets/language/localeMap'
 
-// Define a narrowed type for dayjs with locale store to avoid explicit any
-interface DayjsLocaleStore {
-  Ls?: Record<string, { weekStart?: number }>
-}
+const injectedLocale = inject<string>('$locale', 'en')
+dayjs.locale(injectedLocale)
 
-const dayjsWithLocales = dayjs as typeof dayjs & DayjsLocaleStore
+const elementLocale = computed(() => {
+  return localeMap[injectedLocale as keyof typeof localeMap] || localeMap['en']
+})
 
 interface Props {
   modelValue?: string | number | Date | [Date, Date] | [string, string] | null
@@ -82,54 +82,6 @@ const props = withDefaults(defineProps<Props>(), {
 })
 
 const emit = defineEmits(['update:modelValue', 'change'])
-
-// Inject locale from host app (e.g. vue-i18n). It may be a Ref or something else.
-const injectedLocale = inject('$locale', undefined as unknown)
-
-// Normalize injected locale to a simple computed string, defaulting to 'en'.
-const currentLocale = computed(() => {
-  if (isRef(injectedLocale)) {
-    const value = injectedLocale.value as string | undefined
-    return (value && value.toString()) || 'en'
-  }
-
-  if (typeof injectedLocale === 'string') {
-    return injectedLocale || 'en'
-  }
-
-  return 'en'
-})
-
-// Keep dayjs locale in sync with currentLocale via normalizeLocale helper
-const dayjsLocale = computed(() => normalizeLocale(currentLocale.value))
-
-// Element Plus locale object for labels like Today, Clear, etc.
-const elementPlusLocale = computed(() => {
-  const key = dayjsLocale.value
-  return elementPlusLocales[key] ?? elementPlusLocales.en
-})
-
-watch(
-  dayjsLocale,
-  (newLocale, oldLocale) => {
-    if (newLocale === oldLocale) return
-
-    try {
-      dayjsWithLocales.locale(newLocale)
-    } catch {
-      dayjsWithLocales.locale('en')
-    }
-
-    const weekStart = props.weekStart ?? 1
-
-    if (dayjsWithLocales.Ls && dayjsWithLocales.Ls[newLocale]) {
-      dayjsWithLocales.Ls[newLocale]!.weekStart = weekStart
-    } else if (dayjsWithLocales.Ls && dayjsWithLocales.Ls.en) {
-      dayjsWithLocales.Ls.en.weekStart = weekStart
-    }
-  },
-  { immediate: true }
-)
 
 const amDatePickerRef = ref()
 const elDatePickerRef = ref()
