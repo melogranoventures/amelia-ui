@@ -112,11 +112,7 @@ function toggleTheme() {
   // Light
   &:not(.is-dark) {
     .am-theme-switch__images__item:first-child {
-      color: var(--theme-main-text-0);
-    }
-
-    .am-theme-switch__images__item:last-child {
-      color: var(--theme-main-brand-0);
+      color: var(--theme-main-danube-3);
     }
 
     // Hover
