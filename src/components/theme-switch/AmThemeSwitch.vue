@@ -4,14 +4,14 @@
     :class="{ 'is-dark': localModelValue === 'dark' }"
     @click="toggleTheme"
   >
-    <BackgroundLightImage class="am-theme-switch__background am-theme-switch__background--light" />
     <BackgroundDarkImage class="am-theme-switch__background am-theme-switch__background--dark" />
+    <BackgroundLightImage class="am-theme-switch__background am-theme-switch__background--light" />
     <div class="am-theme-switch__images">
       <div class="am-theme-switch__images__item">
-        <SunImage />
+        <MoonImage />
       </div>
       <div class="am-theme-switch__images__item">
-        <MoonImage />
+        <SunImage />
       </div>
     </div>
   </div>
@@ -95,6 +95,7 @@ function toggleTheme() {
       width: 32px;
       align-items: center;
       justify-content: center;
+      color: var(--theme-main-text-0);
     }
   }
 
@@ -110,6 +111,10 @@ function toggleTheme() {
 
   // Light
   &:not(.is-dark) {
+    .am-theme-switch__images__item:first-child {
+      color: var(--theme-main-danube-3);
+    }
+
     // Hover
     &:hover {
       // Background
@@ -122,16 +127,21 @@ function toggleTheme() {
 
       // Item
       .am-theme-switch__images__item {
-        // SVG
-        path {
-          fill: var(--map-base-danube-symbol-1);
-        }
+        color: var(--map-base-danube-symbol-1);
       }
     }
   }
 
   // Dark
   &.is-dark {
+    .am-theme-switch__images__item:first-child {
+      color: var(--theme-main-text--1);
+    }
+
+    .am-theme-switch__images__item:last-child {
+      color: #fff;
+    }
+
     // Hover
     &:hover {
       // Background
