@@ -197,6 +197,7 @@ import GlobalLineCloseCircle from '@/assets/icons/global/line/close-circle.svg?c
 import GlobalLineCopy from '@/assets/icons/global/line/copy.svg?component'
 import GlobalLineCustomFieldActive from '@/assets/icons/global/line/custom-field-active.svg?component'
 import GlobalLineDetails from '@/assets/icons/global/line/details.svg?component'
+import GlobalLineDiamond from '@/assets/icons/global/line/diamond.svg?component'
 import GlobalLineDots from '@/assets/icons/global/line/dots.svg?component'
 import GlobalLineDotsCircle from '@/assets/icons/global/line/dots-circle.svg?component'
 import GlobalLineDotsSquare from '@/assets/icons/global/line/dots-square.svg?component'
@@ -1211,6 +1212,7 @@ export default {
       copy: GlobalLineCopy,
       'custom-field-active': GlobalLineCustomFieldActive,
       details: GlobalLineDetails,
+      diamond: GlobalLineDiamond,
       'dots-circle': GlobalLineDotsCircle,
       'dots-square': GlobalLineDotsSquare,
       dots: GlobalLineDots,

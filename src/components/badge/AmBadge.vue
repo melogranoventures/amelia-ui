@@ -34,7 +34,7 @@ interface Props {
     | 'ocean'
     | 'skyBlue'
     | 'primary'
-  size?: 's' | 'd' | 'l' | 'xl'
+  size?: 's' | 'd' | 'm' | 'l'
   rawColor?: string
 }
 
