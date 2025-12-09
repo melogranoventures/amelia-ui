@@ -57,7 +57,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, defineEmits, inject } from 'vue'
+import { computed, inject } from 'vue'
 
 const t = inject('$t', (key: string) => key)
 

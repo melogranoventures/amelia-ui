@@ -17,7 +17,7 @@ const AmMessage = (options) => {
       return 'var(--map-status-error-symbol-1)'
     }
 
-    return 'var(--map-base-danube-symbol-2)'
+    return 'var(--map-status-info-symbol-1)'
   }
 
   const getIconName = (type: 'success' | 'warning' | 'info' | 'error') => {

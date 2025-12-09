@@ -1,3 +1,6 @@
+@use '../primitives/accent' as *;
+@use '../primitives/base' as *;
+
 :root,
 :root .am-theme-dark {
   /** Success */
@@ -77,4 +80,19 @@
   --map-status-error-symbol-0: var(--theme-accent-error-0);
   --map-status-error-symbol--1: var(--theme-accent-error--1);
   --map-status-error-symbol--2: var(--theme-accent-error--2);
+}
+
+/** AmMessage (inverted theme colors for contrast) */
+// Light theme - use dark colors
+:root {
+  --map-status-info-fill--3: #{$primitive-accent-dusk-4};
+  --map-status-info-symbol-1: #{$primitive-base-yankees--3};
+  --map-status-info-symbol-2: #{$primitive-base-yankees--4};
+}
+
+// Dark theme - use light colors
+:root .am-theme-dark {
+  --map-status-info-fill--3: #{$primitive-base-danube-light--4};
+  --map-status-info-symbol-1: #{$primitive-base-yankees-3};
+  --map-status-info-symbol-2: #{$primitive-base-yankees-4};
 }

@@ -54,7 +54,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, defineEmits } from 'vue'
+import { ref, computed } from 'vue'
 import type { UploadUserFile } from 'element-plus'
 import FileImage from '@/assets/images/upload/file.svg?component'
 import AmButtonAction from '../button/AmButtonAction.vue'

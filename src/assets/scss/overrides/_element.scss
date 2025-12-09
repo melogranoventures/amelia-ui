@@ -265,12 +265,12 @@
     gap: 8px;
     border-radius: 4px;
     border: none;
-    background: var(--map-base-danube-fill--4);
+    background: var(--map-status-info-fill--3);
     border-radius: 4px;
 
     // Content
     .el-message__content {
-      color: var(--map-base-yankees-text-0);
+      color: var(--map-status-info-symbol-2);
       font-size: 12px;
       font-weight: 500;
       line-height: 16px;
