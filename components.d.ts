@@ -67,6 +67,7 @@ declare module 'vue' {
     AmTableCellRenderer: typeof import('./src/components/table/AmTableCellRenderer.vue')['default']
     AmTableColumn: typeof import('./src/components/table/AmTableColumn.vue')['default']
     AmTabPane: typeof import('./src/components/tabs/AmTabPane.vue')['default']
+    AmTabPaneContent: typeof import('./src/components/tabs/AmTabPaneContent.vue')['default']
     AmTabs: typeof import('./src/components/tabs/AmTabs.vue')['default']
     AmThemeSwitch: typeof import('./src/components/theme-switch/AmThemeSwitch.vue')['default']
     AmTimeline: typeof import('./src/components/timeline/AmTimeline.vue')['default']
