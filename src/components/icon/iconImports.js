@@ -1,4 +1,6 @@
 // Global Fill Icons
+import GlobalFillAsterisk from '@/assets/icons/global/fill/asterisk.svg?component'
+import GlobalFillAsteriskCrossed from '@/assets/icons/global/fill/asterisk-crossed.svg?component'
 import GlobalFillAudioVideo from '@/assets/icons/global/fill/audio-video.svg?component'
 import GlobalFillAutoReply from '@/assets/icons/global/fill/auto-reply.svg?component'
 import GlobalFillBillCheck from '@/assets/icons/global/fill/bill-check.svg?component'
@@ -107,6 +109,7 @@ import GlobalFillRefund from '@/assets/icons/global/fill/refund.svg?component'
 import GlobalFillRejected from '@/assets/icons/global/fill/rejected.svg?component'
 import GlobalFillRename from '@/assets/icons/global/fill/rename.svg?component'
 import GlobalFillSearch from '@/assets/icons/global/fill/search.svg?component'
+import GlobalFillSearchCrossed from '@/assets/icons/global/fill/search-crossed.svg?component'
 import GlobalFillSend from '@/assets/icons/global/fill/send.svg?component'
 import GlobalFillService from '@/assets/icons/global/fill/service.svg?component'
 import GlobalFillSettings from '@/assets/icons/global/fill/settings.svg?component'
@@ -1015,6 +1018,8 @@ export default {
   },
   global: {
     fill: {
+      asterisk: GlobalFillAsterisk,
+      'asterisk-crossed': GlobalFillAsteriskCrossed,
       'audio-video': GlobalFillAudioVideo,
       'auto-reply': GlobalFillAutoReply,
       'bill-check': GlobalFillBillCheck,
@@ -1123,6 +1128,7 @@ export default {
       rejected: GlobalFillRejected,
       rename: GlobalFillRename,
       search: GlobalFillSearch,
+      'search-crossed': GlobalFillSearchCrossed,
       send: GlobalFillSend,
       service: GlobalFillService,
       settings: GlobalFillSettings,

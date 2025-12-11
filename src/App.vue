@@ -5,8 +5,12 @@
     </AmButtonOption>
     <br />
     <!-- Icon Grid: 5 columns -->
-    <div class="customize-icon-grid">
+    <div class="customize-icon-grid am-flex am-flex-direction-column">
       <AmButtonAction @click="notify">Show Notification</AmButtonAction>
+      <AmIcon name="search-crossed" type="fill" color="var(--map-base-danube-symbol-2)" />
+      <AmIcon name="asterisk" type="fill" color="var(--map-base-danube-symbol-2)" />
+      <AmIcon name="asterisk-crossed" type="fill" color="var(--map-base-danube-symbol-2)" />
+      <AmIcon name="search" type="fill" color="var(--map-base-danube-symbol-2)" />
     </div>
   </div>
 </template>

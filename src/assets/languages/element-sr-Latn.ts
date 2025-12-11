@@ -54,7 +54,7 @@ const srLatn: Language = {
         sep: 'sep',
         oct: 'okt',
         nov: 'nov',
-        dec: 'dev'
+        dec: 'dec'
       }
     },
   }

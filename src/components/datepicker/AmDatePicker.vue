@@ -36,7 +36,7 @@ import { AmIcon } from '@/index'
 import { computed, h, inject, nextTick, ref, shallowRef } from 'vue'
 import { usePopperBackground } from '@/utils/utilPopper'
 import { dayjs } from 'element-plus'
-import localeMap from '@/assets/language/localeMap'
+import localeMap from '@/assets/languages/localeMap'
 
 const injectedLocale = inject<string>('$locale', 'en')
 dayjs.locale(injectedLocale)
