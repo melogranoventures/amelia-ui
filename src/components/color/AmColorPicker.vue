@@ -1,13 +1,15 @@
 <template>
-  <div class="am-input-color">
+  <div class="am-input-color" :class="containerClasses">
     <AmInput v-if="display === 'input'" v-model="localModelValue" ref="inputRef" readonly>
       <template #suffix>
         <div class="am-input-color__circle" :style="{ 'background-color': localModelValue }" />
       </template>
     </AmInput>
-
-    <div v-if="display === 'circle'" class="am-input-color__circle" :style="{ 'background-color': localModelValue }" />
-
+    <div
+      v-if="display === 'circle'"
+      class="am-input-color__circle"
+      :style="{ 'background-color': localModelValue }"
+    />
     <ColorPopover
       v-if="mode === 'popover'"
       ref="popoverRef"
@@ -46,12 +48,19 @@ const props = withDefaults(
     valueOnClear?: string
     showAlpha?: boolean
     display?: 'input' | 'circle'
+    size?: 'd' | 'l'
   }>(),
   {
     mode: 'picker',
-    display: 'input'
+    display: 'input',
+    size: 'd'
   }
 )
+
+const containerClasses = computed(() => ({
+  'am-input-color--circle': props.display === 'circle',
+  [`am-input-color--size-${props.size}`]: true
+}))
 
 const inputRef = ref()
 const popoverRef = ref()
@@ -142,10 +151,29 @@ const onColorPickerFocus = () => {
   cursor: pointer !important;
   position: relative;
 
+  // Circle Display Mode
+  &--circle {
+    width: fit-content;
+  }
+
+  // Size Default
+  &--size-d {
+    .am-input-color__circle {
+      width: 19px;
+      height: 19px;
+    }
+  }
+
+  // Size Large
+  &--size-l {
+    .am-input-color__circle {
+      width: 26px;
+      height: 26px;
+    }
+  }
+
   // Circle
   &__circle {
-    width: 19px;
-    height: 19px;
     border-radius: 50%;
     box-shadow:
       0 0 0 1.5px var(--theme-ground-level-1-foreground),
@@ -294,6 +322,15 @@ const onColorPickerFocus = () => {
       height: 100%;
       padding: 0;
     }
+  }
+
+  // Circle Display Mode - Element Color Picker
+  &--circle .el-color-picker {
+    height: 100%;
+    box-shadow:
+      0 0 0 1.5px var(--theme-ground-level-1-foreground),
+      0 0 0 2.5px var(--map-base-danube-stroke--2);
+    border-radius: 50%;
   }
 }
 </style>

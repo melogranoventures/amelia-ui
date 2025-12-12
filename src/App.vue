@@ -11,6 +11,10 @@
       <AmIcon name="asterisk" type="fill" color="var(--map-base-danube-symbol-2)" />
       <AmIcon name="asterisk-crossed" type="fill" color="var(--map-base-danube-symbol-2)" />
       <AmIcon name="search" type="fill" color="var(--map-base-danube-symbol-2)" />
+      <AmColorPicker v-model="color" display="circle" />
+      <AmColorPicker v-model="color" display="circle" size="l" />
+      <AmColorPicker v-model="color" display="input" />
+      <AmColorPicker v-model="color" display="input" size="l" />
     </div>
   </div>
 </template>
