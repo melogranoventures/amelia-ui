@@ -5,6 +5,7 @@
     class="am-cascader"
     :class="{
       'am-cascader--dynamic': dynamicWidth,
+      'am-cascader--has-value': hasValue,
       [cascaderInstanceId]: dynamicWidth
     }"
     :popper-class="`am-cascader-popper ${dynamicPopperBackground}`"
@@ -13,7 +14,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, nextTick, watch, onMounted } from 'vue'
+import { ref, nextTick, watch, onMounted, computed } from 'vue'
 import { usePopperBackground } from '@/utils/utilPopper'
 
 interface Props {
@@ -36,6 +37,19 @@ const calculatedWidth = ref(224)
 const cascaderInstanceId = ref(`cascader-${Math.random().toString(36).substring(2, 11)}`)
 
 const dynamicPopperBackground = usePopperBackground(cascaderRef)
+
+const hasValue = computed(() => {
+  if (props.modelValue === null || props.modelValue === undefined) {
+    return false
+  }
+  if (Array.isArray(props.modelValue)) {
+    return props.modelValue.length > 0
+  }
+  if (typeof props.modelValue === 'string') {
+    return props.modelValue.trim() !== ''
+  }
+  return true
+})
 
 // Watch for value changes to recalculate width
 watch(
@@ -132,6 +146,16 @@ const handleChange = (value: unknown) => {
 <style lang="scss">
 // Cascader
 .am-cascader {
+  &.am-cascader--has-value {
+    --am-cascader-bg: var(--theme-main-brand-o20);
+    --am-cascader-bg-hover: var(--theme-main-brand-o30);
+    --am-cascader-bg-focus: var(--theme-main-brand-o10);
+    --am-cascader-color: var(--map-brand-primary-symbol-1);
+    --am-cascader-placeholder-color: var(--map-brand-primary-symbol-1);
+    --am-cascader-icon-color: var(--map-brand-primary-symbol-1);
+    --am-cascader-icon-bg-focus: var(--theme-main-brand-o10);
+  }
+
   // Element Input
   .el-input {
     border: none;
@@ -144,13 +168,13 @@ const handleChange = (value: unknown) => {
       justify-content: center;
       align-items: center;
       border-radius: 4px;
-      background: var(--theme-main-brand-o10);
+      background: var(--am-cascader-bg, var(--theme-main-danube-o20));
       box-shadow: none;
       @include transition(background-color);
 
       // Element Input Inner
       .el-input__inner {
-        color: var(--map-brand-primary-symbol-1);
+        color: var(--am-cascader-color, var(--map-base-yankees-text-0));
         font-size: 14px;
         font-style: normal;
         font-weight: 400;
@@ -164,7 +188,7 @@ const handleChange = (value: unknown) => {
 
         // Placeholder
         &::placeholder {
-          color: var(--map-brand-primary-symbol-1);
+          color: var(--am-cascader-placeholder-color, var(--map-base-yankees-text-0));
         }
       }
 
@@ -190,7 +214,7 @@ const handleChange = (value: unknown) => {
               font-style: normal;
               content: '\e906';
               font-size: 16px;
-              color: var(--map-brand-primary-symbol-1);
+              color: var(--am-cascader-icon-color, var(--theme-main-text-0));
               height: 16px;
               width: 16px;
               align-items: center;
@@ -208,7 +232,7 @@ const handleChange = (value: unknown) => {
       // Element Input Wrapper
       .el-input__wrapper {
         box-shadow: none;
-        background-color: var(--theme-main-brand-o10);
+        background-color: var(--am-cascader-bg-focus, var(--theme-main-danube-o20));
       }
 
       // Suffix
@@ -219,7 +243,7 @@ const handleChange = (value: unknown) => {
           i {
             // Before
             &:before {
-              background-color: var(--theme-main-brand-o10);
+              background-color: var(--am-cascader-icon-bg-focus, var(--theme-main-danube-o20));
             }
           }
         }
@@ -234,7 +258,7 @@ const handleChange = (value: unknown) => {
       // Element Input Wrapper
       .el-input__wrapper {
         box-shadow: none;
-        background-color: var(--theme-main-brand-o20);
+        background-color: var(--am-cascader-bg-hover, var(--theme-main-danube-o30));
       }
     }
   }
