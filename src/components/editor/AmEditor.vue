@@ -254,8 +254,7 @@ const editor = useEditor({
     TableCell,
     IndentExtension,
     AmEditorColorExtension,
-    AmEditorClassExtension
-    ,
+    AmEditorClassExtension,
     ResetStyleExtension
   ],
   content: localModelValue.value,

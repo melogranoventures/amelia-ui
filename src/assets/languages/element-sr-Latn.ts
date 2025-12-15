@@ -56,8 +56,8 @@ const srLatn: Language = {
         nov: 'nov',
         dec: 'dec'
       }
-    },
+    }
   }
-};
+}
 
 export default srLatn

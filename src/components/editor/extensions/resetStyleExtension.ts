@@ -41,7 +41,7 @@ export default Extension.create({
 
           let nextTr = tr
 
-          markNames.forEach(name => {
+          markNames.forEach((name) => {
             const markType = (schema.marks as any)[name]
             if (markType) {
               nextTr = nextTr.removeMark(from, to, markType)
@@ -50,12 +50,19 @@ export default Extension.create({
 
           doc.nodesBetween(from, to, (node, pos) => {
             if (!node.isText && node.attrs) {
-              const attrsToRemove = ['class', 'style', 'textAlign', 'text-align', 'indent', 'text-indent']
+              const attrsToRemove = [
+                'class',
+                'style',
+                'textAlign',
+                'text-align',
+                'indent',
+                'text-indent'
+              ]
 
-              const hasRemovals = attrsToRemove.some(a => a in node.attrs)
+              const hasRemovals = attrsToRemove.some((a) => a in node.attrs)
               if (hasRemovals) {
                 const newAttrs = { ...node.attrs }
-                attrsToRemove.forEach(a => {
+                attrsToRemove.forEach((a) => {
                   if (a in newAttrs) delete (newAttrs as any)[a]
                 })
 

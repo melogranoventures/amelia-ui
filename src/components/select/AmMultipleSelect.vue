@@ -50,7 +50,7 @@ interface Props {
 
 const props = withDefaults(defineProps<Props>(), {
   clearable: true,
-  closableTags: true,
+  closableTags: true
 })
 
 const emit = defineEmits(['update:modelValue', 'optionChange'])
