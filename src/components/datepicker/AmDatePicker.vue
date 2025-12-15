@@ -33,15 +33,11 @@
 
 <script setup lang="ts">
 import { AmIcon } from '@/index'
-import { computed, h, inject, nextTick, ref, shallowRef } from 'vue'
+import { computed, h, inject, nextTick, onMounted, ref, shallowRef } from 'vue'
 import { usePopperBackground } from '@/utils/utilPopper'
 import { dayjs } from 'element-plus'
+import updateLocale from 'dayjs/plugin/updateLocale'
 import localeMap from '@/assets/languages/localeMap'
-
-const injectedLocale = inject<string>('$locale', 'en')
-dayjs.locale(injectedLocale)
-
-const elementLocale = localeMap[injectedLocale as keyof typeof localeMap] || localeMap['en']
 
 interface Props {
   modelValue?: string | number | Date | [Date, Date] | [string, string] | null
@@ -78,6 +74,21 @@ const props = withDefaults(defineProps<Props>(), {
   type: 'date',
   rangeSeparator: '-'
 })
+
+const injectedLocale = inject<string>('$locale', 'en')
+const elementLocale = localeMap[injectedLocale] || localeMap['en']
+
+dayjs.extend(updateLocale)
+
+const configureDayjsLocale = () => {
+  dayjs.locale(elementLocale.name)
+
+  if (props.weekStart !== undefined) {
+    dayjs.updateLocale(dayjs.locale(), { weekStart: props.weekStart })
+  }
+}
+
+configureDayjsLocale()
 
 const emit = defineEmits(['update:modelValue', 'change'])
 
@@ -132,6 +143,10 @@ const localModelValue = computed({
 
 const prefixIconColorWhenActiveComputed = computed(() => {
   return props.prefixIconColorWhenActive || props.prefixIconColor
+})
+
+onMounted(() => {
+
 })
 
 defineExpose({

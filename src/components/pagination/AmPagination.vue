@@ -23,7 +23,7 @@ type Props = {
 const props = withDefaults(defineProps<Props>(), {
   total: 0,
   background: false,
-  scrollRef: null,
+  scrollRef: null
 })
 
 const pageSize = ref(10)
