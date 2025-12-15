@@ -6,7 +6,7 @@
     :style="{ width: props.fullWidth ? '100%' : undefined }"
     v-bind="{ ...$props, ...$attrs }"
     :popper-class="
-      `am-select-popper ${dynamicPopperBackground}` +
+      `am-popper-select ${dynamicPopperBackground}` +
       (props.popperClass ? ' ' + props.popperClass : '')
     "
     placeholder=""
@@ -245,7 +245,7 @@ defineExpose({
 }
 
 // Popper
-.am-select-popper {
+.am-popper-select {
   // Level 1 Foreground
   &.level-1-foreground {
     background: var(--theme-ground-level-1-foreground);
@@ -256,7 +256,7 @@ defineExpose({
     background: var(--theme-ground-level-2-foreground);
   }
 
-  .el-select-dropdown.am-select-popper {
+  .el-select-dropdown.am-popper-select {
     .el-select-dropdown__empty {
       padding: 0;
     }

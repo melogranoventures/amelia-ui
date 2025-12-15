@@ -69,7 +69,8 @@
 }
 
 // Select Popper
-.el-select__popper.el-popper {
+.el-select__popper.el-popper,
+.am-popper-select.el-select__popper.el-popper {
   transform: translate(0, -4px) !important;
   box-shadow: var(--shadow-300);
   border-radius: 4px;
@@ -201,6 +202,7 @@
 }
 
 // Option
+.am-popper-select .el-select-dropdown__item,
 .el-select-dropdown__item {
   color: var(--map-base-yankees-text-0);
   padding: 0 8px;

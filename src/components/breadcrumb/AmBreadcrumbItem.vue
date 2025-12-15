@@ -1,10 +1,40 @@
 <template>
-  <ElBreadcrumbItem class="am-breadcrumb-item medium-20" v-bind="{ ...$props, ...$attrs }">
+  <ElBreadcrumbItem :class="computedClass" v-bind="attrsWithoutClass">
     <slot />
   </ElBreadcrumbItem>
 </template>
 
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import { useAttrs, computed } from 'vue'
+
+defineOptions({
+  inheritAttrs: false
+})
+
+const attrs = useAttrs()
+
+// Compute classes without duplication
+const computedClass = computed(() => {
+  const classes: string[] = ['am-breadcrumb-item', 'medium-20']
+
+  if (attrs.class) {
+    if (typeof attrs.class === 'string') {
+      classes.push(...attrs.class.split(' ').filter(Boolean))
+    } else if (Array.isArray(attrs.class)) {
+      classes.push(...attrs.class.filter((c): c is string => typeof c === 'string'))
+    }
+  }
+
+  return classes
+})
+
+// Separate class from other attributes to avoid duplication
+const attrsWithoutClass = computed(() => {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const { class: _class, ...rest } = attrs
+  return rest
+})
+</script>
 
 <style lang="scss">
 // Breadcrumb Item
@@ -43,6 +73,18 @@
       // Link
       &.is-link {
         // Hover
+        &:hover {
+          cursor: pointer;
+          user-select: none;
+          background-color: var(--theme-hover);
+        }
+      }
+    }
+
+    // Link
+    &.is-link {
+      // Role Link
+      [role='link'] {
         &:hover {
           cursor: pointer;
           user-select: none;

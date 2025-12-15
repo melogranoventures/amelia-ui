@@ -120,44 +120,44 @@ const calculateDialogHeight = () => {
 <style lang="scss">
 // Dialog
 .am-dialog {
-  display: flex;
-  max-width: 100%;
-  padding: 0;
-  flex-direction: column;
-  align-items: flex-start;
-  background-color: var(--theme-ground-level-2-foreground);
-  margin: 0 auto;
-  max-height: calc(100% - 78px);
-  box-shadow: var(--shadow-500);
-  position: absolute;
-  bottom: 0;
-  border-radius: 28px 28px 0 0;
-  min-width: 100%;
-  overflow: hidden;
-
-  @media only screen and (min-width: 783px) and (max-width: 961px) {
-    max-width: calc(100% - 58px);
-    left: 17px;
-  }
-
-  @media only screen and (min-width: 961px) {
-    max-width: calc(100% - 208px);
-    left: 80px;
-  }
-
-  // Tablet And Up
-  @include tablet-and-up {
-    max-height: unset;
-    margin: 92px auto 60px;
-    border-radius: 12px;
-    position: relative;
-    min-width: unset;
-    padding: 24px 16px 0;
-    overflow: visible;
-  }
-
   // Element Dialog
   &.el-dialog {
+    display: flex;
+    max-width: 100%;
+    padding: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    background-color: var(--theme-ground-level-2-foreground);
+    margin: 0 auto;
+    max-height: calc(100% - 78px);
+    box-shadow: var(--shadow-500);
+    position: absolute;
+    bottom: 0;
+    border-radius: 28px 28px 0 0;
+    min-width: 100%;
+    overflow: hidden;
+
+    @media only screen and (min-width: 783px) and (max-width: 961px) {
+      max-width: calc(100% - 58px);
+      left: 17px;
+    }
+
+    @media only screen and (min-width: 961px) {
+      max-width: calc(100% - 208px);
+      left: 80px;
+    }
+
+    // Tablet And Up
+    @include tablet-and-up {
+      max-height: unset;
+      margin: 92px auto 60px;
+      border-radius: 12px;
+      position: relative;
+      min-width: unset;
+      padding: 24px 16px 0;
+      overflow: visible;
+    }
+
     // Element Header
     .el-dialog__header {
       padding-bottom: 0;
