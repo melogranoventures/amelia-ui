@@ -23,7 +23,7 @@
   // Animated
   &.is-animated {
     // Skeleton Item
-    .am-skeleton-item {
+    .am-skeleton-item.el-skeleton__item {
       background: linear-gradient(
         90deg,
         var(--theme-skeleton) 25%,
