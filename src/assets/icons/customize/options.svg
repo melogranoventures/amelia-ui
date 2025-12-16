@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-  <g clip-path="url(#a)">
+  <g clip-path="url(#am-cus-options)">
     <rect width="23" height="19" x=".5" y="2.5" fill="var(--map-brand-primary-stroke-0)" fill-opacity=".2" rx="3.5"/>
     <rect width="23" height="19" x=".5" y="2.5" stroke="var(--map-brand-primary-stroke-0)" rx="3.5"/>
     <path fill="var(--map-brand-primary-stroke-0)" d="M18.083 8.667a.825.825 0 0 1 0 1.166l-5.5 5.5a.825.825 0 0 1-1.166 0l-2.2-2.2a.825.825 0 0 1 1.166-1.166L12 13.583l4.917-4.916a.825.825 0 0 1 1.166 0Z"/>
     <path fill="var(--map-brand-primary-stroke-0)" d="M14.783 9.833a.825.825 0 1 0-1.166-1.166l-2.71 2.71 1.166 1.167 2.71-2.71Zm-3.553 3.553-1.166-1.167L8.7 13.583l-1.617-1.616a.825.825 0 1 0-1.166 1.166l2.2 2.2a.825.825 0 0 0 1.166 0l1.948-1.947Z"/>
   </g>
   <defs>
-    <clipPath id="a">
+    <clipPath id="am-cus-options">
       <path fill="#fff" d="M0 0h24v24H0z"/>
     </clipPath>
   </defs>

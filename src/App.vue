@@ -7,14 +7,31 @@
     <!-- Icon Grid: 5 columns -->
     <div class="customize-icon-grid am-flex am-flex-direction-column">
       <AmButtonAction @click="notify">Show Notification</AmButtonAction>
-      <AmIcon name="search-crossed" type="fill" color="var(--map-base-danube-symbol-2)" />
-      <AmIcon name="asterisk" type="fill" color="var(--map-base-danube-symbol-2)" />
-      <AmIcon name="asterisk-crossed" type="fill" color="var(--map-base-danube-symbol-2)" />
-      <AmIcon name="search" type="fill" color="var(--map-base-danube-symbol-2)" />
-      <AmColorPicker v-model="color" display="circle" />
-      <AmColorPicker v-model="color" display="circle" size="l" />
-      <AmColorPicker v-model="color" display="input" />
-      <AmColorPicker v-model="color" display="input" size="l" />
+      <AmIcon name="background-1" category="customize" color="var(--map-base-danube-symbol-2)" />
+      <AmIcon name="background-2" category="customize" color="var(--map-base-danube-symbol-2)" />
+      <AmIcon name="button" category="customize" color="var(--map-base-danube-symbol-2)" />
+      <AmIcon name="calendar" category="customize" color="var(--map-base-danube-symbol-2)" />
+      <AmIcon name="cards" category="customize" color="var(--map-base-danube-symbol-2)" />
+      <AmIcon name="code" category="customize" color="var(--map-base-danube-symbol-2)" />
+      <AmIcon name="color" category="customize" color="var(--map-base-danube-symbol-2)" />
+      <AmIcon name="dropdown" category="customize" color="var(--map-base-danube-symbol-2)" />
+      <AmIcon name="font" category="customize" color="var(--map-base-danube-symbol-2)" />
+      <AmIcon name="footer" category="customize" color="var(--map-base-danube-symbol-2)" />
+      <AmIcon name="header" category="customize" color="var(--map-base-danube-symbol-2)" />
+      <AmIcon name="inputs-1" category="customize" color="var(--map-base-danube-symbol-2)" />
+      <AmIcon name="inputs-2" category="customize" color="var(--map-base-danube-symbol-2)" />
+      <AmIcon name="language" category="customize" color="var(--map-base-danube-symbol-2)" />
+      <AmIcon name="layout" category="customize" color="var(--map-base-danube-symbol-2)" />
+      <AmIcon name="modal" category="customize" color="var(--map-base-danube-symbol-2)" />
+      <AmIcon name="options" category="customize" color="var(--map-base-danube-symbol-2)" />
+      <AmIcon name="package" category="customize" color="var(--map-base-danube-symbol-2)" />
+      <AmIcon name="rating" category="customize" color="var(--map-base-danube-symbol-2)" />
+      <AmIcon name="sbs" category="customize" color="var(--map-base-danube-symbol-2)" />
+      <AmIcon name="scroll" category="customize" color="var(--map-base-danube-symbol-2)" />
+      <AmIcon name="sidebar" category="customize" color="var(--map-base-danube-symbol-2)" />
+      <AmIcon name="state" category="customize" color="var(--map-base-danube-symbol-2)" />
+      <AmIcon name="steps" category="customize" color="var(--map-base-danube-symbol-2)" />
+      <AmIcon name="text" category="customize" color="var(--map-base-danube-symbol-2)" />
     </div>
   </div>
 </template>

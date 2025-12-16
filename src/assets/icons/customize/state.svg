@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-  <g clip-path="url(#a)">
+  <g clip-path="url(#am-cus-state)">
     <rect width="23" height="19" x=".5" y="2.5" fill="var(--map-brand-primary-stroke-0)" fill-opacity=".2" rx="3.5"/>
     <rect width="23" height="19" x=".5" y="2.5" stroke="var(--map-brand-primary-stroke-0)" rx="3.5"/>
     <path fill="var(--map-brand-primary-fill--2)" d="M7 17V7h10v10H7Z"/>
@@ -7,7 +7,7 @@
     <path fill="var(--map-brand-primary-stroke-0)" d="M14.835 10.128a.5.5 0 0 1 .037.707l-3.129 3.5a.5.5 0 0 1-.743 0L9.5 12.67a.5.5 0 0 1 .743-.669l1.129 1.254 2.756-3.088a.5.5 0 0 1 .707-.038Z"/>
   </g>
   <defs>
-    <clipPath id="a">
+    <clipPath id="am-cus-state">
       <path fill="#fff" d="M0 0h24v24H0z"/>
     </clipPath>
   </defs>
