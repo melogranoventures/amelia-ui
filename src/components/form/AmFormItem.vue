@@ -713,11 +713,17 @@ defineExpose({
 
   // Element Form Item
   .el-form-item {
+    margin-bottom: 0;
+    display: block;
+
     // Content
     .el-form-item__content {
       display: flex;
       flex-direction: column;
       gap: 2px;
+      align-items: normal;
+      line-height: unset;
+      flex: 0 1 auto;
 
       // First Child
       > div:nth-child(1) {
@@ -732,6 +738,8 @@ defineExpose({
 
     // Label
     .el-form-item__label {
+      height: unset;
+      line-height: unset;
       z-index: 1;
       position: absolute;
       cursor: text;
@@ -748,6 +756,7 @@ defineExpose({
       background-color: transparent;
       max-width: calc(100% - 52px);
       color: var(--map-base-yankees-text--1);
+      padding: 0;
       transition:
         font-size 200ms ease,
         color 200ms ease;
@@ -794,6 +803,7 @@ defineExpose({
       font-size: 12px;
       font-style: normal;
       font-weight: 400;
+      position: relative;
     }
 
     // Disabled
@@ -1282,6 +1292,34 @@ defineExpose({
       order: 3;
       width: 100%;
     }
+  }
+
+  // Error Override
+  .el-form-item.is-error .el-form-item__content .el-input-tag__wrapper,
+  .el-form-item.is-error .el-form-item__content .el-input-tag__wrapper.is-focus,
+  .el-form-item.is-error .el-form-item__content .el-input-tag__wrapper:focus,
+  .el-form-item.is-error .el-form-item__content .el-input-tag__wrapper:hover,
+  .el-form-item.is-error .el-form-item__content .el-input__wrapper,
+  .el-form-item.is-error .el-form-item__content .el-input__wrapper.is-focus,
+  .el-form-item.is-error .el-form-item__content .el-input__wrapper:focus,
+  .el-form-item.is-error .el-form-item__content .el-input__wrapper:hover,
+  .el-form-item.is-error .el-form-item__content .el-select__wrapper,
+  .el-form-item.is-error .el-form-item__content .el-select__wrapper.is-focus,
+  .el-form-item.is-error .el-form-item__content .el-select__wrapper:focus,
+  .el-form-item.is-error .el-form-item__content .el-select__wrapper:hover,
+  .el-form-item.is-error .el-form-item__content .el-textarea__inner,
+  .el-form-item.is-error .el-form-item__content .el-textarea__inner.is-focus,
+  .el-form-item.is-error .el-form-item__content .el-textarea__inner:focus,
+  .el-form-item.is-error .el-form-item__content .el-textarea__inner:hover {
+    box-shadow: none;
+  }
+
+  // Hide Default Asterisk
+  .el-form-item.is-required:not(.is-no-asterisk).asterisk-left
+    > .el-form-item__label-wrap
+    > .el-form-item__label:before,
+  .el-form-item.is-required:not(.is-no-asterisk).asterisk-left > .el-form-item__label:before {
+    display: none;
   }
 }
 </style>
