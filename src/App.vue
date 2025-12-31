@@ -7,8 +7,9 @@
     <!-- Icon Grid: 5 columns -->
     <div class="customize-icon-grid am-flex am-flex-direction-column">
       <AmFormItem label="Test">
-        <AmInput />
+        <AmPhoneInput v-model="phone" default-country="rs" />
       </AmFormItem>
+      {{ phone }}
     </div>
   </div>
 </template>
@@ -17,6 +18,8 @@
 import { nextTick, ref, onBeforeMount } from 'vue'
 import AmButtonAction from '@/components/button/AmButtonAction.vue'
 import AmMessage from '@/plugins/amMessage'
+import AmPhoneInput from '@/components/phone/AmPhoneInput.vue'
+
 
 const dateRange = ref<[Date, Date] | null>(null)
 const buttonRef = ref()

@@ -2,12 +2,12 @@
   <div ref="phoneInputRef" class="am-phone-input">
     <VueTelInput
       ref="vueTelRef"
-      :key="defaultCountry"
+      :key="actualDefaultCountry"
       v-model="localModelValue"
       :input-options="{
         placeholder: isInputFocused ? examplePhoneNumber : ''
       }"
-      :default-country="defaultCountry"
+      :default-country="actualDefaultCountry"
       :ignored-countries="[
         'AC',
         'GP',
@@ -52,7 +52,7 @@
 
 <script setup lang="ts">
 import { VueTelInput } from 'vue-tel-input'
-import { computed, ref, nextTick, createApp, onUnmounted, onBeforeMount, watch } from 'vue'
+import { computed, ref, nextTick, createApp, onUnmounted, onBeforeMount } from 'vue'
 import { parsePhoneNumberFromString, getExampleNumber, type CountryCode } from 'libphonenumber-js'
 import examples from 'libphonenumber-js/mobile/examples'
 import AmIcon from '../icon/AmIcon.vue'
@@ -61,7 +61,7 @@ import { usePopperBackground } from '@/utils/utilPopper'
 const { getThreeLetterCode } = utilCountries()
 
 interface Props {
-  modelValue?: string | undefined
+  modelValue?: string | null | undefined
   defaultCountry?: string | undefined
 }
 
@@ -76,8 +76,14 @@ const mountedIcons = ref<{ app: ReturnType<typeof createApp>; element: unknown }
 const internalValue = ref<string>('')
 const manuallySelectedCountry = ref<string>('')
 const isInputFocused = ref<boolean>(false)
+const detectedCountryFromValue = ref<string>('')
 
 const dynamicPopperBackground = usePopperBackground(phoneInputRef)
+
+// Use detected country from existing phone value, otherwise fall back to prop
+const actualDefaultCountry = computed(() => {
+  return detectedCountryFromValue.value || props.defaultCountry
+})
 
 const localModelValue = computed({
   get() {
@@ -164,7 +170,8 @@ const onInput = (
   }
 
   // Use phoneObject.number which is the full international number without spaces
-  const internationalNumber = phoneObject.number
+  // If the number is empty or undefined, emit empty string to ensure the backend clears the value
+  const internationalNumber = phoneObject.number || null
 
   // Emit the full international number (with + and country code, no spaces)
   emit('update:modelValue', internationalNumber)
@@ -269,6 +276,8 @@ onBeforeMount(() => {
       // Set the national formatted value for VueTelInput
       internalValue.value = conversion.nationalFormatted
       selectedCountryCode.value = conversion.countryCode
+      // Store detected country so VueTelInput uses it instead of defaultCountry prop
+      detectedCountryFromValue.value = conversion.countryCode
     }
   }
 
