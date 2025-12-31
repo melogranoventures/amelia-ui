@@ -10,6 +10,7 @@
         <AmPhoneInput v-model="phone" default-country="rs" />
       </AmFormItem>
       {{ phone }}
+      <AmIcon category="flags" name="pse" />
     </div>
   </div>
 </template>

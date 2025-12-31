@@ -10,20 +10,14 @@
       :default-country="actualDefaultCountry"
       :ignored-countries="[
         'AC',
-        'GP',
         'MF',
         'CX',
         'KN',
         'WF',
-        'YT',
-        'RE',
         'SH',
         'PM',
         'IO',
         'CC',
-        'GF',
-        'NC',
-        'PS',
         'SJ',
         'EH'
       ]"

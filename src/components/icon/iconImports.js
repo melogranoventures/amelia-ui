@@ -775,6 +775,7 @@ import FlagsGgy from '@/assets/icons/flags/ggy.svg?component'
 import FlagsGha from '@/assets/icons/flags/gha.svg?component'
 import FlagsGib from '@/assets/icons/flags/gib.svg?component'
 import FlagsGin from '@/assets/icons/flags/gin.svg?component'
+import FlagsGlp from '@/assets/icons/flags/glp.svg?component'
 import FlagsGmb from '@/assets/icons/flags/gmb.svg?component'
 import FlagsGnb from '@/assets/icons/flags/gnb.svg?component'
 import FlagsGnq from '@/assets/icons/flags/gnq.svg?component'
@@ -846,6 +847,7 @@ import FlagsMtq from '@/assets/icons/flags/mtq.svg?component'
 import FlagsMus from '@/assets/icons/flags/mus.svg?component'
 import FlagsMwi from '@/assets/icons/flags/mwi.svg?component'
 import FlagsMys from '@/assets/icons/flags/mys.svg?component'
+import FlagsMyt from '@/assets/icons/flags/myt.svg?component'
 import FlagsNam from '@/assets/icons/flags/nam.svg?component'
 import FlagsNato from '@/assets/icons/flags/nato.svg?component'
 import FlagsNc from '@/assets/icons/flags/nc.svg?component'
@@ -877,6 +879,7 @@ import FlagsPry from '@/assets/icons/flags/pry.svg?component'
 import FlagsPse from '@/assets/icons/flags/pse.svg?component'
 import FlagsPyf from '@/assets/icons/flags/pyf.svg?component'
 import FlagsQat from '@/assets/icons/flags/qat.svg?component'
+import FlagsReu from '@/assets/icons/flags/reu.svg?component'
 import FlagsRou from '@/assets/icons/flags/rou.svg?component'
 import FlagsRus from '@/assets/icons/flags/rus.svg?component'
 import FlagsRwa from '@/assets/icons/flags/rwa.svg?component'
@@ -1799,6 +1802,7 @@ export default {
     gha: FlagsGha,
     gib: FlagsGib,
     gin: FlagsGin,
+    glp: FlagsGlp,
     gmb: FlagsGmb,
     gnb: FlagsGnb,
     gnq: FlagsGnq,
@@ -1870,6 +1874,7 @@ export default {
     mus: FlagsMus,
     mwi: FlagsMwi,
     mys: FlagsMys,
+    myt: FlagsMyt,
     nam: FlagsNam,
     nato: FlagsNato,
     nc: FlagsNc,
@@ -1901,6 +1906,7 @@ export default {
     pse: FlagsPse,
     pyf: FlagsPyf,
     qat: FlagsQat,
+    reu: FlagsReu,
     rou: FlagsRou,
     rus: FlagsRus,
     rwa: FlagsRwa,
