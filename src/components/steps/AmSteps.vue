@@ -44,9 +44,7 @@ const localActive = computed({
   }
 })
 
-// Filter out fullWidth from props to avoid passing it to ElSteps
 const filteredProps = computed(() => {
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const { fullWidth, variant, ...rest } = props
   return rest
 })
