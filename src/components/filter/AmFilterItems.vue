@@ -150,15 +150,21 @@ const filteredOptions = computed(() => {
 
   return optionsToFilter.filter((option: Option) => {
     if (option.children) {
-      const filteredChildren = option.children.filter((child: Option) =>
-        child.label.toLowerCase().includes(props.filterText.toLowerCase())
-      )
+      const filteredChildren = option.children.filter((child: Option) => {
+        const matchesLabel = child.label.toLowerCase().includes(props.filterText.toLowerCase())
+        const matchesSubtitle = child.subtitle
+          ?.toLowerCase()
+          .includes(props.filterText.toLowerCase())
+        return matchesLabel || matchesSubtitle
+      })
       option.children = filteredChildren
 
       return filteredChildren.length > 0
     }
 
-    return option.label.toLowerCase().includes(props.filterText.toLowerCase())
+    const matchesLabel = option.label.toLowerCase().includes(props.filterText.toLowerCase())
+    const matchesSubtitle = option.subtitle?.toLowerCase().includes(props.filterText.toLowerCase())
+    return matchesLabel || matchesSubtitle
   })
 })
 

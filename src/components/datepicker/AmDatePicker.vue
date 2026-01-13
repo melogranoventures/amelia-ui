@@ -145,9 +145,7 @@ const prefixIconColorWhenActiveComputed = computed(() => {
   return props.prefixIconColorWhenActive || props.prefixIconColor
 })
 
-onMounted(() => {
-
-})
+onMounted(() => {})
 
 defineExpose({
   handleOpen: () => elDatePickerRef.value?.handleOpen(),
