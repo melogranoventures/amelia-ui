@@ -11,6 +11,17 @@
       </AmFormItem>
       {{ phone }}
       <AmIcon category="flags" name="pse" />
+
+      <!-- Filter Component Test -->
+      <AmFormItem label="Filter Test">
+        <AmFilter
+          v-model="selectedFilter"
+          placeholder="Select options"
+          :options="filterOptions"
+          :clearable="true"
+          :searchable="true"
+        />
+      </AmFormItem>
     </div>
   </div>
 </template>
@@ -20,7 +31,7 @@ import { nextTick, ref, onBeforeMount } from 'vue'
 import AmButtonAction from '@/components/button/AmButtonAction.vue'
 import AmMessage from '@/plugins/amMessage'
 import AmPhoneInput from '@/components/phone/AmPhoneInput.vue'
-
+import AmFilter from '@/components/filter/AmFilter.vue'
 
 const dateRange = ref<[Date, Date] | null>(null)
 const buttonRef = ref()
@@ -31,8 +42,22 @@ const isDrawerVisible = ref(false)
 const segmented = ref('Option 1')
 const defaultCountry = ref(null)
 const color = ref('#ff0000')
+const selectedFilter = ref([])
 
 const isDark = ref(true)
+
+const filterOptions = ref([
+  { value: 1, label: 'Marketing', subtitle: 'Promotional campaigns' },
+  { value: 2, label: 'Sales', subtitle: 'Sales department' },
+  { value: 3, label: 'Engineering', subtitle: 'Technical team' },
+  { value: 4, label: 'Design', subtitle: 'Creative team' },
+  { value: 5, label: 'Customer Support', subtitle: 'Help desk' },
+  { value: 6, label: 'Human Resources', subtitle: 'HR department' },
+  { value: 7, label: 'Finance', subtitle: 'Financial operations' },
+  { value: 8, label: 'Operations', subtitle: 'Business operations' },
+  { value: 9, label: 'Product Management', subtitle: 'Product strategy' },
+  { value: 10, label: 'Legal', subtitle: 'Legal compliance' }
+])
 
 const notify = () => {
   AmMessage({
