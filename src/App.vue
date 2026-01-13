@@ -6,11 +6,14 @@
     <br />
     <!-- Icon Grid: 5 columns -->
     <div class="customize-icon-grid am-flex am-flex-direction-column">
-      <AmFormItem label="Test">
-        <AmPhoneInput v-model="phone" default-country="rs" />
-      </AmFormItem>
-      {{ phone }}
-      <AmIcon category="flags" name="pse" />
+      <AmTabs>
+        <AmTabPane label="Tab 1">
+          <div>Tab 1</div>
+        </AmTabPane>
+        <AmTabPane label="Tab 2">
+          <div>Tab 2</div>
+        </AmTabPane>
+      </AmTabs>
     </div>
   </div>
 </template>

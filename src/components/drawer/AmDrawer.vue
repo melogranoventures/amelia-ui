@@ -3,43 +3,48 @@
     class="am-drawer"
     v-model="localModelValue"
     :size="computedSize"
+    :direction="drawerDirection"
     :show-close="false"
     v-bind="{ ...$props, ...$attrs }"
     @open="onOpen"
   >
     <template #header>
-      <div
-        v-if="(isMobile || props.showBackButtonAlways) && !hideBackButton"
-        class="am-drawer__back"
-      >
+      <div :dir="contentDirection" class="am-drawer__header-content">
+        <div
+          v-if="(isMobile || props.showBackButtonAlways) && !hideBackButton"
+          class="am-drawer__back"
+        >
+          <AmButtonAction
+            priority="secondary"
+            type="ghost"
+            :size="isMobile ? 'l' : 's'"
+            icon-start="arrow-tail-left"
+            icon-start-category="arrows"
+            icon-start-type="line"
+            @click="localModelValue = false"
+          />
+        </div>
+        <span class="am-drawer__title-mobile medium-20">
+          {{ props.title }}
+        </span>
+        <span class="am-drawer__title-tablet-and-up regular-18">
+          {{ props.title }}
+        </span>
+        <slot name="headerActions" />
         <AmButtonAction
+          class="am-drawer__close"
           priority="secondary"
           type="ghost"
-          :size="isMobile ? 'l' : 's'"
-          icon-start="arrow-tail-left"
-          icon-start-category="arrows"
-          icon-start-type="line"
+          size="s"
+          icon-start="close"
           @click="localModelValue = false"
         />
       </div>
-      <span class="am-drawer__title-mobile medium-20">
-        {{ props.title }}
-      </span>
-      <span class="am-drawer__title-tablet-and-up regular-18">
-        {{ props.title }}
-      </span>
-      <slot name="headerActions" />
-      <AmButtonAction
-        class="am-drawer__close"
-        priority="secondary"
-        type="ghost"
-        size="s"
-        icon-start="close"
-        @click="localModelValue = false"
-      />
     </template>
     <AmScrollbar ref="scrollbar">
-      <slot />
+      <div :dir="contentDirection">
+        <slot />
+      </div>
     </AmScrollbar>
   </ElDrawer>
 </template>
@@ -78,6 +83,17 @@ const localModelValue = computed({
 
 const computedSize = computed(() => {
   return isMobile.value ? '100%' : 600
+})
+
+// When page is RTL, drawer opens from left (ltr). When page is LTR, drawer opens from right (rtl)
+const drawerDirection = computed(() => {
+  const htmlDir = globalThis.document?.documentElement.getAttribute('dir')
+  return htmlDir === 'rtl' ? 'ltr' : 'rtl'
+})
+
+// Mirror the page direction for content inside the drawer
+const contentDirection = computed(() => {
+  return globalThis.document?.documentElement.getAttribute('dir') || 'ltr'
 })
 
 const onOpen = () => {
@@ -120,6 +136,19 @@ const onOpen = () => {
       min-height: 36px;
       padding: 24px 24px 16px 24px;
       gap: 8px;
+    }
+
+    // Header Content Wrapper (for RTL support)
+    .am-drawer__header-content {
+      display: flex;
+      flex: 1;
+      gap: 4px;
+      align-items: center;
+
+      // Tablet And Up
+      @include tablet-and-up {
+        gap: 8px;
+      }
     }
 
     // Title Mobile

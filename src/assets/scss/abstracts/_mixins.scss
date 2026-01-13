@@ -13,7 +13,7 @@
 
 // RTL
 @mixin flipProperty($ltr-property, $rtl-property, $value) {
-  & {
+  html:not([dir='rtl']) & {
     #{$ltr-property}: $value;
   }
 
