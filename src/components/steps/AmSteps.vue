@@ -122,4 +122,3 @@ const filteredProps = computed(() => {
   }
 }
 </style>
-

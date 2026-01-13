@@ -8,19 +8,7 @@
         placeholder: isInputFocused ? examplePhoneNumber : ''
       }"
       :default-country="actualDefaultCountry"
-      :ignored-countries="[
-        'AC',
-        'MF',
-        'CX',
-        'KN',
-        'WF',
-        'SH',
-        'PM',
-        'IO',
-        'CC',
-        'SJ',
-        'EH'
-      ]"
+      :ignored-countries="['AC', 'MF', 'CX', 'KN', 'WF', 'SH', 'PM', 'IO', 'CC', 'SJ', 'EH']"
       mode="national"
       :valid-characters-only="true"
       @focus="onInputFocus"
