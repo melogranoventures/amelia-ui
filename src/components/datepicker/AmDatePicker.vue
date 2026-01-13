@@ -516,6 +516,50 @@ defineExpose({
                     }
                   }
                 }
+
+                // Start Date
+                &.start-date {
+                  // Cell
+                  .el-date-table-cell {
+                    border-radius: 15px 0 0 15px;
+                    margin-left: 5px;
+
+                    // RTL
+                    @include rtl {
+                      border-radius: 0 15px 15px 0;
+                      margin-right: 5px;
+                      margin-left: 0;
+                    }
+
+                    // Mobile
+                    @media only screen and (max-width: 640px) {
+                      margin-left: 0 !important;
+                      margin-right: 0 !important;
+                    }
+                  }
+                }
+
+                // End Date
+                &.end-date {
+                  // Cell
+                  .el-date-table-cell {
+                    border-radius: 0 15px 15px 0;
+                    margin-right: 5px;
+
+                    // RTL
+                    @include rtl {
+                      border-radius: 15px 0 0 15px;
+                      margin-left: 5px;
+                      margin-right: 0;
+                    }
+
+                    // Mobile
+                    @media only screen and (max-width: 640px) {
+                      margin-left: 0 !important;
+                      margin-right: 0 !important;
+                    }
+                  }
+                }
               }
             }
           }
@@ -902,7 +946,7 @@ defineExpose({
         .el-date-table-cell {
           &__text {
             @media only screen and (max-width: 640px) {
-              width: 100%;
+              width: calc(100% - 5px);
               border-radius: 12px;
             }
           }

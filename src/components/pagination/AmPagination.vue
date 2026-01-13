@@ -58,17 +58,22 @@ const handleCurrentChange = () => {
       color: var(--theme-main-text-0);
     }
 
+    // Go To
+    .el-pagination__goto {
+      @include flipProperty('margin-right', 'margin-left', 8px);
+    }
+
     // Total
     .el-pagination__total {
       flex-basis: calc(50% - 8px);
       order: 2;
-      margin-left: 8px !important;
+      @include flipProperty('margin-left', 'margin-right', 8px !important);
 
       // Tablet & Up
       @include tablet-and-up {
         flex-basis: auto;
         order: 1;
-        margin-left: 0 !important;
+        @include flipProperty('margin-left', 'margin-right', 0 !important);
       }
 
       // Disabled
@@ -80,6 +85,7 @@ const handleCurrentChange = () => {
     // Sizes
     .el-pagination__sizes {
       display: none;
+      @include flipProperty('margin-left', 'margin-right', 16px);
 
       // Tablet & Up
       @include tablet-and-up {
@@ -121,6 +127,16 @@ const handleCurrentChange = () => {
               font-style: normal;
               font-weight: 400;
               line-height: 19px;
+            }
+
+            // Placeholder
+            .el-select__placeholder {
+              text-align: left;
+
+              // RTL
+              @include rtl {
+                text-align: right;
+              }
             }
           }
 
@@ -208,15 +224,15 @@ const handleCurrentChange = () => {
       order: 1;
       flex-basis: calc(50% - 8px);
       justify-content: flex-end;
-      margin-left: 0;
-      margin-right: 8px !important;
+      @include flipProperty('margin-left', 'margin-right', 0);
+      @include flipProperty('margin-right', 'margin-left', 8px !important);
 
       // Tablet & Up
       @include tablet-and-up {
         flex-basis: auto;
         order: 6;
-        margin-right: 0 !important;
-        margin-left: 16px;
+        @include flipProperty('margin-right', 'margin-left', 0 !important);
+        @include flipProperty('margin-left', 'margin-right', 16px);
       }
 
       // Disabled
@@ -281,16 +297,22 @@ const handleCurrentChange = () => {
     // Previous Button
     .btn-prev {
       order: 3;
-      margin-left: 0;
+      @include flipProperty('margin-left', 'margin-right', 0);
+      @include flipProperty('margin-right', 'margin-left', 0);
 
       // Tablet & Up
       @include tablet-and-up {
-        margin-left: auto;
+        @include flipProperty('margin-left', 'margin-right', auto);
       }
 
       // Before
       &:before {
         content: '\e902';
+
+        // RTL
+        @include rtl {
+          content: '\e903';
+        }
       }
     }
 
@@ -301,6 +323,11 @@ const handleCurrentChange = () => {
       // Before
       &:before {
         content: '\e903';
+
+        // RTL
+        @include rtl {
+          content: '\e902';
+        }
       }
     }
 
@@ -426,7 +453,7 @@ const handleCurrentChange = () => {
       .btn-prev {
         // Tablet & Up
         @include tablet-and-up {
-          margin-left: auto;
+          @include flipProperty('margin-left', 'margin-right', auto);
         }
       }
 

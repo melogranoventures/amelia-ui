@@ -84,6 +84,11 @@ const props = withDefaults(
           border: none;
           margin-left: 2px;
 
+          // RTL
+          @include rtl {
+            float: right;
+          }
+
           // Wrap
           &-wrap {
             margin-bottom: 0px;
@@ -148,14 +153,24 @@ const props = withDefaults(
 
               // Before (Left Curve)
               &::before {
-                left: -16px;
                 box-shadow: 8px 8px 0 var(--theme-ground-level-1-foreground);
+                @include flipProperty('left', 'right', -16px);
+
+                // RTL
+                @include rtl {
+                  box-shadow: -8px 8px 0 var(--theme-ground-level-1-foreground);
+                }
               }
 
               // After (Right Curve)
               &::after {
-                right: -16px;
                 box-shadow: -8px 8px 0 var(--theme-ground-level-1-foreground);
+                @include flipProperty('right', 'left', -16px);
+
+                // RTL
+                @include rtl {
+                  box-shadow: 8px 8px 0 var(--theme-ground-level-1-foreground);
+                }
               }
 
               // First Tab - Only Right Curve

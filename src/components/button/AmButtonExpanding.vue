@@ -116,18 +116,25 @@ $transition: '.am-button-expanding__transition';
     transform: translateX(-150%);
     position: absolute;
     top: -50%;
-    left: -50%;
     width: 200%;
     height: 200%;
+    animation: shimmer 2s linear infinite;
+    animation-iteration-count: 3;
     background-image: linear-gradient(
       135deg,
       rgba($primitive-accent-amelia-blue-4, 0) 40%,
       rgba($primitive-accent-amelia-blue-4, 0.2) 50%,
       rgba($primitive-accent-amelia-blue-4, 0) 60%
     );
-    animation: shimmer 2s linear infinite;
-    animation-iteration-count: 3;
     content: '';
+    @include flipProperty('left', 'right', -50%);
+
+    // RTL
+    @include rtl {
+      transform: translateX(150%);
+      animation: shimmerRTL 2s linear infinite;
+      animation-iteration-count: 3;
+    }
 
     // Dark
     @include dark {
@@ -140,13 +147,24 @@ $transition: '.am-button-expanding__transition';
     }
   }
 
-  // Animation
+
+  // Animation LTR
   @keyframes shimmer {
     0% {
       transform: translateX(-150%);
     }
     100% {
       transform: translateX(150%);
+    }
+  }
+
+  // Animation RTL
+  @keyframes shimmerRTL {
+    0% {
+      transform: translateX(150%);
+    }
+    100% {
+      transform: translateX(-150%);
     }
   }
 
@@ -159,12 +177,12 @@ $transition: '.am-button-expanding__transition';
   & #{$transition} {
     position: absolute;
     top: 0;
-    left: 0;
     width: 100%;
     height: 100%;
     border-radius: 8px;
     fill: transparent;
     opacity: 0;
+    @include flipProperty('left', 'right', 0);
   }
 
   // Hover
