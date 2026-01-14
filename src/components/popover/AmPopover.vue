@@ -3,6 +3,7 @@
     <ElPopover
       ref="elPopoverRef"
       v-bind="{ ...$props, ...$attrs }"
+      :placement="rtlAwarePlacement"
       :popper-class="
         `am-popover-popper ${dynamicPopperBackground}` +
         (props.isWithScrollbar ? ' is-with-scrollbar' : '') +
@@ -33,6 +34,20 @@ import { ElPopover } from 'element-plus'
 import AmScrollbar from '../scrollbar/AmScrollbar.vue'
 import { usePopperBackground } from '@/utils/utilPopper'
 
+type Placement =
+  | 'top'
+  | 'top-start'
+  | 'top-end'
+  | 'bottom'
+  | 'bottom-start'
+  | 'bottom-end'
+  | 'left'
+  | 'left-start'
+  | 'left-end'
+  | 'right'
+  | 'right-start'
+  | 'right-end'
+
 interface Props {
   popperClass?: string
   popperBackground?: 'level-2-foreground' | 'level-1-foreground' | null
@@ -43,6 +58,7 @@ interface Props {
     | { $el: globalThis.HTMLElement }
     | null
   virtualTriggering?: boolean
+  placement?: Placement
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -50,7 +66,47 @@ const props = withDefaults(defineProps<Props>(), {
   isWithScrollbar: true,
   virtualRef: undefined,
   virtualTriggering: false,
-  popperBackground: null
+  popperBackground: null,
+  placement: 'bottom'
+})
+
+/**
+ * Get document direction (ltr or rtl)
+ */
+const getDirection = (): string => {
+  return globalThis.document?.documentElement.getAttribute('dir') || 'ltr'
+}
+
+/**
+ * Flip placement for RTL languages
+ * Swaps start/end and left/right positions
+ */
+const flipPlacementForRtl = (placement: Placement): Placement => {
+  const flipMap: Record<string, Placement> = {
+    'top-start': 'top-end',
+    'top-end': 'top-start',
+    'bottom-start': 'bottom-end',
+    'bottom-end': 'bottom-start',
+    left: 'right',
+    'left-start': 'right-start',
+    'left-end': 'right-end',
+    right: 'left',
+    'right-start': 'left-start',
+    'right-end': 'left-end'
+  }
+
+  return flipMap[placement] || placement
+}
+
+/**
+ * Computed placement that automatically adjusts for RTL
+ */
+const rtlAwarePlacement = computed((): Placement => {
+  if (getDirection() === 'rtl') {
+    return flipPlacementForRtl(props.placement)
+  }
+
+  return props.placement
 })
 
 const elPopoverRef: Ref<typeof ElPopover> = ref()

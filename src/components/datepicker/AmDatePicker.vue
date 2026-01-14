@@ -246,7 +246,7 @@ defineExpose({
 
     // Input Inner
     .el-input__inner {
-      @include flipProperty('padding-left', 'padding-right', 0);
+      padding-left: 0;
     }
 
     // Prefix
@@ -320,6 +320,7 @@ defineExpose({
     0px 8px 20px 0px rgba(0, 0, 0, 0.08) !important;
   border-radius: 4px;
   background: var(--theme-ground-level-2-foreground);
+  direction: ltr; // Calendar/date pickers should always flow left-to-right (time progression)
 
   // Level 1 Foreground
   &.level-1-foreground {
@@ -524,13 +525,6 @@ defineExpose({
                     border-radius: 15px 0 0 15px;
                     margin-left: 5px;
 
-                    // RTL
-                    @include rtl {
-                      border-radius: 0 15px 15px 0;
-                      margin-right: 5px;
-                      margin-left: 0;
-                    }
-
                     // Mobile
                     @media only screen and (max-width: 640px) {
                       margin-left: 0 !important;
@@ -545,13 +539,6 @@ defineExpose({
                   .el-date-table-cell {
                     border-radius: 0 15px 15px 0;
                     margin-right: 5px;
-
-                    // RTL
-                    @include rtl {
-                      border-radius: 15px 0 0 15px;
-                      margin-left: 5px;
-                      margin-right: 0;
-                    }
 
                     // Mobile
                     @media only screen and (max-width: 640px) {
@@ -743,52 +730,32 @@ defineExpose({
           // Previous Year
           .d-arrow-left:before {
             content: '\e904';
-
-            // RTL
-            @include rtl {
-              content: '\e905';
-            }
           }
 
           // Previous Month
           .arrow-left:before {
             content: '\e902';
-
-            // RTL
-            @include rtl {
-              content: '\e903';
-            }
           }
 
           // Next Year
           .d-arrow-right:before {
             content: '\e905';
-
-            // RTL
-            @include rtl {
-              content: '\e904';
-            }
           }
 
           // Next Month
           .arrow-right:before {
             content: '\e903';
-
-            // RTL
-            @include rtl {
-              content: '\e902';
-            }
           }
         }
 
         // Prev Button
         .el-date-picker__prev-btn {
-          @include flipProperty('margin-right', 'margin-left', auto);
+          margin-right: auto;
         }
 
         // Next Button
         .el-date-picker__next-btn {
-          @include flipProperty('margin-left', 'margin-right', auto);
+          margin-left: auto;
         }
       }
 
@@ -903,41 +870,21 @@ defineExpose({
             // Previous Year
             &.d-arrow-left:before {
               content: '\e904';
-
-              // RTL
-              @include rtl {
-                content: '\e905';
-              }
             }
 
             // Previous Month
             &.arrow-left:before {
               content: '\e902';
-
-              // RTL
-              @include rtl {
-                content: '\e903';
-              }
             }
 
             // Next Year
             &.d-arrow-right:before {
               content: '\e905';
-
-              // RTL
-              @include rtl {
-                content: '\e904';
-              }
             }
 
             // Next Month
             &.arrow-right:before {
               content: '\e903';
-
-              // RTL
-              @include rtl {
-                content: '\e902';
-              }
             }
           }
         }

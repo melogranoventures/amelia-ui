@@ -272,6 +272,11 @@ const toggleCategory = (categoryValue: number | string) => {
     margin: 0;
     padding: 6px 8px 6px 0;
     border-radius: 4px;
+
+    // RTL
+    @include rtl {
+      padding: 6px 0 6px 8px;
+    }
   }
 
   // Collapse Button
@@ -288,12 +293,12 @@ const toggleCategory = (categoryValue: number | string) => {
   &__children {
     // Wrapper
     &__wrapper {
-      border-left: 1px solid var(--theme-divider);
-      padding-left: 8px;
-      margin-left: 8px;
       display: grid;
       grid-template-rows: 1fr;
       transition: grid-template-rows 200ms;
+      @include flipProperty('border-left', 'border-right', 1px solid var(--theme-divider));
+      @include flipProperty('padding-left', 'padding-right', 8px);
+      @include flipProperty('margin-left', 'margin-right', 8px);
 
       // Collapsed
       &.collapsed {
