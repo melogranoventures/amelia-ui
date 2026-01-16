@@ -195,6 +195,7 @@ import { Span, Div } from './extensions/htmElementsExtension.ts'
 import { HardBreak } from '@tiptap/extension-hard-break'
 import EditorColorPopover from '@/components/editor/components/EditorColorPopover.vue'
 import ResetStyleExtension from './extensions/resetStyleExtension'
+import EmojiToCodeExtension from './extensions/emojiToCodeExtension'
 
 const props = defineProps<{
   modelValue?: string
@@ -255,7 +256,8 @@ const editor = useEditor({
     IndentExtension,
     AmEditorColorExtension,
     AmEditorClassExtension,
-    ResetStyleExtension
+    ResetStyleExtension,
+    EmojiToCodeExtension
   ],
   content: localModelValue.value,
   onUpdate: () => {
