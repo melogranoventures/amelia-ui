@@ -149,11 +149,9 @@ const matchesFilter = (option: Option, filterText: string) => {
   const words = filter.split(/\s+/)
 
   const label = option.label.toLowerCase()
-  const subtitle = option.subtitle?.toLowerCase() ?? ""
+  const subtitle = option.subtitle?.toLowerCase() ?? ''
 
-  return words.every(word =>
-    label.includes(word) || subtitle.includes(word)
-  )
+  return words.every((word) => label.includes(word) || subtitle.includes(word))
 }
 
 const filteredOptions = computed(() => {
@@ -164,9 +162,9 @@ const filteredOptions = computed(() => {
     const parentMatches = matchesFilter(option, props.filterText)
 
     if (option.children && !parentMatches) {
-      const matchingChildren = option.children = option.children.filter(child =>
+      const matchingChildren = (option.children = option.children.filter((child) =>
         matchesFilter(child, props.filterText)
-      )
+      ))
 
       option.children = matchingChildren
       return matchingChildren.length > 0

@@ -24,7 +24,6 @@ import AmButtonAction from '@/components/button/AmButtonAction.vue'
 import AmMessage from '@/plugins/amMessage'
 import AmPhoneInput from '@/components/phone/AmPhoneInput.vue'
 
-
 const dateRange = ref<[Date, Date] | null>(null)
 const buttonRef = ref()
 const phone = ref('')

@@ -80,6 +80,7 @@ export type { MultiSelectOption } from '@/types/multi-select-option'
 // Utils
 export { default as utilCountries } from '@/utils/utilCountries.ts'
 export { usePopperBackground, type PopperBackgroundLevel } from '@/utils/utilPopper.ts'
+export { convertEmojiToCode } from '@/utils/utilEmoji.ts'
 
 // Locale
 export { default as localeMap } from '@/assets/languages/localeMap'

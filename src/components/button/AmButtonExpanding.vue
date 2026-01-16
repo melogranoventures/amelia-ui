@@ -147,7 +147,6 @@ $transition: '.am-button-expanding__transition';
     }
   }
 
-
   // Animation LTR
   @keyframes shimmer {
     0% {
