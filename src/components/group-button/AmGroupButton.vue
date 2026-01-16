@@ -70,10 +70,20 @@ const props = withDefaults(defineProps<Props>(), {
     border-radius: 8px 0 0 8px !important;
     @include flipProperty('border-left-width', 'border-right-width', 1px !important);
 
+    // RTL
+    @include rtl {
+      border-radius: 0 8px 8px 0 !important;
+    }
+
     // Transition
     .am-button-option__transition,
     .am-button-action__transition {
       border-radius: 8px 0 0 8px !important;
+
+      // RTL
+      @include rtl {
+        border-radius: 0 8px 8px 0 !important;
+      }
     }
   }
 
@@ -83,10 +93,20 @@ const props = withDefaults(defineProps<Props>(), {
     border-radius: 0 8px 8px 0 !important;
     @include flipProperty('border-right-width', 'border-left-width', 1px !important);
 
+    // RTL
+    @include rtl {
+      border-radius: 8px 0 0 8px !important;
+    }
+
     // Transition
     .am-button-option__transition,
     .am-button-action__transition {
       border-radius: 0 8px 8px 0 !important;
+
+      // RTL
+      @include rtl {
+        border-radius: 8px 0 0 8px !important;
+      }
     }
   }
 }

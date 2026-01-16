@@ -3,3 +3,13 @@
     <slot />
   </ElBreadcrumb>
 </template>
+
+<style lang="scss">
+// Breadcrumb
+.am-breadcrumb {
+  // Element Breadcrumb
+  &.el-breadcrumb {
+    display: flex;
+  }
+}
+</style>

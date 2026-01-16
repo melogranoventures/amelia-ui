@@ -206,6 +206,7 @@ $el: '.el-checkbox';
             background-color: var(--map-brand-primary-fill-0);
             top: 50%;
             left: 50%;
+            right: unset;
           }
         }
       }

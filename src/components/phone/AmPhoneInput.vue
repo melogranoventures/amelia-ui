@@ -341,7 +341,6 @@ defineExpose({
 
       // Dropdown List
       .vti__dropdown-list {
-        left: 0;
         padding: 0;
         margin: 0;
         list-style: none;
@@ -357,6 +356,7 @@ defineExpose({
         overflow-y: scroll;
         z-index: 11;
         @include scrollbar();
+        @include flipProperty('left', 'right', 0);
 
         // Below
         &.below {

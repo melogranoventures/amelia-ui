@@ -21,20 +21,68 @@ type Props = {
   colorHover?: string
   size?: 'xxl' | 'xl' | 'l' | 'd' | 's' | 'xs' | 'xxs' | 'auto'
   outerSize?: string
+  disableRtlFlip?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
   category: 'global',
   type: 'line',
   size: 'd',
-  outerSize: '24px'
+  outerSize: '24px',
+  disableRtlFlip: false
 })
 
 const iconComponent = shallowRef()
 
 const colorHoverComputed = computed(() => props.colorHover || props.color)
 
+/**
+ * Check if the document is in RTL mode
+ */
+const isRtl = (): boolean => {
+  return globalThis.document?.documentElement.getAttribute('dir') === 'rtl'
+}
+
+/**
+ * Swap left/right in arrow icon names for RTL mode
+ * e.g., 'arrow-left' -> 'arrow-right', 'arrow-round-left-up' -> 'arrow-round-right-up'
+ */
+const getFlippedName = (name: string): string => {
+  // Only flip arrow icons that contain 'left' or 'right'
+  if (!name.includes('left') && !name.includes('right')) {
+    return name
+  }
+
+  // Swap left <-> right (handle both directions)
+  if (name.includes('-left-')) {
+    return name.replace('-left-', '-right-')
+  }
+  if (name.includes('-right-')) {
+    return name.replace('-right-', '-left-')
+  }
+  if (name.endsWith('-left')) {
+    return name.replace(/-left$/, '-right')
+  }
+  if (name.endsWith('-right')) {
+    return name.replace(/-right$/, '-left')
+  }
+
+  return name
+}
+
+/**
+ * Get the effective icon name, considering RTL mode
+ */
+const getEffectiveName = (name: string, category: string): string => {
+  // Only flip arrow icons when in RTL mode and flipping is not disabled
+  if (!props.disableRtlFlip && category === 'arrows' && isRtl()) {
+    return getFlippedName(name)
+  }
+  return name
+}
+
 const getIconComponent = (category: string, type: string, name: string) => {
+  const effectiveName = getEffectiveName(name, category)
   const categoryIcons = iconImports[category]
   if (!categoryIcons) return null
 
@@ -42,10 +90,10 @@ const getIconComponent = (category: string, type: string, name: string) => {
     const typeIcons = categoryIcons[type]
     if (!typeIcons) return null
 
-    return typeIcons[name] || null
+    return typeIcons[effectiveName] || null
   }
 
-  return categoryIcons[name] || null
+  return categoryIcons[effectiveName] || null
 }
 
 watchEffect(() => {

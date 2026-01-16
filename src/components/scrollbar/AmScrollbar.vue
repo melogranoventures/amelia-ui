@@ -1,5 +1,10 @@
 <template>
-  <ElScrollbar ref="scrollbar" class="am-scrollbar" v-bind="{ ...$props, ...$attrs }">
+  <ElScrollbar
+    ref="scrollbar"
+    class="am-scrollbar"
+    v-bind="{ ...$props, ...$attrs }"
+    :native="props.native"
+  >
     <slot />
   </ElScrollbar>
 </template>
@@ -7,6 +12,14 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import type { ElScrollbar } from 'element-plus'
+
+interface Props {
+  native?: boolean
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  native: false
+})
 
 const scrollbar = ref<typeof ElScrollbar>(null)
 
