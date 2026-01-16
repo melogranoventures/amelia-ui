@@ -106,6 +106,11 @@ const attrsWithoutClass = computed(() => {
         color: var(--map-base-danube-symbol-2);
         content: '\e903';
         font-weight: 400;
+
+        // RTL
+        @include rtl {
+          content: '\e902';
+        }
       }
     }
   }

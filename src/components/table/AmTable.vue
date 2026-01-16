@@ -358,6 +358,13 @@ const groupCheckedState = ref<Record<string, boolean>>({})
 const groupedData = ref<TableGroup[]>([])
 const allGroupsExpanded = ref(true)
 
+/**
+ * Check if the document is in RTL mode
+ */
+const isRtl = (): boolean => {
+  return globalThis.document?.documentElement.getAttribute('dir') === 'rtl'
+}
+
 const checkAll = computed({
   get: () => {
     return groupedData.value.every((group) => group.rows.every((row) => row.checked))
@@ -575,13 +582,31 @@ const syncPosition = () => {
   if (!wrapRef) return
   const { scrollLeft, offsetWidth, scrollWidth } = wrapRef
   const maxScrollLeftPosition = scrollWidth - offsetWidth - 1
+  const rtl = isRtl()
 
-  if (scrollLeft >= maxScrollLeftPosition) {
-    setScrollClass('is-scrolling-right')
-  } else if (scrollLeft === 0) {
-    setScrollClass('is-scrolling-left')
+  // In RTL mode, scrollLeft is negative (Chrome/Safari) or positive but inverted (Firefox)
+  // scrollLeft = 0 is the start position (right edge in RTL)
+  // scrollLeft = -maxScrollLeftPosition (or +maxScrollLeftPosition in Firefox) is the end
+  if (rtl) {
+    // Use absolute value to handle both Chrome/Safari (negative) and Firefox (positive)
+    const absScrollLeft = Math.abs(scrollLeft)
+    if (absScrollLeft >= maxScrollLeftPosition) {
+      // Scrolled to the end (left edge in RTL) - show shadow on right-fixed column (visually on left)
+      setScrollClass('is-scrolling-right')
+    } else if (absScrollLeft <= 1) {
+      // At the start (right edge in RTL) - show shadow on left-fixed column (visually on right)
+      setScrollClass('is-scrolling-left')
+    } else {
+      setScrollClass('is-scrolling-middle')
+    }
   } else {
-    setScrollClass('is-scrolling-middle')
+    if (scrollLeft >= maxScrollLeftPosition) {
+      setScrollClass('is-scrolling-right')
+    } else if (scrollLeft === 0) {
+      setScrollClass('is-scrolling-left')
+    } else {
+      setScrollClass('is-scrolling-middle')
+    }
   }
 
   checkHorizontalScroll()
@@ -754,6 +779,17 @@ const scrollToNextColumn = () => {
   const wrapRef = scrollBarRef.value?.getWrapRef()
   if (!wrapRef) return
 
+  const rtl = isRtl()
+
+  if (rtl) {
+    // In RTL, "next" means scrolling to the left (toward the start of RTL content)
+    scrollToPreviousColumnInternal(wrapRef)
+  } else {
+    scrollToNextColumnInternal(wrapRef)
+  }
+}
+
+const scrollToNextColumnInternal = (wrapRef: HTMLElement) => {
   const fixedRightWidth = getTotalFixedRightWidth()
   const { scrollLeft, offsetWidth } = wrapRef
   const nextColumnIndex = displayedColumns.value.findIndex((_column, index) => {
@@ -780,6 +816,17 @@ const scrollToPreviousColumn = () => {
   const wrapRef = scrollBarRef.value?.getWrapRef()
   if (!wrapRef) return
 
+  const rtl = isRtl()
+
+  if (rtl) {
+    // In RTL, "previous" means scrolling to the right (toward the end of RTL content)
+    scrollToNextColumnInternal(wrapRef)
+  } else {
+    scrollToPreviousColumnInternal(wrapRef)
+  }
+}
+
+const scrollToPreviousColumnInternal = (wrapRef: HTMLElement) => {
   const fixedLeftWidth = getTotalFixedLeftWidth()
   const { scrollLeft, offsetWidth } = wrapRef
   const fixedRightWidth = getTotalFixedRightWidth()
@@ -1028,6 +1075,11 @@ defineExpose({
     z-index: 1;
     @include flipProperty('left', 'right', 0);
 
+    // RTL
+    @include rtl {
+      padding: 0 8px 0 12px;
+    }
+
     // Content
     &__content {
       display: flex;
@@ -1229,6 +1281,12 @@ defineExpose({
         // With Row Border
         &.is-with-color-border {
           box-shadow: inset 5px 0 0 -1px var(--row-border-color, var(--map-brand-primary-stroke--2));
+
+          // RTL
+          @include rtl {
+            box-shadow: inset 5px -1px 0 0
+              var(--row-border-color, var(--map-brand-primary-stroke--2));
+          }
         }
 
         // Cell Content
@@ -1308,6 +1366,15 @@ defineExpose({
             @include dark {
               box-shadow: inset 10px 0 10px -10px rgba(0, 0, 0, 0.4);
             }
+
+            // RTL - Mirror shadow direction
+            @include rtl {
+              box-shadow: inset -10px 0 10px -10px rgba(0, 0, 0, 0.15);
+
+              @include dark {
+                box-shadow: inset -10px 0 10px -10px rgba(0, 0, 0, 0.4);
+              }
+            }
           }
         }
       }
@@ -1341,6 +1408,15 @@ defineExpose({
             // Dark
             @include dark {
               box-shadow: inset -10px 0 10px -10px rgba(0, 0, 0, 0.4);
+            }
+
+            // RTL - Mirror shadow direction
+            @include rtl {
+              box-shadow: inset 10px 0 10px -10px rgba(0, 0, 0, 0.15);
+
+              @include dark {
+                box-shadow: inset 10px 0 10px -10px rgba(0, 0, 0, 0.4);
+              }
             }
           }
         }

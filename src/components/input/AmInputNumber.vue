@@ -123,12 +123,24 @@ defineExpose({
 
     // Decrease Button
     .el-input-number__decrease {
-      @include flipProperty(left, right, 12px);
+      left: 12px;
+      right: unset;
+
+      @include rtl {
+        left: unset;
+        right: 12px;
+      }
     }
 
     // Increase Button
     .el-input-number__increase {
-      @include flipProperty(right, left, 12px);
+      right: 12px;
+      left: unset;
+
+      @include rtl {
+        right: unset;
+        left: 12px;
+      }
     }
 
     // Size
@@ -158,12 +170,24 @@ defineExpose({
 
         // Decrease Button
         .el-input-number__decrease {
-          @include flipProperty(left, right, 16px);
+          left: 16px;
+          right: unset;
+
+          @include rtl {
+            left: unset;
+            right: 16px;
+          }
         }
 
         // Increase Button
         .el-input-number__increase {
-          @include flipProperty(right, left, 16px);
+          right: 16px;
+          left: unset;
+
+          @include rtl {
+            right: unset;
+            left: 16px;
+          }
         }
       }
 

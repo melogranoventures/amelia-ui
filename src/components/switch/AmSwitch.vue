@@ -120,6 +120,12 @@ $el: '.el-switch';
       background-color: var(--map-base-danube-fill--1);
       width: 14px;
       height: 14px;
+
+      // RTL - Mirror the switch toggle position
+      @include rtl {
+        left: unset;
+        right: 1px;
+      }
     }
 
     // Input
@@ -188,6 +194,12 @@ $el: '.el-switch';
     #{$el}__action {
       background-color: var(--map-brand-primary-symbol-0);
       left: calc(100% - 15px);
+
+      // RTL - Mirror the checked toggle position (move to left side)
+      @include rtl {
+        left: unset;
+        right: calc(100% - 15px);
+      }
     }
 
     // Focus

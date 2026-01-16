@@ -139,12 +139,12 @@ const calculateDialogHeight = () => {
 
     @media only screen and (min-width: 783px) and (max-width: 961px) {
       max-width: calc(100% - 58px);
-      left: 17px;
+      @include flipProperty('left', 'right', 17px);
     }
 
     @media only screen and (min-width: 961px) {
       max-width: calc(100% - 208px);
-      left: 80px;
+      @include flipProperty('left', 'right', 80px);
     }
 
     // Tablet And Up
@@ -208,7 +208,7 @@ const calculateDialogHeight = () => {
       &__title {
         // Tablet And Up
         @include tablet-and-up {
-          margin-right: 16px;
+          @include flipProperty('margin-right', 'margin-left', 16px);
         }
       }
 
@@ -217,7 +217,7 @@ const calculateDialogHeight = () => {
         display: none;
         position: absolute;
         top: 8px;
-        right: 8px;
+        @include flipProperty('right', 'left', 8px);
 
         // Tablet And Up
         @include tablet-and-up {
@@ -236,6 +236,11 @@ const calculateDialogHeight = () => {
       padding-top: 8px;
       overflow: auto;
 
+      // RTL - Keep scrollbar on right side (mobile only, tablet+ uses overlay scroll)
+      @include rtl {
+        direction: ltr; // Scrollbar stays on right
+      }
+
       // Tablet And Up
       @include tablet-and-up {
         height: initial;
@@ -246,6 +251,11 @@ const calculateDialogHeight = () => {
       // Body
       .am-dialog__body {
         padding: 0 16px 24px;
+
+        // RTL - Reset direction for content
+        @include rtl {
+          direction: rtl; // Content remains RTL
+        }
 
         // Tablet And Up
         @include tablet-and-up {
@@ -274,7 +284,7 @@ const calculateDialogHeight = () => {
         padding: 12px 24px 24px;
         border-radius: 0 0 12px 12px;
         width: calc(100% + 32px);
-        margin-left: -16px;
+        @include flipProperty('margin-left', 'margin-right', -16px);
       }
 
       // Button
@@ -297,6 +307,18 @@ const calculateDialogHeight = () => {
   // Tablet And Up
   @include tablet-and-up {
     overflow: auto;
+  }
+
+  // RTL - Keep scrollbar on right side
+  @include rtl {
+    @include tablet-and-up {
+      direction: ltr; // Scrollbar stays on right
+
+      // Reset direction for dialog content
+      .am-dialog {
+        direction: rtl; // Content remains RTL
+      }
+    }
   }
 }
 </style>
