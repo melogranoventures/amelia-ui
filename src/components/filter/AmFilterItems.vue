@@ -144,27 +144,35 @@ const emit = defineEmits(['select'])
 
 const collapsedCategories = ref([])
 
+const matchesFilter = (option: Option, filterText: string) => {
+  const filter = filterText.toLowerCase().trim()
+  const words = filter.split(/\s+/)
+
+  const label = option.label.toLowerCase()
+  const subtitle = option.subtitle?.toLowerCase() ?? ""
+
+  return words.every(word =>
+    label.includes(word) || subtitle.includes(word)
+  )
+}
+
 const filteredOptions = computed(() => {
   const optionsToFilter = JSON.parse(JSON.stringify(props.options))
   if (!props.filterText) return optionsToFilter
 
   return optionsToFilter.filter((option: Option) => {
-    if (option.children) {
-      const filteredChildren = option.children.filter((child: Option) => {
-        const matchesLabel = child.label.toLowerCase().includes(props.filterText.toLowerCase())
-        const matchesSubtitle = child.subtitle
-          ?.toLowerCase()
-          .includes(props.filterText.toLowerCase())
-        return matchesLabel || matchesSubtitle
-      })
-      option.children = filteredChildren
+    const parentMatches = matchesFilter(option, props.filterText)
 
-      return filteredChildren.length > 0
+    if (option.children && !parentMatches) {
+      const matchingChildren = option.children = option.children.filter(child =>
+        matchesFilter(child, props.filterText)
+      )
+
+      option.children = matchingChildren
+      return matchingChildren.length > 0
     }
 
-    const matchesLabel = option.label.toLowerCase().includes(props.filterText.toLowerCase())
-    const matchesSubtitle = option.subtitle?.toLowerCase().includes(props.filterText.toLowerCase())
-    return matchesLabel || matchesSubtitle
+    return parentMatches
   })
 })
 
