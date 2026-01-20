@@ -48,7 +48,7 @@
         </div>
       </template>
       <slot />
-      <div v-if="showTranslate" class="am-form-item__translate" @click="onClickTranslate">
+      <div v-if="showTranslate" ref="formItemTranslate" class="am-form-item__translate" @click="onClickTranslate">
         <AmIcon name="globe" color="var(--map-base-danube-symbol-1)" size="xxs" />
         <span class="medium-12">{{ t('translate') }}</span>
       </div>
@@ -113,6 +113,7 @@ const props = withDefaults(defineProps<FormItemProps>(), {
 const emit = defineEmits(['translate'])
 
 const formItem = ref<HTMLElement | null>(null)
+const formItemTranslate = ref<HTMLElement | null>(null)
 const hasValue = ref(props.forceHasValue)
 const hasPrefix = ref(false)
 const isFormItemActive = ref(false)
@@ -336,12 +337,34 @@ const checkEditorValue = () => {
 const updateFormItemActiveState = () => {
   nextTick(() => {
     setTimeout(() => {
-      const focusedElement =
-        getFormItemType() === 'datepicker'
-          ? formItem.value?.querySelector('[aria-expanded="true"]')
-          : formItem.value?.querySelector('.is-focused')
+      if (!formItem.value) {
+        isFormItemActive.value = false
+        return
+      }
 
-      isFormItemActive.value = !!focusedElement
+      const formItemType = getFormItemType()
+      let isFocused = false
+
+      // Check if any element within the form item has focus
+      const activeElement = document.activeElement
+      const containsActiveElement = formItem.value.contains(activeElement)
+
+      if (formItemType === 'datepicker') {
+        // For datepicker, check aria-expanded attribute
+        const expandedElement = formItem.value.querySelector('[aria-expanded="true"]')
+        isFocused = !!expandedElement || containsActiveElement
+      } else if (formItemType === 'select') {
+        // For select, check .is-focused class or if select input is active
+        const focusedElement = formItem.value.querySelector('.is-focused')
+        const selectVisible = formItem.value.querySelector('.el-select__popper.is-visible')
+        isFocused = !!focusedElement || !!selectVisible || containsActiveElement
+      } else {
+        // For other types (input, textarea, etc.), check .is-focused class or activeElement
+        const focusedElement = formItem.value.querySelector('.is-focused')
+        isFocused = !!focusedElement || containsActiveElement
+      }
+
+      isFormItemActive.value = isFocused
     }, 50)
   })
 }
@@ -361,6 +384,18 @@ const adjustLabelPosition = async () => {
     const inputHeight = contentElement.clientHeight
     label.style.top = `${inputHeight / 2}px`
     label.style.transform = `translateY(-50%)`
+  }
+}
+
+const adjustLabelWidth = () => {
+  const label = formItem.value?.querySelector('.el-form-item__label') as HTMLElement | null
+
+  if (label && props.showTranslate && formItemTranslate.value) {
+    if (hasValue.value || isFormItemActive.value) {
+      label.style.maxWidth = `calc(100% - (${formItemTranslate.value.offsetWidth}px + 52px))`
+    } else {
+      label.style.maxWidth = ''
+    }
   }
 }
 
@@ -655,6 +690,10 @@ watch(
     }
   }
 )
+
+watch([hasValue, isFormItemActive], () => {
+  adjustLabelWidth()
+}, { immediate: true })
 
 defineExpose({
   updateHasValue

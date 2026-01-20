@@ -15,6 +15,29 @@
         </AmTabPane>
       </AmTabs>
     </div>
+
+    <div style="width: 350px">
+      <AmFormItem
+        label="fadsfdsafdsa fdsafdasfdsafasd fadsfdsa fadsfdsa fdsafdsa fdsafdsa fdsafdsasfdsa"
+        :show-translate=true
+        :show-info="true"
+        :info-text="'This is info text for the input field.'"
+        label-background="var(--theme-ground-level-1-foreground)"
+      >
+        <AmInput v-model="phone" />
+      </AmFormItem>
+
+      <AmFormItem label="Select Country">
+        <AmSelect v-model="defaultCountry">
+          <AmOption
+            v-for="country in contries"
+            :key="country.code"
+            :label="country.name"
+            :value="country.code"
+          />
+        </AmSelect>
+      </AmFormItem>
+    </div>
   </div>
 </template>
 
@@ -23,6 +46,11 @@ import { nextTick, ref, onBeforeMount } from 'vue'
 import AmButtonAction from '@/components/button/AmButtonAction.vue'
 import AmMessage from '@/plugins/amMessage'
 import AmPhoneInput from '@/components/phone/AmPhoneInput.vue'
+import AmInput from '@/components/input/AmInput.vue'
+import AmFormItem from '@/components/form/AmFormItem.vue'
+import AmSelect from '@/components/select/AmSelect.vue'
+import AmOption from '@/components/select/AmOption.vue'
+
 
 const dateRange = ref<[Date, Date] | null>(null)
 const buttonRef = ref()
@@ -45,6 +73,14 @@ const notify = () => {
 const changeDefaultCountry = () => {
   defaultCountry.value = 'US'
 }
+
+let contries = [
+  { code: 'US', name: 'United States' },
+  { code: 'CA', name: 'Canada' },
+  { code: 'GB', name: 'United Kingdom' },
+  { code: 'FR', name: 'France' },
+  { code: 'DE', name: 'Germany' }
+]
 
 const toggleTheme = () => {
   isDark.value = !isDark.value
