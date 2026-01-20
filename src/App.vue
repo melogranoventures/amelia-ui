@@ -17,16 +17,19 @@
     </div>
 
     <div style="width: 350px">
-      <AmFormItem
-        label="fadsfdsafdsa fdsafdasfdsafasd fadsfdsa fadsfdsa fdsafdsa fdsafdsa fdsafdsasfdsa"
-        :show-translate=true
-        :show-info="true"
-        :info-text="'This is info text for the input field.'"
-        label-background="var(--theme-ground-level-1-foreground)"
-      >
-        <AmInput v-model="phone" />
-      </AmFormItem>
-
+      <AmForm :model="formModel" :rules="formRules">
+        <AmFormItem
+          prop="phone"
+          label="translate"
+          :show-translate=true
+          :show-info="true"
+          :info-text="'This is info text for the input field.'"
+          label-background="var(--theme-ground-level-1-foreground)"
+        >
+          <AmInput v-model="formModel.phone" />
+        </AmFormItem>
+      </AmForm>
+      <AmButtonAction @click="toggleRuleRequired">Toggle Rule Required</AmButtonAction>
       <AmFormItem label="Select Country">
         <AmSelect v-model="defaultCountry">
           <AmOption
@@ -61,20 +64,20 @@ const isDrawerVisible = ref(false)
 const segmented = ref('Option 1')
 const defaultCountry = ref(null)
 const color = ref('#ff0000')
-
+const isRuleRequired = ref(true)
+const formModel = ref({
+  phone: ''
+})
+const formRules = ref({
+  phone: [{ required: isRuleRequired, message: 'Please input phone number' }]
+})
 const isDark = ref(true)
 
-const notify = () => {
-  AmMessage({
-    message: 'Notification'
-  })
+const toggleRuleRequired = () => {
+  isRuleRequired.value = !isRuleRequired.value
 }
 
-const changeDefaultCountry = () => {
-  defaultCountry.value = 'US'
-}
-
-let contries = [
+const contries = [
   { code: 'US', name: 'United States' },
   { code: 'CA', name: 'Canada' },
   { code: 'GB', name: 'United Kingdom' },

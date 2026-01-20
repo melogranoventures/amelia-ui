@@ -728,6 +728,7 @@ defineExpose({
   font-size: 14px;
   font-style: normal;
   font-weight: 700;
+  line-height: 12px;
   @include flipProperty('margin-left', 'margin-right', 2px);
 }
 
@@ -1223,7 +1224,7 @@ defineExpose({
     padding: 0 4px 2px;
     position: absolute;
     z-index: 2;
-    top: -8px;
+    top: -9px;
     background-color: v-bind('labelBackground');
     cursor: pointer;
     @include flipProperty('right', 'left', 16px);
