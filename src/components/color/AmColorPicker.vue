@@ -203,6 +203,7 @@ const onColorPickerFocus = () => {
       &__footer {
         flex-direction: column;
         gap: 16px;
+        place-items: flex-end;
 
         // Input
         .el-input {
@@ -256,6 +257,11 @@ const onColorPickerFocus = () => {
     // Hue Slider
     .el-color-hue-slider {
       border-radius: 8px;
+
+      // RTL
+      @include rtl {
+        float: left;
+      }
 
       // Bar
       .el-color-hue-slider__bar {
