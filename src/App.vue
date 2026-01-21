@@ -15,6 +15,32 @@
         </AmTabPane>
       </AmTabs>
     </div>
+
+    <div style="width: 350px">
+      <AmForm :model="formModel" :rules="formRules">
+        <AmFormItem
+          prop="phone"
+          label="translate"
+          :show-translate=true
+          :show-info="true"
+          :info-text="'This is info text for the input field.'"
+          label-background="var(--theme-ground-level-1-foreground)"
+        >
+          <AmInput v-model="formModel.phone" />
+        </AmFormItem>
+      </AmForm>
+      <AmButtonAction @click="toggleRuleRequired">Toggle Rule Required</AmButtonAction>
+      <AmFormItem label="Select Country">
+        <AmSelect v-model="defaultCountry">
+          <AmOption
+            v-for="country in contries"
+            :key="country.code"
+            :label="country.name"
+            :value="country.code"
+          />
+        </AmSelect>
+      </AmFormItem>
+    </div>
   </div>
 </template>
 
@@ -23,6 +49,11 @@ import { nextTick, ref, onBeforeMount } from 'vue'
 import AmButtonAction from '@/components/button/AmButtonAction.vue'
 import AmMessage from '@/plugins/amMessage'
 import AmPhoneInput from '@/components/phone/AmPhoneInput.vue'
+import AmInput from '@/components/input/AmInput.vue'
+import AmFormItem from '@/components/form/AmFormItem.vue'
+import AmSelect from '@/components/select/AmSelect.vue'
+import AmOption from '@/components/select/AmOption.vue'
+
 
 const dateRange = ref<[Date, Date] | null>(null)
 const buttonRef = ref()
@@ -33,18 +64,26 @@ const isDrawerVisible = ref(false)
 const segmented = ref('Option 1')
 const defaultCountry = ref(null)
 const color = ref('#ff0000')
-
+const isRuleRequired = ref(true)
+const formModel = ref({
+  phone: ''
+})
+const formRules = ref({
+  phone: [{ required: isRuleRequired, message: 'Please input phone number' }]
+})
 const isDark = ref(true)
 
-const notify = () => {
-  AmMessage({
-    message: 'Notification'
-  })
+const toggleRuleRequired = () => {
+  isRuleRequired.value = !isRuleRequired.value
 }
 
-const changeDefaultCountry = () => {
-  defaultCountry.value = 'US'
-}
+const contries = [
+  { code: 'US', name: 'United States' },
+  { code: 'CA', name: 'Canada' },
+  { code: 'GB', name: 'United Kingdom' },
+  { code: 'FR', name: 'France' },
+  { code: 'DE', name: 'Germany' }
+]
 
 const toggleTheme = () => {
   isDark.value = !isDark.value
