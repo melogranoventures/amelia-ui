@@ -2,9 +2,61 @@
  * Utility for determining dynamic popper backgrounds based on component background colors
  */
 
-import { computed, type Ref } from 'vue'
+import { computed, ref, type Ref } from 'vue'
 
 export type PopperBackgroundLevel = 'level-1-foreground' | 'level-2-foreground'
+
+/**
+ * Global reactive ref that tracks theme changes by observing body class mutations.
+ * This allows components to re-compute popper backgrounds when theme switches.
+ */
+const themeChangeCounter = ref(0)
+let mutationObserver: MutationObserver | null = null
+let observerInitialized = false
+let previousDarkModeState: boolean | null = null
+
+const DARK_THEME_CLASS = 'am-theme-dark'
+
+/**
+ * Initializes the theme observer lazily when first needed.
+ * The observer is lightweight and persists for the lifetime of the application.
+ * This approach avoids lifecycle hook issues when the composable is used inside computed properties.
+ */
+const ensureThemeObserver = () => {
+  // Skip if already initialized or not in browser environment
+  if (
+    observerInitialized ||
+    typeof globalThis.document === 'undefined' ||
+    typeof MutationObserver === 'undefined'
+  ) {
+    return
+  }
+
+  observerInitialized = true
+
+  // Initialize the previous state
+  previousDarkModeState = globalThis.document.body.classList.contains(DARK_THEME_CLASS)
+
+  mutationObserver = new MutationObserver((mutations) => {
+    for (const mutation of mutations) {
+      if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
+        // Check if the dark theme class actually changed
+        const currentDarkModeState = globalThis.document.body.classList.contains(DARK_THEME_CLASS)
+
+        if (currentDarkModeState !== previousDarkModeState) {
+          previousDarkModeState = currentDarkModeState
+          // Only trigger recalculation when dark theme class changes
+          themeChangeCounter.value++
+        }
+      }
+    }
+  })
+
+  mutationObserver.observe(globalThis.document.body, {
+    attributes: true,
+    attributeFilter: ['class']
+  })
+}
 
 /**
  * Determines the appropriate popper background level based on the component's background color.
@@ -100,7 +152,14 @@ const getThemeColors = (): { level1Color: string; level2Color: string } => {
 const usePopperBackground = (
   elementRef: Ref<{ $el?: globalThis.Element } | globalThis.Element | null>
 ) => {
+  // Ensure the theme observer is initialized (lazy initialization, no lifecycle hooks needed)
+  ensureThemeObserver()
+
   return computed<PopperBackgroundLevel>(() => {
+    // Include themeChangeCounter as a dependency to trigger recalculation on theme change
+    // eslint-disable-next-line @typescript-eslint/no-unused-expressions
+    themeChangeCounter.value
+
     if (!elementRef.value) {
       return 'level-2-foreground'
     }
