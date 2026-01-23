@@ -194,9 +194,7 @@ const usePopperBackground = (
       element = elementRef.value as globalThis.Element
     }
 
-    const background = getDynamicPopperBackground(element)
-    console.log('background', background)
-    return background
+    return getDynamicPopperBackground(element)
   })
 }
 
