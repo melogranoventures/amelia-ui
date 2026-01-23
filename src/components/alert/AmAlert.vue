@@ -9,7 +9,13 @@
       <div v-if="props.title" class="am-alert__content-header">
         <!-- Icon -->
         <div v-if="props.showIcon" class="am-alert__icon">
-          <AmIcon :name="getIconName()" :color="getIconColor()" size="xxl" outer-size="18px" />
+          <AmIcon
+            :name="getIconName()"
+            :color="getIconColor()"
+            :type="props.iconType"
+            size="xxl"
+            outer-size="18px"
+          />
         </div>
         <!-- /Icon -->
 
@@ -92,6 +98,8 @@ interface Props {
   showIcon?: boolean
   action?: () => void
   actionText?: string
+  iconName?: string
+  iconType?: 'fill' | 'line' | 'outline'
 }
 
 const slots = useSlots()
@@ -102,10 +110,16 @@ const props = withDefaults(defineProps<Props>(), {
   showIcon: true,
   descriptionTooltip: undefined,
   action: undefined,
-  actionText: undefined
+  actionText: undefined,
+  iconName: undefined,
+  iconType: 'line'
 })
 
 const getIconName = () => {
+  if (props.iconName) {
+    return props.iconName
+  }
+
   if (props.type === 'success') {
     return 'check-circle'
   }
