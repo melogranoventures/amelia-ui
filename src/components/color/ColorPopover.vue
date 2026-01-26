@@ -27,7 +27,13 @@
         prop="hexColor"
         label-background="var(--theme-ground-level-2-foreground)"
       >
-        <AmInput ref="hexInputRef" v-model="formModel.hexColor" autofocus maxlength="7">
+        <AmInput
+          ref="hexInputRef"
+          v-model="formModel.hexColor"
+          class="am-color-hex-input"
+          autofocus
+          maxlength="7"
+        >
           <template #suffix>
             <div class="am-color-set__circle" :style="{ 'background-color': formModel.hexColor }" />
           </template>
@@ -36,7 +42,7 @@
       <!-- /Hex Input -->
 
       <!-- Buttons -->
-      <div class="am-flex am-gap-16 am-mt-24 am-justify-content-end">
+      <div class="am-flex am-gap-16 am-mt-24 am-justify-content-end am-flex-wrap-wrap">
         <AmButtonAction
           v-if="props.hasReset"
           type="border"
@@ -213,6 +219,19 @@ const reset = () => {
     width: 20px;
     height: 20px;
     border-radius: 50%;
+    margin: 0 !important;
+  }
+}
+
+// Hex Color Input
+.am-color-hex-input {
+  input {
+    direction: ltr;
+    
+    // RTL
+    @include rtl {
+      text-align: right;
+    }
   }
 }
 </style>
