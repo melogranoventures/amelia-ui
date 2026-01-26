@@ -493,45 +493,46 @@ import ArrowsFillArrowAltSquareDown from '@/assets/icons/arrows/fill/arrow-alt-s
 import ArrowsFillArrowAltSquareLeft from '@/assets/icons/arrows/fill/arrow-alt-square-left.svg?component'
 import ArrowsFillArrowAltSquareRight from '@/assets/icons/arrows/fill/arrow-alt-square-right.svg?component'
 import ArrowsFillArrowAltSquareUp from '@/assets/icons/arrows/fill/arrow-alt-square-up.svg?component'
-import ArrowsFillArrowDownUp from '@/assets/icons/arrows/fill/arrow-down-up.svg?component'
 import ArrowsFillArrowDown from '@/assets/icons/arrows/fill/arrow-down.svg?component'
+import ArrowsFillArrowDownUp from '@/assets/icons/arrows/fill/arrow-down-up.svg?component'
 import ArrowsFillArrowLeft from '@/assets/icons/arrows/fill/arrow-left.svg?component'
+import ArrowsFillArrowLinkLeftUp from '@/assets/icons/arrows/fill/arrow-link-left-up.svg?component'
+import ArrowsFillArrowLinkRightUp from '@/assets/icons/arrows/fill/arrow-link-right-up.svg?component'
 import ArrowsFillArrowRight from '@/assets/icons/arrows/fill/arrow-right.svg?component'
 import ArrowsFillArrowRoundDown from '@/assets/icons/arrows/fill/arrow-round-down.svg?component'
+import ArrowsFillArrowRoundLeft from '@/assets/icons/arrows/fill/arrow-round-left.svg?component'
 import ArrowsFillArrowRoundLeftDown from '@/assets/icons/arrows/fill/arrow-round-left-down.svg?component'
 import ArrowsFillArrowRoundLeftUp from '@/assets/icons/arrows/fill/arrow-round-left-up.svg?component'
-import ArrowsFillArrowRoundLeft from '@/assets/icons/arrows/fill/arrow-round-left.svg?component'
 import ArrowsFillArrowRoundRefresh from '@/assets/icons/arrows/fill/arrow-round-refresh.svg?component'
+import ArrowsFillArrowRoundRight from '@/assets/icons/arrows/fill/arrow-round-right.svg?component'
 import ArrowsFillArrowRoundRightDown from '@/assets/icons/arrows/fill/arrow-round-right-down.svg?component'
 import ArrowsFillArrowRoundRightUp from '@/assets/icons/arrows/fill/arrow-round-right-up.svg?component'
-import ArrowsFillArrowRoundRight from '@/assets/icons/arrows/fill/arrow-round-right.svg?component'
 import ArrowsFillArrowRoundSortHorizontal from '@/assets/icons/arrows/fill/arrow-round-sort-horizontal.svg?component'
 import ArrowsFillArrowRoundSortVertical from '@/assets/icons/arrows/fill/arrow-round-sort-vertical.svg?component'
 import ArrowsFillArrowRoundUp from '@/assets/icons/arrows/fill/arrow-round-up.svg?component'
 import ArrowsFillArrowSquareDown from '@/assets/icons/arrows/fill/arrow-square-down.svg?component'
+import ArrowsFillArrowSquareLeft from '@/assets/icons/arrows/fill/arrow-square-left.svg?component'
 import ArrowsFillArrowSquareLeftDown from '@/assets/icons/arrows/fill/arrow-square-left-down.svg?component'
 import ArrowsFillArrowSquareLeftUp from '@/assets/icons/arrows/fill/arrow-square-left-up.svg?component'
-import ArrowsFillArrowSquareLeft from '@/assets/icons/arrows/fill/arrow-square-left.svg?component'
 import ArrowsFillArrowSquareRefresh from '@/assets/icons/arrows/fill/arrow-square-refresh.svg?component'
+import ArrowsFillArrowSquareRight from '@/assets/icons/arrows/fill/arrow-square-right.svg?component'
 import ArrowsFillArrowSquareRightDown from '@/assets/icons/arrows/fill/arrow-square-right-down.svg?component'
 import ArrowsFillArrowSquareRightUp from '@/assets/icons/arrows/fill/arrow-square-right-up.svg?component'
-import ArrowsFillArrowSquareRight from '@/assets/icons/arrows/fill/arrow-square-right.svg?component'
 import ArrowsFillArrowSquareSortHorizontal from '@/assets/icons/arrows/fill/arrow-square-sort-horizontal.svg?component'
 import ArrowsFillArrowSquareSortVertical from '@/assets/icons/arrows/fill/arrow-square-sort-vertical.svg?component'
 import ArrowsFillArrowSquareUp from '@/assets/icons/arrows/fill/arrow-square-up.svg?component'
 import ArrowsFillArrowTailDown from '@/assets/icons/arrows/fill/arrow-tail-down.svg?component'
+import ArrowsFillArrowTailLeft from '@/assets/icons/arrows/fill/arrow-tail-left.svg?component'
 import ArrowsFillArrowTailLeftDown from '@/assets/icons/arrows/fill/arrow-tail-left-down.svg?component'
 import ArrowsFillArrowTailLeftUp from '@/assets/icons/arrows/fill/arrow-tail-left-up.svg?component'
-import ArrowsFillArrowTailLeft from '@/assets/icons/arrows/fill/arrow-tail-left.svg?component'
 import ArrowsFillArrowTailRefresh from '@/assets/icons/arrows/fill/arrow-tail-refresh.svg?component'
+import ArrowsFillArrowTailRight from '@/assets/icons/arrows/fill/arrow-tail-right.svg?component'
 import ArrowsFillArrowTailRightDown from '@/assets/icons/arrows/fill/arrow-tail-right-down.svg?component'
 import ArrowsFillArrowTailRightUp from '@/assets/icons/arrows/fill/arrow-tail-right-up.svg?component'
-import ArrowsFillArrowTailRight from '@/assets/icons/arrows/fill/arrow-tail-right.svg?component'
 import ArrowsFillArrowTailUp from '@/assets/icons/arrows/fill/arrow-tail-up.svg?component'
 import ArrowsFillArrowUp from '@/assets/icons/arrows/fill/arrow-up.svg?component'
-import ArrowsFillArrowLinkRightUp from '@/assets/icons/arrows/fill/arrow-link-right-up.svg?component'
-import ArrowsFillExpand from '@/assets/icons/arrows/fill/arrow-expand.svg?component'
 import ArrowsFillCollapse from '@/assets/icons/arrows/fill/arrow-collapse.svg?component'
+import ArrowsFillExpand from '@/assets/icons/arrows/fill/arrow-expand.svg?component'
 
 // Arrow Line Icons
 import ArrowsLineArrowAltRoundDown from '@/assets/icons/arrows/line/arrow-alt-round-down.svg?component'
@@ -545,6 +546,7 @@ import ArrowsLineArrowAltSquareUp from '@/assets/icons/arrows/line/arrow-alt-squ
 import ArrowsLineArrowDown from '@/assets/icons/arrows/line/arrow-down.svg?component'
 import ArrowsLineArrowDownUp from '@/assets/icons/arrows/line/arrow-down-up.svg?component'
 import ArrowsLineArrowLeft from '@/assets/icons/arrows/line/arrow-left.svg?component'
+import ArrowsLineArrowLinkLeftUp from '@/assets/icons/arrows/line/arrow-link-left-up.svg?component'
 import ArrowsLineArrowLinkRightUp from '@/assets/icons/arrows/line/arrow-link-right-up.svg?component'
 import ArrowsLineArrowRoundDown from '@/assets/icons/arrows/line/arrow-round-down.svg?component'
 import ArrowsLineArrowRoundLeft from '@/assets/icons/arrows/line/arrow-round-left.svg?component'
@@ -589,59 +591,60 @@ import ArrowsOutlineArrowAltSquareDown from '@/assets/icons/arrows/outline/arrow
 import ArrowsOutlineArrowAltSquareLeft from '@/assets/icons/arrows/outline/arrow-alt-square-left.svg?component'
 import ArrowsOutlineArrowAltSquareRight from '@/assets/icons/arrows/outline/arrow-alt-square-right.svg?component'
 import ArrowsOutlineArrowAltSquareUp from '@/assets/icons/arrows/outline/arrow-alt-square-up.svg?component'
-import ArrowsOutlineArrowDownUp from '@/assets/icons/arrows/outline/arrow-down-up.svg?component'
 import ArrowsOutlineArrowDown from '@/assets/icons/arrows/outline/arrow-down.svg?component'
+import ArrowsOutlineArrowDownUp from '@/assets/icons/arrows/outline/arrow-down-up.svg?component'
 import ArrowsOutlineArrowLeft from '@/assets/icons/arrows/outline/arrow-left.svg?component'
+import ArrowsOutlineArrowLinkLeftUp from '@/assets/icons/arrows/outline/arrow-link-left-up.svg?component'
+import ArrowsOutlineArrowLinkRightUp from '@/assets/icons/arrows/outline/arrow-link-right-up.svg?component'
 import ArrowsOutlineArrowRight from '@/assets/icons/arrows/outline/arrow-right.svg?component'
 import ArrowsOutlineArrowRoundDown from '@/assets/icons/arrows/outline/arrow-round-down.svg?component'
+import ArrowsOutlineArrowRoundLeft from '@/assets/icons/arrows/outline/arrow-round-left.svg?component'
 import ArrowsOutlineArrowRoundLeftDown from '@/assets/icons/arrows/outline/arrow-round-left-down.svg?component'
 import ArrowsOutlineArrowRoundLeftUp from '@/assets/icons/arrows/outline/arrow-round-left-up.svg?component'
-import ArrowsOutlineArrowRoundLeft from '@/assets/icons/arrows/outline/arrow-round-left.svg?component'
 import ArrowsOutlineArrowRoundRefresh from '@/assets/icons/arrows/outline/arrow-round-refresh.svg?component'
+import ArrowsOutlineArrowRoundRight from '@/assets/icons/arrows/outline/arrow-round-right.svg?component'
 import ArrowsOutlineArrowRoundRightDown from '@/assets/icons/arrows/outline/arrow-round-right-down.svg?component'
 import ArrowsOutlineArrowRoundRightUp from '@/assets/icons/arrows/outline/arrow-round-right-up.svg?component'
-import ArrowsOutlineArrowRoundRight from '@/assets/icons/arrows/outline/arrow-round-right.svg?component'
 import ArrowsOutlineArrowRoundSortHorizontal from '@/assets/icons/arrows/outline/arrow-round-sort-horizontal.svg?component'
 import ArrowsOutlineArrowRoundSortVertical from '@/assets/icons/arrows/outline/arrow-round-sort-vertical.svg?component'
 import ArrowsOutlineArrowRoundUp from '@/assets/icons/arrows/outline/arrow-round-up.svg?component'
 import ArrowsOutlineArrowSquareDown from '@/assets/icons/arrows/outline/arrow-square-down.svg?component'
+import ArrowsOutlineArrowSquareLeft from '@/assets/icons/arrows/outline/arrow-square-left.svg?component'
 import ArrowsOutlineArrowSquareLeftDown from '@/assets/icons/arrows/outline/arrow-square-left-down.svg?component'
 import ArrowsOutlineArrowSquareLeftUp from '@/assets/icons/arrows/outline/arrow-square-left-up.svg?component'
-import ArrowsOutlineArrowSquareLeft from '@/assets/icons/arrows/outline/arrow-square-left.svg?component'
 import ArrowsOutlineArrowSquareRefresh from '@/assets/icons/arrows/outline/arrow-square-refresh.svg?component'
+import ArrowsOutlineArrowSquareRight from '@/assets/icons/arrows/outline/arrow-square-right.svg?component'
 import ArrowsOutlineArrowSquareRightDown from '@/assets/icons/arrows/outline/arrow-square-right-down.svg?component'
 import ArrowsOutlineArrowSquareRightUp from '@/assets/icons/arrows/outline/arrow-square-right-up.svg?component'
-import ArrowsOutlineArrowSquareRight from '@/assets/icons/arrows/outline/arrow-square-right.svg?component'
 import ArrowsOutlineArrowSquareSortHorizontal from '@/assets/icons/arrows/outline/arrow-square-sort-horizontal.svg?component'
 import ArrowsOutlineArrowSquareSortVertical from '@/assets/icons/arrows/outline/arrow-square-sort-vertical.svg?component'
 import ArrowsOutlineArrowSquareUp from '@/assets/icons/arrows/outline/arrow-square-up.svg?component'
 import ArrowsOutlineArrowTailDown from '@/assets/icons/arrows/outline/arrow-tail-down.svg?component'
+import ArrowsOutlineArrowTailLeft from '@/assets/icons/arrows/outline/arrow-tail-left.svg?component'
 import ArrowsOutlineArrowTailLeftDown from '@/assets/icons/arrows/outline/arrow-tail-left-down.svg?component'
 import ArrowsOutlineArrowTailLeftUp from '@/assets/icons/arrows/outline/arrow-tail-left-up.svg?component'
-import ArrowsOutlineArrowTailLeft from '@/assets/icons/arrows/outline/arrow-tail-left.svg?component'
 import ArrowsOutlineArrowTailRefresh from '@/assets/icons/arrows/outline/arrow-tail-refresh.svg?component'
+import ArrowsOutlineArrowTailRight from '@/assets/icons/arrows/outline/arrow-tail-right.svg?component'
 import ArrowsOutlineArrowTailRightDown from '@/assets/icons/arrows/outline/arrow-tail-right-down.svg?component'
 import ArrowsOutlineArrowTailRightUp from '@/assets/icons/arrows/outline/arrow-tail-right-up.svg?component'
-import ArrowsOutlineArrowTailRight from '@/assets/icons/arrows/outline/arrow-tail-right.svg?component'
 import ArrowsOutlineArrowTailUp from '@/assets/icons/arrows/outline/arrow-tail-up.svg?component'
 import ArrowsOutlineArrowUp from '@/assets/icons/arrows/outline/arrow-up.svg?component'
-import ArrowsOutlineArrowLinkRightUp from '@/assets/icons/arrows/outline/arrow-link-right-up.svg?component'
-import ArrowsOutlineExpand from '@/assets/icons/arrows/outline/arrow-expand.svg?component'
 import ArrowsOutlineCollapse from '@/assets/icons/arrows/outline/arrow-collapse.svg?component'
+import ArrowsOutlineExpand from '@/assets/icons/arrows/outline/arrow-expand.svg?component'
 
 // Online Channels Icons
+import OnlineChannelsBuddyBoss from '@/assets/icons/online-channels/buddyboss.svg?component'
 import OnlineChannelsGoogleMeet from '@/assets/icons/online-channels/google-meet.svg?component'
 import OnlineChannelsInstagram from '@/assets/icons/online-channels/instagram.svg?component'
 import OnlineChannelsLessonSpace from '@/assets/icons/online-channels/lesson-space.svg?component'
 import OnlineChannelsMsTeams from '@/assets/icons/online-channels/ms-teams.svg?component'
 import OnlineChannelsWordpress from '@/assets/icons/online-channels/wordpress.svg?component'
 import OnlineChannelsZoom from '@/assets/icons/online-channels/zoom.svg?component'
-import OnlineChannelsBuddyBoss from '@/assets/icons/online-channels/buddyboss.svg?component'
 
 // Calendars Icons
+import CalendarsAppleCalendar from '@/assets/icons/calendars/apple-calendar.svg?component'
 import CalendarsGoogleCalendar from '@/assets/icons/calendars/google-calendar.svg?component'
 import CalendarsOutlookCalendar from '@/assets/icons/calendars/outlook-calendar.svg?component'
-import CalendarsAppleCalendar from '@/assets/icons/calendars/apple-calendar.svg?component'
 
 // Text Formatting
 import EditorBgColor from '@/assets/icons/text-formatting/bg-color.svg'
@@ -680,16 +683,16 @@ import EditorX2Up from '@/assets/icons/text-formatting/x2-up.svg'
 // Payment Methods Icons
 import PaymentMethodsBarion from '@/assets/icons/payment-methods/barion.svg?component'
 import PaymentMethodsMollie from '@/assets/icons/payment-methods/mollie.svg?component'
-import PaymentMethodsOliver from '@/assets/icons/payment-methods/oliver.svg?component'
-import PaymentMethodsPaypal from '@/assets/icons/payment-methods/paypal.svg?component'
-import PaymentMethodsRazorpay from '@/assets/icons/payment-methods/razorpay.svg?component'
-import PaymentMethodsStripe from '@/assets/icons/payment-methods/stripe.svg?component'
-import PaymentMethodsWoocommerce from '@/assets/icons/payment-methods/woocommerce.svg?component'
 import PaymentMethodsMyCred from '@/assets/icons/payment-methods/mycred.svg?component'
-import PaymentMethodsSquare from '@/assets/icons/payment-methods/square.svg?component'
-import PaymentMethodsWoocommerceNew from '@/assets/icons/payment-methods/woocommerce-new.svg?component'
+import PaymentMethodsOliver from '@/assets/icons/payment-methods/oliver.svg?component'
 import PaymentMethodsPaddle from '@/assets/icons/payment-methods/paddle.svg?component'
 import PaymentMethodsPaddleDark from '@/assets/icons/payment-methods/paddle-dark.svg?component'
+import PaymentMethodsPaypal from '@/assets/icons/payment-methods/paypal.svg?component'
+import PaymentMethodsRazorpay from '@/assets/icons/payment-methods/razorpay.svg?component'
+import PaymentMethodsSquare from '@/assets/icons/payment-methods/square.svg?component'
+import PaymentMethodsStripe from '@/assets/icons/payment-methods/stripe.svg?component'
+import PaymentMethodsWoocommerce from '@/assets/icons/payment-methods/woocommerce.svg?component'
+import PaymentMethodsWoocommerceNew from '@/assets/icons/payment-methods/woocommerce-new.svg?component'
 
 // Flags Icons
 import FlagsAbk from '@/assets/icons/flags/abk.svg?component'
@@ -1519,9 +1522,13 @@ export default {
       'arrow-alt-square-left': ArrowsFillArrowAltSquareLeft,
       'arrow-alt-square-right': ArrowsFillArrowAltSquareRight,
       'arrow-alt-square-up': ArrowsFillArrowAltSquareUp,
+      'arrow-collapse': ArrowsFillCollapse,
       'arrow-down-up': ArrowsFillArrowDownUp,
       'arrow-down': ArrowsFillArrowDown,
+      'arrow-expand': ArrowsFillExpand,
       'arrow-left': ArrowsFillArrowLeft,
+      'arrow-link-left-up': ArrowsFillArrowLinkLeftUp,
+      'arrow-link-right-up': ArrowsFillArrowLinkRightUp,
       'arrow-right': ArrowsFillArrowRight,
       'arrow-round-down': ArrowsFillArrowRoundDown,
       'arrow-round-left-down': ArrowsFillArrowRoundLeftDown,
@@ -1554,10 +1561,7 @@ export default {
       'arrow-tail-right-up': ArrowsFillArrowTailRightUp,
       'arrow-tail-right': ArrowsFillArrowTailRight,
       'arrow-tail-up': ArrowsFillArrowTailUp,
-      'arrow-up': ArrowsFillArrowUp,
-      'arrow-link-right-up': ArrowsFillArrowLinkRightUp,
-      'arrow-expand': ArrowsFillExpand,
-      'arrow-collapse': ArrowsFillCollapse
+      'arrow-up': ArrowsFillArrowUp
     },
     line: {
       'arrow-alt-round-down': ArrowsLineArrowAltRoundDown,
@@ -1568,9 +1572,13 @@ export default {
       'arrow-alt-square-left': ArrowsLineArrowAltSquareLeft,
       'arrow-alt-square-right': ArrowsLineArrowAltSquareRight,
       'arrow-alt-square-up': ArrowsLineArrowAltSquareUp,
-      'arrow-down': ArrowsLineArrowDown,
+      'arrow-collapse': ArrowsLineCollapse,
       'arrow-down-up': ArrowsLineArrowDownUp,
+      'arrow-down': ArrowsLineArrowDown,
+      'arrow-expand': ArrowsLineExpand,
       'arrow-left': ArrowsLineArrowLeft,
+      'arrow-link-left-up': ArrowsLineArrowLinkLeftUp,
+      'arrow-link-right-up': ArrowsLineArrowLinkRightUp,
       'arrow-round-down': ArrowsLineArrowRoundDown,
       'arrow-round-left-down': ArrowsLineArrowRoundLeftDown,
       'arrow-round-left-up': ArrowsLineArrowRoundLeftUp,
@@ -1601,10 +1609,7 @@ export default {
       'arrow-tail-right-down': ArrowsLineArrowTailRightDown,
       'arrow-tail-right-up': ArrowsLineArrowTailRightUp,
       'arrow-tail-right': ArrowsLineArrowTailRight,
-      'arrow-tail-up': ArrowsLineArrowTailUp,
-      'arrow-link-right-up': ArrowsLineArrowLinkRightUp,
-      'arrow-expand': ArrowsLineExpand,
-      'arrow-collapse': ArrowsLineCollapse
+      'arrow-tail-up': ArrowsLineArrowTailUp
     },
     outline: {
       'arrow-alt-round-down': ArrowsOutlineArrowAltRoundDown,
@@ -1615,9 +1620,13 @@ export default {
       'arrow-alt-square-left': ArrowsOutlineArrowAltSquareLeft,
       'arrow-alt-square-right': ArrowsOutlineArrowAltSquareRight,
       'arrow-alt-square-up': ArrowsOutlineArrowAltSquareUp,
+      'arrow-collapse': ArrowsOutlineCollapse,
       'arrow-down-up': ArrowsOutlineArrowDownUp,
       'arrow-down': ArrowsOutlineArrowDown,
+      'arrow-expand': ArrowsOutlineExpand,
       'arrow-left': ArrowsOutlineArrowLeft,
+      'arrow-link-left-up': ArrowsOutlineArrowLinkLeftUp,
+      'arrow-link-right-up': ArrowsOutlineArrowLinkRightUp,
       'arrow-right': ArrowsOutlineArrowRight,
       'arrow-round-down': ArrowsOutlineArrowRoundDown,
       'arrow-round-left-down': ArrowsOutlineArrowRoundLeftDown,
@@ -1650,10 +1659,7 @@ export default {
       'arrow-tail-right-up': ArrowsOutlineArrowTailRightUp,
       'arrow-tail-right': ArrowsOutlineArrowTailRight,
       'arrow-tail-up': ArrowsOutlineArrowTailUp,
-      'arrow-up': ArrowsOutlineArrowUp,
-      'arrow-link-right-up': ArrowsOutlineArrowLinkRightUp,
-      'arrow-expand': ArrowsOutlineExpand,
-      'arrow-collapse': ArrowsOutlineCollapse
+      'arrow-up': ArrowsOutlineArrowUp
     }
   },
   'online-channels': {
