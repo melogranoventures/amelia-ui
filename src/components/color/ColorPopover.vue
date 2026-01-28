@@ -42,7 +42,9 @@
       <!-- /Hex Input -->
 
       <!-- Buttons -->
-      <div class="am-flex am-gap-16 am-mt-24 am-justify-content-end am-flex-wrap-wrap">
+      <div
+        class="am-color-popover__buttons am-flex am-gap-16 am-mt-24 am-justify-content-end am-flex-wrap-wrap"
+      >
         <AmButtonAction
           v-if="props.hasReset"
           type="border"
@@ -227,11 +229,16 @@ const reset = () => {
 .am-color-hex-input {
   input {
     direction: ltr;
-    
+
     // RTL
     @include rtl {
       text-align: right;
     }
   }
+}
+
+// Color Popover Buttons
+.am-color-popover__buttons {
+  row-gap: 8px;
 }
 </style>

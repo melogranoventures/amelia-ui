@@ -16,6 +16,16 @@
       </AmTabs>
     </div>
 
+    aaaa
+    <AmIcon name="arrow-link-left-up" category="arrows" color="red" />
+    <AmIcon name="arrow-link-right-up" category="arrows" color="red" />
+
+    <AmIcon name="arrow-link-left-up" type="fill" category="arrows" color="red" />
+    <AmIcon name="arrow-link-right-up" type="fill" category="arrows" color="red" />
+
+    <AmIcon name="arrow-link-left-up" type="outline" category="arrows" color="red" />
+    <AmIcon name="arrow-link-right-up" type="outline" category="arrows" color="red" />
+
     <div style="width: 350px">
       <AmForm :model="formModel" :rules="formRules">
         <AmFormItem
