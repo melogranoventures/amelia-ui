@@ -9,7 +9,9 @@
       :icon="props.icon"
       :iconColor="props.iconColor"
     />
-    <AmAvatar v-if="remainingNumber > 0" :size="props.size">+{{ remainingNumber }}</AmAvatar>
+    <AmAvatar v-if="remainingNumber > 0" :size="props.size">
+      <span dir="ltr">+{{ remainingNumber }}</span>
+    </AmAvatar>
   </div>
 </template>
 
@@ -42,7 +44,7 @@ const remainingNumber = props.avatars.length - props.max
 
   // Avatar
   .am-avatar:not(:first-child) {
-    margin-left: -6px;
+    @include flipProperty('margin-left', 'margin-right', -6px);
   }
 
   // Avatar

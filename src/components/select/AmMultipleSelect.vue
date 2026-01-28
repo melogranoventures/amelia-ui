@@ -221,6 +221,12 @@ defineExpose({
 
           .el-tag {
             overflow: hidden;
+
+            // Count tag (e.g. "+4") - keep LTR for numbers
+            .el-select__tags-text {
+              direction: ltr;
+              unicode-bidi: isolate;
+            }
           }
         }
       }
