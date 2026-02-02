@@ -406,6 +406,7 @@ defineExpose({
           // Phone Code
           span {
             color: var(--theme-main-text--2);
+            direction: ltr;
             @include flipProperty('margin-left', 'margin-right', auto);
           }
         }
