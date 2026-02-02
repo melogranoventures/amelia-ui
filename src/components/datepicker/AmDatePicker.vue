@@ -555,6 +555,14 @@ defineExpose({
                     }
                   }
                 }
+
+                // Both Start and End Date (same day selection)
+                &.start-date.end-date {
+                  // Cell
+                  .el-date-table-cell {
+                    border-radius: 15px;
+                  }
+                }
               }
             }
           }
@@ -610,6 +618,8 @@ defineExpose({
                 div {
                   padding: 0;
                   height: 28px;
+                  width: 100%;
+                  overflow: hidden;
                 }
 
                 // Span
@@ -617,16 +627,19 @@ defineExpose({
                   line-height: 28px;
                   height: 28px;
                   color: var(--theme-main-text-0);
-                  padding: 0;
-                  display: flex;
-                  align-items: center;
+                  padding: 0 4px;
+                  display: block;
                   font-size: 12px;
                   font-style: normal;
                   font-weight: 400;
                   margin: 0;
-                  justify-content: center;
-                  flex: 1;
+                  text-align: center;
                   border-radius: 8px;
+                  text-overflow: ellipsis;
+                  overflow: hidden;
+                  white-space: nowrap;
+                  width: 100%;
+                  box-sizing: border-box;
                 }
               }
             }
