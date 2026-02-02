@@ -371,6 +371,14 @@ defineExpose({
                 padding: 3px 8px;
                 box-sizing: border-box;
                 flex: 1;
+                text-overflow: ellipsis;
+                overflow: hidden; 
+                white-space: nowrap;
+
+                // RTL
+                @include rtl {
+                  direction: rtl;
+                }
               }
 
               // Days
