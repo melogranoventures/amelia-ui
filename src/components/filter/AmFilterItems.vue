@@ -287,11 +287,20 @@ const toggleCategory = (categoryValue: number | string) => {
 
   // Collapse Button
   &__collapse-button {
-    transition: 200ms ease;
+
+    // Icon
+    .am-icon {
+      @include transition();
+    }
 
     // Collapsed
-    &.collapsed {
+    &.collapsed .am-icon {
       rotate: -90deg;
+
+      // RTL
+      @include rtl {
+        rotate: 90deg;
+      }
     }
   }
 
