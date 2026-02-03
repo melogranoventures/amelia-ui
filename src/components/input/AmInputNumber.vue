@@ -118,6 +118,7 @@ defineExpose({
         font-size: 16px;
         color: var(--map-base-yankees-text-0);
         background-color: transparent;
+        direction: ltr;
       }
     }
 

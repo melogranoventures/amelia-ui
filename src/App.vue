@@ -1,33 +1,19 @@
 <template>
   <div>
-    <AmButtonOption class="theme-switch" active input-size="l" type="border" @click="toggleTheme">
+    <AmButtonOption class="theme-switch" type="border" @click="toggleTheme">
       Switch Theme
+    </AmButtonOption>
+    <AmButtonOption class="rtl-switch" type="border" @click="toggleRtl">
+      {{ isRtl ? 'Switch to LTR' : 'Switch to RTL' }}
     </AmButtonOption>
     <br />
     <!-- Icon Grid: 5 columns -->
     <div class="customize-icon-grid am-flex am-flex-direction-column">
-      <AmTabs>
-        <AmTabPane label="Tab 1">
-          <div>Tab 1</div>
-        </AmTabPane>
-        <AmTabPane label="Tab 2">
-          <div>Tab 2</div>
-        </AmTabPane>
-      </AmTabs>
     </div>
-
-    aaaa
-    <AmIcon name="arrow-link-left-up" category="arrows" color="red" />
-    <AmIcon name="arrow-link-right-up" category="arrows" color="red" />
-
-    <AmIcon name="arrow-link-left-up" type="fill" category="arrows" color="red" />
-    <AmIcon name="arrow-link-right-up" type="fill" category="arrows" color="red" />
-
-    <AmIcon name="arrow-link-left-up" type="outline" category="arrows" color="red" />
-    <AmIcon name="arrow-link-right-up" type="outline" category="arrows" color="red" />
 
     <div style="width: 350px">
       <AmForm :model="formModel" :rules="formRules">
+        <AmInputNumber v-model="formModel.number" />
         <AmFormItem
           prop="phone"
           label="translate"
@@ -43,7 +29,7 @@
       <AmFormItem label="Select Country">
         <AmSelect v-model="defaultCountry">
           <AmOption
-            v-for="country in contries"
+            v-for="country in countries"
             :key="country.code"
             :label="country.name"
             :value="country.code"
@@ -56,27 +42,13 @@
 
 <script setup lang="ts">
 import { nextTick, ref, onBeforeMount } from 'vue'
-import AmButtonAction from '@/components/button/AmButtonAction.vue'
-import AmMessage from '@/plugins/amMessage'
-import AmPhoneInput from '@/components/phone/AmPhoneInput.vue'
-import AmInput from '@/components/input/AmInput.vue'
-import AmFormItem from '@/components/form/AmFormItem.vue'
-import AmSelect from '@/components/select/AmSelect.vue'
-import AmOption from '@/components/select/AmOption.vue'
 
-
-const dateRange = ref<[Date, Date] | null>(null)
-const buttonRef = ref()
-const phone = ref('')
-const money = ref()
-const editor = ref('')
-const isDrawerVisible = ref(false)
-const segmented = ref('Option 1')
 const defaultCountry = ref(null)
-const color = ref('#ff0000')
 const isRuleRequired = ref(true)
+const isRtl = ref(false)
 const formModel = ref({
-  phone: ''
+  phone: '',
+  number: -50
 })
 const formRules = ref({
   phone: [{ required: isRuleRequired, message: 'Please input phone number' }]
@@ -87,7 +59,16 @@ const toggleRuleRequired = () => {
   isRuleRequired.value = !isRuleRequired.value
 }
 
-const contries = [
+const toggleRtl = () => {
+  if (globalThis.document?.documentElement.getAttribute('dir') === 'rtl') {
+    globalThis.document?.documentElement.setAttribute('dir', 'ltr')
+    isRtl.value = false
+  } else {
+    globalThis.document?.documentElement.setAttribute('dir', 'rtl')
+    isRtl.value = true
+  }
+}
+const countries = [
   { code: 'US', name: 'United States' },
   { code: 'CA', name: 'Canada' },
   { code: 'GB', name: 'United Kingdom' },
@@ -120,6 +101,12 @@ onBeforeMount(() => {
   position: fixed;
   bottom: 32px;
   right: 32px;
+}
+
+.rtl-switch {
+  position: fixed;
+  bottom: 32px;
+  left: 32px;
 }
 
 .customize-icon-grid {
