@@ -1,6 +1,6 @@
 {
   "name": "amelia-booking-ui",
-  "version": "0.0.548",
+  "version": "0.0.549",
   "description": "A Vue 3 component library for Amelia Booking Plugin.",
   "type": "module",
   "repository": {
