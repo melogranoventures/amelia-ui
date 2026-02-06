@@ -13,17 +13,8 @@
 
     <div style="width: 350px">
       <AmForm :model="formModel" :rules="formRules">
+        <AmPhoneInput v-model="formModel.phone" />
         <AmInputNumber v-model="formModel.number" />
-        <AmFormItem
-          prop="phone"
-          label="translate"
-          :show-translate=true
-          :show-info="true"
-          :info-text="'This is info text for the input field.'"
-          label-background="var(--theme-ground-level-1-foreground)"
-        >
-          <AmInput v-model="formModel.phone" />
-        </AmFormItem>
       </AmForm>
       <AmButtonAction @click="toggleRuleRequired">Toggle Rule Required</AmButtonAction>
       <AmFormItem label="Select Country">

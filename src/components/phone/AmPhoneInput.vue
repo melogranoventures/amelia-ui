@@ -5,7 +5,7 @@
       :key="actualDefaultCountry"
       v-model="localModelValue"
       :input-options="{
-        placeholder: isInputFocused ? examplePhoneNumber : ''
+        placeholder: examplePhoneNumber
       }"
       :default-country="actualDefaultCountry"
       :ignored-countries="['AC', 'MF', 'CX', 'KN', 'WF', 'SH', 'PM', 'IO', 'CC', 'SJ', 'EH']"
@@ -451,12 +451,26 @@ defineExpose({
       border: none;
       width: 100%;
       outline: none;
+      direction: ltr;
+      text-align: left;
       @include flipProperty('border-top-right-radius', 'border-top-left-radius', 8px);
       @include flipProperty('border-bottom-right-radius', 'border-bottom-left-radius', 8px);
+
+      // RTL
+      @include rtl {
+        text-align: right;
+      }
 
       // Placeholder
       &::placeholder {
         color: var(--map-base-yankees-text--1);
+        direction: ltr;
+        text-align: left;
+
+        // RTL
+        @include rtl {
+          text-align: right;
+        }
       }
     }
   }

@@ -28,7 +28,7 @@
                 : localModelValue.name
             }}
           </span>
-          <span class="regular-12 text-muted">{{
+          <span class="regular-12 text-muted am-direction-ltr">{{
             formatFileSize(
               typeof localModelValue === 'string'
                 ? JSON.parse(localModelValue).fileSize
