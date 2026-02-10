@@ -182,7 +182,7 @@ import { ref, unref, computed, type Ref, inject } from 'vue'
 import type { IconCategory } from '@/types/icon-types'
 import utilResponsive from '@/utils/utilResponsive'
 import AmButtonAction from '../button/AmButtonAction.vue'
-import { usePopperBackground } from '@/utils/utilPopper'
+import { usePopperBackground } from '@/utils/utilBackground'
 
 const t = inject('$t', (key: string) => key)
 

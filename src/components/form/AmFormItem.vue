@@ -71,11 +71,12 @@
 </template>
 
 <script setup lang="ts">
-import { onUnmounted, onMounted, ref, nextTick, watch, inject } from 'vue'
+import { onUnmounted, onMounted, ref, nextTick, watch, inject, computed } from 'vue'
 import AmIcon from '../icon/AmIcon.vue'
 import utilResponsive from '@/utils/utilResponsive'
 import type { Editor } from '@tiptap/core'
 import AmTooltip from '@/components/tooltip/AmTooltip.vue'
+import { useLabelBackground } from '@/utils/utilBackground'
 
 const t = inject('$t', (key: string) => key)
 
@@ -87,10 +88,7 @@ export interface FormItemProps {
   showTranslate?: boolean
   tooltip?: string
   label?: string
-  labelBackground?:
-    | 'var(--theme-ground-level-1-foreground)'
-    | 'var(--theme-ground-level-2-foreground)'
-    | string
+  labelBackground?: string
   inputRef?: { focus?: () => void; editor?: Editor; hasContent?: () => boolean }
   showInfo?: boolean
   infoType?: 'default' | 'success' | 'warning' | 'info' | 'error'
@@ -102,7 +100,6 @@ export interface FormItemProps {
 
 const props = withDefaults(defineProps<FormItemProps>(), {
   messageType: 'filled',
-  labelBackground: 'var(--theme-ground-level-1-foreground)',
   showInfo: false,
   infoType: 'default',
   staticLabel: false,
@@ -114,6 +111,8 @@ const emit = defineEmits(['translate'])
 
 const formItem = ref<HTMLElement | null>(null)
 const formItemTranslate = ref<HTMLElement | null>(null)
+const dynamicLabelBackground = useLabelBackground(formItem)
+const labelBackground = computed(() => props.labelBackground || dynamicLabelBackground.value)
 const hasValue = ref(props.forceHasValue)
 const hasPrefix = ref(false)
 const isFormItemActive = ref(false)

@@ -12,11 +12,6 @@
     </div>
 
     <div style="width: 350px">
-      <AmForm :model="formModel" :rules="formRules">
-        <AmPhoneInput v-model="formModel.phone" />
-        <AmInputNumber v-model="formModel.number" />
-      </AmForm>
-      <AmButtonAction @click="toggleRuleRequired">Toggle Rule Required</AmButtonAction>
       <AmFormItem label="Select Country">
         <AmSelect v-model="defaultCountry">
           <AmOption
@@ -34,21 +29,9 @@
 <script setup lang="ts">
 import { nextTick, ref, onBeforeMount } from 'vue'
 
-const defaultCountry = ref(null)
-const isRuleRequired = ref(true)
+const defaultCountry = ref('FR')
 const isRtl = ref(false)
-const formModel = ref({
-  phone: '',
-  number: -50
-})
-const formRules = ref({
-  phone: [{ required: isRuleRequired, message: 'Please input phone number' }]
-})
 const isDark = ref(true)
-
-const toggleRuleRequired = () => {
-  isRuleRequired.value = !isRuleRequired.value
-}
 
 const toggleRtl = () => {
   if (globalThis.document?.documentElement.getAttribute('dir') === 'rtl') {
