@@ -35,7 +35,7 @@
 
 <script setup lang="ts">
 import { computed, ref, nextTick, inject } from 'vue'
-import { usePopperBackground } from '@/utils/utilPopper'
+import { usePopperBackground } from '@/utils/utilBackground'
 
 const t = inject('$t', (key: string) => key)
 

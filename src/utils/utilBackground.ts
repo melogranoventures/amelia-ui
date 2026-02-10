@@ -152,50 +152,114 @@ const getThemeColors = (): { level1Color: string; level2Color: string } => {
 const usePopperBackground = (
   elementRef: Ref<{ $el?: globalThis.Element } | globalThis.Element | null>
 ) => {
-  // Ensure the theme observer is initialized (lazy initialization, no lifecycle hooks needed)
   ensureThemeObserver()
 
   return computed<PopperBackgroundLevel>(() => {
-    // Include themeChangeCounter as a dependency to trigger recalculation on theme change
     // eslint-disable-next-line @typescript-eslint/no-unused-expressions
     themeChangeCounter.value
 
-    if (!elementRef.value) {
-      return 'level-2-foreground'
-    }
-
-    // Try to get the DOM element
-    let element: globalThis.Element | null = null
-
-    // Check if it has $el property (Vue component instance)
-    if (elementRef.value && typeof elementRef.value === 'object' && '$el' in elementRef.value) {
-      const rawElement = (elementRef.value as { $el?: globalThis.Element }).$el
-
-      // Check if the element is a text node and try to get the actual element
-      if (rawElement && rawElement.nodeType === globalThis.Node.TEXT_NODE) {
-        // Try to get the previous or next element sibling, or parent element
-        const textNode = rawElement as unknown as globalThis.Text
-        const previousElement = textNode.previousElementSibling
-        const nextElement = textNode.nextElementSibling
-        const parentElement = textNode.parentElement
-
-        // Use the most appropriate element (prioritize siblings over parent)
-        element = previousElement || nextElement || parentElement
-      } else if (rawElement instanceof globalThis.Element) {
-        element = rawElement
-      }
-    }
-    // Check if it's already a DOM element
-    else if (elementRef.value instanceof globalThis.Element) {
-      element = elementRef.value as globalThis.Element
-    }
-    // Fallback: try to access it directly
-    else {
-      element = elementRef.value as globalThis.Element
-    }
-
+    const element = resolveElement(elementRef)
     return getDynamicPopperBackground(element)
   })
 }
 
-export { usePopperBackground }
+/**
+ * Finds which theme level background the component sits on.
+ * Unlike getDynamicPopperBackground which returns the OPPOSITE level (for contrast),
+ * this returns the SAME level (for matching, e.g. label backgrounds that need to blend in).
+ *
+ * @param componentElement - The DOM element to analyze
+ * @returns The CSS variable string for the matching background
+ */
+const getMatchingLevelBackground = (
+  componentElement: globalThis.Element | null
+): string => {
+  if (!componentElement) {
+    return 'var(--theme-ground-level-1-foreground)'
+  }
+
+  if (!(componentElement instanceof globalThis.Element)) {
+    return 'var(--theme-ground-level-1-foreground)'
+  }
+
+  const { level1Color, level2Color } = getThemeColors()
+
+  let currentElement: globalThis.Element | null = componentElement
+
+  while (currentElement) {
+    try {
+      const computedStyle = globalThis.window?.getComputedStyle(currentElement)
+      if (computedStyle) {
+        const bgColor = computedStyle.backgroundColor
+
+        if (bgColor === level2Color) {
+          return 'var(--theme-ground-level-2-foreground)'
+        } else if (bgColor === level1Color) {
+          return 'var(--theme-ground-level-1-foreground)'
+        }
+      }
+    } catch (error) {
+      break
+    }
+
+    currentElement = currentElement.parentElement
+  }
+
+  return 'var(--theme-ground-level-1-foreground)'
+}
+
+/**
+ * Resolves a Vue ref to a DOM Element, handling component instances, text nodes, etc.
+ */
+const resolveElement = (
+  elementRef: Ref<{ $el?: globalThis.Element } | globalThis.Element | null>
+): globalThis.Element | null => {
+  if (!elementRef.value) return null
+
+  // Check if it has $el property (Vue component instance)
+  if (elementRef.value && typeof elementRef.value === 'object' && '$el' in elementRef.value) {
+    const rawElement = (elementRef.value as { $el?: globalThis.Element }).$el
+
+    // Check if the element is a text node and try to get the actual element
+    if (rawElement && rawElement.nodeType === globalThis.Node.TEXT_NODE) {
+      const textNode = rawElement as unknown as globalThis.Text
+      const previousElement = textNode.previousElementSibling
+      const nextElement = textNode.nextElementSibling
+      const parentElement = textNode.parentElement
+
+      return previousElement || nextElement || parentElement
+    } else if (rawElement instanceof globalThis.Element) {
+      return rawElement
+    }
+  }
+  // Check if it's already a DOM element
+  else if (elementRef.value instanceof globalThis.Element) {
+    return elementRef.value as globalThis.Element
+  }
+
+  return elementRef.value as globalThis.Element
+}
+
+/**
+ * Vue composable for reactive label background detection.
+ * Returns a CSS variable string that matches the parent background,
+ * so floating labels blend in with the surrounding background.
+ *
+ * @param elementRef - Vue ref to the component element
+ * @returns Reactive computed property with the CSS variable string
+ */
+const useLabelBackground = (
+  elementRef: Ref<{ $el?: globalThis.Element } | globalThis.Element | null>
+) => {
+  ensureThemeObserver()
+
+  return computed<string>(() => {
+    // eslint-disable-next-line @typescript-eslint/no-unused-expressions
+    themeChangeCounter.value
+
+    const element = resolveElement(elementRef)
+    return getMatchingLevelBackground(element)
+  })
+}
+
+export { usePopperBackground, useLabelBackground }

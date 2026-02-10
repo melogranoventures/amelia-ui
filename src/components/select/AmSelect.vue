@@ -44,7 +44,7 @@
 <script setup lang="ts">
 import { computed, useSlots, ref, nextTick } from 'vue'
 import type { IconCategory } from '@/types/icon-types'
-import { usePopperBackground } from '@/utils/utilPopper'
+import { usePopperBackground } from '@/utils/utilBackground'
 
 interface Props {
   modelValue?: string | number | boolean | null | object

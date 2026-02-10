@@ -32,7 +32,7 @@
 import { ref, type Ref, computed, useSlots } from 'vue'
 import { ElPopover } from 'element-plus'
 import AmScrollbar from '../scrollbar/AmScrollbar.vue'
-import { usePopperBackground } from '@/utils/utilPopper'
+import { usePopperBackground } from '@/utils/utilBackground'
 
 type Placement =
   | 'top'
