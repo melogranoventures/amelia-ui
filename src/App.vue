@@ -8,20 +8,21 @@
     </AmButtonOption>
     <br />
     <!-- Icon Grid: 5 columns -->
-    <div class="customize-icon-grid am-flex am-flex-direction-column">
-    </div>
+    <div class="customize-icon-grid am-flex am-flex-direction-column"></div>
 
     <div style="width: 350px">
-      <AmFormItem label="Select Country">
-        <AmSelect v-model="defaultCountry">
-          <AmOption
-            v-for="country in countries"
-            :key="country.code"
-            :label="country.name"
-            :value="country.code"
-          />
-        </AmSelect>
-      </AmFormItem>
+      <div class="am-flex am-flex-direction-column am-p-16" :style="{ backgroundColor: 'var(--theme-main-danube-o5-solid)' }">
+        <AmFormItem label="Select Country">
+          <AmSelect v-model="defaultCountry">
+            <AmOption
+              v-for="country in countries"
+              :key="country.code"
+              :label="country.name"
+              :value="country.code"
+            />
+          </AmSelect>
+        </AmFormItem>
+      </div>
     </div>
   </div>
 </template>

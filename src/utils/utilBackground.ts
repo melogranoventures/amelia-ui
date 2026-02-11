@@ -164,12 +164,13 @@ const usePopperBackground = (
 }
 
 /**
- * Finds which theme level background the component sits on.
- * Unlike getDynamicPopperBackground which returns the OPPOSITE level (for contrast),
- * this returns the SAME level (for matching, e.g. label backgrounds that need to blend in).
+ * Finds the background color of the nearest parent that has one set.
+ * First checks for known theme level colors (returns the CSS variable for reactivity).
+ * If the parent has a different non-transparent background, returns the computed RGB value.
+ * This is used for label backgrounds that need to blend in with their container.
  *
  * @param componentElement - The DOM element to analyze
- * @returns The CSS variable string for the matching background
+ * @returns The CSS variable string or computed color for the matching background
  */
 const getMatchingLevelBackground = (
   componentElement: globalThis.Element | null
@@ -192,11 +193,21 @@ const getMatchingLevelBackground = (
       if (computedStyle) {
         const bgColor = computedStyle.backgroundColor
 
+        // Skip transparent backgrounds
+        if (bgColor === 'rgba(0, 0, 0, 0)' || bgColor === 'transparent') {
+          currentElement = currentElement.parentElement
+          continue
+        }
+
+        // Check if it matches one of our theme level colors (return CSS variable for reactivity)
         if (bgColor === level2Color) {
           return 'var(--theme-ground-level-2-foreground)'
         } else if (bgColor === level1Color) {
           return 'var(--theme-ground-level-1-foreground)'
         }
+
+        // It's a non-transparent background that's not a theme level color — return as-is
+        return bgColor
       }
     } catch (error) {
       break
