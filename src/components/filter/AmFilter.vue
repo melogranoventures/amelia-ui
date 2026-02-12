@@ -428,10 +428,12 @@ const executeRemoteMethod = async (value: string) => {
       font-weight: 400;
       line-height: 20px;
       color: var(--map-brand-primary-symbol-1);
+      direction: ltr;
 
       // Tag With Label
       &--with-label {
         overflow: auto;
+        direction: inherit;
       }
     }
 
