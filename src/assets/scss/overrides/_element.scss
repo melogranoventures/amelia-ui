@@ -331,4 +331,12 @@
   --el-scrollbar-bg-color: var(--theme-main-danube-o40);
   --el-scrollbar-hover-opacity: 1;
   --el-scrollbar-hover-bg-color: var(--map-brand-primary-fill-0);
+
+  // RTL - Move vertical scrollbar to the left side
+  @include mixins.rtl {
+    .el-scrollbar__bar.is-vertical {
+      left: 2px;
+      right: auto;
+    }
+  }
 }
