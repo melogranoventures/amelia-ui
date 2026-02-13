@@ -27,6 +27,11 @@
         line-height: 20px;
         color: var(--map-brand-primary-symbol-1);
 
+        // RTL
+        @include rtl {
+          padding: 2px 8px 2px 4px;
+        }
+
         // Close
         &__close {
           margin-left: 0;
@@ -160,6 +165,11 @@
     font-size: 14px;
     font-weight: 400;
     line-height: 20px;
+
+    // RTL
+    @include rtl {
+      padding: 2px 8px 2px 4px;
+    }
 
     // Content Text
     .el-select__tags-text {
