@@ -287,7 +287,6 @@ const toggleCategory = (categoryValue: number | string) => {
 
   // Collapse Button
   &__collapse-button {
-
     // Icon
     .am-icon {
       @include transition();
