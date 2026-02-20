@@ -28,7 +28,7 @@
         color: var(--map-brand-primary-symbol-1);
 
         // RTL
-        @include rtl {
+        @include mixins.rtl {
           padding: 2px 8px 2px 4px;
         }
 
@@ -167,13 +167,15 @@
     line-height: 20px;
 
     // RTL
-    @include rtl {
+    @include mixins.rtl {
       padding: 2px 8px 2px 4px;
     }
 
     // Content Text
     .el-select__tags-text {
       line-height: 18px;
+      direction: ltr;
+      unicode-bidi: isolate;
     }
 
     // Tag Close
