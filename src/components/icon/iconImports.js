@@ -28,6 +28,7 @@ import GlobalFillCheckCircle from '@/assets/icons/global/fill/check-circle.svg?c
 import GlobalFillCheckCircleMultiselect from '@/assets/icons/global/fill/check-circle-multiselect.svg?component'
 import GlobalFillCheckCircleStatus from '@/assets/icons/global/fill/check-circle-status.svg?component'
 import GlobalFillCheck from '@/assets/icons/global/fill/check.svg?component'
+import GlobalFillClockAlarm from '@/assets/icons/global/fill/clock-alarm.svg?component'
 import GlobalFillClockCircle from '@/assets/icons/global/fill/clock-circle.svg?component'
 import GlobalFillClockSquare from '@/assets/icons/global/fill/clock-square.svg?component'
 import GlobalFillCloseCircle from '@/assets/icons/global/fill/close-circle.svg?component'
@@ -194,6 +195,7 @@ import GlobalLineCheck1 from '@/assets/icons/global/line/check-1.svg?component'
 import GlobalLineCheck2 from '@/assets/icons/global/line/check-2.svg?component'
 import GlobalLineCheckCircle from '@/assets/icons/global/line/check-circle.svg?component'
 import GlobalLineCheckCircleMultiselect from '@/assets/icons/global/line/check-circle-multiselect.svg?component'
+import GlobalLineClockAlarm from '@/assets/icons/global/line/clock-alarm.svg?component'
 import GlobalLineClockCircle from '@/assets/icons/global/line/clock-circle.svg?component'
 import GlobalLineClockSquare from '@/assets/icons/global/line/clock-square.svg?component'
 import GlobalLineClose from '@/assets/icons/global/line/close.svg?component'
@@ -354,6 +356,7 @@ import GlobalOutlineCheck1 from '@/assets/icons/global/outline/check-1.svg?compo
 import GlobalOutlineCheck2 from '@/assets/icons/global/outline/check-2.svg?component'
 import GlobalOutlineCheckCircle from '@/assets/icons/global/outline/check-circle.svg?component'
 import GlobalOutlineCheckCircleMultiselect from '@/assets/icons/global/outline/check-circle-multiselect.svg?component'
+import GlobalOutlineClockAlarm from '@/assets/icons/global/outline/clock-alarm.svg?component'
 import GlobalOutlineClockCircle from '@/assets/icons/global/outline/clock-circle.svg?component'
 import GlobalOutlineClockSquare from '@/assets/icons/global/outline/clock-square.svg?component'
 import GlobalOutlineClose from '@/assets/icons/global/outline/close.svg?component'
@@ -1055,6 +1058,7 @@ export default {
       'check-circle-multiselect': GlobalFillCheckCircleMultiselect,
       'check-circle-status': GlobalFillCheckCircleStatus,
       check: GlobalFillCheck,
+      'clock-alarm': GlobalFillClockAlarm,
       'clock-circle': GlobalFillClockCircle,
       'clock-square': GlobalFillClockSquare,
       'close-circle': GlobalFillCloseCircle,
@@ -1220,6 +1224,7 @@ export default {
       'check-2': GlobalLineCheck2,
       'check-circle': GlobalLineCheckCircle,
       'check-circle-multiselect': GlobalLineCheckCircleMultiselect,
+      'clock-alarm': GlobalLineClockAlarm,
       'clock-circle': GlobalLineClockCircle,
       'clock-square': GlobalLineClockSquare,
       close: GlobalLineClose,
@@ -1380,6 +1385,7 @@ export default {
       'check-2': GlobalOutlineCheck2,
       'check-circle': GlobalOutlineCheckCircle,
       'check-circle-multiselect': GlobalOutlineCheckCircleMultiselect,
+      'clock-alarm': GlobalOutlineClockAlarm,
       'clock-circle': GlobalOutlineClockCircle,
       'clock-square': GlobalOutlineClockSquare,
       close: GlobalOutlineClose,
