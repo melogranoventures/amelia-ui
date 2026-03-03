@@ -78,6 +78,8 @@ $badge-radius: 16px;
   font-size: 12px;
   font-style: normal;
   font-weight: 500;
+  direction: ltr;
+  unicode-bidi: isolate;
 
   &__content {
     text-overflow: ellipsis;

@@ -13,14 +13,10 @@
     <div style="width: 350px">
       <div class="am-flex am-flex-direction-column am-p-16" :style="{ backgroundColor: 'var(--theme-main-danube-o5-solid)' }">
         <AmFormItem label="Select Country">
-          <AmSelect v-model="defaultCountry">
-            <AmOption
-              v-for="country in countries"
-              :key="country.code"
-              :label="country.name"
-              :value="country.code"
-            />
-          </AmSelect>
+          <AmPhoneInput
+            v-model="defaultCountry"
+            :default-country="defaultCountry"
+          />
         </AmFormItem>
       </div>
     </div>

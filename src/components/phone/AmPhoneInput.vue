@@ -101,6 +101,7 @@ const examplePhoneNumber = computed(() => {
   return ''
 })
 
+
 const onCountryChanged = (country: { iso2: string }) => {
   selectedCountryCode.value = country.iso2
   manuallySelectedCountry.value = country.iso2
@@ -462,9 +463,9 @@ defineExpose({
         text-align: right;
       }
 
-      // Placeholder
+      // Placeholder - hidden by default, shown only on focus
       &::placeholder {
-        color: var(--map-base-yankees-text--1);
+        color: transparent;
         direction: ltr;
         text-align: left;
 
@@ -472,6 +473,10 @@ defineExpose({
         @include rtl {
           text-align: right;
         }
+      }
+
+      &:focus::placeholder {
+        color: var(--map-base-yankees-text--1);
       }
     }
   }
