@@ -202,7 +202,7 @@ const onOpen = () => {
       > .el-scrollbar {
         // Scrollbar Wrap
         > .el-scrollbar__wrap {
-          margin-right: 16px;
+          @include flipProperty('margin-right', 'margin-left', 16px);
         }
       }
     }
