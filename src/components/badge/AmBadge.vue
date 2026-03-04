@@ -70,7 +70,6 @@ $badge-radius: 16px;
   box-sizing: border-box;
   align-items: center;
   display: inline-flex;
-  flex-shrink: 0;
   white-space: nowrap;
   justify-content: center;
   border-radius: $badge-radius;
@@ -80,11 +79,11 @@ $badge-radius: 16px;
   font-weight: 500;
   direction: ltr;
   unicode-bidi: isolate;
+  overflow: hidden;
 
   &__content {
     text-overflow: ellipsis;
     overflow: hidden;
-    display: flex;
   }
 
   // Size
