@@ -320,7 +320,6 @@ defineExpose({
     0px 8px 20px 0px rgba(0, 0, 0, 0.08) !important;
   border-radius: 4px;
   background: var(--theme-ground-level-2-foreground);
-  direction: ltr; // Calendar/date pickers should always flow left-to-right (time progression)
 
   // Level 1 Foreground
   &.level-1-foreground {
