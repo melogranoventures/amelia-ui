@@ -20,15 +20,26 @@
         </AmFormItem>
       </div>
     </div>
+
+    <AmDatePicker
+      v-model="datePickerValue"
+      class="amd-date-filter"
+      type="daterange"
+      format="MMM D, YYYY"
+      value-format="YYYY-MM-DD"
+    ></AmDatePicker>
   </div>
 </template>
 
 <script setup lang="ts">
 import { nextTick, ref, onBeforeMount } from 'vue'
+import AmDatePicker from '@/components/datepicker/AmDatePicker.vue'
 
 const defaultCountry = ref('FR')
 const isRtl = ref(false)
 const isDark = ref(true)
+
+const datePickerValue = ref<[string, string] | null>(null)
 
 const toggleRtl = () => {
   if (globalThis.document?.documentElement.getAttribute('dir') === 'rtl') {
