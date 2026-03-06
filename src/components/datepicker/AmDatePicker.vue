@@ -320,7 +320,6 @@ defineExpose({
     0px 8px 20px 0px rgba(0, 0, 0, 0.08) !important;
   border-radius: 4px;
   background: var(--theme-ground-level-2-foreground);
-  direction: ltr; // Calendar/date pickers should always flow left-to-right (time progression)
 
   // Level 1 Foreground
   &.level-1-foreground {
@@ -751,32 +750,52 @@ defineExpose({
           // Previous Year
           .d-arrow-left:before {
             content: '\e904';
+
+            // RTL
+            @include rtl {
+              content: '\e905';
+            }
           }
 
           // Previous Month
           .arrow-left:before {
             content: '\e902';
+
+            // RTL
+            @include rtl {
+              content: '\e903';
+            }
           }
 
           // Next Year
           .d-arrow-right:before {
             content: '\e905';
+
+            // RTL
+            @include rtl {
+              content: '\e904';
+            }
           }
 
           // Next Month
           .arrow-right:before {
             content: '\e903';
+
+            // RTL
+            @include rtl {
+              content: '\e902';
+            }
           }
         }
 
         // Prev Button
         .el-date-picker__prev-btn {
-          margin-right: auto;
+          @include flipProperty('margin-right', 'margin-left', auto);
         }
 
         // Next Button
         .el-date-picker__next-btn {
-          margin-left: auto;
+          @include flipProperty('margin-left', 'margin-right', auto);
         }
       }
 
@@ -867,6 +886,17 @@ defineExpose({
             align-items: center;
             justify-content: center;
 
+            // RTL
+            @include rtl {
+              &[class*='arrow-right'] {
+                float: left;
+              }
+
+              &[class*='arrow-left'] {
+                float: right;
+              }
+            }
+
             // Icon
             i {
               display: none;
@@ -891,21 +921,41 @@ defineExpose({
             // Previous Year
             &.d-arrow-left:before {
               content: '\e904';
+
+              // RTL
+              @include rtl {
+                content: '\e905';
+              }
             }
 
             // Previous Month
             &.arrow-left:before {
               content: '\e902';
+
+              // RTL
+              @include rtl {
+                content: '\e903';
+              }
             }
 
             // Next Year
             &.d-arrow-right:before {
               content: '\e905';
+
+              // RTL
+              @include rtl {
+                content: '\e904';
+              }
             }
 
             // Next Month
             &.arrow-right:before {
               content: '\e903';
+
+              // RTL
+              @include rtl {
+                content: '\e902';
+              }
             }
           }
         }
