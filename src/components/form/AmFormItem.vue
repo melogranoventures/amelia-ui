@@ -992,7 +992,7 @@ defineExpose({
 
   // Label Up
   &:focus-within :not(.el-form-item.is-disabled):not(.is-static-label),
-  .is-active:not(.is-disabled),
+  .is-active:not(.is-disabled):not(.is-static-label),
   .has-value {
     // Without Label
     &.is-without-label {
