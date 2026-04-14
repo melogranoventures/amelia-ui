@@ -1,9 +1,17 @@
 <template>
-  <AmSelect class="am-multi-select" ref="amSelectRef" v-model="localModelValue" v-bind="{ ...$props, ...$attrs }"
-    multiple :automatic-dropdown="props.automaticDropdown" :popper-class="`am-multi-select-popper`" :class="{
+  <AmSelect
+    class="am-multi-select"
+    ref="amSelectRef"
+    v-model="localModelValue"
+    v-bind="{ ...$props, ...$attrs }"
+    multiple
+    :automatic-dropdown="props.automaticDropdown"
+    :popper-class="`am-multi-select-popper`"
+    :class="{
       'has-default-tag': props.defaultTag && (!localModelValue || localModelValue.length === 0),
       'not-closable-tags': !props.closableTags
-    }">
+    }"
+  >
     <template v-if="!!useSlots()['header']" #header>
       <div class="am-multi-select__header">
         <slot name="header" />
@@ -11,9 +19,16 @@
     </template>
 
     <slot v-if="$slots.default" />
-    <AmMultipleSelectOption v-else v-for="option in props.options" :model-value="localModelValue"
-      :value-key="props.valueKey" :key="option.value" :option="option" :disabledValues="props.disabledValues"
-      @update:model-value="handleOptionUpdate" />
+    <AmMultipleSelectOption
+      v-else
+      v-for="option in props.options"
+      :model-value="localModelValue"
+      :value-key="props.valueKey"
+      :key="option.value"
+      :option="option"
+      :disabledValues="props.disabledValues"
+      @update:model-value="handleOptionUpdate"
+    />
   </AmSelect>
 </template>
 
@@ -185,7 +200,6 @@ defineExpose({
 // Multi Select
 .am-multi-select {
   &.el-select.am-select {
-
     // Selected items
     .el-select__wrapper {
       gap: 24px;
@@ -217,7 +231,6 @@ defineExpose({
     .el-tag {
       padding-right: 8px;
     }
-
     .el-tag__close {
       display: none;
     }
@@ -227,7 +240,6 @@ defineExpose({
 .am-multi-select-popper {
   &.el-select-dropdown {
     @include scrollbar();
-
     // Wrapper
     .el-select-dropdown__wrap {
       @include scrollbar();
@@ -271,7 +283,6 @@ defineExpose({
       &__subtitle {
         color: var(--map-base-yankees-text--1);
         font-size: 14px;
-
         @include tablet-and-up {
           font-size: 12px;
         }
@@ -309,7 +320,6 @@ defineExpose({
 
       // Collapse Button
       &__collapse-button {
-
         // Icon
         .am-icon {
           @include transition();
@@ -328,7 +338,7 @@ defineExpose({
     }
 
     // Standalone items (direct children of dropdown, not inside .am-multi-select__children)
-    .el-scrollbar__view>.am-multi-select__children__items__child {
+    .el-scrollbar__view > .am-multi-select__children__items__child {
       border-radius: 0px !important;
     }
 
