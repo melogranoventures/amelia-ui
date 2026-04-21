@@ -11,6 +11,7 @@
       'has-default-tag': props.defaultTag && (!localModelValue || localModelValue.length === 0),
       'not-closable-tags': !props.closableTags
     }"
+    :clearable="props.clearable && localModelValue?.length > 0"
   >
     <template v-if="!!useSlots()['header']" #header>
       <div class="am-multi-select__header">
@@ -137,13 +138,6 @@ const setDefaultTag = () => {
 
       // Add has-value class to the select element
       selectElement.classList.add('has-value')
-
-      // Fix the input wrapper width so it doesn't take space
-      if (inputWrapperElement) {
-        inputWrapperElement.style.width = '0'
-        inputWrapperElement.style.minWidth = '0'
-        inputWrapperElement.style.flex = '0 0 auto'
-      }
 
       // Update the form item state
       updateFormItemState()
