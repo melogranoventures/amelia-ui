@@ -11,6 +11,7 @@
       'has-default-tag': props.defaultTag && (!localModelValue || localModelValue.length === 0),
       'not-closable-tags': !props.closableTags
     }"
+    :clearable="props.clearable && localModelValue?.length > 0"
   >
     <template v-if="!!useSlots()['header']" #header>
       <div class="am-multi-select__header">
