@@ -160,7 +160,12 @@
               class="am-table__body"
               :class="[props.gapBetweenRows ? `am-gap-${props.gapBetweenRows}` : '']"
             >
-              <AmSkeletonItem v-for="n in 6" :key="n" style="height: 56px" class="am-my-4" />
+              <AmSkeletonItem
+                v-for="n in props.skeletonRows"
+                :key="n"
+                style="height: 56px"
+                class="am-my-4"
+              />
             </div>
           </template>
           <template #default>
@@ -315,6 +320,7 @@ interface TableColumn {
 interface Props {
   data: TableRowData[] | unknown | null
   isLoading?: boolean
+  skeletonRows?: number
   isBulkDeleteLoading?: boolean
   groupBy?: string
   isWithRowBorder?: boolean
@@ -333,6 +339,7 @@ const t = inject<(key: string, ...args: unknown[]) => string>('$t', (key: string
 
 const props = withDefaults(defineProps<Props>(), {
   isLoading: false,
+  skeletonRows: 6,
   isBulkDeleteLoading: false,
   isWithRowBorder: false,
   rowClassName: '',
@@ -444,7 +451,7 @@ const calculatedBeforeHeight = computed(() => {
 
   if (!props.groupBy || props.isLoading) {
     const numberOfRows = props.isLoading
-      ? 10
+      ? props.skeletonRows
       : groupedData.value.reduce((total, group) => total + group.rows.length, 0)
     const height = headerHeight + gap + numberOfRows * rowHeight + numberOfRows * gapBetweenRows - 4
     return `${height}px`
