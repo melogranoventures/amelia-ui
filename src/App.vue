@@ -42,6 +42,7 @@
 import { nextTick, ref, onBeforeMount } from 'vue'
 import AmDatePicker from '@/components/datepicker/AmDatePicker.vue'
 import AmAvatarUpload from './components/avatar-upload/AmAvatarUpload.vue'
+import AmIcon from './components/icon/AmIcon.vue'
 
 const defaultCountry = ref('FR')
 const isRtl = ref(false)
