@@ -101,7 +101,6 @@ const examplePhoneNumber = computed(() => {
   return ''
 })
 
-
 const onCountryChanged = (country: { iso2: string }) => {
   selectedCountryCode.value = country.iso2
   manuallySelectedCountry.value = country.iso2

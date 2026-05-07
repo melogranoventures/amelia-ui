@@ -371,7 +371,7 @@ defineExpose({
                 box-sizing: border-box;
                 flex: 1;
                 text-overflow: ellipsis;
-                overflow: hidden; 
+                overflow: hidden;
                 white-space: nowrap;
 
                 // RTL

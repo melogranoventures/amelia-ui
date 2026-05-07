@@ -11,12 +11,12 @@
     <div class="customize-icon-grid am-flex am-flex-direction-column"></div>
 
     <div style="width: 350px">
-      <div class="am-flex am-flex-direction-column am-p-16" :style="{ backgroundColor: 'var(--theme-main-danube-o5-solid)' }">
+      <div
+        class="am-flex am-flex-direction-column am-p-16"
+        :style="{ backgroundColor: 'var(--theme-main-danube-o5-solid)' }"
+      >
         <AmFormItem label="Select Country">
-          <AmPhoneInput
-            v-model="defaultCountry"
-            :default-country="defaultCountry"
-          />
+          <AmPhoneInput v-model="defaultCountry" :default-country="defaultCountry" />
         </AmFormItem>
       </div>
     </div>
@@ -28,12 +28,20 @@
       format="MMM D, YYYY"
       value-format="YYYY-MM-DD"
     ></AmDatePicker>
+
+    <AmAvatarUpload
+      image-src="https://placehold.co/600x400"
+      size="l"
+      @delete="handleDelete"
+      @replace="handleReplace"
+    />
   </div>
 </template>
 
 <script setup lang="ts">
 import { nextTick, ref, onBeforeMount } from 'vue'
 import AmDatePicker from '@/components/datepicker/AmDatePicker.vue'
+import AmAvatarUpload from './components/avatar-upload/AmAvatarUpload.vue'
 
 const defaultCountry = ref('FR')
 const isRtl = ref(false)
@@ -67,6 +75,14 @@ const toggleTheme = () => {
       globalThis.document?.body.classList.remove('am-theme-dark')
     }
   })
+}
+
+const handleDelete = () => {
+  console.log('Avatar deleted')
+}
+
+const handleReplace = () => {
+  console.log('Avatar replaced')
 }
 
 onBeforeMount(() => {
