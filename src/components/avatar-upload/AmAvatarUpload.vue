@@ -145,7 +145,7 @@ const replaceFile = () => {
       background: var(--theme-ground-level-1-foreground);
       position: absolute;
       bottom: 0;
-      right: 0;
+      @include flipProperty('right', 'left', 0);
 
       // Transition
       .am-button-action__transition {
