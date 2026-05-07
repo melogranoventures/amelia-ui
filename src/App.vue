@@ -21,6 +21,8 @@
       </div>
     </div>
 
+    <AmIcon name="pse" category="flags" />
+
     <AmDatePicker
       v-model="datePickerValue"
       class="amd-date-filter"
