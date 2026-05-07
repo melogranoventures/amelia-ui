@@ -20,7 +20,7 @@ const utilDirection = () => {
 
   return {
     getDirection,
-    getDirectionAttr,
+    getDirectionAttr
   }
 }
 

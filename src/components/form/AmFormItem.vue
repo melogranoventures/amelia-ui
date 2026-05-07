@@ -48,7 +48,12 @@
         </div>
       </template>
       <slot />
-      <div v-if="showTranslate" ref="formItemTranslate" class="am-form-item__translate" @click="onClickTranslate">
+      <div
+        v-if="showTranslate"
+        ref="formItemTranslate"
+        class="am-form-item__translate"
+        @click="onClickTranslate"
+      >
         <AmIcon name="globe" color="var(--map-base-danube-symbol-1)" size="xxs" />
         <span class="medium-12">{{ t('translate') }}</span>
       </div>
@@ -690,9 +695,13 @@ watch(
   }
 )
 
-watch([hasValue, isFormItemActive], () => {
-  adjustLabelWidth()
-}, { immediate: true })
+watch(
+  [hasValue, isFormItemActive],
+  () => {
+    adjustLabelWidth()
+  },
+  { immediate: true }
+)
 
 defineExpose({
   updateHasValue

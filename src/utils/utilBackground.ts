@@ -172,9 +172,7 @@ const usePopperBackground = (
  * @param componentElement - The DOM element to analyze
  * @returns The CSS variable string or computed color for the matching background
  */
-const getMatchingLevelBackground = (
-  componentElement: globalThis.Element | null
-): string => {
+const getMatchingLevelBackground = (componentElement: globalThis.Element | null): string => {
   if (!componentElement) {
     return 'var(--theme-ground-level-1-foreground)'
   }

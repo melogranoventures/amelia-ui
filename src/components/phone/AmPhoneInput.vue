@@ -93,8 +93,8 @@ const examplePhoneNumber = computed(() => {
     console.warn(`No example available for country: ${selectedCountryCode.value}`);
   }
 
-  return "";
-});
+  return ''
+})
 
 const onCountryChanged = (country: { iso2: string }) => {
   selectedCountryCode.value = country.iso2;
