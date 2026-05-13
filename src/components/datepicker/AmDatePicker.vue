@@ -8,7 +8,8 @@
           'has-value': Array.isArray(localModelValue)
             ? localModelValue.length > 0
             : localModelValue,
-          'is-clearable': props.clearable
+          'is-clearable': props.clearable && !props.disabled,
+          'is-disabled': props.disabled
         }"
         ref="elDatePickerRef"
         v-bind="{ ...$props, ...$attrs }"
@@ -142,7 +143,7 @@ const localModelValue = computed({
 })
 
 const prefixIconColorWhenActiveComputed = computed(() => {
-  return props.prefixIconColorWhenActive || props.prefixIconColor
+  return props.disabled ? 'var(--el-text-color-placeholder)' : props.prefixIconColorWhenActive || props.prefixIconColor
 })
 
 onMounted(() => {})
@@ -167,6 +168,13 @@ defineExpose({
     &.el-input {
       width: 100%;
       height: 40px;
+    }
+
+    // Disabled
+    &.is-disabled {
+      .el-icon, input, .el-range-input, .el-range-separator {
+        color: var(--el-text-color-placeholder);
+      }
     }
   }
 
