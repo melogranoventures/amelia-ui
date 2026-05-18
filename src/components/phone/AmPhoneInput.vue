@@ -31,6 +31,7 @@
 </template>
 
 <script setup lang="ts">
+// @ts-expect-error - vue-tel-input types are incorrect, it exports VueTelInput as named export at runtime
 import { VueTelInput } from 'vue-tel-input'
 import {
   computed,
