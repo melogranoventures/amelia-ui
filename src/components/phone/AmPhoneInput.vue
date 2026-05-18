@@ -2,15 +2,13 @@
   <div ref="phoneInputRef" class="am-phone-input">
     <VueTelInput
       ref="vueTelRef"
-      :key="actualDefaultCountry"
       v-model="localModelValue"
-      :input-options="{
-        placeholder: examplePhoneNumber
-      }"
+      :input-options="telInputOptions"
       :default-country="actualDefaultCountry"
       :ignored-countries="['AC', 'MF', 'CX', 'KN', 'WF', 'SH', 'PM', 'IO', 'CC', 'SJ', 'EH']"
       mode="national"
       :valid-characters-only="true"
+      :auto-format="false"
       @focus="onInputFocus"
       @blur="onInputBlur"
       @country-changed="onCountryChanged"
@@ -33,9 +31,17 @@
 </template>
 
 <script setup lang="ts">
-// @ts-expect-error - vue-tel-input types are incorrect, it exports VueTelInput as named export at runtime
 import { VueTelInput } from 'vue-tel-input'
-import { computed, ref, nextTick, createApp, onUnmounted, onBeforeMount } from 'vue'
+import {
+  computed,
+  ref,
+  nextTick,
+  createApp,
+  onUnmounted,
+  onBeforeMount,
+  shallowRef,
+  watch
+} from 'vue'
 import { parsePhoneNumberFromString, getExampleNumber, type CountryCode } from 'libphonenumber-js'
 import examples from 'libphonenumber-js/mobile/examples'
 import AmIcon from '../icon/AmIcon.vue'
@@ -63,10 +69,21 @@ const detectedCountryFromValue = ref<string>('')
 
 const dynamicPopperBackground = usePopperBackground(phoneInputRef)
 
-// Use detected country from existing phone value, otherwise fall back to prop
+const isIsoCountryCode = (value: string | undefined) =>
+  Boolean(value && /^[A-Z]{2}$/i.test(value))
+
+// Use detected country from existing phone value, otherwise fall back to prop (ISO codes only)
 const actualDefaultCountry = computed(() => {
-  return detectedCountryFromValue.value || props.defaultCountry
+  if (isIsoCountryCode(detectedCountryFromValue.value)) {
+    return detectedCountryFromValue.value!.toUpperCase()
+  }
+  if (isIsoCountryCode(props.defaultCountry)) {
+    return props.defaultCountry!.toUpperCase()
+  }
+  return ''
 })
+
+const telInputOptions = shallowRef({ placeholder: '' })
 
 const localModelValue = computed({
   get() {
@@ -92,13 +109,29 @@ const examplePhoneNumber = computed(() => {
   try {
     const exampleNumber = getExampleNumber(selectedCountryCode.value as CountryCode, examples)
     if (exampleNumber) {
-      return exampleNumber.formatNational()
+      return exampleNumber.nationalNumber
     }
   } catch {
     console.warn(`No example available for country: ${selectedCountryCode.value}`)
   }
 
   return ''
+})
+
+watch(
+  examplePhoneNumber,
+  (placeholder) => {
+    if (!isInputFocused.value) {
+      telInputOptions.value.placeholder = placeholder
+    }
+  },
+  { immediate: true }
+)
+
+watch(isInputFocused, (focused) => {
+  if (!focused) {
+    telInputOptions.value.placeholder = examplePhoneNumber.value
+  }
 })
 
 const onCountryChanged = (country: { iso2: string }) => {
@@ -127,6 +160,16 @@ const onInputFocus = () => {
 
 const onInputBlur = () => {
   isInputFocused.value = false
+
+  const country = selectedCountryCode.value
+
+  if (country && internalValue.value.startsWith('0')) {
+    const parsed = parsePhoneNumberFromString(internalValue.value, country as CountryCode)
+
+    if (parsed?.nationalNumber && internalValue.value !== parsed.nationalNumber) {
+      internalValue.value = parsed.nationalNumber
+    }
+  }
 }
 
 const onInput = (
@@ -237,11 +280,9 @@ const convertInternationalToNational = (internationalNumber: string) => {
     const phoneNumber = parsePhoneNumberFromString(internationalNumber)
 
     if (phoneNumber && phoneNumber.country) {
-      const nationalFormatted = phoneNumber.format('NATIONAL')
-
       return {
-        nationalFormatted,
-        countryCode: phoneNumber.country
+        nationalFormatted: phoneNumber.nationalNumber,
+        countryCode: phoneNumber.country,
       }
     }
   } catch (error) {
