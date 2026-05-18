@@ -15,8 +15,8 @@
         class="am-flex am-flex-direction-column am-p-16"
         :style="{ backgroundColor: 'var(--theme-main-danube-o5-solid)' }"
       >
-        <AmFormItem label="Select Country">
-          <AmPhoneInput v-model="defaultCountry" :default-country="defaultCountry" />
+        <AmFormItem label="Phone">
+          <AmPhoneInput v-model="phoneNumber" :default-country="defaultCountry" />
         </AmFormItem>
       </div>
     </div>
@@ -44,7 +44,8 @@ import AmDatePicker from '@/components/datepicker/AmDatePicker.vue'
 import AmAvatarUpload from './components/avatar-upload/AmAvatarUpload.vue'
 import AmIcon from './components/icon/AmIcon.vue'
 
-const defaultCountry = ref('FR')
+const defaultCountry = ref('DE')
+const phoneNumber = ref<string | null>(null)
 const isRtl = ref(false)
 const isDark = ref(true)
 
