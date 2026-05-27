@@ -969,6 +969,7 @@ import IntegrationsWhatsapp from '@/assets/icons/integrations/whatsapp.svg?compo
 import IntegrationsPhpmailer from '@/assets/icons/integrations/phpmailer.svg?component'
 import IntegrationsMailgun from '@/assets/icons/integrations/mailgun.svg?component'
 import IntegrationsMailchimp from '@/assets/icons/integrations/mailchimp.svg?component'
+import IntegrationsIvy from '@/assets/icons/integrations/ivy.svg?component'
 
 // Customize Icons
 import CustomizeBackground1 from '@/assets/icons/customize/background-1.svg?component'
@@ -1010,7 +1011,8 @@ export default {
     smtp: IntegrationsSmtp,
     taxes: IntegrationsTaxes,
     timezone: IntegrationsTimezone,
-    webhooks: IntegrationsWebhooks
+    webhooks: IntegrationsWebhooks,
+    ivy: IntegrationsIvy
   },
   'integrations-keep-colors': {
     apple: IntegrationsApple,
