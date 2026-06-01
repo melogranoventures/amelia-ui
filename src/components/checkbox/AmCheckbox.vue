@@ -250,6 +250,11 @@ $el: '.el-checkbox';
         &:before {
           display: none;
         }
+
+        // Disabled
+        &:disabled {
+          opacity: 0;
+        }
       }
     }
   }
