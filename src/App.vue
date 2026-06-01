@@ -29,6 +29,28 @@
         <AmTableColumn width="100" label="Actions" prop="actions" />
       </AmTable>
     </div>
+
+    <AmDatePicker
+      v-model="datePickerValue"
+      class="amd-date-filter"
+      type="daterange"
+      format="MMM D, YYYY"
+      value-format="YYYY-MM-DD"
+    ></AmDatePicker>
+
+    <AmAvatarUpload
+      image-src="https://placehold.co/600x400"
+      size="l"
+      @delete="handleDelete"
+      @replace="handleReplace"
+    />
+
+    <div class="am-flex am-flex-wrap-wrap am-gap-8 am-mt-48" style="width: 350px">
+      <AmButtonQuickLink foldable>Quick Lin fdafdsafdas fdsafdsafdsak</AmButtonQuickLink>
+      <AmButtonQuickLink foldable
+        >jkfhdajfda fdaksjfdlajfdjas fdsafdafdsafdsa fdsafdsa fdafdasfdsafdasfdas</AmButtonQuickLink
+      >
+    </div>
   </div>
 </template>
 
