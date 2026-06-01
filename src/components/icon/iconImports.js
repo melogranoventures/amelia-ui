@@ -1011,8 +1011,7 @@ export default {
     smtp: IntegrationsSmtp,
     taxes: IntegrationsTaxes,
     timezone: IntegrationsTimezone,
-    webhooks: IntegrationsWebhooks,
-    ivy: IntegrationsIvy
+    webhooks: IntegrationsWebhooks
   },
   'integrations-keep-colors': {
     apple: IntegrationsApple,
@@ -1027,7 +1026,8 @@ export default {
     whatsapp: IntegrationsWhatsapp,
     phpmailer: IntegrationsPhpmailer,
     mailgun: IntegrationsMailgun,
-    mailchimp: IntegrationsMailchimp
+    mailchimp: IntegrationsMailchimp,
+    ivy: IntegrationsIvy
   },
   global: {
     fill: {

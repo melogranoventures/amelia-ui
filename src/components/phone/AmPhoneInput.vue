@@ -70,8 +70,7 @@ const detectedCountryFromValue = ref<string>('')
 
 const dynamicPopperBackground = usePopperBackground(phoneInputRef)
 
-const isIsoCountryCode = (value: string | undefined) =>
-  Boolean(value && /^[A-Z]{2}$/i.test(value))
+const isIsoCountryCode = (value: string | undefined) => Boolean(value && /^[A-Z]{2}$/i.test(value))
 
 // Use detected country from existing phone value, otherwise fall back to prop (ISO codes only)
 const actualDefaultCountry = computed(() => {
@@ -283,7 +282,7 @@ const convertInternationalToNational = (internationalNumber: string) => {
     if (phoneNumber && phoneNumber.country) {
       return {
         nationalFormatted: phoneNumber.nationalNumber,
-        countryCode: phoneNumber.country,
+        countryCode: phoneNumber.country
       }
     }
   } catch (error) {
