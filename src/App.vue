@@ -35,6 +35,13 @@
       @delete="handleDelete"
       @replace="handleReplace"
     />
+
+    <div class="am-flex am-flex-wrap-wrap am-gap-8 am-mt-48" style="width: 350px">
+      <AmButtonQuickLink foldable>Quick Lin fdafdsafdas fdsafdsafdsak</AmButtonQuickLink>
+      <AmButtonQuickLink foldable
+        >jkfhdajfda fdaksjfdlajfdjas fdsafdafdsafdsa fdsafdsa fdafdasfdsafdasfdas</AmButtonQuickLink
+      >
+    </div>
   </div>
 </template>
 

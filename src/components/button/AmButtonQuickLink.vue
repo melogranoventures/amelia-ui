@@ -1,6 +1,13 @@
 <template>
-  <div ref="badge" class="am-button-quick-link medium-12">
-    <div class="am-button-quick-link__content">
+  <div
+    ref="badge"
+    class="am-button-quick-link medium-12"
+    :class="{ 'am-button-quick-link--foldable': props.foldable }"
+  >
+    <div
+      class="am-button-quick-link__content"
+      :class="{ 'am-button-quick-link__content--foldable': props.foldable }"
+    >
       <slot />
     </div>
     <AmIcon
@@ -12,6 +19,16 @@
     />
   </div>
 </template>
+
+<script setup lang="ts">
+interface Props {
+  foldable?: boolean
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  foldable: false
+})
+</script>
 
 <style lang="scss">
 // Button Quick Link
@@ -30,11 +47,29 @@
   gap: 4px;
   cursor: pointer;
 
+  // Foldable
+  &--foldable {
+    flex-shrink: 1;
+    white-space: normal;
+    height: auto;
+  }
+
   // Content
   &__content {
     text-overflow: ellipsis;
     overflow: hidden;
     display: flex;
+
+    // Foldable
+    &--foldable {
+      flex-wrap: wrap;
+      text-overflow: unset;
+      overflow: visible;
+      word-break: break-word;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+      padding: 6px 0;
+    }
   }
 
   // Hover
