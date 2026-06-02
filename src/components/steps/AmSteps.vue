@@ -45,7 +45,10 @@ const localActive = computed({
 })
 
 const filteredProps = computed(() => {
-  const { fullWidth, variant, ...rest } = props
+  const rest = { ...props }
+  delete rest.fullWidth
+  delete rest.variant
+
   return rest
 })
 </script>

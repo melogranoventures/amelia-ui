@@ -207,7 +207,7 @@ const getMatchingLevelBackground = (componentElement: globalThis.Element | null)
         // It's a non-transparent background that's not a theme level color — return as-is
         return bgColor
       }
-    } catch (error) {
+    } catch {
       break
     }
 

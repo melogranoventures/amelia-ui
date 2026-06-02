@@ -706,7 +706,7 @@ const getColumnStyle = (column: TableColumn, index: number, row?: TableRow) => {
     scroll: '86px'
   }
 
-  let baseStyle: Record<string, string | number> = {}
+  let baseStyle: Record<string, string | number>
 
   // Apply specific widths for selection and scroll columns
   if (column.type === 'selection') {

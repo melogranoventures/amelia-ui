@@ -58,10 +58,7 @@
 import { nextTick, ref, onBeforeMount } from "vue";
 import AmDatePicker from "@/components/datepicker/AmDatePicker.vue";
 import AmAvatarUpload from "./components/avatar-upload/AmAvatarUpload.vue";
-import AmIcon from "./components/icon/AmIcon.vue";
 
-const defaultCountry = ref("DE");
-const phoneNumber = ref<string | null>(null);
 const isRtl = ref(false);
 const isDark = ref(true);
 const tableData = ref([
@@ -137,14 +134,6 @@ const toggleRtl = () => {
     isRtl.value = true;
   }
 };
-const countries = [
-  { code: "US", name: "United States" },
-  { code: "CA", name: "Canada" },
-  { code: "GB", name: "United Kingdom" },
-  { code: "FR", name: "France" },
-  { code: "DE", name: "Germany" },
-];
-
 const toggleTheme = () => {
   isDark.value = !isDark.value;
   nextTick(() => {

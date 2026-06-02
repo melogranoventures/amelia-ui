@@ -278,16 +278,16 @@ $type-ghost: '.am-button-action__type__ghost';
     $text-color: list.nth($colors, 2);
     $border-focus-color: list.nth($colors, 3);
     $hover-fill-fill: list.nth($colors, 4);
-    $hover-fill-border-ghost: if(
-      list.length($colors) >= 5,
-      list.nth($colors, 5),
-      list.nth($colors, 4)
-    );
-    $text-color-border-ghost: if(
-      list.length($colors) >= 6,
-      list.nth($colors, 6),
-      list.nth($colors, 2)
-    );
+    $hover-fill-border-ghost: list.nth($colors, 4);
+    $text-color-border-ghost: list.nth($colors, 2);
+
+    @if list.length($colors) >= 5 {
+      $hover-fill-border-ghost: list.nth($colors, 5);
+    }
+
+    @if list.length($colors) >= 6 {
+      $text-color-border-ghost: list.nth($colors, 6);
+    }
 
     // Priority
     &__priority__#{$priority} {

@@ -347,7 +347,7 @@ const updateFormItemActiveState = () => {
       }
 
       const formItemType = getFormItemType()
-      let isFocused = false
+      let isFocused: boolean
 
       // Check if any element within the form item has focus
       const activeElement = document.activeElement
@@ -602,11 +602,11 @@ const onLabelClick = () => {
     props.inputRef.focus()
   } else {
     // Fallback: try to focus input directly if no inputRef is provided
-    const input = formItem.value?.querySelector(
+    const input = formItem.value?.querySelector<HTMLElement>(
       '.el-input__inner, .el-textarea__inner, .vti__input'
     )
-    if (input && 'focus' in input && typeof (input as any).focus === 'function') {
-      ;(input as any).focus()
+    if (input) {
+      input.focus()
     }
   }
 }
