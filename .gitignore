@@ -20,3 +20,6 @@ Thumbs.db
 # Storybook
 *storybook.log
 storybook-static/
+
+# Keep npm auth secrets out of git
+.npmrc
