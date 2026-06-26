@@ -35,7 +35,7 @@
 import { AmIcon } from '@/index'
 import { computed, h, inject, nextTick, onMounted, ref, shallowRef } from 'vue'
 import { usePopperBackground } from '@/utils/utilBackground'
-import { dayjs } from 'element-plus'
+import dayjs from 'dayjs'
 import updateLocale from 'dayjs/plugin/updateLocale'
 import localeMap from '@/assets/languages/localeMap'
 

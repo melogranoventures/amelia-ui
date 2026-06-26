@@ -8,11 +8,11 @@
     "url": "https://bitbucket.org/tmsplugins/amelia-ui/"
   },
   "main": "./dist/amelia-booking-ui.es.js",
-  "types": "./dist/types/index.d.ts",
+  "types": "./dist/index.d.ts",
   "module": "./dist/amelia-booking-ui.es.js",
   "exports": {
     ".": {
-      "types": "./dist/types/index.d.ts",
+      "types": "./dist/index.d.ts",
       "default": "./dist/amelia-booking-ui.es.js"
     },
     "./dist/amelia-booking-ui.css": "./dist/amelia-booking-ui.css"
@@ -57,6 +57,7 @@
     "@tiptap/extension-underline": "^3.4.4",
     "@tiptap/vue-3": "^3.4.4",
     "@vueuse/core": "^14.0.0",
+    "dayjs": "^1.11.21",
     "element-plus": "^2.8.0",
     "v-money3": "^3.24.1",
     "vue": "^3.4.27",

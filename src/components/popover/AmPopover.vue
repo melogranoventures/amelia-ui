@@ -30,7 +30,7 @@
 
 <script setup lang="ts">
 import { ref, type Ref, computed, useSlots } from 'vue'
-import { ElPopover } from 'element-plus'
+import { ElPopover } from 'element-plus/es/components/popover/index.mjs'
 import AmScrollbar from '../scrollbar/AmScrollbar.vue'
 import { usePopperBackground } from '@/utils/utilBackground'
 
