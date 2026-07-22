@@ -319,6 +319,10 @@ defineExpose({
       }
     }
 
+    .ProseMirror {
+      word-wrap: anywhere;
+    }
+
     img {
       height: auto;
       max-width: 100%;
