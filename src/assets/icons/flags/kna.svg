@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+  <g clip-path="url(#clip0_kna)">
+    <g clip-path="url(#clip1_kna)">
+      <path fill="#A14242" d="M-12 0h48v24h-48z"/>
+      <g clip-path="url(#clip2_kna)">
+        <path fill="#009739" d="M-6.5 24V0h36l-36 24Z"/>
+        <path fill="#C8102E" d="M29.5 0v24h-36l36-24Z"/>
+        <mask
+          id="mask0_kna"
+          width="37"
+          height="24"
+          x="-7"
+          y="0"
+          maskUnits="userSpaceOnUse"
+          style="mask-type:luminance"
+        >
+          <path fill="#fff" d="M-6.5 0h36v24h-36V0Z"/>
+        </mask>
+        <g mask="url(#mask0_kna)">
+          <path stroke="#FFCD00" stroke-width="10.08" d="m-6.5 24 36-24"/>
+          <path stroke="#000" stroke-width="7.2" d="m-6.5 24 36-24"/>
+        </g>
+        <path fill="#fff" d="m2.891 14.087 5.015 3.962-6.386-.258 5.318-3.545L4.62 20.24l-1.73-6.153Zm13.846-9.231 5.015 3.962-6.386-.258 5.318-3.545-2.218 5.994-1.729-6.153Z"/>
+      </g>
+    </g>
+  </g>
+  <defs>
+    <clipPath id="clip0_kna">
+      <rect width="24" height="24" fill="#fff" rx="12"/>
+    </clipPath>
+    <clipPath id="clip1_kna">
+      <path fill="#fff" d="M-12 0h48v24h-48z"/>
+    </clipPath>
+    <clipPath id="clip2_kna">
+      <path fill="#fff" d="M-6.5 0h36v24h-36z"/>
+    </clipPath>
+  </defs>
+</svg>

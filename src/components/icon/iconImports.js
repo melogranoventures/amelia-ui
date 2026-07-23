@@ -817,6 +817,7 @@ import FlagsKen from '@/assets/icons/flags/ken.svg?component'
 import FlagsKgz from '@/assets/icons/flags/kgz.svg?component'
 import FlagsKhm from '@/assets/icons/flags/khm.svg?component'
 import FlagsKir from '@/assets/icons/flags/kir.svg?component'
+import FlagsKna from '@/assets/icons/flags/kna.svg?component'
 import FlagsKor from '@/assets/icons/flags/kor.svg?component'
 import FlagsKwt from '@/assets/icons/flags/kwt.svg?component'
 import FlagsLao from '@/assets/icons/flags/lao.svg?component'
@@ -1852,6 +1853,7 @@ export default {
     kgz: FlagsKgz,
     khm: FlagsKhm,
     kir: FlagsKir,
+    kna: FlagsKna,
     kor: FlagsKor,
     kwt: FlagsKwt,
     lao: FlagsLao,

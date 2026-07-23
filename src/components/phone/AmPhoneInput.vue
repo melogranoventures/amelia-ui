@@ -5,7 +5,7 @@
       v-model="localModelValue"
       :input-options="telInputOptions"
       :default-country="actualDefaultCountry"
-      :ignored-countries="['AC', 'MF', 'CX', 'KN', 'WF', 'SH', 'PM', 'IO', 'CC', 'SJ', 'EH']"
+      :ignored-countries="['AC', 'MF', 'CX', 'WF', 'SH', 'PM', 'IO', 'CC', 'SJ']"
       mode="national"
       :valid-characters-only="true"
       :auto-format="false"
