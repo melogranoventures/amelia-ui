@@ -7,7 +7,7 @@
       {
         'is-clearable': showClearButton,
         'is-open': isOpen,
-        'has-value': Array.isArray(localModelValue) ? localModelValue.length > 0 : localModelValue,
+        'has-value': isWithValue && !isAllSelected,
         'is-disabled': props.disabled,
         'is-icon-only': props.showOnlyIconOnMobile,
         'is-full-width': props.isFullWidth
@@ -21,7 +21,7 @@
       icon-start="sort"
       :type="props.type"
       priority="secondary"
-      :active="isWithValue"
+      :active="isWithValue && !isAllSelected"
       @click="!props.disabled ? openFilterOptions(isMobile) : undefined"
     />
     <!-- /Button Mobile With Hide Icon -->
@@ -47,13 +47,13 @@
       <!-- /Icon -->
 
       <!-- Placeholder -->
-      <span v-if="!isWithValue" class="am-filter__button__placeholder">
-        {{ props.placeholder }}
+      <span v-if="!isWithValue || isAllSelected" class="am-filter__button__placeholder">
+        {{ isAllSelected ? props.allSelectedLabel : props.placeholder }}
       </span>
       <!-- /Placeholder -->
 
       <!-- Tags -->
-      <template v-if="isWithValue">
+      <template v-if="isWithValue && !isAllSelected">
         <div class="am-filter__button__tag am-filter__button__tag--with-label">
           <span class="am-text-cut">{{ getTags() }}</span>
         </div>
@@ -200,6 +200,7 @@ interface Props {
   searchable?: boolean
   disabled?: boolean
   placeholder?: string
+  allSelectedLabel?: string
   options?: Array<{
     value: string | number
     label: string
@@ -268,6 +269,17 @@ const isWithValue = computed((): boolean => {
   const value = localModelValue.value
 
   return Array.isArray(value) ? value.length > 0 : !!value
+})
+
+const isAllSelected = computed((): boolean => {
+  const value = localModelValue.value
+  if (!props.allSelectedLabel || !Array.isArray(value)) return false
+
+  const optionValues = (props.options ?? []).flatMap((option) =>
+    option.children ? option.children.map((child) => child.value) : [option.value]
+  )
+
+  return optionValues.length > 0 && optionValues.every((optionValue) => value.includes(optionValue))
 })
 
 const tempModelValue = ref(localModelValue.value)

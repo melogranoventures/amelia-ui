@@ -1,10 +1,15 @@
 import { ElMessage } from 'element-plus/es/components/message/index.mjs'
+import type { MessageHandler, MessageOptions } from 'element-plus'
 import 'element-plus/es/components/message/style/css'
 import { h } from 'vue'
 import AmIcon from '@/components/icon/AmIcon.vue'
 
-const AmMessage = (options) => {
-  const getIconColor = (type: 'success' | 'warning' | 'info' | 'error') => {
+type AmMessageOptions = Omit<MessageOptions, 'message'> & { message: unknown }
+
+const AmMessage = (options: AmMessageOptions): MessageHandler => {
+  type MessageType = NonNullable<MessageOptions['type']>
+
+  const getIconColor = (type: MessageType) => {
     if (type === 'success') {
       return 'var(--map-status-success-symbol-1)'
     }
@@ -20,7 +25,7 @@ const AmMessage = (options) => {
     return 'var(--map-status-info-symbol-1)'
   }
 
-  const getIconName = (type: 'success' | 'warning' | 'info' | 'error') => {
+  const getIconName = (type: MessageType) => {
     if (type === 'success') {
       return 'check-circle'
     }
@@ -47,7 +52,7 @@ const AmMessage = (options) => {
   }
   const mergedOptions = { ...options, ...additionalOptions }
 
-  ElMessage(mergedOptions)
+  return ElMessage(mergedOptions as MessageOptions)
 }
 
 export default AmMessage

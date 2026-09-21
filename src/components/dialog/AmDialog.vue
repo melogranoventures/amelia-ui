@@ -133,7 +133,7 @@ const calculateDialogHeight = () => {
     box-shadow: var(--shadow-500);
     position: absolute;
     bottom: 0;
-    border-radius: 28px 28px 0 0;
+    border-radius: 16px 16px 0 0;
     min-width: 100%;
     overflow: hidden;
 
@@ -151,7 +151,7 @@ const calculateDialogHeight = () => {
     @include tablet-and-up {
       max-height: unset;
       margin: 92px auto 60px;
-      border-radius: 12px;
+      border-radius: 16px;
       position: relative;
       min-width: unset;
       padding: 24px 16px 0;
@@ -181,7 +181,7 @@ const calculateDialogHeight = () => {
 
       // Drag Handle
       &__drag-handle {
-        width: 32px;
+        width: 48px;
         height: 4px;
         border-radius: 100px;
         opacity: 0.4;
@@ -270,7 +270,7 @@ const calculateDialogHeight = () => {
       justify-content: flex-end;
       gap: 12px;
       width: 100%;
-      padding: 12px 16px;
+      padding: 16px;
       border-top: 1px solid var(--map-base-danube-stroke--2);
       margin-top: auto;
       border-radius: 0;
@@ -281,8 +281,8 @@ const calculateDialogHeight = () => {
 
       // Tablet And Up
       @include tablet-and-up {
-        padding: 12px 24px 24px;
-        border-radius: 0 0 12px 12px;
+        padding: 16px;
+        border-radius: 0 0 16px 16px;
         width: calc(100% + 32px);
         @include flipProperty('margin-left', 'margin-right', -16px);
       }

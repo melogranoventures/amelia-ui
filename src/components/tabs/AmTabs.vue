@@ -1,8 +1,13 @@
 <template>
   <ElTabs
     class="am-tabs"
-    :class="{ 'am-card-mode': props.type === 'card', 'am-standard-mode': props.type === '' }"
-    v-bind="{ ...$props, ...$attrs }"
+    :class="{
+      'am-card-mode': props.type === 'card',
+      'am-standard-mode': props.type === '',
+      'am-full-width': props.fullWidth
+    }"
+    v-bind="$attrs"
+    :type="props.type"
   >
     <slot />
   </ElTabs>
@@ -12,9 +17,11 @@
 const props = withDefaults(
   defineProps<{
     type?: 'card' | 'border-card' | ''
+    fullWidth?: boolean
   }>(),
   {
-    type: 'card'
+    type: 'card',
+    fullWidth: false
   }
 )
 </script>
@@ -62,6 +69,58 @@ const props = withDefaults(
         // Hover
         &:hover {
           color: var(--map-brand-primary-symbol-0);
+        }
+      }
+    }
+
+    // Full Width
+    &.am-full-width {
+      overflow: visible;
+
+      .el-tabs__header,
+      .el-tabs__nav-wrap,
+      .el-tabs__nav-scroll,
+      .el-tabs__nav {
+        width: 100%;
+      }
+
+      .el-tabs__header,
+      .el-tabs__nav-wrap,
+      .el-tabs__nav-scroll,
+      .el-tabs__nav {
+        height: 48px;
+      }
+
+      .el-tabs__nav {
+        display: flex;
+        float: none;
+      }
+
+      .el-tabs__active-bar {
+        display: none;
+      }
+
+      .el-tabs__item {
+        position: relative;
+        display: flex;
+        flex: 1;
+        align-items: center;
+        justify-content: center;
+
+        // Active
+        &.is-active {
+          color: var(--map-brand-primary-symbol-0);
+
+          &::after {
+            content: '';
+            position: absolute;
+            right: 18px;
+            bottom: 0;
+            left: 18px;
+            height: 3px;
+            border-radius: 100px 100px 0 0;
+            background: var(--map-brand-primary-fill-0);
+          }
         }
       }
     }

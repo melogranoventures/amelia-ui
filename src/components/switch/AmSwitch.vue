@@ -1,6 +1,9 @@
 <template>
   <div
-    :class="[`am-switch text-position-${props.textPosition}`, { 'is-disabled': props.disabled }]"
+    :class="[
+      `am-switch text-position-${props.textPosition} text-size-${props.textSize}`,
+      { 'is-disabled': props.disabled }
+    ]"
   >
     <ElSwitch
       v-model="localModelValue"
@@ -16,7 +19,7 @@
         <slot name="icon" />
         <div
           v-if="props.title"
-          class="medium-16 am-cursor-pointer"
+          :class="[titleTextClass, 'am-cursor-pointer']"
           @click="
             !props.disabled && [
               emit('update:modelValue', !props.modelValue),
@@ -37,7 +40,10 @@
         </AmTooltip>
       </div>
 
-      <div v-if="props.description" class="am-switch__text-block__description regular-14">
+      <div
+        v-if="props.description"
+        :class="['am-switch__text-block__description', descriptionTextClass]"
+      >
         {{ props.description }}
       </div>
     </div>
@@ -55,11 +61,13 @@ interface Props {
   description?: string
   tooltip?: string
   textPosition?: 'left' | 'right'
+  textSize?: 'default' | 'small'
   disabled?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
   textPosition: 'right',
+  textSize: 'default',
   disabled: false
 })
 
@@ -73,6 +81,14 @@ const localModelValue = computed({
     emit('update:modelValue', value)
   }
 })
+
+const titleTextClass = computed(() =>
+  props.textSize === 'small' ? 'medium-14' : 'medium-16'
+)
+
+const descriptionTextClass = computed(() =>
+  props.textSize === 'small' ? 'regular-12' : 'regular-14'
+)
 </script>
 
 <style lang="scss">
@@ -100,6 +116,13 @@ $el: '.el-switch';
     // Switch Description
     & &__description {
       color: var(--map-base-yankees-text--1);
+    }
+  }
+
+  // Text Size
+  &.text-size-small {
+    .am-switch__text-block__title {
+      min-height: 20px;
     }
   }
 
