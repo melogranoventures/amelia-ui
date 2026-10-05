@@ -176,6 +176,12 @@ defineExpose({
 </script>
 
 <style lang="scss">
+// Shared placeholder token
+.am-input,
+.am-textarea {
+  --el-input-placeholder-color: var(--map-base-yankees-text--1);
+}
+
 // Input
 .am-input {
   // Element Input
