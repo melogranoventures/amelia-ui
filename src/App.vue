@@ -11,37 +11,28 @@
     <div class="customize-icon-grid am-flex am-flex-direction-column"></div>
 
     <div style="width: 350px">
-      <div
-        class="am-flex am-flex-direction-column am-p-16"
-        :style="{ backgroundColor: 'var(--theme-main-danube-o5-solid)' }"
-      >
+      <div class="am-flex am-flex-direction-column am-p-16"
+        :style="{ backgroundColor: 'var(--theme-main-danube-o5-solid)' }">
         <AmFormItem label="Phone">
           <AmPhoneInput v-model="phoneNumber" :default-country="defaultCountry" />
         </AmFormItem>
       </div>
     </div>
 
-    <AmDatePicker
-      v-model="datePickerValue"
-      class="amd-date-filter"
-      type="daterange"
-      format="MMM D, YYYY"
-      value-format="YYYY-MM-DD"
-    ></AmDatePicker>
+    <AmDatePicker v-model="datePickerValue" class="amd-date-filter" type="daterange" format="MMM D, YYYY"
+      value-format="YYYY-MM-DD"></AmDatePicker>
 
-    <AmAvatarUpload
-      image-src="https://placehold.co/600x400"
-      size="l"
-      @delete="handleDelete"
-      @replace="handleReplace"
-    />
+    <AmAvatarUpload image-src="https://placehold.co/600x400" size="l" @delete="handleDelete" @replace="handleReplace" />
 
     <div class="am-flex am-flex-wrap-wrap am-gap-8 am-mt-48" style="width: 350px">
       <AmButtonQuickLink foldable>Quick Lin fdafdsafdas fdsafdsafdsak</AmButtonQuickLink>
-      <AmButtonQuickLink foldable
-        >jkfhdajfda fdaksjfdlajfdjas fdsafdafdsafdsa fdsafdsa fdafdasfdsafdasfdas</AmButtonQuickLink
-      >
+      <AmButtonQuickLink foldable>jkfhdajfda fdaksjfdlajfdjas fdsafdafdsafdsa fdsafdsa fdafdasfdsafdasfdas
+      </AmButtonQuickLink>
     </div>
+    
+    <AmIcon name="divi" category="integrations-keep-colors" size="xl" />
+    <AmIcon name="elementor" category="integrations-keep-colors" size="xl" />
+    <AmIcon name="gutenberg" category="integrations-keep-colors" size="xl" />
   </div>
 </template>
 

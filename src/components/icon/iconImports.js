@@ -971,6 +971,9 @@ import IntegrationsPhpmailer from '@/assets/icons/integrations/phpmailer.svg?com
 import IntegrationsMailgun from '@/assets/icons/integrations/mailgun.svg?component'
 import IntegrationsMailchimp from '@/assets/icons/integrations/mailchimp.svg?component'
 import IntegrationsIvy from '@/assets/icons/integrations/ivy.svg?component'
+import IntegrationsDivi from '@/assets/icons/integrations/divi.svg?component'
+import IntegrationsElementor from '@/assets/icons/integrations/elementor.svg?component'
+import IntegrationsGutenberg from '@/assets/icons/integrations/gutenberg.svg?component'
 
 // Customize Icons
 import CustomizeBackground1 from '@/assets/icons/customize/background-1.svg?component'
@@ -1028,7 +1031,10 @@ export default {
     phpmailer: IntegrationsPhpmailer,
     mailgun: IntegrationsMailgun,
     mailchimp: IntegrationsMailchimp,
-    ivy: IntegrationsIvy
+    ivy: IntegrationsIvy,
+    divi: IntegrationsDivi,
+    elementor: IntegrationsElementor,
+    gutenberg: IntegrationsGutenberg
   },
   global: {
     fill: {
