@@ -1,6 +1,7 @@
 <template>
   <button
     class="am-button-action"
+    :type="props.nativeType"
     :disabled="props.disabled || props.loading"
     :class="[
       'am-button-action__priority__' + props.priority,
@@ -54,15 +55,9 @@ import type { IconCategory } from '@/types/icon-types'
 
 interface Props {
   priority?:
-    | 'primary'
-    | 'secondary'
-    | 'success'
-    | 'warning'
-    | 'danger'
-    | 'white'
-    | 'yellow'
-    | 'envato'
+    'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'white' | 'yellow' | 'envato'
   type?: 'fill' | 'border' | 'ghost'
+  nativeType?: 'button' | 'submit' | 'reset'
   size?: 'l' | 'm' | 'd' | 's' | 'xs' | 'xxs'
   disabled?: boolean
   loading?: boolean
@@ -79,6 +74,7 @@ interface Props {
 const props = withDefaults(defineProps<Props>(), {
   priority: 'primary',
   type: 'fill',
+  nativeType: 'button',
   size: 'd',
   disabled: false,
   loading: false,

@@ -53,7 +53,9 @@
             v-if="Array.isArray(props.selectedItems)"
             :indeterminate="isOptionIndeterminate(option)"
             :model-value="isOptionSelected(option)"
-            @change?.prevent="option.children ? onSelect(option) : undefined"
+            :aria-label="option.label"
+            @click.stop
+            @change="onSelect(option)"
           />
         </div>
         <!-- /Item Or Parent -->
@@ -73,7 +75,12 @@
               @click="onSelect(child)"
             >
               {{ child.label }}
-              <AmCheckbox :model-value="isOptionSelected(child)" />
+              <AmCheckbox
+                :model-value="isOptionSelected(child)"
+                :aria-label="child.label"
+                @click.stop
+                @change="onSelect(child)"
+              />
             </div>
           </div>
         </div>

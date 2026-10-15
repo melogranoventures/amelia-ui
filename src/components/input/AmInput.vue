@@ -122,9 +122,7 @@ const localModelValue = computed({
     if (props.type === 'money') {
       if (
         props.allowEmpty &&
-        (props.modelValue === null ||
-          props.modelValue === undefined ||
-          props.modelValue === '')
+        (props.modelValue === null || props.modelValue === undefined || props.modelValue === '')
       ) {
         return ''
       }
@@ -202,6 +200,12 @@ defineExpose({
 </script>
 
 <style lang="scss">
+// Shared placeholder token
+.am-input,
+.am-textarea {
+  --el-input-placeholder-color: var(--map-base-yankees-text--1);
+}
+
 // Input
 .am-input {
   // Element Input

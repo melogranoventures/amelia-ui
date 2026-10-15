@@ -406,9 +406,12 @@ const adjustLabelWidth = () => {
 const observeInputResize = (input: HTMLElement) => {
   resizeObserver = new ResizeObserver(() => {
     adjustLabelPosition()
+    updateMoneyPrefixOffset()
   })
 
   resizeObserver.observe(input)
+  const moneyInput = input.querySelector('input[type="money"]')
+  if (moneyInput) resizeObserver.observe(moneyInput)
 }
 
 const addHoverListeners = () => {
@@ -476,7 +479,23 @@ const observeVisibleChangeMutations = () => {
   })
 }
 
+// Currency prefixes are narrower than icon prefixes. Align the empty label with the input text.
+const updateMoneyPrefixOffset = () => {
+  const root = formItem.value
+  const input = root?.querySelector<HTMLInputElement>('input[type="money"]')
+  if (!root || !input) return
+
+  const bounds = root.getBoundingClientRect()
+  const inputBounds = input.getBoundingClientRect()
+  const offset =
+    getComputedStyle(root).direction === 'rtl'
+      ? bounds.right - inputBounds.right
+      : inputBounds.left - bounds.left
+  root.style.setProperty('--am-form-item-prefix-offset', `${offset}px`)
+}
+
 const checkForPrefixClass = () => {
+  updateMoneyPrefixOffset()
   const inputWrapper = formItem.value?.querySelector('.el-input') as HTMLElement | null
   const select = formItem.value?.querySelector('.el-select') as HTMLElement | null
 
@@ -829,7 +848,7 @@ defineExpose({
 
     &.has-prefix {
       .el-form-item__label {
-        @include flipProperty('left', 'right', 44px);
+        @include flipProperty('left', 'right', var(--am-form-item-prefix-offset, 44px));
       }
     }
 
@@ -992,7 +1011,11 @@ defineExpose({
 
         &.has-prefix:not(.has-value) {
           .am-form-item__tooltip {
-            left: -28px;
+            @include flipProperty(
+              'left',
+              'right',
+              calc(16px - var(--am-form-item-prefix-offset, 44px))
+            );
           }
         }
       }
