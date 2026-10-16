@@ -29,10 +29,13 @@
       <AmButtonQuickLink foldable>jkfhdajfda fdaksjfdlajfdjas fdsafdafdsafdsa fdsafdsa fdafdasfdsafdasfdas
       </AmButtonQuickLink>
     </div>
-    
+
     <AmIcon name="divi" category="integrations-keep-colors" size="xl" />
     <AmIcon name="elementor" category="integrations-keep-colors" size="xl" />
     <AmIcon name="gutenberg" category="integrations-keep-colors" size="xl" />
+    <AmIcon name="mobile" type="fill" color="blue" />
+    <AmIcon name="mobile" type="outline" color="blue" />
+    <AmIcon name="mobile" type="line" color="blue" />
   </div>
 </template>
 
