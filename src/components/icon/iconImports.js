@@ -88,6 +88,7 @@ import GlobalFillMenu from '@/assets/icons/global/fill/menu.svg?component'
 import GlobalFillMinus from '@/assets/icons/global/fill/minus.svg?component'
 import GlobalFillMinusCircle from '@/assets/icons/global/fill/minus-circle.svg?component'
 import GlobalFillMinusSquare from '@/assets/icons/global/fill/minus-square.svg?component'
+import GlobalFillMobile from '@/assets/icons/global/fill/mobile.svg?component'
 import GlobalFillMoon from '@/assets/icons/global/fill/moon.svg?component'
 import GlobalFillNote from '@/assets/icons/global/fill/note.svg?component'
 import GlobalFillNotesTips from '@/assets/icons/global/fill/notes-tips.svg?component'
@@ -256,6 +257,7 @@ import GlobalLineMenu from '@/assets/icons/global/line/menu.svg?component'
 import GlobalLineMinus from '@/assets/icons/global/line/minus.svg?component'
 import GlobalLineMinusCircle from '@/assets/icons/global/line/minus-circle.svg?component'
 import GlobalLineMinusSquare from '@/assets/icons/global/line/minus-square.svg?component'
+import GlobalLineMobile from '@/assets/icons/global/line/mobile.svg?component'
 import GlobalLineMoon from '@/assets/icons/global/line/moon.svg?component'
 import GlobalLineNote from '@/assets/icons/global/line/note.svg?component'
 import GlobalLineNotesTips from '@/assets/icons/global/line/notes-tips.svg?component'
@@ -416,6 +418,7 @@ import GlobalOutlineMenu from '@/assets/icons/global/outline/menu.svg?component'
 import GlobalOutlineMinus from '@/assets/icons/global/outline/minus.svg?component'
 import GlobalOutlineMinusCircle from '@/assets/icons/global/outline/minus-circle.svg?component'
 import GlobalOutlineMinusSquare from '@/assets/icons/global/outline/minus-square.svg?component'
+import GlobalOutlineMobile from '@/assets/icons/global/outline/mobile.svg?component'
 import GlobalOutlineMoon from '@/assets/icons/global/outline/moon.svg?component'
 import GlobalOutlineNote from '@/assets/icons/global/outline/note.svg?component'
 import GlobalOutlineNotesTips from '@/assets/icons/global/outline/notes-tips.svg?component'
@@ -971,6 +974,9 @@ import IntegrationsPhpmailer from '@/assets/icons/integrations/phpmailer.svg?com
 import IntegrationsMailgun from '@/assets/icons/integrations/mailgun.svg?component'
 import IntegrationsMailchimp from '@/assets/icons/integrations/mailchimp.svg?component'
 import IntegrationsIvy from '@/assets/icons/integrations/ivy.svg?component'
+import IntegrationsDivi from '@/assets/icons/integrations/divi.svg?component'
+import IntegrationsElementor from '@/assets/icons/integrations/elementor.svg?component'
+import IntegrationsGutenberg from '@/assets/icons/integrations/gutenberg.svg?component'
 
 // Customize Icons
 import CustomizeBackground1 from '@/assets/icons/customize/background-1.svg?component'
@@ -1028,7 +1034,10 @@ export default {
     phpmailer: IntegrationsPhpmailer,
     mailgun: IntegrationsMailgun,
     mailchimp: IntegrationsMailchimp,
-    ivy: IntegrationsIvy
+    ivy: IntegrationsIvy,
+    divi: IntegrationsDivi,
+    elementor: IntegrationsElementor,
+    gutenberg: IntegrationsGutenberg
   },
   global: {
     fill: {
@@ -1122,6 +1131,7 @@ export default {
       'minus-square': GlobalFillMinusSquare,
       'notes-tips': GlobalFillNotesTips,
       minus: GlobalFillMinus,
+      mobile: GlobalFillMobile,
       moon: GlobalFillMoon,
       note: GlobalFillNote,
       notification: GlobalFillNotification,
@@ -1287,6 +1297,7 @@ export default {
       minus: GlobalLineMinus,
       'minus-circle': GlobalLineMinusCircle,
       'minus-square': GlobalLineMinusSquare,
+      mobile: GlobalLineMobile,
       moon: GlobalLineMoon,
       'notes-tips': GlobalLineNotesTips,
       note: GlobalLineNote,
@@ -1447,6 +1458,7 @@ export default {
       minus: GlobalOutlineMinus,
       'minus-circle': GlobalOutlineMinusCircle,
       'minus-square': GlobalOutlineMinusSquare,
+      mobile: GlobalOutlineMobile,
       moon: GlobalOutlineMoon,
       'notes-tips': GlobalOutlineNotesTips,
       note: GlobalOutlineNote,
