@@ -1294,11 +1294,12 @@ defineExpose({
     gap: 4px;
     padding: 6px 8px;
     border-radius: 8px;
-    border: 1px solid var(--am-info-border-color);
+    border: 0;
     background-color: var(--am-info-bgr-color);
 
     &-text {
       font-size: 12px;
+      line-height: 16px;
       font-style: normal;
       font-weight: 400;
       color: var(--am-info-text-color);
@@ -1306,31 +1307,26 @@ defineExpose({
 
     &.am-default {
       --am-info-text-color: var(--map-base-yankees-text-0);
-      --am-info-border-color: var(--theme-main-danube-o60);
       --am-info-bgr-color: var(--theme-main-danube-o10);
     }
 
     &.am-success {
       --am-info-text-color: var(--map-status-success-symbol-2);
-      --am-info-border-color: var(--theme-accent-success-o60);
       --am-info-bgr-color: var(--theme-accent-success-o10);
     }
 
     &.am-warning {
       --am-info-text-color: var(--map-status-warning-symbol-2);
-      --am-info-border-color: var(--theme-accent-warning-o60);
       --am-info-bgr-color: var(--theme-accent-warning-o10);
     }
 
     &.am-error {
       --am-info-text-color: var(--map-status-error-symbol-2);
-      --am-info-border-color: var(--theme-accent-error-o60);
       --am-info-bgr-color: var(--theme-accent-error-o10);
     }
 
     &.am-info {
       --am-info-text-color: var(--map-brand-primary-symbol-1);
-      --am-info-border-color: var(--theme-accent-sky-blue-o60);
       --am-info-bgr-color: transparent;
     }
   }
