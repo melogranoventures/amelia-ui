@@ -309,6 +309,7 @@ interface TableColumn {
   type?: 'selection' | 'scroll'
   'show-label'?: boolean
   sortOrder?: 'asc' | 'desc' | null
+  'sort-order'?: 'asc' | 'desc' | null
   slot?: Slot | undefined
 }
 
@@ -542,10 +543,11 @@ watch(
     // Combine all columns in the order: fixed left, non-fixed, fixed right
     newColumns.push(...fixedLeftColumns, ...nonFixedColumns, ...fixedRightColumns)
 
-    // Add sort prop to all that have sortable "true"
+    // Add sort prop to all that have sortable "true" - seeded from the column's sort-order prop,
+    // so a rebuild keeps the arrow the parent controls instead of clearing it
     newColumns.forEach((column) => {
       if (column.sortable) {
-        column.sortOrder = null
+        column.sortOrder = column['sort-order'] ?? column.sortOrder ?? null
       }
     })
 
