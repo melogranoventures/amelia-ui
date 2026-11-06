@@ -79,6 +79,7 @@ $badge-radius: 16px;
   border-radius: $badge-radius;
   padding: $badge-padding-default;
   font-size: 12px;
+  line-height: 16px;
   font-style: normal;
   font-weight: 500;
   direction: ltr;

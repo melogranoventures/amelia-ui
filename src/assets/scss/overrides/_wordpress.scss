@@ -1,14 +1,15 @@
 @use '../abstracts/mixins';
 
+// Reset unstyled paragraphs without overriding explicit typography or spacing.
+:where(#wpwrap) p {
+  font-size: inherit;
+  line-height: inherit;
+  margin: 0;
+}
+
 // Wrapper
 #wpwrap {
   background-color: var(--theme-ground-level-1-background);
-
-  p {
-    font-size: unset;
-    line-height: unset;
-    margin: 0;
-  }
 
   #adminmenuwrap {
     position: relative !important;

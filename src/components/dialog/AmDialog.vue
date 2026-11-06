@@ -40,7 +40,7 @@
           </div>
         </div>
       </template>
-      <div v-if="!!$slots.default" class="am-dialog__body">
+      <div v-if="hasDefaultContent()" class="am-dialog__body">
         <slot />
       </div>
       <template v-if="$slots.footer" #footer>
@@ -52,7 +52,8 @@
 
 <script setup lang="ts">
 import { useSwipe } from '@vueuse/core'
-import { computed, ref } from 'vue'
+import { Comment, Fragment, Text, computed, isVNode, ref } from 'vue'
+import type { VNode } from 'vue'
 interface Props {
   modelValue: boolean
   title?: string
@@ -70,6 +71,13 @@ const props = withDefaults(defineProps<Props>(), {
 
 const emit = defineEmits(['update:modelValue'])
 
+const slots = defineSlots<{
+  default?: () => VNode[]
+  footer?: () => VNode[]
+  header?: () => VNode[]
+  titleButton?: () => VNode[]
+}>()
+
 const dialogHeader = ref<HTMLElement | null>(null)
 const dialogBottom = ref(0)
 const dialogHeight = ref(0)
@@ -83,6 +91,21 @@ const localModelValue = computed({
     emit('update:modelValue', value)
   }
 })
+
+const hasRenderableContent = (content: unknown): boolean => {
+  if (Array.isArray(content)) return content.some(hasRenderableContent)
+  if (!isVNode(content)) {
+    return typeof content === 'number' || (typeof content === 'string' && content.trim().length > 0)
+  }
+  if (content.type === Comment) return false
+  if (content.type === Fragment || content.type === Text) {
+    return hasRenderableContent(content.children)
+  }
+  return true
+}
+
+// Evaluate in the render context so conditional slot contents stay reactive.
+const hasDefaultContent = () => hasRenderableContent(slots.default?.())
 
 const onOpen = () => {
   dialogBottom.value = 0

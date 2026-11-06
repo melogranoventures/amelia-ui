@@ -100,6 +100,7 @@ $el: '.el-switch';
   gap: 12px;
   width: 100%;
   align-self: center;
+  align-items: flex-start;
 
   // Text Position
   &.text-position-left {
@@ -121,6 +122,10 @@ $el: '.el-switch';
 
   // Text Size
   &.text-size-small {
+    #{$el} {
+      height: 20px;
+    }
+
     .am-switch__text-block__title {
       min-height: 20px;
     }
@@ -128,7 +133,8 @@ $el: '.el-switch';
 
   // Element Switch
   #{$el} {
-    height: unset;
+    flex-shrink: 0;
+    height: 24px;
 
     // Core
     &__core {
