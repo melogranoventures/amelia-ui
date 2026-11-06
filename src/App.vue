@@ -30,27 +30,32 @@
       </AmTable>
     </div>
 
-    <AmDatePicker
-      v-model="datePickerValue"
-      class="amd-date-filter"
-      type="daterange"
-      format="MMM D, YYYY"
-      value-format="YYYY-MM-DD"
-    ></AmDatePicker>
+    <div style="width: 350px">
+      <div class="am-flex am-flex-direction-column am-p-16"
+        :style="{ backgroundColor: 'var(--theme-main-danube-o5-solid)' }">
+        <AmFormItem label="Phone">
+          <AmPhoneInput v-model="phoneNumber" :default-country="defaultCountry" />
+        </AmFormItem>
+      </div>
+    </div>
 
-    <AmAvatarUpload
-      image-src="https://placehold.co/600x400"
-      size="l"
-      @delete="handleDelete"
-      @replace="handleReplace"
-    />
+    <AmDatePicker v-model="datePickerValue" class="amd-date-filter" type="daterange" format="MMM D, YYYY"
+      value-format="YYYY-MM-DD"></AmDatePicker>
+
+    <AmAvatarUpload image-src="https://placehold.co/600x400" size="l" @delete="handleDelete" @replace="handleReplace" />
 
     <div class="am-flex am-flex-wrap-wrap am-gap-8 am-mt-48" style="width: 350px">
       <AmButtonQuickLink foldable>Quick Lin fdafdsafdas fdsafdsafdsak</AmButtonQuickLink>
-      <AmButtonQuickLink foldable
-        >jkfhdajfda fdaksjfdlajfdjas fdsafdafdsafdsa fdsafdsa fdafdasfdsafdasfdas</AmButtonQuickLink
-      >
+      <AmButtonQuickLink foldable>jkfhdajfda fdaksjfdlajfdjas fdsafdafdsafdsa fdsafdsa fdafdasfdsafdasfdas
+      </AmButtonQuickLink>
     </div>
+
+    <AmIcon name="divi" category="integrations-keep-colors" size="xl" />
+    <AmIcon name="elementor" category="integrations-keep-colors" size="xl" />
+    <AmIcon name="gutenberg" category="integrations-keep-colors" size="xl" />
+    <AmIcon name="mobile" type="fill" color="blue" />
+    <AmIcon name="mobile" type="outline" color="blue" />
+    <AmIcon name="mobile" type="line" color="blue" />
   </div>
 </template>
 
@@ -59,6 +64,8 @@ import { nextTick, ref, onBeforeMount } from "vue";
 import AmDatePicker from "@/components/datepicker/AmDatePicker.vue";
 import AmAvatarUpload from "./components/avatar-upload/AmAvatarUpload.vue";
 
+const defaultCountry = ref('DE');
+const phoneNumber = ref<string | null>(null);
 const isRtl = ref(false);
 const isDark = ref(true);
 const tableData = ref([

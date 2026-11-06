@@ -5,7 +5,8 @@
       v-model="localModelValue"
       :input-options="telInputOptions"
       :default-country="actualDefaultCountry"
-      :ignored-countries="['AC', 'MF', 'CX', 'WF', 'SH', 'PM', 'IO', 'CC', 'SJ']"
+      :all-countries="phoneCountries.length ? phoneCountries : undefined"
+      :ignored-countries="['AC', 'MF', 'CX', 'WF', 'SH', 'PM', 'IO', 'CC', 'SJ', 'EH']"
       mode="national"
       :valid-characters-only="true"
       :auto-format="false"
@@ -44,6 +45,28 @@ import AmIcon from '../icon/AmIcon.vue'
 import utilCountries from '@/utils/utilCountries.ts'
 import { usePopperBackground } from '@/utils/utilBackground'
 const { getThreeLetterCode } = utilCountries()
+
+type TelCountry = {
+  name: string
+  iso2: CountryCode
+  dialCode: string
+  priority?: number
+  areaCodes?: string[] | null
+}
+
+const defaultTelCountries = (
+  VueTelInput as { props?: { allCountries?: { default?: unknown } } }
+).props?.allCountries?.default
+
+const resolveTelCountries = () => {
+  const list = typeof defaultTelCountries === 'function' ? defaultTelCountries() : defaultTelCountries
+  return Array.isArray(list) ? (list as TelCountry[]) : []
+}
+
+// vue-tel-input stores KN as NANP (+1 / area 869). Show and apply +1869 per AMR-2628.
+const phoneCountries = resolveTelCountries().map((country) =>
+  country.iso2 === 'KN' ? { ...country, dialCode: '1869', areaCodes: null } : country
+)
 
 interface Props {
   modelValue?: string | null | undefined;
