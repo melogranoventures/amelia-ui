@@ -864,10 +864,11 @@ defineExpose({
       padding: 6px 8px;
       gap: 4px;
       border-radius: 8px;
-      border: 1px solid var(--theme-accent-error-o60);
+      border: 0;
       background: var(--theme-accent-error-o10);
       color: var(--map-status-error-symbol-2);
       font-size: 12px;
+      line-height: 16px;
       font-style: normal;
       font-weight: 400;
       position: relative;

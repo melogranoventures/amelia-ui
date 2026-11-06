@@ -1,5 +1,6 @@
 <template>
   <ElTabs
+    ref="tabsRef"
     class="am-tabs"
     :class="{
       'am-card-mode': props.type === 'card',
@@ -14,6 +15,9 @@
 </template>
 
 <script setup lang="ts">
+import type { TabsInstance } from 'element-plus'
+import { nextTick, onBeforeUnmount, onMounted, onUpdated, shallowRef, watch } from 'vue'
+
 const props = withDefaults(
   defineProps<{
     type?: 'card' | 'border-card' | ''
@@ -24,6 +28,90 @@ const props = withDefaults(
     fullWidth: false
   }
 )
+
+const tabsRef = shallowRef<TabsInstance>()
+
+watch(
+  () => tabsRef.value?.currentName,
+  () => scheduleActiveTabVisibility(),
+  { flush: 'post' }
+)
+
+onMounted(() => {
+  const element = tabsRef.value?.$el as HTMLElement | undefined
+  if (!element) return
+
+  resizeObserver = new ResizeObserver(scheduleActiveTabVisibility)
+  for (const target of [
+    element,
+    ...element.querySelectorAll('.el-tabs__nav-scroll, .el-tabs__nav')
+  ]) {
+    resizeObserver.observe(target)
+  }
+  const navigation = element.querySelector('.el-tabs__nav-wrap')
+  if (navigation) {
+    mutationObserver = new MutationObserver((records) => {
+      const layoutChanged = records.some(
+        (record) =>
+          record.type !== 'attributes' ||
+          record.target === navigation ||
+          (record.target instanceof Element && record.target.matches('.el-tabs__item'))
+      )
+      if (layoutChanged) scheduleActiveTabVisibility()
+    })
+    // Overflow controls and active tabs can render after the first resize measurement.
+    // Ignore transforms and arrow disabled classes so manual navigation never snaps back.
+    mutationObserver.observe(navigation, {
+      attributes: true,
+      attributeFilter: ['class'],
+      childList: true,
+      characterData: true,
+      subtree: true
+    })
+  }
+  scheduleActiveTabVisibility()
+})
+
+onUpdated(() => scheduleActiveTabVisibility())
+
+onBeforeUnmount(() => {
+  resizeObserver?.disconnect()
+  mutationObserver?.disconnect()
+  if (animationFrame) cancelAnimationFrame(animationFrame)
+})
+
+let resizeObserver: ResizeObserver | undefined
+let mutationObserver: MutationObserver | undefined
+let animationFrame = 0
+
+// Element Plus measures overflow after mounting. Reveal again after those measurements,
+// and after fonts, responsive widths, or dynamically supplied labels change their size.
+const scheduleActiveTabVisibility = () => {
+  if (animationFrame) cancelAnimationFrame(animationFrame)
+  animationFrame = requestAnimationFrame(async () => {
+    animationFrame = 0
+    await nextTick()
+    const element = tabsRef.value?.$el as HTMLElement | undefined
+    const navigation = element?.querySelector<HTMLElement>('.el-tabs__nav')
+    const wrapper = element?.querySelector('.el-tabs__nav-wrap')
+    if (!element || !navigation || !wrapper) return
+
+    const overflows =
+      navigation.getBoundingClientRect().width > wrapper.getBoundingClientRect().width
+    element.style.setProperty('--am-tabs-scroll-inset', overflows ? '48px' : '0px')
+    if (!overflows) return
+
+    // Its scroll API compares the current rect to the target offset. Settle an existing
+    // transform first so a second measurement cannot overshoot a transition in flight.
+    const transition = navigation.style.transition
+    navigation.style.transition = 'none'
+    navigation.getBoundingClientRect()
+    await tabsRef.value?.tabNavRef?.scrollToActiveTab()
+    await nextTick()
+    navigation.getBoundingClientRect()
+    navigation.style.transition = transition
+  })
+}
 </script>
 
 <style lang="scss">
@@ -159,7 +247,8 @@ const props = withDefaults(
 
             // Scrollable
             &.is-scrollable {
-              padding: 0;
+              // Reserve the arrow region so the active tab is never hidden beneath it.
+              padding: 0 var(--am-tabs-scroll-inset, 0px);
             }
           }
 
