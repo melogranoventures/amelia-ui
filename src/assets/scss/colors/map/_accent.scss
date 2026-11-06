@@ -12,18 +12,18 @@
   --map-accent-sky-blue-fill--3: var(--theme-accent-sky-blue--3);
   --map-accent-sky-blue-fill--4: var(--theme-accent-sky-blue--4);
 
-  // Stroke
-  --map-accent-sky-blue-stroke-2: var(--theme-accent-sky-blue-2);
-  --map-accent-sky-blue-stroke-1: var(--theme-accent-sky-blue-1);
-  --map-accent-sky-blue-stroke-0: var(--theme-accent-sky-blue-0);
-  --map-accent-sky-blue-stroke--1: var(--theme-accent-sky-blue--1);
-  --map-accent-sky-blue-stroke--2: var(--theme-accent-sky-blue--2);
+  // Stroke (one step lighter than the theme scale, as the DS Map "Violet" variables)
+  --map-accent-sky-blue-stroke-2: var(--theme-accent-sky-blue-1);
+  --map-accent-sky-blue-stroke-1: var(--theme-accent-sky-blue-0);
+  --map-accent-sky-blue-stroke-0: var(--theme-accent-sky-blue--1);
+  --map-accent-sky-blue-stroke--1: var(--theme-accent-sky-blue--2);
+  --map-accent-sky-blue-stroke--2: var(--theme-accent-sky-blue--3);
 
-  // Symbol
-  --map-accent-sky-blue-symbol-2: var(--theme-accent-sky-blue-2);
-  --map-accent-sky-blue-symbol-1: var(--theme-accent-sky-blue-1);
-  --map-accent-sky-blue-symbol-0: var(--theme-accent-sky-blue-0);
-  --map-accent-sky-blue-symbol--1: var(--theme-accent-sky-blue--1);
+  // Symbol (one step lighter than the theme scale, as the DS Map "Violet" variables)
+  --map-accent-sky-blue-symbol-2: var(--theme-accent-sky-blue-1);
+  --map-accent-sky-blue-symbol-1: var(--theme-accent-sky-blue-0);
+  --map-accent-sky-blue-symbol-0: var(--theme-accent-sky-blue--1);
+  --map-accent-sky-blue-symbol--1: var(--theme-accent-sky-blue--2);
 
   /** Purple */
   // Fill
