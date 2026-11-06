@@ -62,7 +62,11 @@ $badge-radius: 16px;
 // Mixin for badge sizes
 @mixin badge-size($size) {
   height: map.get($badge-heights, $size);
-  padding: if($size == 's' or $size == 'd', $badge-padding-default, 0 $badge-padding-large);
+  @if $size == 's' or $size == 'd' {
+    padding: $badge-padding-default;
+  } @else {
+    padding: 0 $badge-padding-large;
+  }
 }
 
 // Badge base styles
@@ -75,6 +79,7 @@ $badge-radius: 16px;
   border-radius: $badge-radius;
   padding: $badge-padding-default;
   font-size: 12px;
+  line-height: 16px;
   font-style: normal;
   font-weight: 500;
   direction: ltr;

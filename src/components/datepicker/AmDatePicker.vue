@@ -1,5 +1,5 @@
 <template>
-  <div ref="amDatePickerRef" class="am-date-picker">
+  <div ref="amDatePickerRef" class="am-date-picker" :class="{ 'is-open': isOpen }">
     <ElConfigProvider :locale="elementLocale">
       <ElDatePicker
         v-model="localModelValue"
@@ -26,6 +26,7 @@
           }
         "
         @change="() => emit('change', localModelValue)"
+        @visible-change="handleVisibleChange"
       />
     </ElConfigProvider>
   </div>
@@ -35,7 +36,7 @@
 import { AmIcon } from '@/index'
 import { computed, h, inject, nextTick, onMounted, ref, shallowRef } from 'vue'
 import { usePopperBackground } from '@/utils/utilBackground'
-import { dayjs } from 'element-plus'
+import dayjs from 'dayjs'
 import updateLocale from 'dayjs/plugin/updateLocale'
 import localeMap from '@/assets/languages/localeMap'
 
@@ -90,10 +91,16 @@ const configureDayjsLocale = () => {
 
 configureDayjsLocale()
 
-const emit = defineEmits(['update:modelValue', 'change'])
+const emit = defineEmits(['update:modelValue', 'change', 'visible-change'])
 
 const amDatePickerRef = ref()
 const elDatePickerRef = ref()
+const isOpen = ref(false)
+
+const handleVisibleChange = (visible: boolean) => {
+  isOpen.value = visible
+  emit('visible-change', visible)
+}
 
 const dynamicPopperBackground = usePopperBackground(amDatePickerRef)
 
@@ -160,6 +167,14 @@ defineExpose({
 .am-date-picker {
   width: 100%;
   height: 40px;
+
+  // Open Popup
+  &.is-open .am-input {
+    .el-input__wrapper,
+    &.el-input__wrapper {
+      border-color: var(--map-brand-primary-stroke-0);
+    }
+  }
 
   // Date Editor
   .el-date-editor {

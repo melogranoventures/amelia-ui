@@ -35,6 +35,7 @@ export default defineConfigWithVueTs([
     files: ['**/*.js', '**/*.ts', '**/*.vue'], // Files to lint
     languageOptions: {
       globals: {
+        ...globals.browser, // Browser globals
         ...globals.node // Node.js globals
       },
       ecmaVersion: 'latest', // Use the latest ECMAScript version

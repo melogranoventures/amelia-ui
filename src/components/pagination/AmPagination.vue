@@ -13,11 +13,13 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 
+type ScrollRef = HTMLElement | { $el?: HTMLElement } | null
+
 type Props = {
   total: number
   background?: boolean
   pageSizes?: number[]
-  scrollRef?: any
+  scrollRef?: ScrollRef
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -29,10 +31,12 @@ const props = withDefaults(defineProps<Props>(), {
 const pageSize = ref(10)
 
 const handleCurrentChange = () => {
-  if (props.scrollRef && props.scrollRef.$el) {
-    props.scrollRef.$el.scrollIntoView({ behavior: 'smooth' })
-  } else if (props.scrollRef) {
-    props.scrollRef.scrollIntoView({ behavior: 'smooth' })
+  const scrollRef = props.scrollRef
+
+  if (scrollRef && '$el' in scrollRef && scrollRef.$el) {
+    scrollRef.$el.scrollIntoView({ behavior: 'smooth' })
+  } else if (scrollRef instanceof HTMLElement) {
+    scrollRef.scrollIntoView({ behavior: 'smooth' })
   } else {
     window.scrollTo(0, 0)
   }

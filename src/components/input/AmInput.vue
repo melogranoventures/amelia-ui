@@ -79,6 +79,7 @@ interface Props {
   iconStartType?: 'fill' | 'line' | 'outline'
   iconEndType?: 'fill' | 'line' | 'outline'
   filled?: boolean
+  allowEmpty?: boolean
   inputSize?: 'd' | 'l' | 'xl'
   passwordInput?: boolean
   moneyOptions?: {
@@ -98,6 +99,7 @@ const props = withDefaults(defineProps<Props>(), {
   iconEndType: 'line',
   inputSize: 'd',
   passwordInput: false,
+  allowEmpty: false,
   moneyOptions: () => ({
     thousands: '.',
     decimal: ',',
@@ -118,12 +120,25 @@ const elInputRef = ref()
 const localModelValue = computed({
   get() {
     if (props.type === 'money') {
+      if (
+        props.allowEmpty &&
+        (props.modelValue === null || props.modelValue === undefined || props.modelValue === '')
+      ) {
+        return ''
+      }
+
       return format(props.modelValue, props.moneyOptions)
     }
     return props.modelValue
   },
   set(value) {
     if (props.type === 'money') {
+      if (props.allowEmpty && String(value).trim() === '') {
+        emit('update:modelValue', null)
+
+        return
+      }
+
       let unformatted = unformat(value as string, {
         ...props.moneyOptions,
         modelModifiers: { number: true }
@@ -147,7 +162,16 @@ const togglePasswordVisibility = () => {
 }
 
 const setInputCursorPosition = () => {
-  if (props.type === 'money' && props.moneyOptions.suffix && elInputRef.value?.ref) {
+  const isEmptyMoneyValue =
+    props.allowEmpty &&
+    (props.modelValue === null || props.modelValue === undefined || props.modelValue === '')
+
+  if (
+    props.type === 'money' &&
+    !isEmptyMoneyValue &&
+    props.moneyOptions.suffix &&
+    elInputRef.value?.ref
+  ) {
     const inputEl = elInputRef.value.ref
     const suffixLength = props.moneyOptions.suffix.length
     const position = format(props.modelValue, props.moneyOptions).length - suffixLength
@@ -176,6 +200,12 @@ defineExpose({
 </script>
 
 <style lang="scss">
+// Shared placeholder token
+.am-input,
+.am-textarea {
+  --el-input-placeholder-color: var(--map-base-yankees-text--1);
+}
+
 // Input
 .am-input {
   // Element Input

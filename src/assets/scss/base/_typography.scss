@@ -7,6 +7,15 @@ $font-weight-bold: 700;
   line-height: #{$line-height}px;
   font-weight: $font-weight;
   color: var(--theme-main-text-0);
+
+  // Keep explicit type styles above WordPress rules, including .rtl headings.
+  // The body scope also covers dialogs and drawers teleported outside the app.
+  body.wp-admin & {
+    font-family: inherit;
+    font-size: #{$font-size}px;
+    line-height: #{$line-height}px;
+    font-weight: $font-weight;
+  }
 }
 
 /* Secondary */

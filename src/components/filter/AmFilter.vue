@@ -7,7 +7,7 @@
       {
         'is-clearable': showClearButton,
         'is-open': isOpen,
-        'has-value': Array.isArray(localModelValue) ? localModelValue.length > 0 : localModelValue,
+        'has-value': isWithValue && !isAllSelected,
         'is-disabled': props.disabled,
         'is-icon-only': props.showOnlyIconOnMobile,
         'is-full-width': props.isFullWidth
@@ -21,14 +21,23 @@
       icon-start="sort"
       :type="props.type"
       priority="secondary"
-      :active="isWithValue"
+      :active="isWithValue && !isAllSelected"
+      :disabled="props.disabled"
+      :aria-label="props.placeholder"
       @click="!props.disabled ? openFilterOptions(isMobile) : undefined"
     />
     <!-- /Button Mobile With Hide Icon -->
 
     <!-- Button -->
-    <div
+    <button
       v-else
+      type="button"
+      :disabled="props.disabled"
+      :aria-label="props.placeholder"
+      :aria-expanded="isOpen"
+      aria-haspopup="dialog"
+      @keydown="keyboardOpening = true"
+      @pointerdown="keyboardOpening = false"
       ref="filterButtonRef"
       class="am-filter__button"
       :class="{ 'am-filter__button--border': props.type === 'border' }"
@@ -47,37 +56,44 @@
       <!-- /Icon -->
 
       <!-- Placeholder -->
-      <span v-if="!isWithValue" class="am-filter__button__placeholder">
-        {{ props.placeholder }}
+      <span v-if="!isWithValue || isAllSelected" class="am-filter__button__placeholder">
+        {{ isAllSelected ? props.allSelectedLabel : props.placeholder }}
       </span>
       <!-- /Placeholder -->
 
       <!-- Tags -->
-      <template v-if="isWithValue">
-        <div class="am-filter__button__tag am-filter__button__tag--with-label">
+      <template v-if="isWithValue && !isAllSelected">
+        <span class="am-filter__button__tag am-filter__button__tag--with-label">
           <span class="am-text-cut">{{ getTags() }}</span>
-        </div>
-        <div
+        </span>
+        <span
           v-if="Array.isArray(localModelValue) && localModelValue.length > 1"
           class="am-filter__button__tag"
         >
           +{{ localModelValue.length - 1 }}
-        </div>
+        </span>
       </template>
       <!-- /Tags -->
 
-      <!-- Clear -->
-      <div v-if="showClearButton" class="am-filter__button__clear am-filter__icon">
-        <AmIcon class="am-filter__icon" name="close" size="s" @click.stop="clearSelection" />
-      </div>
-      <!-- /Clear -->
-
-      <!-- Arrow -->
-      <div v-else class="am-filter__button__arrow am-filter__icon">
-        <AmIcon name="arrow-down" category="arrows" size="xs" />
-      </div>
-      <!-- /Arrow -->
-    </div>
+      <!-- Suffix -->
+      <span
+        class="am-filter__button__arrow am-filter__icon"
+        :class="{ 'am-filter__clear-space': showClearButton }"
+      >
+        <AmIcon name="arrow-down" category="arrows" size="d" />
+      </span>
+      <!-- /Suffix -->
+    </button>
+    <button
+      v-if="showClearButton && !(isMobile && props.showOnlyIconOnMobile)"
+      type="button"
+      class="am-filter__clear-control"
+      :disabled="props.disabled"
+      :aria-label="`${t('reset')} ${props.placeholder}`"
+      @click.stop="clearSelection"
+    >
+      <AmIcon name="close" size="s" />
+    </button>
     <!-- /Button -->
 
     <!-- Mobile Filter -->
@@ -136,6 +152,7 @@
       v-else
       ref="filterPopoverRef"
       trigger="click"
+      :trigger-keys="[]"
       placement="bottom-start"
       :virtual-ref="filterButtonRef"
       :show-arrow="false"
@@ -145,32 +162,36 @@
       popper-class="am-filter-popover"
       :popper-background="dynamicPopperBackground"
       :is-with-scrollbar="false"
+      role="dialog"
+      @after-enter="focusOptions"
       @before-enter="isOpen = true"
       @after-leave="closeFilterOptions()"
     >
-      <!-- Search -->
-      <div v-if="searchable" class="am-filter__search am-mb-8">
-        <AmSearch
-          v-model="filterText"
-          :placeholder="t('search')"
-          :should-collapse-on-mobile="false"
-          @update:modelValue="executeRemoteMethod"
-        />
-      </div>
-      <!-- /Search -->
+      <div ref="filterOptionsRef" @keydown.esc.stop.prevent="closeWithFocus">
+        <!-- Search -->
+        <div v-if="searchable" class="am-filter__search am-mb-8">
+          <AmSearch
+            v-model="filterText"
+            :placeholder="t('search')"
+            :should-collapse-on-mobile="false"
+            @update:modelValue="executeRemoteMethod"
+          />
+        </div>
+        <!-- /Search -->
 
-      <!-- Items -->
-      <AmScrollbar>
-        <AmFilterItems
-          class="am-filter-popover__items"
-          :options="options"
-          :selected-items="localModelValue"
-          :filter-text="filterText"
-          :loading="isLoading"
-          @select="selectOption"
-        />
-      </AmScrollbar>
-      <!-- /Items -->
+        <!-- Items -->
+        <AmScrollbar>
+          <AmFilterItems
+            class="am-filter-popover__items"
+            :options="options"
+            :selected-items="localModelValue"
+            :filter-text="filterText"
+            :loading="isLoading"
+            @select="selectOption"
+          />
+        </AmScrollbar>
+        <!-- /Items -->
+      </div>
     </AmPopover>
     <!-- /Tablet & Up Filter -->
   </div>
@@ -200,6 +221,7 @@ interface Props {
   searchable?: boolean
   disabled?: boolean
   placeholder?: string
+  allSelectedLabel?: string
   options?: Array<{
     value: string | number
     label: string
@@ -241,6 +263,8 @@ const filterButtonRef = ref(null)
 const filterPopoverRef = ref(null)
 const filterContainerRef = ref<globalThis.HTMLElement | null>(null)
 const filterText: Ref<string> = ref('')
+const filterOptionsRef = ref<HTMLElement | null>(null)
+const keyboardOpening = ref(false)
 
 const dynamicPopperBackground = usePopperBackground(filterContainerRef)
 
@@ -270,6 +294,17 @@ const isWithValue = computed((): boolean => {
   return Array.isArray(value) ? value.length > 0 : !!value
 })
 
+const isAllSelected = computed((): boolean => {
+  const value = localModelValue.value
+  if (!props.allSelectedLabel || !Array.isArray(value)) return false
+
+  const optionValues = (props.options ?? []).flatMap((option) =>
+    option.children ? option.children.map((child) => child.value) : [option.value]
+  )
+
+  return optionValues.length > 0 && optionValues.every((optionValue) => value.includes(optionValue))
+})
+
 const tempModelValue = ref(localModelValue.value)
 
 const getTags = () => {
@@ -291,6 +326,17 @@ const getTags = () => {
   }
 }
 
+const focusOptions = () => {
+  if (keyboardOpening.value) {
+    filterOptionsRef.value?.querySelector<HTMLElement>('input, button, [tabindex="0"]')?.focus()
+  }
+}
+
+const closeWithFocus = () => {
+  filterPopoverRef.value?.hide()
+  filterButtonRef.value?.focus()
+}
+
 const clearSelection = () => {
   if (props.clearable) {
     if (Array.isArray(localModelValue.value)) {
@@ -300,6 +346,7 @@ const clearSelection = () => {
     }
 
     emit('update:modelValue', Array.isArray(localModelValue.value) ? [] : null)
+    filterButtonRef.value?.focus?.()
   }
 }
 
@@ -386,20 +433,48 @@ const executeRemoteMethod = async (value: string) => {
 
 // Filter
 .am-filter {
+  --filter-inline-padding: 12px;
   --placeholder-font-size: 16px;
   --placeholder-line-height: 24px;
   position: relative;
   -webkit-tap-highlight-color: transparent;
   max-width: 100%;
 
+  // Keyboard controls
+  &__clear-control {
+    position: absolute;
+    inset-inline-end: var(--filter-inline-padding);
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  &__clear-space {
+    visibility: hidden;
+  }
+
+  &__button:focus-visible,
+  &__clear-control:focus-visible {
+    outline: 2px solid var(--map-brand-primary-symbol-0);
+    outline-offset: 2px;
+  }
+
   // Button
   &__button {
+    width: 100%;
+    font: inherit;
+    text-align: start;
     display: flex;
     background: var(--map-base-danube-fill--3);
     border-radius: 24px;
     border: 1px solid transparent;
     align-items: center;
-    padding: 0 11px;
+    padding: 0 calc(var(--filter-inline-padding) - 1px);
     gap: 4px;
     cursor: pointer;
     color: var(--map-base-yankees-text-0);
@@ -462,7 +537,7 @@ const executeRemoteMethod = async (value: string) => {
     top: var(--icon-top, 8px);
     pointer-events: none;
     @include transition(transform, 0.3s);
-    @include flipProperty('right', 'left', 12px);
+    @include flipProperty('right', 'left', var(--filter-inline-padding));
   }
 
   // Clear
@@ -472,7 +547,7 @@ const executeRemoteMethod = async (value: string) => {
     top: var(--icon-top, 8px);
     pointer-events: none;
     cursor: pointer;
-    @include flipProperty('right', 'left', 12px);
+    @include flipProperty('right', 'left', var(--filter-inline-padding));
   }
 
   // Icon
@@ -610,6 +685,7 @@ const executeRemoteMethod = async (value: string) => {
   &.size {
     // XS
     &-xs {
+      --filter-inline-padding: 4px;
       --button-height: 28px;
       --icon-top: calc((28px - 24px) / 2);
       --placeholder-font-size: 14px;

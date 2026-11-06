@@ -5,7 +5,7 @@
 </template>
 
 <script setup lang="ts">
-import { ElForm } from 'element-plus'
+import { ElForm } from 'element-plus/es/components/form/index.mjs'
 import type { FormInstance, FormValidateCallback } from 'element-plus'
 import { ref } from 'vue'
 

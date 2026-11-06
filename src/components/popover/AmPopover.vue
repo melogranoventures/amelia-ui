@@ -3,6 +3,7 @@
     <ElPopover
       ref="elPopoverRef"
       v-bind="{ ...$props, ...$attrs }"
+      :virtual-ref="resolvedVirtualRef"
       :placement="rtlAwarePlacement"
       :popper-class="
         `am-popover-popper ${dynamicPopperBackground}` +
@@ -29,8 +30,8 @@
 </template>
 
 <script setup lang="ts">
-import { ref, type Ref, computed, useSlots } from 'vue'
-import { ElPopover } from 'element-plus'
+import { ref, type Ref, computed, unref, useSlots } from 'vue'
+import { ElPopover } from 'element-plus/es/components/popover/index.mjs'
 import AmScrollbar from '../scrollbar/AmScrollbar.vue'
 import { usePopperBackground } from '@/utils/utilBackground'
 
@@ -113,6 +114,16 @@ const elPopoverRef: Ref<typeof ElPopover> = ref()
 const popoverContainerRef = ref<globalThis.HTMLElement | null>(null)
 const referenceSlotRef = ref<globalThis.HTMLElement | null>(null)
 
+const resolvedVirtualRef = computed(() => {
+  const virtualRef = unref(props.virtualRef)
+
+  if (!virtualRef) {
+    return undefined
+  }
+
+  return '$el' in virtualRef ? virtualRef.$el : virtualRef
+})
+
 // Use the reference slot content for background detection, with fallbacks
 const slots = useSlots()
 const dynamicPopperBackground = computed(() => {
@@ -127,16 +138,7 @@ const dynamicPopperBackground = computed(() => {
     // Use reference slot content
     targetRef = referenceSlotRef
   } else if (props.virtualRef) {
-    // Use virtual ref when provided - resolve the element and get its parent
-    let element: globalThis.HTMLElement | null = null
-
-    if (props.virtualRef && typeof props.virtualRef === 'object' && '$el' in props.virtualRef) {
-      element = (props.virtualRef as { $el: globalThis.HTMLElement }).$el
-    }
-    // Handle direct HTMLElement
-    else if (props.virtualRef instanceof globalThis.HTMLElement) {
-      element = props.virtualRef
-    }
+    const element = resolvedVirtualRef.value
 
     // Get the parent element instead of the target element itself
     const parentElement = element?.parentElement || element

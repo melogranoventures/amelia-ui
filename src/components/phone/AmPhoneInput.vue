@@ -18,21 +18,16 @@
       @on-input="onInput"
     >
       <template #arrow-icon>
-        <AmIcon category="arrows" name="arrow-down" color="var(--map-base-danube-symbol-2)" />
+        <AmIcon category="arrows" name="arrow-down" color="var(--map-base-danube-symbol-2)" size="s" />
       </template>
     </VueTelInput>
     <div class="am-phone-input__flag" v-if="selectedCountryCode">
-      <AmIcon
-        :category="'flags'"
-        size="l"
-        :name="getThreeLetterCode(selectedCountryCode.toUpperCase())"
-      />
+      <AmIcon :category="'flags'" :name="getThreeLetterCode(selectedCountryCode.toUpperCase())" />
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-// @ts-expect-error - vue-tel-input types are incorrect, it exports VueTelInput as named export at runtime
 import { VueTelInput } from 'vue-tel-input'
 import {
   computed,
@@ -53,7 +48,7 @@ const { getThreeLetterCode } = utilCountries()
 
 type TelCountry = {
   name: string
-  iso2: string
+  iso2: CountryCode
   dialCode: string
   priority?: number
   areaCodes?: string[] | null
@@ -74,22 +69,22 @@ const phoneCountries = resolveTelCountries().map((country) =>
 )
 
 interface Props {
-  modelValue?: string | null | undefined
-  defaultCountry?: string | undefined
+  modelValue?: string | null | undefined;
+  defaultCountry?: string | undefined;
 }
 
-const props = withDefaults(defineProps<Props>(), {})
+const props = withDefaults(defineProps<Props>(), {});
 
-const emit = defineEmits(['update:modelValue', 'update'])
+const emit = defineEmits(["update:modelValue", "update"]);
 
-const selectedCountryCode = ref<string>('')
-const vueTelRef = ref<InstanceType<typeof VueTelInput> | null>(null)
-const phoneInputRef = ref<globalThis.HTMLElement | null>(null)
-const mountedIcons = ref<{ app: ReturnType<typeof createApp>; element: unknown }[]>([])
-const internalValue = ref<string>('')
-const manuallySelectedCountry = ref<string>('')
-const isInputFocused = ref<boolean>(false)
-const detectedCountryFromValue = ref<string>('')
+const selectedCountryCode = ref<string>("");
+const vueTelRef = ref<InstanceType<typeof VueTelInput> | null>(null);
+const phoneInputRef = ref<globalThis.HTMLElement | null>(null);
+const mountedIcons = ref<{ app: ReturnType<typeof createApp>; element: unknown }[]>([]);
+const internalValue = ref<string>("");
+const manuallySelectedCountry = ref<string>("");
+const isInputFocused = ref<boolean>(false);
+const detectedCountryFromValue = ref<string>("");
 
 const dynamicPopperBackground = usePopperBackground(phoneInputRef)
 
@@ -110,32 +105,32 @@ const telInputOptions = shallowRef({ placeholder: '' })
 
 const localModelValue = computed({
   get() {
-    return internalValue.value
+    return internalValue.value;
   },
   set(value) {
-    internalValue.value = value
-  }
-})
+    internalValue.value = value;
+  },
+});
 
 const popperBackgroundColor = computed(() => {
-  return dynamicPopperBackground.value === 'level-2-foreground'
-    ? 'var(--theme-ground-level-2-foreground)'
-    : 'var(--theme-ground-level-1-foreground)'
-})
+  return dynamicPopperBackground.value === "level-2-foreground"
+    ? "var(--theme-ground-level-2-foreground)"
+    : "var(--theme-ground-level-1-foreground)";
+});
 
-const phoneInputWidth = ref<string>('100%')
+const phoneInputWidth = ref<string>("100%");
 
 // Get example phone number for the selected country
 const examplePhoneNumber = computed(() => {
-  if (!selectedCountryCode.value) return ''
+  if (!selectedCountryCode.value) return "";
 
   try {
-    const exampleNumber = getExampleNumber(selectedCountryCode.value as CountryCode, examples)
+    const exampleNumber = getExampleNumber(selectedCountryCode.value as CountryCode, examples);
     if (exampleNumber) {
       return exampleNumber.nationalNumber
     }
   } catch {
-    console.warn(`No example available for country: ${selectedCountryCode.value}`)
+    console.warn(`No example available for country: ${selectedCountryCode.value}`);
   }
 
   return ''
@@ -158,28 +153,28 @@ watch(isInputFocused, (focused) => {
 })
 
 const onCountryChanged = (country: { iso2: string }) => {
-  selectedCountryCode.value = country.iso2
-  manuallySelectedCountry.value = country.iso2
-}
+  selectedCountryCode.value = country.iso2;
+  manuallySelectedCountry.value = country.iso2;
+};
 
 const onDropdownOpen = () => {
   nextTick(() => {
     if (phoneInputRef.value) {
-      const rect = phoneInputRef.value.getBoundingClientRect()
-      phoneInputWidth.value = `${rect.width}px`
+      const rect = phoneInputRef.value.getBoundingClientRect();
+      phoneInputWidth.value = `${rect.width}px`;
     }
 
-    replaceFlagsInDropdown()
-  })
-}
+    replaceFlagsInDropdown();
+  });
+};
 
 const onDropdownClose = () => {
-  cleanUpMountedIcons()
-}
+  cleanUpMountedIcons();
+};
 
 const onInputFocus = () => {
-  isInputFocused.value = true
-}
+  isInputFocused.value = true;
+};
 
 const onInputBlur = () => {
   isInputFocused.value = false
@@ -197,7 +192,7 @@ const onInputBlur = () => {
 
 const onInput = (
   value: string,
-  phoneObject: { country: string; valid: boolean; number: string }
+  phoneObject: { country: string; valid: boolean; number: string },
 ) => {
   // If user manually selected a country, prioritize it over auto-detection
   // Only update if there's no manually selected country or if the number is long enough to be confident
@@ -209,98 +204,97 @@ const onInput = (
       phoneObject.country !== manuallySelectedCountry.value &&
       value.length > 6
     ) {
-      selectedCountryCode.value = phoneObject.country
-      manuallySelectedCountry.value = '' // Clear manual selection if auto-detection is confident
+      selectedCountryCode.value = phoneObject.country;
+      manuallySelectedCountry.value = ""; // Clear manual selection if auto-detection is confident
     } else {
-      selectedCountryCode.value = manuallySelectedCountry.value
+      selectedCountryCode.value = manuallySelectedCountry.value;
     }
   } else if (phoneObject.country) {
-    selectedCountryCode.value = phoneObject.country
+    selectedCountryCode.value = phoneObject.country;
   }
 
   // Use phoneObject.number which is the full international number without spaces
   // If the number is empty or undefined, emit empty string to ensure the backend clears the value
-  const internationalNumber = phoneObject.number || null
+  const internationalNumber = phoneObject.number || null;
 
   // Emit the full international number (with + and country code, no spaces)
-  emit('update:modelValue', internationalNumber)
-  emit('update', { countryCode: selectedCountryCode.value, isValid: phoneObject.valid })
-}
+  emit("update:modelValue", internationalNumber);
+  emit("update", { countryCode: selectedCountryCode.value, isValid: phoneObject.valid });
+};
 
 const replaceFlagsInDropdown = async () => {
-  await nextTick()
+  await nextTick();
 
-  cleanUpMountedIcons()
-  mountedIcons.value = []
+  cleanUpMountedIcons();
+  mountedIcons.value = [];
 
-  if (typeof globalThis === 'undefined' || !globalThis.document) return
+  if (typeof globalThis === "undefined" || !globalThis.document) return;
 
-  const flagElements = globalThis.document.querySelectorAll('.vti__dropdown-list .vti__flag')
+  const flagElements = globalThis.document.querySelectorAll(".vti__dropdown-list .vti__flag");
 
   flagElements.forEach((flagElement) => {
-    const classList = Array.from(flagElement.classList)
-    const countryCode = classList.find((cls) => cls !== 'vti__flag' && cls.length === 2)
+    const classList = Array.from(flagElement.classList);
+    const countryCode = classList.find((cls) => cls !== "vti__flag" && cls.length === 2);
 
-    if (countryCode && !flagElement.querySelector('.am-dropdown-flag-replacement')) {
-      const threeLetterCode = getThreeLetterCode(countryCode.toUpperCase())
+    if (countryCode && !flagElement.querySelector(".am-dropdown-flag-replacement")) {
+      const threeLetterCode = getThreeLetterCode(countryCode.toUpperCase());
 
       // Only create icon if we have a valid three letter code
       if (threeLetterCode) {
         // Hide the original flag
-        const htmlElement = flagElement as unknown as { style: { display: string } }
-        htmlElement.style.display = 'none'
+        const htmlElement = flagElement as unknown as { style: { display: string } };
+        htmlElement.style.display = "none";
 
         // Create container for AmIcon
-        const iconContainer = globalThis.document.createElement('div')
-        iconContainer.className = 'am-dropdown-flag-replacement'
+        const iconContainer = globalThis.document.createElement("div");
+        iconContainer.className = "am-dropdown-flag-replacement";
         iconContainer.style.cssText = `
           display: inline-block;
           width: 24px;
           height: 24px;
-        `
+        `;
 
         // Create Vue app instance for the AmIcon
         const iconApp = createApp(AmIcon, {
-          category: 'flags',
-          size: 'l',
-          name: threeLetterCode
-        })
+          category: "flags",
+          name: threeLetterCode,
+        });
 
         // Mount the icon
-        iconApp.mount(iconContainer)
+        iconApp.mount(iconContainer);
 
         // Insert the icon container after the original flag
-        flagElement.parentNode?.insertBefore(iconContainer, flagElement.nextSibling)
+        flagElement.parentNode?.insertBefore(iconContainer, flagElement.nextSibling);
 
         // Store reference for cleanup
-        mountedIcons.value.push({ app: iconApp, element: iconContainer })
+        mountedIcons.value.push({ app: iconApp, element: iconContainer });
       } else {
         // If no three letter code found, just hide the original flag
-        const htmlElement = flagElement as unknown as { style: { display: string } }
-        htmlElement.style.display = 'none'
+        const htmlElement = flagElement as unknown as { style: { display: string } };
+        htmlElement.style.display = "none";
       }
     }
-  })
-}
+  });
+};
 
 const cleanUpMountedIcons = () => {
   mountedIcons.value.forEach(({ app, element }) => {
     try {
-      app.unmount()
-      if (element && typeof (element as { remove?: () => void }).remove === 'function') {
-        ;(element as { remove: () => void }).remove()
+      app.unmount();
+      if (element && typeof (element as { remove?: () => void }).remove === "function") {
+        (element as { remove: () => void }).remove();
       }
     } catch (error) {
-      console.warn('Error cleaning up mounted icon:', error)
+      console.warn("Error cleaning up mounted icon:", error);
     }
-  })
-}
+  });
+};
 
 const convertInternationalToNational = (internationalNumber: string) => {
-  if (!internationalNumber.startsWith('+')) return null
+  if (!internationalNumber.startsWith("+")) return null;
 
   try {
-    const phoneNumber = parsePhoneNumberFromString(internationalNumber)
+    const phoneNumber = parsePhoneNumberFromString(internationalNumber);
 
     if (phoneNumber && phoneNumber.country) {
       return {
@@ -309,52 +303,52 @@ const convertInternationalToNational = (internationalNumber: string) => {
       }
     }
   } catch (error) {
-    console.warn('Error parsing phone number:', error)
+    console.warn("Error parsing phone number:", error);
   }
 
-  return null
-}
+  return null;
+};
 
 onBeforeMount(() => {
   // Handle initial conversion from international to national format
   if (props.modelValue) {
-    const conversion = convertInternationalToNational(props.modelValue)
+    const conversion = convertInternationalToNational(props.modelValue);
     if (conversion) {
       // Set the national formatted value for VueTelInput
-      internalValue.value = conversion.nationalFormatted
-      selectedCountryCode.value = conversion.countryCode
+      internalValue.value = conversion.nationalFormatted;
+      selectedCountryCode.value = conversion.countryCode;
       // Store detected country so VueTelInput uses it instead of defaultCountry prop
-      detectedCountryFromValue.value = conversion.countryCode
+      detectedCountryFromValue.value = conversion.countryCode;
     }
   }
 
   // Fallback: get active country from vue-tel-input if not set
-  const vueTelInstance = vueTelRef.value
+  const vueTelInstance = vueTelRef.value;
   if (
     vueTelInstance &&
-    'activeCountry' in vueTelInstance &&
+    "activeCountry" in vueTelInstance &&
     vueTelInstance.activeCountry &&
     !selectedCountryCode.value
   ) {
-    const activeCountry = vueTelInstance.activeCountry as { iso2: string }
-    selectedCountryCode.value = activeCountry.iso2
+    const activeCountry = vueTelInstance.activeCountry as { iso2: string };
+    selectedCountryCode.value = activeCountry.iso2;
   }
-})
+});
 
 onUnmounted(() => {
-  cleanUpMountedIcons()
-})
+  cleanUpMountedIcons();
+});
 
 const focus = () => {
-  const input = vueTelRef.value?.$el?.querySelector('.vti__input')
-  if (input && 'focus' in input && typeof input.focus === 'function') {
-    input.focus()
+  const input = vueTelRef.value?.$el?.querySelector(".vti__input");
+  if (input && "focus" in input && typeof input.focus === "function") {
+    input.focus();
   }
-}
+};
 
 defineExpose({
-  focus
-})
+  focus,
+});
 </script>
 
 <style lang="scss">
@@ -400,7 +394,7 @@ defineExpose({
         .vti__flag {
           visibility: hidden;
           margin: 0;
-          width: 24px;
+          width: 20px;
         }
       }
 
@@ -421,7 +415,7 @@ defineExpose({
         overflow-y: scroll;
         z-index: 11;
         @include scrollbar();
-        @include flipProperty('left', 'right', 0);
+        @include flipProperty("left", "right", 0);
 
         // Below
         &.below {
@@ -433,7 +427,7 @@ defineExpose({
           height: 36px;
           display: flex;
           align-items: center;
-          gap: 8px;
+          gap: 4px;
           font-size: 14px;
           font-style: normal;
           font-weight: 400;
@@ -441,6 +435,7 @@ defineExpose({
           text-overflow: ellipsis;
           overflow: hidden;
           white-space: nowrap;
+          margin-bottom: 0;
           @include transition();
 
           // Country
@@ -458,7 +453,7 @@ defineExpose({
           }
 
           // Selected
-          &[aria-selected='true'] {
+          &[aria-selected="true"] {
             background: var(--theme-main-brand-o10);
 
             // Country & Phone Code
@@ -472,7 +467,7 @@ defineExpose({
           span {
             color: var(--theme-main-text--2);
             direction: ltr;
-            @include flipProperty('margin-left', 'margin-right', auto);
+            @include flipProperty("margin-left", "margin-right", auto);
           }
         }
       }
@@ -486,7 +481,7 @@ defineExpose({
       padding: 0;
       box-sizing: border-box;
       background-color: transparent !important;
-      @include flipProperty('padding-left', 'padding-right', 12px);
+      @include flipProperty("padding-left", "padding-right", 12px);
 
       // Icon
       .am-icon {
@@ -518,8 +513,8 @@ defineExpose({
       outline: none;
       direction: ltr;
       text-align: left;
-      @include flipProperty('border-top-right-radius', 'border-top-left-radius', 8px);
-      @include flipProperty('border-bottom-right-radius', 'border-bottom-left-radius', 8px);
+      @include flipProperty("border-top-right-radius", "border-top-left-radius", 8px);
+      @include flipProperty("border-bottom-right-radius", "border-bottom-left-radius", 8px);
 
       // RTL
       @include rtl {
@@ -549,12 +544,12 @@ defineExpose({
     position: absolute;
     pointer-events: none;
     z-index: 1;
-    @include flipProperty('left', 'right', 12px);
+    @include flipProperty("left", "right", 12px);
 
     // Icon
     .am-icon {
-      width: 24px;
-      height: 24px;
+      width: 20px;
+      height: 20px;
     }
   }
 

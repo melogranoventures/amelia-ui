@@ -1,4 +1,5 @@
 import { Extension } from '@tiptap/core'
+import type { MarkType } from '@tiptap/pm/model'
 
 declare module '@tiptap/core' {
   interface Commands<ReturnType> {
@@ -42,7 +43,7 @@ export default Extension.create({
           let nextTr = tr
 
           markNames.forEach((name) => {
-            const markType = (schema.marks as any)[name]
+            const markType = schema.marks[name] as MarkType | undefined
             if (markType) {
               nextTr = nextTr.removeMark(from, to, markType)
             }
@@ -61,9 +62,9 @@ export default Extension.create({
 
               const hasRemovals = attrsToRemove.some((a) => a in node.attrs)
               if (hasRemovals) {
-                const newAttrs = { ...node.attrs }
+                const newAttrs: Record<string, unknown> = { ...node.attrs }
                 attrsToRemove.forEach((a) => {
-                  if (a in newAttrs) delete (newAttrs as any)[a]
+                  if (a in newAttrs) delete newAttrs[a]
                 })
 
                 nextTr = nextTr.setNodeMarkup(pos, undefined, newAttrs)

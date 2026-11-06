@@ -347,7 +347,7 @@ const updateFormItemActiveState = () => {
       }
 
       const formItemType = getFormItemType()
-      let isFocused = false
+      let isFocused: boolean
 
       // Check if any element within the form item has focus
       const activeElement = document.activeElement
@@ -394,21 +394,33 @@ const adjustLabelPosition = async () => {
 const adjustLabelWidth = () => {
   const label = formItem.value?.querySelector('.el-form-item__label') as HTMLElement | null
 
-  if (label && props.showTranslate && formItemTranslate.value) {
-    if (hasValue.value || isFormItemActive.value) {
-      label.style.maxWidth = `calc(100% - (${formItemTranslate.value.offsetWidth}px + 52px))`
-    } else {
-      label.style.maxWidth = ''
-    }
+  if (!label) return
+
+  if (
+    props.showTranslate &&
+    formItemTranslate.value &&
+    (hasValue.value || isFormItemActive.value)
+  ) {
+    // Translate sits 16px from the end; keep a 4px gap beyond the normal 8px inset.
+    label.style.setProperty(
+      '--am-form-item-translate-width',
+      `${formItemTranslate.value.offsetWidth + 12}px`
+    )
+  } else {
+    label.style.removeProperty('--am-form-item-translate-width')
   }
 }
 
 const observeInputResize = (input: HTMLElement) => {
   resizeObserver = new ResizeObserver(() => {
     adjustLabelPosition()
+    adjustLabelWidth()
+    updateMoneyPrefixOffset()
   })
 
   resizeObserver.observe(input)
+  const moneyInput = input.querySelector('input[type="money"]')
+  if (moneyInput) resizeObserver.observe(moneyInput)
 }
 
 const addHoverListeners = () => {
@@ -476,7 +488,23 @@ const observeVisibleChangeMutations = () => {
   })
 }
 
+// Currency prefixes are narrower than icon prefixes. Align the empty label with the input text.
+const updateMoneyPrefixOffset = () => {
+  const root = formItem.value
+  const input = root?.querySelector<HTMLInputElement>('input[type="money"]')
+  if (!root || !input) return
+
+  const bounds = root.getBoundingClientRect()
+  const inputBounds = input.getBoundingClientRect()
+  const offset =
+    getComputedStyle(root).direction === 'rtl'
+      ? bounds.right - inputBounds.right
+      : inputBounds.left - bounds.left
+  root.style.setProperty('--am-form-item-prefix-offset', `${offset}px`)
+}
+
 const checkForPrefixClass = () => {
+  updateMoneyPrefixOffset()
   const inputWrapper = formItem.value?.querySelector('.el-input') as HTMLElement | null
   const select = formItem.value?.querySelector('.el-select') as HTMLElement | null
 
@@ -602,11 +630,11 @@ const onLabelClick = () => {
     props.inputRef.focus()
   } else {
     // Fallback: try to focus input directly if no inputRef is provided
-    const input = formItem.value?.querySelector(
+    const input = formItem.value?.querySelector<HTMLElement>(
       '.el-input__inner, .el-textarea__inner, .vti__input'
     )
-    if (input && 'focus' in input && typeof (input as any).focus === 'function') {
-      ;(input as any).focus()
+    if (input) {
+      input.focus()
     }
   }
 }
@@ -696,11 +724,11 @@ watch(
 )
 
 watch(
-  [hasValue, isFormItemActive],
+  [hasValue, isFormItemActive, () => props.showTranslate],
   () => {
     adjustLabelWidth()
   },
-  { immediate: true }
+  { immediate: true, flush: 'post' }
 )
 
 defineExpose({
@@ -829,7 +857,7 @@ defineExpose({
 
     &.has-prefix {
       .el-form-item__label {
-        @include flipProperty('left', 'right', 44px);
+        @include flipProperty('left', 'right', var(--am-form-item-prefix-offset, 44px));
       }
     }
 
@@ -845,10 +873,11 @@ defineExpose({
       padding: 6px 8px;
       gap: 4px;
       border-radius: 8px;
-      border: 1px solid var(--theme-accent-error-o60);
+      border: 0;
       background: var(--theme-accent-error-o10);
       color: var(--map-status-error-symbol-2);
       font-size: 12px;
+      line-height: 16px;
       font-style: normal;
       font-weight: 400;
       position: relative;
@@ -990,9 +1019,14 @@ defineExpose({
           left: 0;
         }
 
-        &.has-prefix:not(.has-value) {
+        // Apply the prefix offset only while the label is resting inside the field.
+        &.has-prefix:not(.has-value):not(.is-active):not(:focus-within) {
           .am-form-item__tooltip {
-            left: -28px;
+            @include flipProperty(
+              'left',
+              'right',
+              calc(16px - var(--am-form-item-prefix-offset, 44px))
+            );
           }
         }
       }
@@ -1037,6 +1071,9 @@ defineExpose({
       padding: 0 4px;
       margin: 0 4px;
       background-color: v-bind('labelBackground');
+      // 20px start inset (position + margin), 8px end inset. Padding is inside this limit.
+      box-sizing: border-box;
+      max-width: calc(100% - 28px - var(--am-form-item-translate-width, 0px));
       @include flipProperty('left', 'right', 16px !important);
 
       // Hover
@@ -1049,6 +1086,7 @@ defineExpose({
         transition:
           font-size 0s ease-in,
           padding 200ms ease-in;
+        min-width: 0;
         opacity: 1;
         line-height: 13px;
         height: 14px;
@@ -1056,6 +1094,8 @@ defineExpose({
 
       // Tooltip
       .am-form-item__tooltip {
+        flex-shrink: 0;
+        order: 2;
         position: relative;
         top: -2px;
         @include flipProperty('padding-right', 'padding-left', 0);
@@ -1064,9 +1104,11 @@ defineExpose({
     }
 
     // Asterisk
-    .is-required:not(.is-no-asterisk) > .el-form-item__label > span:after,
-    &.is-required:not(.is-no-asterisk) > .el-form-item__label > span:after {
+    .is-required:not(.is-no-asterisk):not(.is-static-label) > .el-form-item__label:after,
+    &.is-required:not(.is-no-asterisk):not(.is-static-label) > .el-form-item__label:after {
       @include required-asterisk-after();
+      flex-shrink: 0;
+      order: 1;
     }
   }
 
@@ -1267,15 +1309,16 @@ defineExpose({
   // Info
   &__info {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 4px;
     padding: 6px 8px;
     border-radius: 8px;
-    border: 1px solid var(--am-info-border-color);
+    border: 0;
     background-color: var(--am-info-bgr-color);
 
     &-text {
       font-size: 12px;
+      line-height: 16px;
       font-style: normal;
       font-weight: 400;
       color: var(--am-info-text-color);
@@ -1283,31 +1326,26 @@ defineExpose({
 
     &.am-default {
       --am-info-text-color: var(--map-base-yankees-text-0);
-      --am-info-border-color: var(--theme-main-danube-o60);
       --am-info-bgr-color: var(--theme-main-danube-o10);
     }
 
     &.am-success {
       --am-info-text-color: var(--map-status-success-symbol-2);
-      --am-info-border-color: var(--theme-accent-success-o60);
       --am-info-bgr-color: var(--theme-accent-success-o10);
     }
 
     &.am-warning {
       --am-info-text-color: var(--map-status-warning-symbol-2);
-      --am-info-border-color: var(--theme-accent-warning-o60);
       --am-info-bgr-color: var(--theme-accent-warning-o10);
     }
 
     &.am-error {
       --am-info-text-color: var(--map-status-error-symbol-2);
-      --am-info-border-color: var(--theme-accent-error-o60);
       --am-info-bgr-color: var(--theme-accent-error-o10);
     }
 
     &.am-info {
       --am-info-text-color: var(--map-brand-primary-symbol-1);
-      --am-info-border-color: var(--theme-accent-sky-blue-o60);
       --am-info-bgr-color: transparent;
     }
   }

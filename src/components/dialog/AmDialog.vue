@@ -40,7 +40,7 @@
           </div>
         </div>
       </template>
-      <div v-if="!!$slots.default" class="am-dialog__body">
+      <div v-if="hasDefaultContent()" class="am-dialog__body">
         <slot />
       </div>
       <template v-if="$slots.footer" #footer>
@@ -52,7 +52,8 @@
 
 <script setup lang="ts">
 import { useSwipe } from '@vueuse/core'
-import { computed, ref } from 'vue'
+import { Comment, Fragment, Text, computed, isVNode, ref } from 'vue'
+import type { VNode } from 'vue'
 interface Props {
   modelValue: boolean
   title?: string
@@ -70,6 +71,13 @@ const props = withDefaults(defineProps<Props>(), {
 
 const emit = defineEmits(['update:modelValue'])
 
+const slots = defineSlots<{
+  default?: () => VNode[]
+  footer?: () => VNode[]
+  header?: () => VNode[]
+  titleButton?: () => VNode[]
+}>()
+
 const dialogHeader = ref<HTMLElement | null>(null)
 const dialogBottom = ref(0)
 const dialogHeight = ref(0)
@@ -83,6 +91,21 @@ const localModelValue = computed({
     emit('update:modelValue', value)
   }
 })
+
+const hasRenderableContent = (content: unknown): boolean => {
+  if (Array.isArray(content)) return content.some(hasRenderableContent)
+  if (!isVNode(content)) {
+    return typeof content === 'number' || (typeof content === 'string' && content.trim().length > 0)
+  }
+  if (content.type === Comment) return false
+  if (content.type === Fragment || content.type === Text) {
+    return hasRenderableContent(content.children)
+  }
+  return true
+}
+
+// Evaluate in the render context so conditional slot contents stay reactive.
+const hasDefaultContent = () => hasRenderableContent(slots.default?.())
 
 const onOpen = () => {
   dialogBottom.value = 0
@@ -133,7 +156,7 @@ const calculateDialogHeight = () => {
     box-shadow: var(--shadow-500);
     position: absolute;
     bottom: 0;
-    border-radius: 28px 28px 0 0;
+    border-radius: 16px 16px 0 0;
     min-width: 100%;
     overflow: hidden;
 
@@ -151,7 +174,7 @@ const calculateDialogHeight = () => {
     @include tablet-and-up {
       max-height: unset;
       margin: 92px auto 60px;
-      border-radius: 12px;
+      border-radius: 16px;
       position: relative;
       min-width: unset;
       padding: 24px 16px 0;
@@ -181,7 +204,7 @@ const calculateDialogHeight = () => {
 
       // Drag Handle
       &__drag-handle {
-        width: 32px;
+        width: 48px;
         height: 4px;
         border-radius: 100px;
         opacity: 0.4;
@@ -270,7 +293,7 @@ const calculateDialogHeight = () => {
       justify-content: flex-end;
       gap: 12px;
       width: 100%;
-      padding: 12px 16px;
+      padding: 16px;
       border-top: 1px solid var(--map-base-danube-stroke--2);
       margin-top: auto;
       border-radius: 0;
@@ -281,8 +304,8 @@ const calculateDialogHeight = () => {
 
       // Tablet And Up
       @include tablet-and-up {
-        padding: 12px 24px 24px;
-        border-radius: 0 0 12px 12px;
+        padding: 16px;
+        border-radius: 0 0 16px 16px;
         width: calc(100% + 32px);
         @include flipProperty('margin-left', 'margin-right', -16px);
       }

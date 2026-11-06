@@ -1,6 +1,7 @@
 <template>
   <button
     class="am-button-action"
+    :type="props.nativeType"
     :disabled="props.disabled || props.loading"
     :class="[
       'am-button-action__priority__' + props.priority,
@@ -54,15 +55,9 @@ import type { IconCategory } from '@/types/icon-types'
 
 interface Props {
   priority?:
-    | 'primary'
-    | 'secondary'
-    | 'success'
-    | 'warning'
-    | 'danger'
-    | 'white'
-    | 'yellow'
-    | 'envato'
+    'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'white' | 'yellow' | 'envato'
   type?: 'fill' | 'border' | 'ghost'
+  nativeType?: 'button' | 'submit' | 'reset'
   size?: 'l' | 'm' | 'd' | 's' | 'xs' | 'xxs'
   disabled?: boolean
   loading?: boolean
@@ -79,6 +74,7 @@ interface Props {
 const props = withDefaults(defineProps<Props>(), {
   priority: 'primary',
   type: 'fill',
+  nativeType: 'button',
   size: 'd',
   disabled: false,
   loading: false,
@@ -278,16 +274,16 @@ $type-ghost: '.am-button-action__type__ghost';
     $text-color: list.nth($colors, 2);
     $border-focus-color: list.nth($colors, 3);
     $hover-fill-fill: list.nth($colors, 4);
-    $hover-fill-border-ghost: if(
-      list.length($colors) >= 5,
-      list.nth($colors, 5),
-      list.nth($colors, 4)
-    );
-    $text-color-border-ghost: if(
-      list.length($colors) >= 6,
-      list.nth($colors, 6),
-      list.nth($colors, 2)
-    );
+    $hover-fill-border-ghost: list.nth($colors, 4);
+    $text-color-border-ghost: list.nth($colors, 2);
+
+    @if list.length($colors) >= 5 {
+      $hover-fill-border-ghost: list.nth($colors, 5);
+    }
+
+    @if list.length($colors) >= 6 {
+      $text-color-border-ghost: list.nth($colors, 6);
+    }
 
     // Priority
     &__priority__#{$priority} {
