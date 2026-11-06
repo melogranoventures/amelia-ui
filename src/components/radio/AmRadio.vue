@@ -97,7 +97,7 @@ const localModelValue = computed({
       }
 
       // Hover
-      &:hover {
+      &:hover:where(:not(.is-disabled)) {
         // Inner
         .el-radio__inner {
           border-color: var(--map-base-danube-stroke--1);
@@ -113,6 +113,28 @@ const localModelValue = computed({
           background-color: var(--map-brand-primary-symbol-0);
         }
       }
+
+      // Disabled
+      &.is-disabled {
+        opacity: 0.5;
+
+        // Inner
+        .el-radio__inner {
+          border-color: var(--map-base-danube-stroke--2);
+          background-color: var(--map-base-danube-fill--4);
+          box-shadow: 0px 1px 1px 0px rgba(115, 134, 169, 0.06);
+
+          // After
+          &::after {
+            background-color: var(--theme-wb);
+          }
+        }
+
+        // Checked
+        &.is-checked .el-radio__inner {
+          background-color: var(--map-base-danube-fill--2);
+        }
+      }
     }
 
     // Label
@@ -124,6 +146,12 @@ const localModelValue = computed({
       display: flex;
       line-height: 22px;
       flex-direction: column;
+    }
+
+    // Disabled Label & Description
+    &.is-disabled .el-radio__label {
+      color: var(--theme-main-text-0);
+      opacity: 0.5;
     }
 
     // Label Position
