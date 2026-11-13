@@ -168,7 +168,7 @@ $el: '.el-checkbox';
 
       // Focus
       input:focus-visible + .el-checkbox__inner {
-        box-shadow: 0 0 0 4px #{hex-to-rgba($primitive-accent-sky-blue-0, 0.4)};
+        box-shadow: 0 0 0 4px var(--theme-main-brand-o40);
         border-color: var(--map-brand-primary-stroke-0);
         outline: none;
       }
