@@ -44,9 +44,11 @@ onMounted(() => {
   resizeObserver = new ResizeObserver(scheduleActiveTabVisibility)
   for (const target of [
     element,
-    ...element.querySelectorAll('.el-tabs__nav-scroll, .el-tabs__nav')
+    ...element.querySelectorAll('.el-tabs__nav-wrap, .el-tabs__nav')
   ]) {
-    resizeObserver.observe(target)
+    // Arrow gutters change the content box while scrolling; only outer resizes
+    // should reveal the active tab again.
+    resizeObserver.observe(target, { box: 'border-box' })
   }
   const navigation = element.querySelector('.el-tabs__nav-wrap')
   if (navigation) {
@@ -88,29 +90,36 @@ let animationFrame = 0
 // and after fonts, responsive widths, or dynamically supplied labels change their size.
 const scheduleActiveTabVisibility = () => {
   if (animationFrame) cancelAnimationFrame(animationFrame)
-  animationFrame = requestAnimationFrame(async () => {
-    animationFrame = 0
-    await nextTick()
-    const element = tabsRef.value?.$el as HTMLElement | undefined
-    const navigation = element?.querySelector<HTMLElement>('.el-tabs__nav')
-    const wrapper = element?.querySelector('.el-tabs__nav-wrap')
-    if (!element || !navigation || !wrapper) return
+  // Let Element Plus finish its own resize frame before measuring the new viewport.
+  animationFrame = requestAnimationFrame(() => {
+    animationFrame = requestAnimationFrame(revealActiveTab)
+  })
+}
 
-    const overflows =
-      navigation.getBoundingClientRect().width > wrapper.getBoundingClientRect().width
-    element.style.setProperty('--am-tabs-scroll-inset', overflows ? '48px' : '0px')
-    if (!overflows) return
+const revealActiveTab = async () => {
+  animationFrame = 0
+  await nextTick()
+  const element = tabsRef.value?.$el as HTMLElement | undefined
+  const navigation = element?.querySelector<HTMLElement>('.el-tabs__nav')
+  const wrapper = element?.querySelector('.el-tabs__nav-wrap')
+  if (!element || !navigation || !wrapper) return
 
-    // Its scroll API compares the current rect to the target offset. Settle an existing
-    // transform first so a second measurement cannot overshoot a transition in flight.
-    const transition = navigation.style.transition
-    navigation.style.transition = 'none'
-    navigation.getBoundingClientRect()
+  const overflows = navigation.getBoundingClientRect().width > wrapper.getBoundingClientRect().width
+  element.style.setProperty('--am-tabs-scroll-inset', overflows ? '48px' : '0px')
+  if (!overflows) return
+
+  // Its scroll API compares the current rect to the target offset. Settle an existing
+  // transform first so a second measurement cannot overshoot a transition in flight.
+  element.classList.add('am-revealing-active-tab')
+  navigation.getBoundingClientRect()
+  // Revealing an end tab can hide an arrow and resize the available viewport.
+  // Measure once more after those classes and gutters have settled.
+  for (let pass = 0; pass < 2; pass++) {
     await tabsRef.value?.tabNavRef?.scrollToActiveTab()
     await nextTick()
     navigation.getBoundingClientRect()
-    navigation.style.transition = transition
-  })
+  }
+  element.classList.remove('am-revealing-active-tab')
 }
 </script>
 
@@ -118,6 +127,11 @@ const scheduleActiveTabVisibility = () => {
 // Tabs
 .am-tabs {
   flex: 1;
+
+  // Keep measurements stable while Element Plus updates the navigation transform.
+  &.am-revealing-active-tab .el-tabs__nav {
+    transition: none;
+  }
 
   // Header
   .el-tabs__header {
@@ -224,6 +238,11 @@ const scheduleActiveTabVisibility = () => {
         margin-left: -2px;
         margin-bottom: 0;
 
+        // Keep overflow measurements aligned with the actual tab edges.
+        &:has(.el-tabs__nav-wrap.is-scrollable) {
+          margin-left: 0;
+        }
+
         // Tabs Nav
         .el-tabs__nav {
           display: flex;
@@ -249,6 +268,19 @@ const scheduleActiveTabVisibility = () => {
             &.is-scrollable {
               // Reserve the arrow region so the active tab is never hidden beneath it.
               padding: 0 var(--am-tabs-scroll-inset, 0px);
+
+              .el-tabs__nav {
+                margin-left: 0;
+              }
+
+              // At either end, let the tabs reach the edge without a blank arrow gutter.
+              &:has(> .el-tabs__nav-prev.is-disabled) {
+                padding-left: 0;
+              }
+
+              &:has(> .el-tabs__nav-next.is-disabled) {
+                padding-right: 0;
+              }
             }
           }
 
@@ -372,10 +404,8 @@ const scheduleActiveTabVisibility = () => {
 
           // Disabled
           &.is-disabled {
-            // Before
-            &:before {
-              display: none;
-            }
+            visibility: hidden;
+            pointer-events: none;
           }
         }
 
