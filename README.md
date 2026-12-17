@@ -5,11 +5,35 @@ A Vue 3 component library for the Amelia plugins (Amelia Booking, Amelia Stay).
 ## Build
 
 ```sh
-pnpm install
-pnpm build        # type-check, then vite build into dist/
+npm ci
+npm run build     # type-check, then vite build into dist/
 ```
 
+`package-lock.json` is the lockfile releases are built from.
+
 The published package contains only `dist/` (built with `vite build` from `src/`) and `LICENSE`.
+
+### No IP country lookup
+
+`AmPhoneInput` bundles `vue-tel-input`, which can pick the default country by sending the
+visitor's IP address to a third-party lookup service. The build removes that request from the
+bundled code and turns the option's default off (`noIpCountryLookup` in `vite.config.mts`), and
+fails if the lookup host is left in any file of `dist/`. If a `vue-tel-input` update changes the
+code the plugin rewrites, the build stops and the plugin needs updating.
+
+## Changes
+
+### 0.0.585
+
+- `AmFormItem`: with `forceHasValue` the label stays raised on empty fields. The value poll no
+  longer lowers it every 50 ms.
+- `AmPagination`: with an injected `$t`, the pagination labels come from the
+  `red_pagination_goto`, `red_pagination_pagesize`, `red_pagination_total` (`{total}`),
+  `red_pagination_page`, `red_pagination_prev`, `red_pagination_next`,
+  `red_pagination_current_page`, `red_pagination_prev_pages` and `red_pagination_next_pages`
+  (`{pager}`) keys. An untranslated key keeps the Element Plus label.
+- `AmPhoneInput`: no IP country lookup (see above). New `autoDefaultCountry` prop, `false` by
+  default, forwarded to `vue-tel-input`.
 
 ## License
 

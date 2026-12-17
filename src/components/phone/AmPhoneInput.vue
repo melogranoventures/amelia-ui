@@ -5,6 +5,7 @@
       v-model="localModelValue"
       :input-options="telInputOptions"
       :default-country="actualDefaultCountry"
+      :auto-default-country="autoDefaultCountry"
       :all-countries="phoneCountries.length ? phoneCountries : undefined"
       :ignored-countries="['AC', 'MF', 'CX', 'WF', 'SH', 'PM', 'IO', 'CC', 'SJ', 'EH']"
       mode="national"
@@ -71,9 +72,16 @@ const phoneCountries = resolveTelCountries().map((country) =>
 interface Props {
   modelValue?: string | null | undefined;
   defaultCountry?: string | undefined;
+  /**
+   * vue-tel-input option to pick the default country from the visitor's IP address. This library
+   * builds vue-tel-input without that lookup (see vite.config.mts), so it never sends the request.
+   */
+  autoDefaultCountry?: boolean;
 }
 
-const props = withDefaults(defineProps<Props>(), {});
+const props = withDefaults(defineProps<Props>(), {
+  autoDefaultCountry: false
+});
 
 const emit = defineEmits(["update:modelValue", "update"]);
 
