@@ -2,6 +2,7 @@ import { fileURLToPath, URL } from 'node:url'
 import { defineConfig, type Plugin } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import path from 'path'
+import { createHash } from 'node:crypto'
 import { Buffer } from 'node:buffer'
 import { readdirSync, readFileSync } from 'node:fs'
 import AutoImport from 'unplugin-auto-import/vite'
@@ -20,6 +21,11 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url))
 // off, and fails the build if the host is left anywhere in the output. If vue-tel-input changes
 // the code below, the build stops here instead of shipping the lookup.
 const IP_LOOKUP_HOST = 'ip2c'
+const containsLookupHost = (content: string | Uint8Array) =>
+  /ip2c/i.test(typeof content === 'string' ? content : Buffer.from(content).toString('latin1'))
+
+// Audited vue-tel-input 9.9.2 entry. Recheck the lookup and its callers on dependency changes.
+const VUE_TEL_INPUT_SHA256 = 'e3da4dacfc83cedb226f83cd0f3260bcfe9e64c770ea13751c0e469f59c8a0d8'
 const VUE_TEL_INPUT_ENTRY = /[\\/]node_modules[\\/]vue-tel-input[\\/]dist[\\/]vue-tel-input\.js$/
 const IP_LOOKUP_FUNCTION =
   /function (\w+)\(\) \{\s*return fetch\("https:\/\/ip2c\.org\/s"\)[\s\S]*?\n\}/g
@@ -32,16 +38,24 @@ const filesUnder = (dir: string): string[] =>
 
 const noIpCountryLookup = (): Plugin => {
   let outDir = ''
+  let transformed = false
 
   return {
     name: 'amelia:no-ip-country-lookup',
     enforce: 'pre',
+    buildStart() {
+      transformed = false
+    },
     configResolved(config) {
       outDir = path.resolve(config.root, config.build.outDir)
     },
     transform(code, id) {
       if (!VUE_TEL_INPUT_ENTRY.test(id.split('?')[0])) {
         return null
+      }
+
+      if (createHash('sha256').update(code).digest('hex') !== VUE_TEL_INPUT_SHA256) {
+        this.error('vue-tel-input changed: review the country lookup before updating its checksum.')
       }
 
       const lookups = code.match(IP_LOOKUP_FUNCTION)?.length ?? 0
@@ -53,6 +67,7 @@ const noIpCountryLookup = (): Plugin => {
         )
       }
 
+      transformed = true
       return {
         code: code
           .replace(IP_LOOKUP_FUNCTION, 'function $1() {\n  return Promise.resolve(void 0);\n}')
@@ -61,15 +76,11 @@ const noIpCountryLookup = (): Plugin => {
       }
     },
     generateBundle(_options, bundle) {
+      if (!transformed) {
+        this.error('Expected to transform vue-tel-input before emitting the library.')
+      }
       for (const file of Object.values(bundle)) {
-        const content =
-          file.type === 'chunk'
-            ? file.code
-            : typeof file.source === 'string'
-              ? file.source
-              : Buffer.from(file.source).toString()
-
-        if (content.includes(IP_LOOKUP_HOST)) {
+        if (containsLookupHost(file.type === 'chunk' ? file.code : file.source)) {
           this.error(
             `${file.fileName} still contains the IP country lookup host "${IP_LOOKUP_HOST}".`
           )
@@ -78,7 +89,7 @@ const noIpCountryLookup = (): Plugin => {
     },
     // Runs after every writeBundle hook, so it also sees the declaration files of vite-plugin-dts
     closeBundle() {
-      const leaks = filesUnder(outDir).filter((file) => readFileSync(file).includes(IP_LOOKUP_HOST))
+      const leaks = filesUnder(outDir).filter((file) => containsLookupHost(readFileSync(file)))
 
       if (leaks.length) {
         this.error(
