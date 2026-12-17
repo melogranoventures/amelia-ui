@@ -209,6 +209,13 @@ onMounted(async () => {
   // Check for value changes periodically (lightweight check)
   // This catches programmatic value changes that MutationObserver might miss
   valueCheckInterval = setInterval(() => {
+    // Same guard as updateHasValue: a forced value keeps the label raised even when the
+    // control is empty (otherwise the poll and the observer flip it every 50 ms)
+    if (props.forceHasValue) {
+      hasValue.value = true
+      return
+    }
+
     const formItemType = getFormItemType()
 
     if (formItemType === 'input' || formItemType === 'datepicker') {

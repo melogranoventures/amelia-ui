@@ -11,7 +11,11 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, inject, provide, ref } from 'vue'
+import { localeContextKey } from 'element-plus'
+import en from 'element-plus/es/locale/lang/en'
+
+type Translate = (key: string, params?: Record<string, unknown>) => string
 
 type ScrollRef = HTMLElement | { $el?: HTMLElement } | null
 
@@ -27,6 +31,51 @@ const props = withDefaults(defineProps<Props>(), {
   background: false,
   scrollRef: null
 })
+
+// Element Plus reads the pagination labels ("Total 10", "Go to", "/page" and the button names
+// for screen readers) from its locale. With an injected $t, provide this pagination a locale whose
+// labels come from the red_pagination_* keys; an untranslated key keeps the Element Plus label.
+// Element Plus fills {total} and {pager} itself, so they pass through $t unchanged.
+const t = inject<Translate | null>('$t', null)
+
+if (t) {
+  const outerLocale = inject(localeContextKey, ref())
+
+  const label = (key: string, fallback: string, params?: Record<string, string>) => {
+    const translated = t(key, params)
+
+    return translated && translated !== key ? translated : fallback
+  }
+
+  provide(
+    localeContextKey,
+    computed(() => {
+      const locale = outerLocale.value || en
+      const defaults = (locale.el.pagination ?? en.el.pagination) as typeof en.el.pagination
+
+      return {
+        ...locale,
+        el: {
+          ...locale.el,
+          pagination: {
+            ...defaults,
+            goto: label('red_pagination_goto', defaults.goto),
+            pagesize: label('red_pagination_pagesize', defaults.pagesize),
+            total: label('red_pagination_total', defaults.total, { total: '{total}' }),
+            page: label('red_pagination_page', defaults.page),
+            prev: label('red_pagination_prev', defaults.prev),
+            next: label('red_pagination_next', defaults.next),
+            currentPage: label('red_pagination_current_page', defaults.currentPage, {
+              pager: '{pager}'
+            }),
+            prevPages: label('red_pagination_prev_pages', defaults.prevPages, { pager: '{pager}' }),
+            nextPages: label('red_pagination_next_pages', defaults.nextPages, { pager: '{pager}' })
+          }
+        }
+      }
+    })
+  )
+}
 
 const pageSize = ref(10)
 
