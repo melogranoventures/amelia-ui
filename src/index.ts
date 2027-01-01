@@ -30,6 +30,7 @@ export { default as AmFormItem } from '@/components/form/AmFormItem.vue'
 export { default as AmGroupButton } from '@/components/group-button/AmGroupButton.vue'
 export { default as AmIcon } from '@/components/icon/AmIcon.vue'
 export { default as AmImage } from '@/components/image/AmImage.vue'
+export { default as AmInlineEditor } from '@/components/inline-editor/AmInlineEditor.vue'
 export { default as AmInput } from '@/components/input/AmInput.vue'
 export { default as AmInputNumber } from '@/components/input/AmInputNumber.vue'
 export { default as AmLogo } from '@/components/logo/AmLogo.vue'
@@ -77,6 +78,11 @@ export type { IconCategory } from '@/types/icon-types'
 export type { FormInstance, FormValidateCallback } from 'element-plus'
 export type { RuleItem, ValidateError, ValidateFieldsError } from 'async-validator'
 export type { MultiSelectOption } from '@/types/multi-select-option'
+export type {
+  InlineEditorDocument,
+  InlineEditorField,
+  InlineEditorMode
+} from '@/components/inline-editor/utils/inlineEditorDocument'
 
 // Utils
 export { default as utilDirection } from '@/utils/utilDirection.ts'
@@ -86,6 +92,11 @@ export {
   useLabelBackground,
   type PopperBackgroundLevel
 } from '@/utils/utilBackground.ts'
+export {
+  isSameInlineEditorDocument,
+  toInlineEditorDocument,
+  toLinkAddress
+} from '@/components/inline-editor/utils/inlineEditorDocument'
 export { convertEmojiToCode } from '@/utils/utilEmoji.ts'
 
 // Locale

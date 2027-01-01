@@ -1,0 +1,141 @@
+/*
+ * Added to the document the editor is in, which can be the one of an iframe. There the theme
+ * variables do not exist, so every color has a value of its own. Plain CSS and not SCSS, because
+ * every SCSS file starts with the styles of the whole library.
+ *
+ * For the page: --am-inline-editor-gap and --am-inline-editor-end-gap are the space between the
+ * blocks and after the last one, --am-inline-editor-link is the color of links.
+ */
+.am-inline-editor {
+  --am-inline-editor-accent: var(--map-brand-primary-stroke-0, #6d2e6b);
+  position: relative;
+  border-radius: 6px;
+  cursor: text;
+}
+
+.am-inline-editor.is-disabled {
+  cursor: default;
+}
+
+/* Frame */
+.am-inline-editor--framed {
+  outline: 1px dashed color-mix(in srgb, var(--am-inline-editor-accent) 60%, transparent);
+  outline-offset: 4px;
+}
+
+.am-inline-editor--framed:hover {
+  outline: 1px solid var(--am-inline-editor-accent);
+  background: rgba(0, 0, 0, 0.04);
+  box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.04);
+}
+
+.am-inline-editor--framed.is-focused {
+  outline: 2px solid var(--am-inline-editor-accent);
+  background: transparent;
+  box-shadow: none;
+}
+
+.am-inline-editor--framed.is-disabled {
+  outline: none;
+  background: transparent;
+  box-shadow: none;
+}
+
+.am-inline-editor--framed.is-invalid {
+  outline-color: var(--map-status-error-stroke-0, #d92d20);
+}
+
+/* Text */
+.am-inline-editor .ProseMirror {
+  position: relative;
+  outline: none;
+  white-space: pre-wrap;
+  white-space: break-spaces;
+  overflow-wrap: anywhere;
+  font-variant-ligatures: none;
+}
+
+.am-inline-editor .ProseMirror p,
+.am-inline-editor .ProseMirror ul,
+.am-inline-editor .ProseMirror ol {
+  margin: 0 0 var(--am-inline-editor-gap, 0);
+  font: inherit;
+  color: inherit;
+}
+
+.am-inline-editor .ProseMirror > :last-child {
+  margin-bottom: var(--am-inline-editor-end-gap, 0);
+}
+
+.am-inline-editor .ProseMirror ul,
+.am-inline-editor .ProseMirror ol {
+  padding-block: 0;
+  padding-inline: 24px 0;
+}
+
+.am-inline-editor .ProseMirror ul {
+  list-style: disc;
+}
+
+.am-inline-editor .ProseMirror ol {
+  list-style: decimal;
+}
+
+.am-inline-editor .ProseMirror li {
+  margin: 0 0 4px;
+}
+
+.am-inline-editor .ProseMirror li > * {
+  margin: 4px 0 0;
+}
+
+.am-inline-editor .ProseMirror li > :first-child {
+  margin-top: 0;
+}
+
+.am-inline-editor .ProseMirror strong {
+  font-weight: bold;
+}
+
+.am-inline-editor .ProseMirror em {
+  font-style: italic;
+}
+
+.am-inline-editor .ProseMirror a {
+  color: var(--am-inline-editor-link, LinkText);
+  text-decoration: underline;
+  cursor: text;
+}
+
+.am-inline-editor .ProseMirror img.ProseMirror-separator {
+  display: inline !important;
+  border: none !important;
+  margin: 0 !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+/* Placeholder */
+.am-inline-editor .ProseMirror .is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  float: inline-start;
+  height: 0;
+  pointer-events: none;
+  color: var(--am-inline-editor-placeholder, #5f6f86);
+}
+
+/* Field */
+.am-inline-editor .am-inline-editor__field {
+  padding: 2px 4px;
+  border-radius: 4px;
+  color: var(--am-inline-editor-accent);
+  background: color-mix(in srgb, var(--am-inline-editor-accent) 10%, transparent);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  cursor: default;
+}
+
+.am-inline-editor .am-inline-editor__field.ProseMirror-selectednode {
+  outline: 2px solid var(--am-inline-editor-accent);
+}

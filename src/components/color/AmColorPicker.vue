@@ -1,6 +1,14 @@
 <template>
   <div class="am-input-color" :class="containerClasses">
-    <AmInput v-if="display === 'input'" v-model="localModelValue" ref="inputRef" readonly>
+    <!-- With the picker on top, the input only shows the value: one stop for the keyboard, and the
+         form item labels the picker (an empty id keeps the input out of it) -->
+    <AmInput
+      v-if="display === 'input'"
+      v-model="localModelValue"
+      ref="inputRef"
+      readonly
+      v-bind="mode === 'picker' ? { id: '', tabindex: -1, 'aria-hidden': true } : {}"
+    >
       <template #suffix>
         <div class="am-input-color__circle" :style="{ 'background-color': localModelValue }" />
       </template>
@@ -21,14 +29,16 @@
     />
     <ElColorPicker
       v-if="mode === 'picker'"
-      v-model="localModelValue"
+      :model-value="localModelValue"
       ref="colorPickerRef"
       :popper-class="`am-input-color__color-picker-popper ${dynamicPopperBackground}`"
       show-arrow
       :show-alpha="showAlpha"
       :predefine="colorSet"
       @change="onColorChange"
+      @clear="onColorClear"
       @focus="onColorPickerFocus"
+      @blur="isPickerFocused = false"
     />
   </div>
 </template>
@@ -43,7 +53,7 @@ const emit = defineEmits(['update:modelValue', 'change'])
 
 const props = withDefaults(
   defineProps<{
-    modelValue: string
+    modelValue: string | null
     mode?: 'popover' | 'picker'
     valueOnClear?: string
     showAlpha?: boolean
@@ -57,12 +67,14 @@ const props = withDefaults(
   }
 )
 
+const isPickerFocused = ref(false)
+const inputRef = ref()
 const containerClasses = computed(() => ({
   'am-input-color--circle': props.display === 'circle',
+  'is-focused': isPickerFocused.value,
   [`am-input-color--size-${props.size}`]: true
 }))
 
-const inputRef = ref()
 const popoverRef = ref()
 const colorPickerRef = ref()
 const dynamicPopperBackground = usePopperBackground(colorPickerRef)
@@ -94,15 +106,22 @@ const onColorSave = (color: string) => {
   emit('change', color || '')
 }
 
-const onColorChange = (color: string) => {
-  if (props.valueOnClear && !color) {
-    localModelValue.value = props.valueOnClear
+// Save in the picker also gives an empty color when the typed text is not one. That is a mistake
+// and keeps the color that was there; only the Clear button empties it.
+const onColorChange = (color: string | null) => {
+  if (color) {
+    localModelValue.value = color
+    emit('change', color)
   }
+}
 
-  emit('change', color || props.valueOnClear || '')
+const onColorClear = () => {
+  localModelValue.value = props.valueOnClear || null
+  emit('change', props.valueOnClear || '')
 }
 
 const onColorPickerFocus = () => {
+  isPickerFocused.value = true
   nextTick(() => {
     const picker = colorPickerRef.value
     if (picker) {
@@ -185,6 +204,17 @@ const onColorPickerFocus = () => {
   .el-input__wrapper,
   .el-input__inner {
     cursor: pointer !important;
+  }
+
+  // Focus: the picker on top is transparent, so what it covers shows it
+  &.is-focused .am-input .el-input__wrapper {
+    border-color: var(--map-brand-primary-stroke-0);
+  }
+
+  &--circle.is-focused {
+    border-radius: 50%;
+    outline: 2px solid var(--map-brand-primary-stroke-0);
+    outline-offset: 3px;
   }
 
   // Color Picker Popper
