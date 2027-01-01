@@ -39,6 +39,11 @@ another `key`: it listens to the document it was made in.
 
 ## Changes
 
+### 0.0.587
+
+- Updated the bundled libraries: Tiptap 3.35.4, Element Plus 2.14.10, Vue 3.5.48, v-money3 3.27.0.
+  No change in the components.
+
 ### 0.0.586
 
 - New `AmInlineEditor`, with `toInlineEditorDocument`, `isSameInlineEditorDocument` and
