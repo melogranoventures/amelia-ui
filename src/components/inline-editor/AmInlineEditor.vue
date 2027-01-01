@@ -291,11 +291,11 @@ const toggle = (format: Format) => {
 // False when the address cannot be a link, so the page can say so. Without selected text the
 // address itself is added.
 const setLink = (typed: string): boolean => {
-  const href = toLinkAddress(typed)
+  const href = props.mode === 'rich' ? toLinkAddress(typed) : ''
+  // `edit` takes the focus, so not before the address is known to be right
+  const chain = href ? edit() : undefined
 
-  const chain = edit()
-
-  if (!href || !chain || props.mode !== 'rich') {
+  if (!chain) {
     return false
   }
 

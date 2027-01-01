@@ -100,6 +100,15 @@ export const toLinkAddress = (typed: string): string => {
     address = text.replace(/[ ()]/g, '')
   } else if (!LINK_SCHEME.test(text) && !/^[a-z][a-z0-9+.-]*:(?!\d)/i.test(text)) {
     address = /^[^\s@/]+@[^\s@/]+$/.test(text) ? `mailto:${text}` : `https://${text}`
+
+    // A word or a sentence is a mistake, not a website
+    if (address.startsWith('https:') && !/^[^\s/?#.]+\.[^\s/?#]/.test(text)) {
+      return ''
+    }
+  }
+  // Encoded, a space in the name of a website would pass as a part of the name
+  if (/^https?:\/\/[^/?#]*\s/i.test(address)) {
+    return ''
   }
   address = encodeLink(address)
 
