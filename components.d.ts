@@ -41,6 +41,7 @@ declare module 'vue' {
     AmGroupButton: typeof import('./src/components/group-button/AmGroupButton.vue')['default']
     AmIcon: typeof import('./src/components/icon/AmIcon.vue')['default']
     AmImage: typeof import('./src/components/image/AmImage.vue')['default']
+    AmInlineEditor: typeof import('./src/components/inline-editor/AmInlineEditor.vue')['default']
     AmInput: typeof import('./src/components/input/AmInput.vue')['default']
     AmInputNumber: typeof import('./src/components/input/AmInputNumber.vue')['default']
     AmLogo: typeof import('./src/components/logo/AmLogo.vue')['default']

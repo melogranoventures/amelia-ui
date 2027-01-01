@@ -637,8 +637,9 @@ const onLabelClick = () => {
     props.inputRef.focus()
   } else {
     // Fallback: try to focus input directly if no inputRef is provided
+    // (the input of a color picker only shows the value, the picker is on top of it)
     const input = formItem.value?.querySelector<HTMLElement>(
-      '.el-input__inner, .el-textarea__inner, .vti__input'
+      '.el-color-picker[role="button"], .el-input__inner:not([aria-hidden]), .el-textarea__inner, .vti__input'
     )
     if (input) {
       input.focus()

@@ -21,7 +21,35 @@ bundled code and turns the option's default off (`noIpCountryLookup` in `vite.co
 fails if the lookup host is left in any file of `dist/`. If a `vue-tel-input` update changes the
 code the plugin rewrites, the build stops and the plugin needs updating.
 
+### AmInlineEditor
+
+Edits a short text in the place where it is shown, such as a paragraph of an email. It has no
+toolbar: the page places its own and calls `toggle`, `setLink`, `removeLink` and `insertField`,
+with the state in `active`. The model is a small JSON document (`InlineEditorDocument`), not HTML.
+Another model from the page starts a new history; `replaceText` changes the text so that Undo takes
+it back. With `:framed="false"` the editor shows its focus with an outline, which
+`--am-inline-editor-focus: none` turns off when the page shows the focus itself.
+
+It also works in an iframe, with `<Teleport>` to an element of the iframe document. The iframe
+needs `sandbox="allow-same-origin allow-scripts"`: without `allow-scripts` Safari runs no event
+listener in it. Keep scripts of the content itself out with a policy at the start of the document:
+`<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src * data:; style-src 'unsafe-inline'">`.
+When the iframe gets another document, or the editor another element to be in, give the editor
+another `key`: it listens to the document it was made in.
+
 ## Changes
+
+### 0.0.586
+
+- New `AmInlineEditor`, with `toInlineEditorDocument`, `isSameInlineEditorDocument` and
+  `toLinkAddress` (see above).
+- `AmColorPicker`: Save with a text that is not a color keeps the color that was there; before, it
+  cleared it. Only the Clear button clears.
+- `AmColorPicker`: in a form item, the rules check the new color and not the one before it, also
+  after Clear.
+- `AmFormItem`: a click on the label of a color picker goes to the picker.
+- `AmColorPicker`: with the picker it is one stop for the keyboard instead of two, it is labelled by
+  its form item, and the field shows when it has the focus.
 
 ### 0.0.585
 
