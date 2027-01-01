@@ -29,7 +29,7 @@
     />
     <ElColorPicker
       v-if="mode === 'picker'"
-      :model-value="localModelValue"
+      :model-value="isPickerReset ? null : localModelValue"
       ref="colorPickerRef"
       :popper-class="`am-input-color__color-picker-popper ${dynamicPopperBackground}`"
       show-arrow
@@ -72,6 +72,7 @@ const props = withDefaults(
 const { formItem } = useFormItem()
 
 const isPickerFocused = ref(false)
+const isPickerReset = ref(false)
 const inputRef = ref()
 const containerClasses = computed(() => ({
   'am-input-color--circle': props.display === 'circle',
@@ -115,6 +116,10 @@ const onColorSave = (color: string) => {
 const onColorUpdate = (color: string | null) => {
   if (color) {
     localModelValue.value = color
+  } else {
+    // The picker itself forgot the color, so it gets it once more
+    isPickerReset.value = true
+    nextTick(() => (isPickerReset.value = false))
   }
 }
 
