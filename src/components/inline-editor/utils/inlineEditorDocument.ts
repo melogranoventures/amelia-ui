@@ -59,7 +59,6 @@ const LINK_FORBIDDEN = /[\x00-\x20\x7f"<>\\^`]/
 
 const LINK_TO_ENCODE = /[ "<>\\^`{}]/g
 
- 
 const LINE_ENDS = /[\r\n\t\u2028\u2029]+/g
 
 // eslint-disable-next-line no-control-regex
