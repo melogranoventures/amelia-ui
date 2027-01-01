@@ -57,7 +57,10 @@ const LINK_ADDRESS = /^(?:https?:\/\/[^\s/?#]+|mailto:[^\s@]+@[^\s@]+|tel:\+?[0-
 // eslint-disable-next-line no-control-regex
 const LINK_FORBIDDEN = /[\x00-\x20\x7f"<>\\^`]/
 
-const LINK_TO_ENCODE = /[ "<>\\^`{}]/g
+// What a web address may have typed or pasted in it, but not in a link
+const LINK_TO_ENCODE = /[\s"'<>\\^`{}]/g
+
+const LINK_SCHEME = /^(?:https?|mailto|tel):/i
 
 const LINE_ENDS = /[\r\n\t\u2028\u2029]+/g
 
@@ -75,6 +78,12 @@ export const isLinkAddress = (address: unknown): address is string =>
   !LINK_FORBIDDEN.test(address) &&
   new TextEncoder().encode(address).length <= MAX_LINK_BYTES
 
+// `encodeURIComponent` leaves an apostrophe as it is
+const encodeLink = (address: string): string =>
+  address.replace(LINK_TO_ENCODE, (character) =>
+    character === "'" ? '%27' : encodeURIComponent(character)
+  )
+
 // The address for what a person typed: "example.com", "info@example.com" and "+49 30 1234567" get
 // the part that is missing. Empty when it cannot become a link.
 export const toLinkAddress = (typed: string): string => {
@@ -89,16 +98,17 @@ export const toLinkAddress = (typed: string): string => {
     address = `tel:${text.replace(/[^+0-9]/g, '')}`
   } else if (/^tel:/i.test(text)) {
     address = text.replace(/[ ()]/g, '')
-  } else if (!/^[a-z][a-z0-9+.-]*:(?!\d)/i.test(text)) {
+  } else if (!LINK_SCHEME.test(text) && !/^[a-z][a-z0-9+.-]*:(?!\d)/i.test(text)) {
     address = /^[^\s@/]+@[^\s@/]+$/.test(text) ? `mailto:${text}` : `https://${text}`
   }
-  address = address.replace(LINK_TO_ENCODE, encodeURIComponent)
+  address = encodeLink(address)
 
   return isLinkAddress(address) ? address : ''
 }
 
 const toMarks = (marks: RawNode[] = []): InlineEditorMark[] => {
-  const link = marks.find((mark) => mark.type === 'link')?.attrs?.href
+  const href = marks.find((mark) => mark.type === 'link')?.attrs?.href
+  const link = typeof href === 'string' ? encodeLink(href) : ''
   const has = (type: string) => marks.some((mark) => mark.type === type)
   const clean: InlineEditorMark[] = []
 
@@ -110,10 +120,7 @@ const toMarks = (marks: RawNode[] = []): InlineEditorMark[] => {
     clean.push({ type: 'italic' })
   }
   if (isLinkAddress(link)) {
-    clean.push({
-      type: 'link',
-      attrs: { href: link.replace(/[{}]/g, encodeURIComponent) }
-    })
+    clean.push({ type: 'link', attrs: { href: link } })
   }
 
   return clean
@@ -150,16 +157,48 @@ const toInline = (nodes: RawNode[] = [], mode: InlineEditorMode): InlineEditorIn
   return inline
 }
 
-const toBlock = (node: RawNode, mode: InlineEditorMode): InlineEditorBlock =>
+const isEmptyList = (node: RawNode) => isList(node) && !node.content?.length
+
+// An item always starts with a paragraph, also when a list is all it has
+const toListItem = (item: RawNode): InlineEditorListItem => {
+  const children = (item.content ?? []).filter((child) => !isEmptyList(child))
+
+  return {
+    type: 'listItem',
+    content: [
+      ...(!children.length || isList(children[0]) ? [toBlock({})] : []),
+      ...children.map(toBlock)
+    ]
+  }
+}
+
+const toBlock = (node: RawNode): InlineEditorBlock =>
   isList(node)
-    ? {
-        type: node.type as InlineEditorList['type'],
-        content: (node.content ?? []).map((item) => ({
-          type: 'listItem',
-          content: (item.content ?? []).map((child) => toBlock(child, mode))
-        }))
-      }
-    : { type: 'paragraph', content: toInline(node.content, mode) }
+    ? { type: node.type as InlineEditorList['type'], content: node.content.map(toListItem) }
+    : { type: 'paragraph', content: toInline(node.content, 'rich') }
+
+const space: RawNode = { type: 'text', text: ' ' }
+
+// All the text in one paragraph, with a space where a new line was
+const toLine = (source: RawNode): InlineEditorParagraph => {
+  const lines: RawNode[][] = []
+  const addLines = (node: RawNode) => {
+    if (node.content?.some((child) => child.content || child.type === 'paragraph')) {
+      node.content.forEach(addLines)
+    } else if (node.content?.length) {
+      lines.push(node.content.map((child) => (child.type === 'hardBreak' ? space : child)))
+    }
+  }
+  addLines(source)
+
+  return {
+    type: 'paragraph',
+    content: toInline(
+      lines.flatMap((line, index) => (index ? [space, ...line] : line)),
+      'line'
+    )
+  }
+}
 
 const isBlankBlock = (block: InlineEditorBlock) =>
   block.type === 'paragraph' &&
@@ -207,7 +246,10 @@ export const toInlineEditorDocument = (
   mode: InlineEditorMode = 'rich'
 ): InlineEditorDocument => {
   const source = limitListLevels((document ?? {}) as RawNode)
-  const content = (source.content ?? []).map((node) => toBlock(node, mode))
+  const content =
+    mode === 'line'
+      ? [toLine(source)]
+      : (source.content ?? []).filter((node) => !isEmptyList(node)).map(toBlock)
 
   while (content.length && isBlankBlock(content[content.length - 1])) {
     content.pop()

@@ -9,10 +9,15 @@ import { limitListLevels, listLevels, MAX_LIST_LEVELS } from '../utils/inlineEdi
 export const InlineOrderedList = OrderedList.extend({
   addAttributes() {
     return {}
+  },
+
+  // Without its paste handler: "24. December" and "A. Smith" as plain text are not lists
+  addProseMirrorPlugins() {
+    return []
   }
 })
 
-// Tab on the last level does nothing, so the cursor stays in the text
+// Tab moves an item one level in. Where it cannot, it leaves the editor as in any other field.
 export const InlineListItem = ListItem.extend({
   addKeyboardShortcuts() {
     return {
@@ -26,11 +31,36 @@ export const InlineListItem = ListItem.extend({
           }
         }
 
-        return level >= MAX_LIST_LEVELS || this.editor.commands.sinkListItem(this.name)
+        return level < MAX_LIST_LEVELS && this.editor.commands.sinkListItem(this.name)
       }
     }
   }
 })
+
+// The same place in the same text with other lists around it: the paragraphs keep their order
+const samePlace = (from: ProseMirrorNode, position: number, to: ProseMirrorNode): number => {
+  const $position = from.resolve(position)
+  const start = $position.start()
+  let index = 0
+  from.nodesBetween(0, Math.max(0, start - 1), (node, at) => {
+    if (node.isTextblock && at + 1 < start) {
+      index++
+    }
+
+    return !node.isTextblock
+  })
+
+  let place = to.content.size
+  to.descendants((node, at) => {
+    if (node.isTextblock && index-- === 0) {
+      place = at + 1 + Math.min($position.parentOffset, node.content.size)
+    }
+
+    return !node.isTextblock
+  })
+
+  return place
+}
 
 // Pasted lists can be deeper than the document allows, and the cells of a pasted table would become
 // one word
@@ -41,7 +71,10 @@ export const RichPasteExtension = Extension.create({
     return [
       new Plugin({
         props: {
-          transformPastedHTML: (html) => html.replace(/(?=<\/t[dh]>)/gi, ' ')
+          transformPastedHTML: (html) =>
+            html.replace(/(<\/(?:p|div|li|[uo]l|h[1-6])>\s*)?<\/t[dh]>/gi, (cell, block) =>
+              block ? cell : ` ${cell}`
+            )
         },
         appendTransaction: (transactions, _oldState, state) => {
           if (!transactions.some(({ docChanged }) => docChanged)) {
@@ -55,7 +88,7 @@ export const RichPasteExtension = Extension.create({
 
           const limited = ProseMirrorNode.fromJSON(state.schema, limitListLevels(document))
           const transaction = state.tr.replaceWith(0, state.doc.content.size, limited.content)
-          const position = Math.min(state.selection.from, transaction.doc.content.size)
+          const position = samePlace(state.doc, state.selection.head, transaction.doc)
 
           return transaction.setSelection(TextSelection.near(transaction.doc.resolve(position), -1))
         }

@@ -80,7 +80,42 @@ test('a line has no marks and no line breaks', () => {
       doc(paragraph(text('a', { type: 'bold' }), { type: 'hardBreak' }, text('b'))),
       'line'
     ),
-    doc(paragraph(text('ab')))
+    doc(paragraph(text('a b')))
+  )
+})
+
+test('a line keeps the text of everything it gets', () => {
+  const field = { type: 'field', attrs: { name: 'guest_name' } }
+  assert.deepEqual(
+    toInlineEditorDocument(
+      doc(
+        paragraph(text('a')),
+        paragraph(),
+        list(item(paragraph(text('b'), field)), item(paragraph(text('c')))),
+        paragraph()
+      ),
+      'line'
+    ),
+    doc(paragraph(text('a b'), field, text(' c')))
+  )
+  assert.deepEqual(toInlineEditorDocument(doc(), 'line'), doc())
+})
+
+test('a list item starts with a paragraph and empty lists are left out', () => {
+  const one = list(item(paragraph(text('one'))))
+  assert.deepEqual(
+    toInlineEditorDocument(
+      doc(list(item(one), item(), item(paragraph(text('two')), list()), item(list())), list(), one)
+    ),
+    doc(
+      list(
+        item(paragraph(), one),
+        item(paragraph()),
+        item(paragraph(text('two'))),
+        item(paragraph())
+      ),
+      one
+    )
   )
 })
 
@@ -133,6 +168,8 @@ test('completes typed addresses and refuses what is not a link', () => {
     '+49 (30) 123-456': 'tel:+4930123456',
     'tel:+49 30 1': 'tel:+49301',
     '192.168.1.10': 'https://192.168.1.10',
+    'mailto:123@example.com': 'mailto:123@example.com',
+    "example.com/it's\u00a0here": 'https://example.com/it%27s%C2%A0here',
     'https://example.com/{{x}}': 'https://example.com/%7B%7Bx%7D%7D',
     'javascript:alert(1)': '',
     'data:text/html,x': '',

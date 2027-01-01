@@ -45,6 +45,12 @@
   outline-color: var(--map-status-error-stroke-0, #d92d20);
 }
 
+/* Without a frame the page can show the focus in its own way: --am-inline-editor-focus: none */
+.am-inline-editor:not(.am-inline-editor--framed).is-focused {
+  outline: var(--am-inline-editor-focus, 2px solid var(--am-inline-editor-accent));
+  outline-offset: 4px;
+}
+
 /* Text */
 .am-inline-editor .ProseMirror {
   position: relative;

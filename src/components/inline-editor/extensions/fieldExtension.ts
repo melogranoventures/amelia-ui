@@ -5,6 +5,21 @@ interface FieldOptions {
   fields: () => InlineEditorField[]
 }
 
+const fieldText = (fields: InlineEditorField[], name: string) => {
+  const field = fields.find((known) => known.name === name)
+
+  return { title: field?.label ?? name, text: field?.sample || field?.label || name }
+}
+
+// Puts new samples in the chips without a change of the text, so the cursor and Undo stay
+export const updateFields = (root: HTMLElement, fields: InlineEditorField[]) => {
+  root.querySelectorAll<HTMLElement>('[data-am-field]').forEach((chip) => {
+    const { title, text } = fieldText(fields, chip.dataset.amField ?? '')
+    chip.title = title
+    chip.textContent = text
+  })
+}
+
 // A detail that is filled in when the text is used, such as the name of the guest. It is one
 // character for the cursor and shows its sample value.
 export const FieldExtension = Node.create<FieldOptions>({
@@ -43,21 +58,30 @@ export const FieldExtension = Node.create<FieldOptions>({
   },
 
   renderHTML({ node, HTMLAttributes }) {
-    const field = this.options.fields().find(({ name }) => name === node.attrs.name)
+    const { title, text } = fieldText(this.options.fields(), node.attrs.name)
 
     return [
       'span',
-      mergeAttributes(HTMLAttributes, {
-        class: 'am-inline-editor__field',
-        title: field?.label ?? node.attrs.name
-      }),
-      field?.sample || field?.label || node.attrs.name
+      mergeAttributes(HTMLAttributes, { class: 'am-inline-editor__field', title }),
+      text
     ]
   },
 
-  renderText({ node }) {
-    const field = this.options.fields().find(({ name }) => name === node.attrs.name)
+  // The editor leaves the inside of a chip alone, so `updateFields` can change it
+  addNodeView() {
+    return ({ node, view }) => {
+      const { title, text } = fieldText(this.options.fields(), node.attrs.name)
+      const dom = view.dom.ownerDocument.createElement('span')
+      dom.className = 'am-inline-editor__field'
+      dom.dataset.amField = node.attrs.name
+      dom.title = title
+      dom.textContent = text
 
-    return field?.sample || field?.label || node.attrs.name
+      return { dom, ignoreMutation: () => true }
+    }
+  },
+
+  renderText({ node }) {
+    return fieldText(this.options.fields(), node.attrs.name).text
   }
 })

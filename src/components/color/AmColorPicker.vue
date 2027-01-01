@@ -35,6 +35,7 @@
       show-arrow
       :show-alpha="showAlpha"
       :predefine="colorSet"
+      @update:model-value="onColorUpdate"
       @change="onColorChange"
       @clear="onColorClear"
       @focus="onColorPickerFocus"
@@ -45,6 +46,7 @@
 
 <script setup lang="ts">
 import { computed, ref, nextTick, inject } from 'vue'
+import { useFormItem } from 'element-plus/es/components/form/index.mjs'
 import { usePopperBackground } from '@/utils/utilBackground'
 
 const t = inject('$t', (key: string) => key)
@@ -66,6 +68,8 @@ const props = withDefaults(
     size: 'd'
   }
 )
+
+const { formItem } = useFormItem()
 
 const isPickerFocused = ref(false)
 const inputRef = ref()
@@ -108,9 +112,14 @@ const onColorSave = (color: string) => {
 
 // Save in the picker also gives an empty color when the typed text is not one. That is a mistake
 // and keeps the color that was there; only the Clear button empties it.
-const onColorChange = (color: string | null) => {
+const onColorUpdate = (color: string | null) => {
   if (color) {
     localModelValue.value = color
+  }
+}
+
+const onColorChange = (color: string | null) => {
+  if (color) {
     emit('change', color)
   }
 }
@@ -118,6 +127,8 @@ const onColorChange = (color: string | null) => {
 const onColorClear = () => {
   localModelValue.value = props.valueOnClear || null
   emit('change', props.valueOnClear || '')
+  // The picker asked the form to check the value before it said that this is Clear
+  formItem?.validate('change').catch(() => undefined)
 }
 
 const onColorPickerFocus = () => {

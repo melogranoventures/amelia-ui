@@ -20,13 +20,14 @@ import { BulletList } from '@tiptap/extension-bullet-list'
 import { Document } from '@tiptap/extension-document'
 import { HardBreak } from '@tiptap/extension-hard-break'
 import { Italic } from '@tiptap/extension-italic'
-import { Link } from '@tiptap/extension-link'
 import { Paragraph } from '@tiptap/extension-paragraph'
 import { Text } from '@tiptap/extension-text'
 import { Placeholder, UndoRedo } from '@tiptap/extensions'
-import { FieldExtension } from './extensions/fieldExtension'
+import { EditorState } from '@tiptap/pm/state'
+import { FieldExtension, updateFields } from './extensions/fieldExtension'
 import { InlineListItem, InlineOrderedList, RichPasteExtension } from './extensions/listExtensions'
 import { LineExtension } from './extensions/lineExtension'
+import { InlineLink, LinkPasteExtension } from './extensions/linkExtensions'
 import {
   isLinkAddress,
   isSameInlineEditorDocument,
@@ -110,10 +111,12 @@ const extensions = (): AnyExtension[] => {
     InlineOrderedList,
     InlineListItem,
     RichPasteExtension,
+    LinkPasteExtension,
     // Without autolink, because it also makes the text typed after a link part of it
-    Link.configure({
+    InlineLink.configure({
       autolink: false,
       openOnClick: false,
+      linkOnPaste: false,
       defaultProtocol: 'https',
       HTMLAttributes: { target: null, rel: null },
       isAllowedUri: (address) => isLinkAddress(address)
@@ -168,6 +171,13 @@ const onKeyDown = (_view: unknown, event: KeyboardEvent) => {
 
 const editorProps = () => ({ attributes: attributes.value, handleKeyDown: onKeyDown })
 
+// Tiptap needs a paragraph to put the cursor in, which an empty document does not have
+const toContent = (document: InlineEditorDocument | null | undefined) => {
+  const { type, content } = toInlineEditorDocument(document, props.mode)
+
+  return { type, content: content.length ? content : [{ type: 'paragraph' }] }
+}
+
 // Made here and not by `useEditor`: the browser events of the editor belong to the document its
 // element is in, and only now that is the document of the iframe the page put it in.
 const create = () => {
@@ -175,11 +185,11 @@ const create = () => {
   editor.value = new Editor({
     element: rootRef.value,
     extensions: extensions(),
-    content: toInlineEditorDocument(props.modelValue, props.mode),
+    content: toContent(props.modelValue),
     editable: !props.disabled,
-    // Only "- " starts a list. "24. " at the start of a line is usually a date.
+    // A dash or a star starts a list. "24. " at the start of a line is usually a date.
     enableInputRules: ['bulletList'],
-    enablePasteRules: ['link'],
+    enablePasteRules: false,
     editorProps: editorProps(),
     onUpdate: ({ editor: current }) => {
       emit('update:modelValue', toInlineEditorDocument(current.getJSON(), props.mode))
@@ -205,20 +215,26 @@ const destroy = () => {
 onMounted(create)
 onBeforeUnmount(destroy)
 
+// Another text from the page is a new start: Undo must not bring back the one before it
 watch(
-  () => props.modelValue,
-  (document) => {
+  () => JSON.stringify(toInlineEditorDocument(props.modelValue, props.mode)),
+  () => {
+    const current = editor.value
     if (
-      editor.value &&
+      current &&
       !isSameInlineEditorDocument(
-        editor.value.getJSON() as InlineEditorDocument,
-        document,
+        current.getJSON() as InlineEditorDocument,
+        props.modelValue,
         props.mode
       )
     ) {
-      editor.value.commands.setContent(toInlineEditorDocument(document, props.mode), {
-        emitUpdate: false
-      })
+      current.view.updateState(
+        EditorState.create({
+          doc: current.schema.nodeFromJSON(toContent(props.modelValue)),
+          plugins: current.state.plugins
+        })
+      )
+      updateActive()
     }
   }
 )
@@ -232,13 +248,14 @@ watch(
   (disabled) => editor.value?.setEditable(!disabled, false)
 )
 
-// The chips are drawn with the samples the editor was made with
 watch(
   () => JSON.stringify(props.fields),
   () => {
-    destroy()
-    create()
-  }
+    if (editor.value) {
+      updateFields(editor.value.view.dom, props.fields)
+    }
+  },
+  { flush: 'post' }
 )
 
 // A click next to the text, for example on the frame, goes to the text
@@ -253,8 +270,11 @@ const focus = () => {
   editor.value?.commands.focus()
 }
 
+// What the toolbar of the page does to the text; nothing while the editor is disabled
+const edit = () => (editor.value?.isEditable ? editor.value.chain().focus() : undefined)
+
 const toggle = (format: Format) => {
-  const chain = editor.value?.chain().focus()
+  const chain = edit()
 
   switch (props.mode === 'rich' && format) {
     case 'bold':
@@ -273,11 +293,12 @@ const toggle = (format: Format) => {
 const setLink = (typed: string): boolean => {
   const href = toLinkAddress(typed)
 
-  if (!href || !editor.value || props.mode !== 'rich') {
+  const chain = edit()
+
+  if (!href || !chain || props.mode !== 'rich') {
     return false
   }
 
-  const chain = editor.value.chain().focus()
   if (editor.value.state.selection.empty && !editor.value.isActive('link')) {
     return chain
       .insertContent({
@@ -293,15 +314,20 @@ const setLink = (typed: string): boolean => {
 
 const removeLink = () => {
   if (props.mode === 'rich') {
-    editor.value?.chain().focus().extendMarkRange('link').unsetLink().run()
+    edit()?.extendMarkRange('link').unsetLink().run()
   }
 }
 
 const insertField = (name: string) => {
   if (props.fields.some((field) => field.name === name)) {
-    editor.value?.chain().focus().insertContent({ type: 'field', attrs: { name } }).run()
+    edit()?.insertContent({ type: 'field', attrs: { name } }).run()
   }
 }
 
-defineExpose({ editor, active, focus, toggle, setLink, removeLink, insertField })
+// Another text as an edit of the person, for example the text before the changes: Undo takes it back
+const replaceText = (document: InlineEditorDocument) => {
+  edit()?.setContent(toContent(document), { emitUpdate: true }).run()
+}
+
+defineExpose({ editor, active, focus, toggle, setLink, removeLink, insertField, replaceText })
 </script>
