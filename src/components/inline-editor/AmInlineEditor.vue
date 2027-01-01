@@ -23,6 +23,7 @@ import { Italic } from '@tiptap/extension-italic'
 import { Paragraph } from '@tiptap/extension-paragraph'
 import { Text } from '@tiptap/extension-text'
 import { Placeholder, UndoRedo } from '@tiptap/extensions'
+import { closeHistory } from '@tiptap/pm/history'
 import { EditorState } from '@tiptap/pm/state'
 import { FieldExtension, updateFields } from './extensions/fieldExtension'
 import { InlineListItem, InlineOrderedList, RichPasteExtension } from './extensions/listExtensions'
@@ -326,7 +327,11 @@ const insertField = (name: string) => {
 
 // Another text as an edit of the person, for example the text before the changes: Undo takes it back
 const replaceText = (document: InlineEditorDocument) => {
-  edit()?.setContent(toContent(document), { emitUpdate: true }).run()
+  edit()
+    // Apart from what was typed just before, so one Undo takes back only this
+    ?.command(({ tr }) => Boolean(closeHistory(tr)))
+    .setContent(toContent(document), { emitUpdate: true })
+    .run()
 }
 
 defineExpose({ editor, active, focus, toggle, setLink, removeLink, insertField, replaceText })

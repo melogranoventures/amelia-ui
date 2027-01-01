@@ -15,6 +15,10 @@ export const InlineLink = Link.extend({
   }
 })
 
+// Where a copied link leads, which is not always what it shows
+const copiedAddress = (html: string) =>
+  new DOMParser().parseFromString(html, 'text/html').querySelector('a[href]')?.getAttribute('href')
+
 // A web address pasted alone becomes a link, on the selected text when there is some. In a longer
 // text addresses stay text, and links with a text of their own keep their address.
 export const LinkPasteExtension = Extension.create({
@@ -26,11 +30,16 @@ export const LinkPasteExtension = Extension.create({
         props: {
           handlePaste: (view, event) => {
             const text = event.clipboardData?.getData('text/plain').trim() ?? ''
-            const href = WEB_ADDRESS.test(text) ? toLinkAddress(text) : ''
+
+            if (!WEB_ADDRESS.test(text)) {
+              return false
+            }
+
             const html = event.clipboardData?.getData('text/html') ?? ''
+            const href = toLinkAddress(copiedAddress(html) ?? text)
             const { empty, from, to } = view.state.selection
 
-            if (!href || (empty && html)) {
+            if (!href) {
               return false
             }
 
