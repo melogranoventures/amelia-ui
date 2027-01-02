@@ -991,7 +991,7 @@ defineExpose({
     // Form Element Hovered
     &.is-form-element-hovered {
       // Translate
-      .am-form-item__translate {
+      .am-form-item__translate:not(.needs-check) {
         @include transition();
 
         // Text
@@ -1168,7 +1168,7 @@ defineExpose({
     }
 
     // Translate
-    .am-form-item__translate {
+    .am-form-item__translate:not(.needs-check) {
       // Text
       span {
         color: var(--map-brand-primary-symbol-0) !important;
