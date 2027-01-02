@@ -41,10 +41,12 @@ another `key`: it listens to the document it was made in.
 
 ### 0.0.588
 
-- `AmFormItem`: the translate link is a real button, so it works with the keyboard and a screen
-  reader says which field it is for. New `translateText` prop for its text (for example
-  "Translate · 1 of 2") and `translateWarning` for the warning color. `$t('translate')` stays the
-  text without them.
+- `AmFormItem`: the translate link is a real button, so it works with the keyboard, is off while the
+  field is disabled, and with a `label` a screen reader says which field it is for. New
+  `translateText` prop for its text (for example "Translate · 1 of 2") and `translateWarning` for
+  the warning color; say what is wrong in the text too, a color alone is not enough. A text that
+  does not fit is cut. `$t('translate')` stays the text without them, and is asked for only with
+  `showTranslate`.
 
 ### 0.0.587
 

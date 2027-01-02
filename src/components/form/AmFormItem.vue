@@ -54,7 +54,7 @@
         type="button"
         class="am-form-item__translate"
         :class="{ 'needs-check': props.translateWarning }"
-        aria-haspopup="dialog"
+        :disabled="isFormItemDisabled"
         :aria-label="translateAriaLabel"
         @click="onClickTranslate"
       >
@@ -127,7 +127,10 @@ const formItem = ref<HTMLElement | null>(null)
 const formItemTranslate = ref<HTMLElement | null>(null)
 const dynamicLabelBackground = useLabelBackground(formItem)
 const labelBackground = computed(() => props.labelBackground || dynamicLabelBackground.value)
-const translateLabel = computed(() => props.translateText || t('translate'))
+// Without the button the text is not asked for, so a form that never translates needs no such key
+const translateLabel = computed(() =>
+  props.showTranslate ? props.translateText || t('translate') : ''
+)
 // The name starts with the visible text and says which field it is for
 const translateAriaLabel = computed(() =>
   props.label ? `${translateLabel.value}: ${props.label}` : translateLabel.value
@@ -991,7 +994,7 @@ defineExpose({
     // Form Element Hovered
     &.is-form-element-hovered {
       // Translate
-      .am-form-item__translate:not(.needs-check) {
+      .am-form-item__translate:not(.needs-check, :disabled) {
         @include transition();
 
         // Text
@@ -1293,6 +1296,8 @@ defineExpose({
     display: flex;
     align-items: center;
     gap: 2px;
+    // A long text is cut, so the label keeps at least 96px
+    max-width: calc(100% - 136px);
     margin: 0;
     padding: 0 4px 2px;
     border: 0;
@@ -1309,14 +1314,23 @@ defineExpose({
 
     // Icon
     .am-icon {
+      flex-shrink: 0;
       height: 16px;
       width: 16px;
     }
 
     // Text
     span {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
       color: var(--map-base-danube-symbol-1);
       user-select: none;
+    }
+
+    // Disabled, the form item is already faded
+    &:disabled {
+      cursor: not-allowed;
     }
 
     // Keyboard Focus
@@ -1328,18 +1342,18 @@ defineExpose({
     &.needs-check {
       // Text
       span {
-        color: var(--map-status-warning-symbol-2);
+        color: var(--map-status-warning-symbol-3);
       }
 
       // Icon
       .am-icon svg path,
       .am-icon svg .stroke-path {
-        stroke: var(--map-status-warning-symbol-2);
+        stroke: var(--map-status-warning-symbol-3);
       }
     }
 
     // Hover
-    &:hover {
+    &:hover:not(:disabled) {
       // Text
       span {
         color: var(--map-brand-primary-symbol-0);
