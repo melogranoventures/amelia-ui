@@ -749,7 +749,7 @@ watch(
 )
 
 watch(
-  [hasValue, isFormItemActive, () => props.showTranslate, translateLabel],
+  [hasValue, isFormItemActive, () => props.showTranslate, () => props.label, translateLabel],
   () => {
     adjustLabelWidth()
   },
@@ -1357,7 +1357,7 @@ defineExpose({
     }
 
     // Hover
-    &:hover:not(:disabled) {
+    &:hover:not(:disabled):not(.needs-check) {
       // Text
       span {
         color: var(--map-brand-primary-symbol-0);
