@@ -53,7 +53,7 @@
         ref="formItemTranslate"
         type="button"
         class="am-form-item__translate"
-        :class="{ 'needs-check': props.translateWarning }"
+        :class="{ 'is-beside-label': props.label, 'needs-check': props.translateWarning }"
         :disabled="isFormItemDisabled"
         :aria-label="translateAriaLabel"
         @click="onClickTranslate"
@@ -1296,8 +1296,7 @@ defineExpose({
     display: flex;
     align-items: center;
     gap: 2px;
-    // A long text is cut, so the label keeps at least 96px
-    max-width: calc(100% - 136px);
+    max-width: calc(100% - 32px);
     margin: 0;
     padding: 0 4px 2px;
     border: 0;
@@ -1331,6 +1330,11 @@ defineExpose({
     // Disabled, the form item is already faded
     &:disabled {
       cursor: not-allowed;
+    }
+
+    // A long text is cut, so the label keeps at least 96px
+    &.is-beside-label {
+      max-width: calc(100% - 136px);
     }
 
     // Keyboard Focus
