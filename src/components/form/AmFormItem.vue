@@ -48,15 +48,19 @@
         </div>
       </template>
       <slot />
-      <div
+      <button
         v-if="showTranslate"
         ref="formItemTranslate"
+        type="button"
         class="am-form-item__translate"
+        :class="{ 'is-beside-label': props.label, 'needs-check': props.translateWarning }"
+        :disabled="isFormItemDisabled"
+        :aria-label="translateAriaLabel"
         @click="onClickTranslate"
       >
         <AmIcon name="globe" color="var(--map-base-danube-symbol-1)" size="xxs" />
-        <span class="medium-12">{{ t('translate') }}</span>
-      </div>
+        <span class="medium-12">{{ translateLabel }}</span>
+      </button>
       <div v-if="showInfo" class="am-form-item__info" :class="`am-${props.infoType}`">
         <AmIcon
           :name="infoIcon()"
@@ -91,6 +95,10 @@ const { isMobile } = utilResponsive()
 export interface FormItemProps {
   messageType?: 'filled' | 'borderless'
   showTranslate?: boolean
+  /** Text of the translate button, for example how many languages are done; `$t('translate')` without it. */
+  translateText?: string
+  /** Shows the translate button in the warning color, for example when a translation needs a check. */
+  translateWarning?: boolean
   tooltip?: string
   label?: string
   labelBackground?: string
@@ -105,6 +113,7 @@ export interface FormItemProps {
 
 const props = withDefaults(defineProps<FormItemProps>(), {
   messageType: 'filled',
+  translateWarning: false,
   showInfo: false,
   infoType: 'default',
   staticLabel: false,
@@ -118,6 +127,14 @@ const formItem = ref<HTMLElement | null>(null)
 const formItemTranslate = ref<HTMLElement | null>(null)
 const dynamicLabelBackground = useLabelBackground(formItem)
 const labelBackground = computed(() => props.labelBackground || dynamicLabelBackground.value)
+// Without the button the text is not asked for, so a form that never translates needs no such key
+const translateLabel = computed(() =>
+  props.showTranslate ? props.translateText || t('translate') : ''
+)
+// The name starts with the visible text and says which field it is for
+const translateAriaLabel = computed(() =>
+  props.label ? `${translateLabel.value}: ${props.label}` : translateLabel.value
+)
 const hasValue = ref(props.forceHasValue)
 const hasPrefix = ref(false)
 const isFormItemActive = ref(false)
@@ -732,7 +749,7 @@ watch(
 )
 
 watch(
-  [hasValue, isFormItemActive, () => props.showTranslate],
+  [hasValue, isFormItemActive, () => props.showTranslate, () => props.label, translateLabel],
   () => {
     adjustLabelWidth()
   },
@@ -977,7 +994,7 @@ defineExpose({
     // Form Element Hovered
     &.is-form-element-hovered {
       // Translate
-      .am-form-item__translate {
+      .am-form-item__translate:not(.needs-check, :disabled) {
         @include transition();
 
         // Text
@@ -1154,7 +1171,7 @@ defineExpose({
     }
 
     // Translate
-    .am-form-item__translate {
+    .am-form-item__translate:not(.needs-check) {
       // Text
       span {
         color: var(--map-brand-primary-symbol-0) !important;
@@ -1279,7 +1296,14 @@ defineExpose({
     display: flex;
     align-items: center;
     gap: 2px;
+    max-width: calc(100% - 32px);
+    margin: 0;
     padding: 0 4px 2px;
+    border: 0;
+    border-radius: 4px;
+    font-family: inherit;
+    line-height: inherit;
+    white-space: nowrap;
     position: absolute;
     z-index: 2;
     top: -9px;
@@ -1289,18 +1313,51 @@ defineExpose({
 
     // Icon
     .am-icon {
+      flex-shrink: 0;
       height: 16px;
       width: 16px;
     }
 
     // Text
     span {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
       color: var(--map-base-danube-symbol-1);
       user-select: none;
     }
 
+    // Disabled, the form item is already faded
+    &:disabled {
+      cursor: not-allowed;
+    }
+
+    // A long text is cut, so the label keeps at least 96px
+    &.is-beside-label {
+      max-width: calc(100% - 136px);
+    }
+
+    // Keyboard Focus
+    &:focus-visible {
+      outline: 2px solid var(--map-brand-primary-stroke-0);
+    }
+
+    // Needs a Check
+    &.needs-check {
+      // Text
+      span {
+        color: var(--map-status-warning-symbol-3);
+      }
+
+      // Icon
+      .am-icon svg path,
+      .am-icon svg .stroke-path {
+        stroke: var(--map-status-warning-symbol-3);
+      }
+    }
+
     // Hover
-    &:hover {
+    &:hover:not(:disabled):not(.needs-check) {
       // Text
       span {
         color: var(--map-brand-primary-symbol-0);
